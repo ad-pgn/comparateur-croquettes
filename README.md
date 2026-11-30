@@ -39,7 +39,7 @@ Choix validés en phase de conception. Mise en place en cours (milestone M2).
 | Front-end | Next.js (React), Sass avec CSS Modules |
 | Back-end | API REST Node.js / Express |
 | Base relationnelle | MySQL, Sequelize |
-| Base NoSQL | MongoDB (rôle précisé en conception) |
+| Base NoSQL | MongoDB (réponses brutes d'Open Pet Food Facts) |
 | Tests | Vitest, Supertest |
 | Qualité | ESLint, Prettier, GitHub Actions |
 | Environnement de développement | Docker (bases de données) |
@@ -62,6 +62,31 @@ Choix validés en phase de conception. Mise en place en cours (milestone M2).
 | `web/` | Application Next.js |
 | `database/` | Scripts SQL et d'initialisation MongoDB |
 | `docs/` | Documentation |
+
+### Bases de données et e-mails (Docker)
+
+1. Copier `.env.example` en `.env` et définir les mots de passe.
+2. Démarrer les conteneurs : `docker compose up -d`
+3. Vérifier leur état : `docker compose ps` (MySQL et MongoDB doivent être `healthy`)
+
+| Service | Accès |
+|---|---|
+| MySQL | `localhost:3307` |
+| MongoDB | `mongodb://root:<mot de passe>@localhost:27018/?authSource=admin` (MongoDB Compass) |
+| Adminer (administration MySQL) | http://localhost:8080 |
+| Mailpit (e-mails de test) | interface http://localhost:8025, SMTP `localhost:1025` |
+
+Commandes utiles (à lancer depuis le dossier du projet) :
+
+```powershell
+docker compose stop        # arrêter sans supprimer
+docker compose down        # supprimer les conteneurs (les données sont conservées)
+docker compose down -v     # tout supprimer, données comprises (réinitialisation)
+docker compose logs mysql  # consulter les journaux d'un service
+```
+
+Les scripts placés dans `database/init/` sont exécutés par MySQL au premier démarrage uniquement,
+c'est-à-dire quand le volume de données est vide. Pour les rejouer : `docker compose down -v`, puis `docker compose up -d`.
 
 ## Données
 
