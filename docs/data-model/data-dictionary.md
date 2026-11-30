@@ -278,7 +278,7 @@ These rules cannot be expressed with cardinalities; they are enforced by the API
 ## 7. Logical data model
 
 Generated with Looping from the conceptual data model: 26 tables (18 entities and 8 join tables).
-The physical SQL script (MySQL) is written and tested in milestone M2.
+The physical SQL script is `database/init/01-schema.sql` (issue #58).
 
 ### Relational schema
 
@@ -392,3 +392,14 @@ InnoDB automatically indexes every foreign key column. Additional indexes are cr
 - Default values: `version` = 0, `created_at` and `updated_at` set automatically.
 - `session` table for authentication sessions: created by the script, because the application database user
   is not allowed to create tables (least privilege).
+
+  ### Physical schema (issue #58)
+
+- `database/init/01-schema.sql`: the 26 tables above + `session`; constraints named `pk_`, `uq_`, `ck_`, `fk_`, `idx_`.
+- `session(session_id, data, expires_at, #user_account_id, created_at)`: `user_account_id` is NULL for an anonymous
+  session; it lets the API revoke every session of an account (password reset, account deletion: `ON DELETE CASCADE`).
+- `session.session_id` and `password_reset_token.token_hash` use a binary collation (`ascii_bin`): these random values
+  are case-sensitive, and a case-insensitive comparison would weaken them.
+- `database/init/02-reference-data.sql`: reference data. The metabolisable energy (`energy`, kcal/kg) is stored as a
+  non-mandatory constituent, so that it can be recorded without changing the model.
+- `database/tests/`: constraint checks, run in a temporary database.
