@@ -689,6 +689,19 @@
 - Scripts de `database/init/` exécutés automatiquement par MySQL au premier démarrage.
 - MongoDB administré avec MongoDB Compass (application déjà installée) plutôt qu'avec un conteneur supplémentaire.
 
+### Issue #58 — Script SQL du schéma physique (30/11/2026)
+- `database/init/01-schema.sql` : 26 tables du MLD + table `session`, InnoDB, `utf8mb4_0900_ai_ci`,
+  contraintes nommées (`pk_`, `uq_`, `ck_`, `fk_`, `idx_`), règles `ON DELETE` du dictionnaire de données.
+- Script rejouable (suppression puis création des tables), exécuté automatiquement par MySQL au premier démarrage.
+- Table `session` avec `user_account_id` : révocation de toutes les sessions d'un compte (réinitialisation du mot de passe,
+  suppression du compte).
+- Collation binaire pour `session_id` et `token_hash` : valeurs aléatoires sensibles à la casse.
+- Données de référence (`02-reference-data.sql`) : espèce, type d'aliment, stades de vie, gabarits, besoins spécifiques,
+  constituants (énergie comprise, en kcal/kg) et enseignes autorisées.
+- Tests (`database/tests/`) : base temporaire construite deux fois, 9 contraintes vérifiées (refus attendus),
+  recherche insensible aux accents, suppressions en cascade (RG-17) et refusées (RG-11).
+- Aucun écart avec le MLD.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
