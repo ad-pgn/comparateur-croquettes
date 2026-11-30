@@ -678,6 +678,17 @@
   pour éviter les différences dues à Windows).
 - Champ `engines` des `package.json` : renseigné à leur création (#60, #62).
 
+### Issue #57 — Environnement Docker (27/11/2026)
+- `docker-compose.yml` : MySQL 9.7 (LTS), MongoDB 8.0, Adminer (administration MySQL), Mailpit (serveur SMTP de test).
+- Versions d'images fixées (pas de `latest`) ; volumes nommés pour conserver les données ; contrôles de santé
+  sur MySQL et MongoDB.
+- Ports exposés uniquement sur `127.0.0.1` (bases inaccessibles depuis le réseau local) ; ports 3307 et 27018
+  pour éviter les conflits avec XAMPP et les serveurs déjà installés sur la machine.
+- Jeu de caractères `utf8mb4`, collation `utf8mb4_0900_ai_ci` (insensible aux accents et à la casse).
+- Identifiants dans `.env` (ignoré par Git) ; `.env.example` commité sans secret.
+- Scripts de `database/init/` exécutés automatiquement par MySQL au premier démarrage.
+- MongoDB administré avec MongoDB Compass (application déjà installée) plutôt qu'avec un conteneur supplémentaire.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
