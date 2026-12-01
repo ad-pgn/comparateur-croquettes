@@ -702,6 +702,17 @@
   recherche insensible aux accents, suppressions en cascade (RG-17) et refusées (RG-11).
 - Aucun écart avec le MLD.
 
+### Issue #59 — Utilisateurs MySQL et privilèges (30/11/2026)
+- Principe du moindre privilège : l'API utilise `cc_app` (lecture et écriture des données uniquement) ;
+  `cc_admin` (tous les droits, sur la base du projet seulement) sert aux scripts de structure et d'import ; root n'est
+  utilisé que pour l'initialisation.
+- Script shell `03-users.sh` plutôt que SQL : les mots de passe viennent du `.env`, jamais écrits dans le dépôt.
+- `_` échappé dans le nom de la base des `GRANT` (joker MySQL) : les droits ne s'appliquent qu'à la base exacte.
+- Hôte `'%'` en développement (port publié sur `127.0.0.1` uniquement) ; variable `MYSQL_USER_HOST` pour restreindre
+  à l'adresse du serveur de l'API en production.
+- Tests (`run-privilege-checks.sh`) : 12 vérifications ; `cc_app` ne peut ni créer, ni modifier, ni supprimer une table,
+  ni lire la base `mysql`, ni créer d'utilisateur.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
