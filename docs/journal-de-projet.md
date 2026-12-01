@@ -726,6 +726,28 @@
 - 14 tests (Vitest, Supertest) : santé (200, 503), en-têtes de sécurité, 404, JSON invalide, corps trop volumineux,
   erreur inattendue sans fuite d'information, erreurs de validation, configuration.
 
+### Issue #61 — Connexion de l'API aux bases de données (01/12/2026)
+- MySQL : Sequelize 6 (version stable ; la version 7 est encore en alpha) avec le pilote `mysql2`.
+  27 modèles, un par table du script SQL, regroupés par domaine (`src/models/`), avec leurs associations
+  (1-n et n-n via les tables de liaison). `sync()` n'est jamais appelé : le script SQL reste la source de vérité.
+- Un test d'intégration compare chaque modèle à sa table (`DESCRIBE`) : noms de colonnes, types, nullabilité,
+  clé primaire. Un écart entre le script SQL et les modèles fait échouer les tests.
+- Colonnes `created_at` / `updated_at` : remplies par Sequelize (option `timestamps`) ; dates écrites et lues en UTC.
+  Valeurs `DECIMAL` (prix, teneurs) lues comme des nombres. Hash du mot de passe exclu par défaut des lectures
+  de `user_account` (portée `withPasswordHash` pour l'authentification).
+- MongoDB : pilote officiel. Utilisateur applicatif avec un rôle sur mesure (`ccApp`) : lecture et écriture des
+  documents de `opff_imports` uniquement. Le rôle `readWrite` prédéfini a été écarté : il permet de supprimer
+  la collection et d'en créer d'autres.
+- Collection `opff_imports` créée par script (`database/mongo-init/`) avec son validateur `$jsonSchema` (code-barres,
+  statut, cohérence statut / produit lié, aucun champ inconnu) et ses index ; scripts rejouables.
+  17 vérifications (`run-mongo-checks.sh`) : validateur, index, droits refusés.
+- Connexions injectées par constructeur dans les repositories (`ConstituentRepository`, `ImportRepository`).
+- `/api/health` vérifie réellement les deux bases ; chaque vérification est limitée à 3 secondes (une base injoignable
+  ne bloque pas la réponse). L'API refuse de démarrer si une base est inaccessible et ferme ses connexions à l'arrêt.
+- Tests : unitaires sans base (`npm test`) et d'intégration avec les bases Docker (`npm run test:integration`) :
+  utilisateur connecté (pas root), droits refusés, modèles alignés, écriture puis annulation (transaction),
+  validateur MongoDB, réponse 503 quand une base est arrêtée.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
@@ -747,7 +769,27 @@
 - Enseignement : un gestionnaire de versions installé devient le seul point d'entrée pour changer de version ;
   nvm-windows ne lit pas `.nvmrc`, qui sert de référence au projet et à l'intégration continue.
 
+### Difficulté : connexion MySQL refusée après un redémarrage du serveur (01/12/2026)
+- Problème : l'API se connectait à MySQL, puis échouait après un redémarrage du conteneur avec le message
+  « Server requested authentication using caching_sha2_password, which needs the server's RSA public key ».
+- Cause : la méthode d'authentification par défaut de MySQL (`caching_sha2_password`) garde en cache les connexions
+  réussies. Après un redémarrage, le cache est vide et le mot de passe doit être transmis au serveur ; sur une connexion
+  non chiffrée, le pilote `mysql2` refuse désormais de le faire (risque d'interception).
+- Solution : connexion chiffrée (TLS). MySQL génère un certificat auto-signé au premier démarrage ; en développement,
+  il est utilisé sans vérification. En production, la variable `MYSQL_SSL_CA` permet de vérifier le certificat du serveur.
+- Enseignement : un test qui passe peut dépendre d'un état caché (ici le cache d'authentification) ; tester aussi
+  après un redémarrage.
+
 ## 8. Veille technologique et sécurité
+
+### Vulnérabilité signalée par `npm audit` dans une dépendance de Sequelize (01/12/2026)
+- Constat : 2 vulnérabilités de gravité modérée (GHSA-w5hq-g745-h8pq) dans `uuid` (versions antérieures à 11.1.1),
+  utilisé par Sequelize 6. `npm audit fix --force` proposait de revenir à Sequelize 3 (changement majeur, version
+  obsolète).
+- Analyse : Sequelize n'utilise que `uuid.v1()` et `uuid.v4()`, dont l'interface n'a pas changé ; le projet n'utilise pas
+  de colonnes UUID.
+- Décision : champ `overrides` du `package.json` qui impose `uuid` 11.1.1 ou supérieur ; 0 vulnérabilité, tous les tests
+  passent. À retirer quand Sequelize mettra sa dépendance à jour.
 
 ## 9. Compétences du référentiel mobilisées
 

@@ -3,8 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { createApp } from '../src/app.js';
 import { loadConfig } from '../src/config/index.js';
 import { HealthService } from '../src/services/HealthService.js';
+import { validEnv } from './helpers/env.js';
 
-const config = loadConfig({ NODE_ENV: 'test', BODY_LIMIT: '1kb' });
+const config = loadConfig({ ...validEnv, NODE_ENV: 'test', BODY_LIMIT: '1kb' });
 const silentLogger = { error: vi.fn() };
 
 /** Builds the application with test doubles. */

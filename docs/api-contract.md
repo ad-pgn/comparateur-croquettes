@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: only `GET /api/health` and the error format are implemented so far (issue #60).
+> Status: designed during the design phase (issue #8). Implementation in progress: only `GET /api/health` and the error format are implemented so far (issues #60 and #61).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -115,8 +115,6 @@ All filters are combined with AND. Unknown or invalid parameters return 400.
 
 ### Health
 
-### Health
-
 | Method | Path | Access | Description | Responses |
 |---|---|---|---|---|
 | GET | `/api/health` | Public | Service status and status of each dependency (deployment checks): 200 if every check passes, 503 if at least one is down | 200, 503 |
@@ -125,7 +123,7 @@ All filters are combined with AND. Unknown or invalid parameters return 400.
 { "data": { "status": "error", "checks": { "mysql": "up", "mongodb": "down" } } }
 ```
 
-Checks are added as dependencies are connected (MySQL and MongoDB in issue #61); until then, `checks` is empty. The response never contains connection details or error messages.
+Checks: `mysql` (a query with the application user) and `mongodb` (a ping). A check that does not answer within 3 seconds is reported as `down`, so an unreachable database never blocks the response. The response never contains connection details or error messages.
 
 ### Catalogue (public)
 

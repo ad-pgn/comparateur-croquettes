@@ -1,7 +1,7 @@
 # Software architecture
 
 > Status: validated during the design phase (issue #3 for the technology stack, issue #4 for the architecture).
-> Nothing described here is implemented yet.
+> Implementation in progress: API layers (issue #60) and database access (issue #61).
 
 ## 1. Overview
 
@@ -10,7 +10,7 @@ The application is made of two Node.js applications and two databases:
 - **Web application (Next.js)**: renders the pages. Public pages are rendered on the server for search engine optimisation; interactive parts run in the browser. It contains **no business logic**.
 - **REST API (Express)**: business rules, security, data access. It is the single entry point to the data.
 - **MySQL**: reference data (catalogue, prices, accounts, sessions).
-- **MongoDB**: raw data imported from Open Pet Food Facts (exact role to be confirmed in issue #7).
+- **MongoDB**: raw responses of the Open Pet Food Facts API (see `docs/data-import.md`).
 
 ```mermaid
 flowchart TB

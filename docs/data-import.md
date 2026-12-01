@@ -1,7 +1,8 @@
 # Data import from Open Pet Food Facts
 
-> Status: validated during the design phase (issue #7). Nothing described here is implemented yet.
-> Implementation: user story US-20 (milestone M4).
+> Status: validated during the design phase (issue #7). Implemented so far: the `opff_imports` collection, its validator,
+> its indexes and the `ImportRepository` (issue #61, see `database/mongo-init/`). The import flow itself is implemented
+> with user story US-20 (milestone M4).
 
 ## 1. Purpose
 
@@ -128,7 +129,11 @@ Collection: `opff_imports`. One document per successful API call (history is kep
 | `mappedAt` | Date and time of the mapping |
 | `payload` | Raw API response, unchanged |
 
-Database-level validation: a MongoDB `$jsonSchema` validator on the collection checks the metadata fields (barcode pattern, required dates, allowed status values). The payload itself is not validated, on purpose.
+Database-level validation: a MongoDB `$jsonSchema` validator on the collection checks the metadata fields (barcode pattern, required dates, allowed status values, no unknown field; a `mapped` import must have a `productId` and a `mappedAt` date, the other statuses must not). The payload itself is not validated, on purpose. Script: `database/mongo-init/02-opff-imports.js`.
+
+Access: the API connects with an application user whose role only allows reading and writing the documents of
+`opff_imports` (`find`, `insert`, `update`, `remove`). It cannot create or drop a collection, change the validator or
+the indexes, or manage users (`database/mongo-init/01-app-user.js`).
 
 Indexes:
 
