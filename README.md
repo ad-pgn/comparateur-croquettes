@@ -85,8 +85,27 @@ docker compose down -v     # tout supprimer, données comprises (réinitialisati
 docker compose logs mysql  # consulter les journaux d'un service
 ```
 
-Les scripts placés dans `database/init/` sont exécutés par MySQL au premier démarrage uniquement,
-c'est-à-dire quand le volume de données est vide. Pour les rejouer : `docker compose down -v`, puis `docker compose up -d`.
+Les scripts placés dans `database/init/` (MySQL) et `database/mongo-init/` (MongoDB) sont exécutés au premier démarrage
+uniquement, c'est-à-dire quand le volume de données est vide. Pour les rejouer : `docker compose down -v`, puis
+`docker compose up -d`. Détails et vérifications : [database/README.md](database/README.md).
+
+### API
+
+Les conteneurs doivent être démarrés (l'API refuse de démarrer si une base est inaccessible).
+
+1. Copier `api/.env.example` en `api/.env` et y reporter les identifiants des utilisateurs applicatifs
+   (`MYSQL_APP_*` et `MONGO_APP_*`, mêmes valeurs que dans le `.env` de la racine).
+2. Installer les dépendances et démarrer :
+
+```powershell
+cd api
+npm install
+npm run dev
+```
+
+3. Vérifier : http://localhost:3001/api/health doit répondre `200` avec `mysql` et `mongodb` à `up`.
+
+Tests : `npm test` (tests unitaires, sans base) et `npm run test:integration` (avec les bases Docker).
 
 ## Données
 

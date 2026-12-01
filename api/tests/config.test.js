@@ -1,22 +1,74 @@
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/config/index.js';
+import { validEnv } from './helpers/env.js';
 
 describe('loadConfig', () => {
   it('applies default values', () => {
-    expect(loadConfig({})).toEqual({ env: 'development', port: 3001, bodyLimit: '100kb' });
+    expect(loadConfig(validEnv)).toEqual({
+      env: 'development',
+      port: 3001,
+      bodyLimit: '100kb',
+      mysql: {
+        host: '127.0.0.1',
+        port: 3307,
+        database: 'comparateur_croquettes',
+        user: 'app_user',
+        password: 'mysql-secret',
+      },
+      mongo: {
+        host: '127.0.0.1',
+        port: 27018,
+        database: 'comparateur_croquettes',
+        user: 'app_user',
+        password: 'mongo-secret',
+      },
+    });
   });
 
   it('reads and converts the environment variables', () => {
-    const config = loadConfig({ NODE_ENV: 'production', PORT: '4000', BODY_LIMIT: '50kb' });
+    const config = loadConfig({
+      ...validEnv,
+      NODE_ENV: 'production',
+      PORT: '4000',
+      BODY_LIMIT: '50kb',
+      MYSQL_HOST: 'mysql',
+      MYSQL_PORT: '3306',
+      MONGO_PORT: '27017',
+    });
 
-    expect(config).toEqual({ env: 'production', port: 4000, bodyLimit: '50kb' });
+    expect(config).toMatchObject({ env: 'production', port: 4000, bodyLimit: '50kb' });
+    expect(config.mysql).toMatchObject({ host: 'mysql', port: 3306 });
+    expect(config.mongo.port).toBe(27017);
   });
 
   it('refuses an invalid configuration and lists every invalid variable', () => {
-    expect(() => loadConfig({ NODE_ENV: 'staging', PORT: 'abc' })).toThrow(/NODE_ENV[\s\S]*PORT/);
+    expect(() => loadConfig({ ...validEnv, NODE_ENV: 'staging', PORT: 'abc' })).toThrow(/NODE_ENV[\s\S]*PORT/);
   });
 
-  it('returns a frozen object', () => {
-    expect(Object.isFrozen(loadConfig({}))).toBe(true);
+  it('requires the database credentials', () => {
+    expect(() => loadConfig({})).toThrow(
+      /MYSQL_APP_USER[\s\S]*MYSQL_APP_PASSWORD[\s\S]*MONGO_APP_USER[\s\S]*MONGO_APP_PASSWORD/,
+    );
+    expect(() => loadConfig({ ...validEnv, MYSQL_APP_PASSWORD: '' })).toThrow(/MYSQL_APP_PASSWORD: Required/);
+  });
+
+  it('never shows a password in the error message', () => {
+    let message = '';
+    try {
+      loadConfig({ ...validEnv, PORT: 'abc' });
+    } catch (error) {
+      message = error.message;
+    }
+
+    expect(message).toContain('PORT');
+    expect(message).not.toContain('secret');
+  });
+
+  it('returns a frozen object, down to the database settings', () => {
+    const config = loadConfig(validEnv);
+
+    expect(Object.isFrozen(config)).toBe(true);
+    expect(Object.isFrozen(config.mysql)).toBe(true);
+    expect(Object.isFrozen(config.mongo)).toBe(true);
   });
 });
