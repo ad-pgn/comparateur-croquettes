@@ -1,0 +1,104 @@
+/**
+ * Base class of the errors the API expects and knows how to answer.
+ * The error-handling middleware turns them into Problem Details responses (RFC 9457).
+ */
+export class AppError extends Error {
+  /**
+   * @param {object} params
+   * @param {number} params.status HTTP status code.
+   * @param {string} params.code Machine-readable error code (e.g. `NOT_FOUND`).
+   * @param {string} params.title Short, human-readable summary of the problem type.
+   * @param {string} [params.detail] Explanation specific to this occurrence, safe to show to the client.
+   * @param {Array<{field: string, message: string}>} [params.errors] Invalid fields, for validation errors.
+   */
+  constructor({ status, code, title, detail, errors }) {
+    super(detail ?? title);
+    this.name = new.target.name;
+    this.status = status;
+    this.code = code;
+    this.title = title;
+    this.detail = detail;
+    this.errors = errors;
+  }
+}
+
+/** The request is malformed or one of its fields is invalid (400). */
+export class ValidationError extends AppError {
+  /**
+   * @param {string} [detail]
+   * @param {Array<{field: string, message: string}>} [errors]
+   */
+  constructor(detail = 'Some fields are invalid.', errors = []) {
+    super({ status: 400, code: 'VALIDATION_ERROR', title: 'Validation failed', detail, errors });
+  }
+}
+
+/** The request body is not valid JSON (400). */
+export class InvalidJsonError extends AppError {
+  constructor() {
+    super({
+      status: 400,
+      code: 'INVALID_JSON',
+      title: 'Invalid JSON',
+      detail: 'The request body is not valid JSON.',
+    });
+  }
+}
+
+/** The client is not authenticated (401). */
+export class UnauthorizedError extends AppError {
+  /** @param {string} [detail] */
+  constructor(detail = 'Authentication is required.') {
+    super({ status: 401, code: 'UNAUTHORIZED', title: 'Unauthorized', detail });
+  }
+}
+
+/** The client is authenticated but not allowed to perform the action (403). */
+export class ForbiddenError extends AppError {
+  /** @param {string} [detail] */
+  constructor(detail = 'You are not allowed to perform this action.') {
+    super({ status: 403, code: 'FORBIDDEN', title: 'Forbidden', detail });
+  }
+}
+
+/** The resource or the route does not exist (404). */
+export class NotFoundError extends AppError {
+  /** @param {string} [detail] */
+  constructor(detail = 'The requested resource does not exist.') {
+    super({ status: 404, code: 'NOT_FOUND', title: 'Not found', detail });
+  }
+}
+
+/** The request conflicts with the current state of the resource (409). */
+export class ConflictError extends AppError {
+  /**
+   * @param {string} [detail]
+   * @param {string} [code] More specific code, e.g. `VERSION_CONFLICT`.
+   */
+  constructor(detail = 'The request conflicts with the current state of the resource.', code = 'CONFLICT') {
+    super({ status: 409, code, title: 'Conflict', detail });
+  }
+}
+
+/** The request body exceeds the size limit (413). */
+export class PayloadTooLargeError extends AppError {
+  constructor() {
+    super({
+      status: 413,
+      code: 'PAYLOAD_TOO_LARGE',
+      title: 'Payload too large',
+      detail: 'The request body is too large.',
+    });
+  }
+}
+
+/** Valid input that breaks a business rule (422). */
+export class BusinessRuleError extends AppError {
+  /**
+   * @param {string} detail
+   * @param {string} [code]
+   */
+  constructor(detail, code = 'BUSINESS_RULE_VIOLATION') {
+    super({ status: 422, code, title: 'Business rule violation', detail });
+  }
+}

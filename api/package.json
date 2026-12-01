@@ -1,0 +1,27 @@
+{
+  "name": "comparateur-croquettes-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "REST API of comparateur-croquettes: business rules, security and data access",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}

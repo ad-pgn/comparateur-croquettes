@@ -713,6 +713,19 @@
 - Tests (`run-privilege-checks.sh`) : 12 vérifications ; `cc_app` ne peut ni créer, ni modifier, ni supprimer une table,
   ni lire la base `mysql`, ni créer d'utilisateur.
 
+### Issue #60 — Squelette de l'API Express (01/12/2026)
+- Express 5 (erreurs des fonctions asynchrones transmises automatiquement au gestionnaire d'erreurs), modules ES.
+- Couches créées : routes, middlewares, controllers, services, calculators, repositories, errors, config.
+- `createApp()` reçoit ses dépendances en paramètres (injection) : les tests construisent l'application avec des doublures.
+- Configuration validée par Zod au démarrage : l'API refuse de démarrer avec une valeur invalide.
+- Erreurs typées et gestionnaire central au format Problem Details (RFC 9457) ; erreur inattendue journalisée côté serveur,
+  réponse 500 générique sans détail technique ; 413 ajouté au contrat pour les corps trop volumineux.
+- Helmet (en-têtes de sécurité, suppression de `X-Powered-By`) ; taille des corps JSON limitée (100 ko par défaut).
+- Fonctions natives de Node 26 plutôt que des dépendances : `--env-file-if-exists` (au lieu de dotenv),
+  `--watch` (au lieu de nodemon).
+- 14 tests (Vitest, Supertest) : santé (200, 503), en-têtes de sécurité, 404, JSON invalide, corps trop volumineux,
+  erreur inattendue sans fuite d'information, erreurs de validation, configuration.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

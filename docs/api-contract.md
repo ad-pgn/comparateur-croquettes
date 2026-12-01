@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Nothing described here is implemented yet.
+> Status: designed during the design phase (issue #8). Implementation in progress: only `GET /api/health` and the error format are implemented so far (issue #60).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -69,6 +69,7 @@ No stack trace, SQL message or internal detail is ever returned.
 | 403 Forbidden | Authenticated but not allowed (role), or rejected `Origin` header |
 | 404 Not Found | Resource not found (also returned for unpublished products on public routes) |
 | 409 Conflict | Uniqueness violation, resource in use, concurrent modification (`VERSION_CONFLICT`) |
+| 413 Content Too Large | Request body above the size limit (`PAYLOAD_TOO_LARGE`, 100 kB by default) |
 | 422 Unprocessable Content | Valid input breaking a business rule that cannot be checked by validation alone (e.g. publication conditions, RG-10) |
 | 429 Too Many Requests | Rate limit reached (login attempts) |
 | 500 Internal Server Error | Unexpected error |
@@ -114,9 +115,17 @@ All filters are combined with AND. Unknown or invalid parameters return 400.
 
 ### Health
 
+### Health
+
 | Method | Path | Access | Description | Responses |
 |---|---|---|---|---|
-| GET | `/api/health` | Public | Service and database status (deployment checks) | 200, 503 |
+| GET | `/api/health` | Public | Service status and status of each dependency (deployment checks): 200 if every check passes, 503 if at least one is down | 200, 503 |
+
+```json
+{ "data": { "status": "error", "checks": { "mysql": "up", "mongodb": "down" } } }
+```
+
+Checks are added as dependencies are connected (MySQL and MongoDB in issue #61); until then, `checks` is empty. The response never contains connection details or error messages.
 
 ### Catalogue (public)
 
