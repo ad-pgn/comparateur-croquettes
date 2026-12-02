@@ -36,6 +36,33 @@ Examples:
 - `fix(front): keep selected filters after page reload`
 - `test(db): cover price-per-kg calculation`
 
+## Code style
+
+`api/` and `web/` share the same tools and rules.
+
+- **Prettier** formats the code. The configuration is shared at the root (`.prettierrc.json`, `.prettierignore`):
+  single quotes, semicolons, trailing commas, 120 characters per line, LF line endings.
+- **ESLint** (flat config, `eslint.config.js` in each folder) detects errors and enforces the conventions:
+  - `api/`: recommended JavaScript rules and Node.js rules (`eslint-plugin-n`);
+  - `web/`: Next.js rules (React, hooks, accessibility with `jsx-a11y`, Core Web Vitals);
+  - both: `eslint-config-prettier` turns off the rules that would conflict with Prettier.
+- **JSDoc**: every exported function, class and method has a JSDoc comment, **in English** (enforced by
+  `eslint-plugin-jsdoc`; the language is checked in review). Parameter names must match the code.
+- Warnings are treated as errors (`--max-warnings 0`).
+
+Commands, from `api/` or `web/`:
+
+| Command | Effect |
+|---|---|
+| `npm run lint` | Reports errors and warnings (must report none) |
+| `npm run lint:fix` | Fixes what ESLint can fix automatically |
+| `npm run format` | Formats every file with Prettier |
+| `npm run format:check` | Lists the files that are not formatted (used by the continuous integration) |
+
+In VS Code, install the recommended extensions (`.vscode/extensions.json`) and enable *Format On Save* with Prettier
+as the default formatter.
+
+
 ## Pull requests
 
 - One pull request per issue; the title follows the Conventional Commits format.
@@ -49,6 +76,6 @@ Examples:
 An issue is done when:
 - its acceptance criteria are met;
 - tests are written and passing;
-- the linter reports no errors;
+- the linter reports no errors and the code is formatted (`npm run lint`, `npm run format:check`);
 - documentation is up to date;
 - the project journal is updated for significant changes.

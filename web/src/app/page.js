@@ -10,8 +10,8 @@ export default function HomePage() {
       <section className={styles.intro} aria-labelledby="titre-accueil">
         <h1 id="titre-accueil">Comparez les croquettes de votre chien</h1>
         <p className={styles.lead}>
-          Composition, constituants analytiques et prix au kilo : mettez jusqu’à quatre croquettes côte à côte, avec
-          la source et la date de chaque information.
+          Composition, constituants analytiques et prix au kilo : mettez jusqu’à quatre croquettes côte à côte, avec la
+          source et la date de chaque information.
         </p>
       </section>
     </Container>

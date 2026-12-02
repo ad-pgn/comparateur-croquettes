@@ -13,6 +13,8 @@ npm run dev               # start the API and restart it when a file changes
 npm start                 # start the API
 npm test                  # unit tests (Vitest, Supertest): no database needed
 npm run test:integration  # integration tests against the Docker databases (credentials from .env)
+npm run lint              # ESLint (must report nothing, see CONTRIBUTING.md)
+npm run format            # format the code with Prettier
 ```
 
 Configuration: copy `.env.example` to `.env`. The API refuses to start with an invalid configuration,
@@ -20,19 +22,19 @@ or if MySQL or MongoDB cannot be reached.
 
 ## Structure
 
-| Folder | Layer |
-|---|---|
-| `src/routes/` | Map a URL and a method to a controller |
-| `src/middlewares/` | Cross-cutting concerns (error handling, then authentication, roles, validation) |
-| `src/controllers/` | Read the request, call a service, send the HTTP response |
-| `src/services/` | Business rules and transactions |
-| `src/calculators/` | Pure business calculations (price per kg, dry matter) |
-| `src/repositories/` | Data access (MySQL through the models, MongoDB through the official driver) |
-| `src/models/` | Sequelize models: one per table of `database/init/01-schema.sql`, with their associations |
-| `src/database/` | Connections to MySQL (Sequelize) and MongoDB (official driver), health checks |
-| `src/errors/` | Typed errors, turned into Problem Details responses (RFC 9457) |
-| `src/config/` | Configuration read from environment variables and validated with Zod |
-| `tests/` | Unit tests (`tests/*.test.js`) and integration tests (`tests/integration/`) |
+| Folder              | Layer                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------- |
+| `src/routes/`       | Map a URL and a method to a controller                                                    |
+| `src/middlewares/`  | Cross-cutting concerns (error handling, then authentication, roles, validation)           |
+| `src/controllers/`  | Read the request, call a service, send the HTTP response                                  |
+| `src/services/`     | Business rules and transactions                                                           |
+| `src/calculators/`  | Pure business calculations (price per kg, dry matter)                                     |
+| `src/repositories/` | Data access (MySQL through the models, MongoDB through the official driver)               |
+| `src/models/`       | Sequelize models: one per table of `database/init/01-schema.sql`, with their associations |
+| `src/database/`     | Connections to MySQL (Sequelize) and MongoDB (official driver), health checks             |
+| `src/errors/`       | Typed errors, turned into Problem Details responses (RFC 9457)                            |
+| `src/config/`       | Configuration read from environment variables and validated with Zod                      |
+| `tests/`            | Unit tests (`tests/*.test.js`) and integration tests (`tests/integration/`)               |
 
 `src/app.js` builds the application from its dependencies (dependency injection), so that tests use test doubles
 instead of databases. `src/server.js` opens the database connections, starts the HTTP server and closes everything

@@ -57,9 +57,7 @@ export function loadConfig(env = process.env) {
   const result = configSchema.safeParse(env);
 
   if (!result.success) {
-    const problems = result.error.issues
-      .map((issue) => `- ${issue.path.join('.')}: ${issue.message}`)
-      .join('\n');
+    const problems = result.error.issues.map((issue) => `- ${issue.path.join('.')}: ${issue.message}`).join('\n');
     throw new Error(`Invalid configuration:\n${problems}`);
   }
 

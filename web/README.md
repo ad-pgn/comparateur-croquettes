@@ -13,6 +13,8 @@ npm run dev     # development server on http://localhost:3000
 npm run build   # production build (downloads the Source Sans 3 font files, internet access required)
 npm start       # serve the production build
 npm test        # unit tests (Vitest)
+npm run lint    # ESLint (must report nothing, see CONTRIBUTING.md)
+npm run format  # format the code with Prettier
 ```
 
 Configuration (optional in development): copy `.env.example` to `.env.local`.
@@ -21,17 +23,17 @@ In development, `/api/*` requests are forwarded to the API, so the browser talks
 
 ## Structure
 
-| Path | Content |
-|---|---|
-| `src/app/` | Routes (App Router): layout shared by every page, pages, 404 page, icons and manifest |
-| `src/components/layout/` | `Header`, `Footer`, `Brand`, `Container` |
-| `src/styles/_tokens.scss` | Design tokens as CSS custom properties (docs/visual-identity.md, section 8) |
-| `src/styles/_breakpoints.scss` | Breakpoints and the `from()` mixin (media queries cannot use CSS custom properties) |
-| `src/styles/globals.scss` | Base styles, focus indicator, skip link |
-| `src/lib/api-client.js` | Single module calling the API (`apiRequest`, `ApiError`) |
-| `src/assets/` | Header badge (192 px PNG generated from the SVG logo, resized by `next/image`) |
-| `public/brand/` | Android icons referenced by the manifest |
-| `tests/` | Unit tests |
+| Path                           | Content                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------- |
+| `src/app/`                     | Routes (App Router): layout shared by every page, pages, 404 page, icons and manifest |
+| `src/components/layout/`       | `Header`, `Footer`, `Brand`, `Container`                                              |
+| `src/styles/_tokens.scss`      | Design tokens as CSS custom properties (docs/visual-identity.md, section 8)           |
+| `src/styles/_breakpoints.scss` | Breakpoints and the `from()` mixin (media queries cannot use CSS custom properties)   |
+| `src/styles/globals.scss`      | Base styles, focus indicator, skip link                                               |
+| `src/lib/api-client.js`        | Single module calling the API (`apiRequest`, `ApiError`)                              |
+| `src/assets/`                  | Header badge (192 px PNG generated from the SVG logo, resized by `next/image`)        |
+| `public/brand/`                | Android icons referenced by the manifest                                              |
+| `tests/`                       | Unit tests                                                                            |
 
 ## Style rules
 
