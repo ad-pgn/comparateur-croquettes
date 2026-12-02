@@ -107,6 +107,19 @@ npm run dev
 
 Tests : `npm test` (tests unitaires, sans base) et `npm run test:integration` (avec les bases Docker).
 
+### Application web
+
+Dans un second terminal (l'API doit tourner pour les pages qui l'appellent) :
+
+```powershell
+cd web
+npm install
+npm run dev
+```
+
+L'application est disponible sur http://localhost:3000. Autres commandes : `npm run build` (version de production),
+`npm start` (la servir), `npm test`. Détails : [web/README.md](web/README.md).
+
 ## Données
 
 Il est prévu d'utiliser l'étiquetage officiel des fabricants et Open Pet Food Facts (licence ODbL).

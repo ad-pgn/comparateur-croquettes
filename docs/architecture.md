@@ -1,7 +1,7 @@
 # Software architecture
 
 > Status: validated during the design phase (issue #3 for the technology stack, issue #4 for the architecture).
-> Implementation in progress: API layers (issue #60) and database access (issue #61).
+> Implementation in progress: API layers (issue #60), database access (issue #61) and web application skeleton (issue #62).
 
 ## 1. Overview
 
@@ -59,7 +59,7 @@ Reasons:
 | Filters, sorting, selection, comparator | Client-side | Interactivity |
 | Member area, back office | Client-side, `noindex` | Private pages, not meant to be indexed |
 
-Search filters and the comparison selection are stored **in the URL** (for example `/croquettes?bodySize=4&lifeStage=2` or `/compare?products=12,15,21`):
+Search filters and the comparison selection are stored **in the URL** (for example `/croquettes?bodySize=4&lifeStage=2` or `/comparer?produits=12,15,21`):
 
 - a search or a comparison can be shared with a link;
 - the browser back button works as expected;

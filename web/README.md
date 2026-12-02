@@ -1,6 +1,41 @@
 # Web application
 
-Next.js application: page rendering only, no business logic.
-See [docs/architecture.md](../docs/architecture.md) and [docs/visual-identity.md](../docs/visual-identity.md).
+Next.js application (App Router, JavaScript): page rendering only, no business logic.
+See [docs/architecture.md](../docs/architecture.md) (section 6) and [docs/visual-identity.md](../docs/visual-identity.md).
 
-Set up in issue #62.
+## Commands
+
+Run from the `web` folder, with Node.js 26:
+
+```powershell
+npm install     # install the dependencies
+npm run dev     # development server on http://localhost:3000
+npm run build   # production build (downloads the Source Sans 3 font files, internet access required)
+npm start       # serve the production build
+npm test        # unit tests (Vitest)
+```
+
+Configuration (optional in development): copy `.env.example` to `.env.local`.
+`API_INTERNAL_URL` is the address of the API seen from the Next.js server (default `http://localhost:3001`).
+In development, `/api/*` requests are forwarded to the API, so the browser talks to a single origin, as in production.
+
+## Structure
+
+| Path | Content |
+|---|---|
+| `src/app/` | Routes (App Router): layout shared by every page, pages, 404 page, icons and manifest |
+| `src/components/layout/` | `Header`, `Footer`, `Brand`, `Container` |
+| `src/styles/_tokens.scss` | Design tokens as CSS custom properties (docs/visual-identity.md, section 8) |
+| `src/styles/_breakpoints.scss` | Breakpoints and the `from()` mixin (media queries cannot use CSS custom properties) |
+| `src/styles/globals.scss` | Base styles, focus indicator, skip link |
+| `src/lib/api-client.js` | Single module calling the API (`apiRequest`, `ApiError`) |
+| `src/assets/` | Header badge (192 px PNG generated from the SVG logo, resized by `next/image`) |
+| `public/brand/` | Android icons referenced by the manifest |
+| `tests/` | Unit tests |
+
+## Style rules
+
+- Styles are Sass CSS Modules (`*.module.scss`), one per component.
+- Colours, font sizes, line heights, spacings and radii always come from the tokens: no raw value.
+- Mobile first: base styles for small screens, `@include bp.from('sm' | 'md' | 'lg')` for larger ones.
+- The font is self-hosted by `next/font`: browsers never contact Google servers.

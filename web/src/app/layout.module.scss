@@ -1,0 +1,17 @@
+@use 'breakpoints' as bp;
+
+.main {
+  // Takes the free height, so that the footer stays at the bottom of the screen.
+  flex: 1;
+  padding-block: var(--space-6);
+
+  // Focused by the skip link only: no visible ring on the whole content.
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  @include bp.from('md') {
+    padding-block: var(--space-7);
+  }
+}

@@ -1,0 +1,39 @@
+@use 'breakpoints' as bp;
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.badge {
+  width: var(--target-min);
+  height: var(--target-min);
+
+  @include bp.from('sm') {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.name {
+  display: none;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-lg);
+
+  @include bp.from('sm') {
+    display: inline;
+  }
+}
+
+.highlight {
+  color: var(--color-primary);
+}
