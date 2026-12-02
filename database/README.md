@@ -12,11 +12,12 @@ See [docs/data-model/data-dictionary.md](../docs/data-model/data-dictionary.md) 
 | `mongo-init/01-app-user.js` | MongoDB application user (least privilege): documents of `opff_imports` only (issue #61) |
 | `mongo-init/02-opff-imports.js` | Collection `opff_imports`: `$jsonSchema` validator and indexes |
 | `tests/schema-checks.sql` | Constraint checks (statements marked "must fail" are expected to raise an error) |
-| `tests/run-schema-checks.sh` | Builds a temporary database twice from `init/`, runs the checks, drops the database |
+| `tests/run-schema-checks.sh` | Builds a temporary database twice from `init/`, runs the checks, drops the database; fails unless exactly the statements marked "must fail" raise an error |
 | `tests/run-privilege-checks.sh` | Checks what each MySQL user can and cannot do |
 | `tests/run-mongo-checks.sh`, `tests/mongo-checks.js` | Checks the MongoDB validator, indexes and application user privileges |
 
 Scripts in `init/` (MySQL) and `mongo-init/` (MongoDB) run automatically when the container starts with an empty volume.
+Every check script exits with an error code when a check fails: the CI workflow runs them on each pull request.
 The MySQL scripts drop and recreate every table: development use only.
 
 ```powershell

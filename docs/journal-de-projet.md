@@ -5,6 +5,7 @@
 > Ne contient que des éléments réellement décidés ou réalisés.
 
 ## Sommaire
+
 1. Analyse des documents
 2. Cadrage
 3. Conception
@@ -21,11 +22,13 @@
 ## 1. Analyse des documents
 
 ### Documents analysés
+
 - Brief CEF « Préparation Examen TP DWWM ».
 - REAC et RE du titre DWWM (TP-01280, millésime 2023).
 - Dossier de projet d'exemple d'une promotion précédente.
 
 ### Constats (brief + REAC/RE)
+
 - Compétences obligatoires dans le dossier : CP2, CP3, CP4 (front) ; CP5, CP6, CP7 (back).
   CP1 et CP8 évaluées en entretien technique ; CP1 et CP5 également au questionnaire professionnel (doc technique en anglais).
 - Épreuve réelle : présentation 35 min, entretien technique 40 min, questionnaire 30 min, entretien final 15 min.
@@ -37,6 +40,7 @@
   tests unitaires et de sécurité par composant, documentation en anglais, site publié et référencé (CP3), conteneurs (CP1).
 
 ### Constats (dossier d'exemple)
+
 - Structure conforme au plan « entreprise » du RE ; environ 30 pages de corps + environ 15 pages d'annexes.
 - À reprendre : format du jeu d'essai (entrée / attendu / obtenu / écarts, avec défaut corrigé), format de la veille sécurité.
 - À dépasser : absence de base relationnelle (CP5), logique métier dans les contrôleurs (CP7 / POO),
@@ -47,26 +51,31 @@
 ## 2. Cadrage
 
 ### Décision : un seul projet présenté dans le dossier
+
 - Raisons : cohérence du dossier ; couverture des 6 compétences obligatoires par un projet complet.
 - Alternative écartée : dossier multi-projets.
 - Conséquences : le projet doit couvrir à lui seul l'ensemble des compétences obligatoires.
 
 ### Décision : périmètre limité aux croquettes pour chiens
+
 - Raisons : maîtriser le volume de données et la complexité.
 - Alternatives écartées (reportées en évolutions futures) : autres aliments, friandises, chats, autres animaux.
 - Conséquences : exigence de conception → modèle de données extensible (espèce, type d'aliment).
 
 ### Décision : comptes utilisateurs (favoris, comparaisons sauvegardées)
+
 - Raisons : besoin utilisateur ; démonstration de l'authentification, des rôles et du RGPD.
 - Conséquences : gestion des données personnelles, suppression de compte, sécurisation de l'authentification.
 
 ### Décision : définition de « commercialisé en France »
+
 - Règle : produit étiqueté en français, vendu dans au moins un point de vente physique en France
   ou sur un site marchand exploité par une entité établie en France (y compris le site français de la marque).
 - Raisons : critère objectif et vérifiable, conforme à l'exclusion des produits vendus uniquement sur des sites étrangers.
 - Conséquences : un produit vendu uniquement sur un site d'une entité étrangère (ex. zooplus.fr) ne serait pas éligible ; cas à trancher s'il se présente.
 
 ### Décision : stratégie de données
+
 - Sources : étiquetage officiel (site de la marque) et Open Pet Food Facts (ODbL), utilisé au maximum.
 - Raisons : aucune API publique documentée trouvée pour les marques ; scraping écarté (CGU, droit des bases de données, fragilité).
 - Alternatives écartées : API des marques (inexistantes à notre connaissance), scraping.
@@ -77,6 +86,7 @@
   - pas de photos de produits dans le MVP (droits sur les packagings).
 
 ### Décision : prix gérés sous forme de relevés datés
+
 - Modèle : format, prix, type (PPC marque / vente directe marque / prix revendeur), source, date ; prix au kilo calculé.
 - Sources retenues : sites des marques, Zooplus (si le produit est vendu dans un autre circuit éligible), Maxi Zoo, Truffaut, Animalis.
 - Raisons : le budget est un critère majeur ; PPC non systématiquement publiés ;
@@ -85,6 +95,7 @@
 - Conséquences : relevés manuels ; une marque sans relevé de prix possible dans les sources retenues est écartée de la sélection.
 
 ### Décision : conditions du prix relevé (25/11/2026)
+
 - Règle : prix public standard, en achat unique, sans abonnement, code promo, remise de fidélité ni frais de port ;
   en cas de promotion affichée, prix barré ; lots et sacs promotionnels non relevés (RG-03).
 - Raisons : les marques (vente directe) comme les revendeurs proposent des remises conditionnelles ;
@@ -94,12 +105,14 @@
   le comparateur affiche le prix au kilo le plus bas, avec sa source et sa date.
 
 ### Décision : volume cible de 30 à 45 produits
+
 - Principe de sélection : couvrir des segments communs à plusieurs marques (stade de vie, gabarit, stérilisé/light, digestion sensible),
   puis popularité (indicateur : classements « meilleures ventes » des revendeurs, datés), puis disponibilité des données.
 - Raisons : rendre les comparaisons pertinentes ; volume réaliste pour une saisie vérifiée.
 - Conséquences : production d'une matrice marque × segment documentée.
 
 ### Décision : volume révisé à 61 produits de 11 marques (26/11/2026)
+
 - Contexte : la collecte a couvert 17 marques candidates ; 11 retenues, 6 écartées (prix, site officiel, RG-02).
 - Choix : conserver les 59 produits des segments et 2 chiots de petit gabarit, plutôt que redescendre à 45.
 - Raisons : couverture complète des filtres et des calculs (humidité déclarée ou non, avec ou sans céréales,
@@ -108,11 +121,13 @@
   à la démonstration sur quelques produits ; indicateurs de l'expression des besoins mis à jour.
 
 ### Décision : exclusion des aliments vétérinaires
+
 - Règle : exclusion des aliments diététiques destinés à des pathologies et des gammes distribuées exclusivement par les vétérinaires.
 - Raisons : usage sur prescription ; hors du besoin d'un propriétaire qui compare librement.
 - Conséquences : exclusion par gamme (ex. Hill's Prescription Diet, Royal Canin Veterinary) ; cas de Virbac Veterinary HPM à vérifier.
 
 ### Décision : exclusion des marques propres de la grande distribution
+
 - Règle : exclusion des marques appartenant aux enseignes de grande distribution ;
   les marques propres des enseignes spécialisées (animaleries, jardineries) sont retenues.
 - Raisons : périmètre centré sur les circuits spécialisés et la vente en ligne ; limitation du volume de données.
@@ -120,6 +135,7 @@
   restent hors périmètre selon la définition de « commercialisé en France ».
 
 ### Décision : repository GitHub public
+
 - Raisons : consultation par le mentor et le jury ; transparence de l'historique ; valeur de portfolio.
 - Alternative écartée : dépôt privé avec accès partagé.
 - Conséquences :
@@ -130,6 +146,7 @@
   - historique de commits soigné, car il fait partie du livrable.
 
 ### Décision : déploiement documenté mais non réalisé pour le devoir
+
 - Raisons : modifications attendues après la correction du mentor ; déploiement réel avant l'envoi du dossier final.
 - Conséquences :
   - le dossier du devoir présente le déploiement comme documenté, non réalisé ;
@@ -137,6 +154,7 @@
   - critères CP3 « publié de manière sécurisée » et « visible sur les moteurs de recherche » couverts au déploiement final.
 
 ### Décision : périmètre fonctionnel (premier jet validé)
+
 - Rôles : Visiteur, Membre, Administrateur.
 - MVP : recherche et filtres multicritères ; fiche produit sourcée ; comparateur de 2 à 4 produits (prix au kilo, affichage sur matière sèche) ;
   comptes (inscription, connexion, suppression, favoris, comparaisons sauvegardées) ;
@@ -145,19 +163,23 @@
 - Complémentaires : recherches sauvegardées, réinitialisation du mot de passe par e-mail, historique des prix, export d'une comparaison.
 
 ### Décision : pas de Vue.js
+
 - Stack envisagée (non arrêtée, décision en phase 3) : React, Node/Express ou Symfony, MySQL, MongoDB, Docker en développement.
 
 ### Points ouverts
+
 - Choix de stack définitif (phase 3).
 - Rôle exact de MongoDB (import Open Pet Food Facts envisagé).
 - Licence du code.
 - Marques propres des animaleries.
 
 ### Décision : Zooplus retenu comme source de prix
+
 - Règle : Zooplus sert de source de prix pour un produit vendu également dans au moins un autre circuit éligible.
 - Raisons : site très utilisé par les propriétaires en France ; l'éligibilité du produit reste jugée indépendamment de la source de prix.
 
 ### Étude : circuits d'achat de l'alimentation pour chiens en France
+
 - Baromètre FACCO-Odoxa 2025 (source primaire, enquête propriétaires) : la grande distribution reste le premier lieu d'achat
   (50 % des propriétaires de chiens, 44 % en lieu principal) ; animalerie : 32 % ; achats en ligne : 28 %, en stabilisation.
 - Synthèse de marché (source secondaire, à vérifier) : marché de 5,7 Md€ en 2024 ; grande distribution 48,6 %,
@@ -167,12 +189,14 @@
 - Utilité pour le dossier : contexte et problématique (poids du marché, place d'Internet comme deuxième circuit en valeur).
 
 ### Décision : retrait de Pedigree et Friskies
+
 - Raisons : marques principalement distribuées en grande distribution, hors des sources de prix retenues ;
   cohérence du périmètre (éviter des produits sans prix dans le comparateur).
 - Alternative écartée : ajout d'une source de prix de la grande distribution (plus de relevés, périmètre moins cohérent).
 - Conséquences : disponibilité de Purina ONE et Ultima dans les sources retenues à vérifier lors de la sélection.
 
 ### Décision : aucune licence de code pour l'instant (tous droits réservés)
+
 - Raisons : projet destiné à être déployé et potentiellement exploité ; choix réversible.
 - Alternatives écartées : MIT (réutilisation libre, y compris commerciale, irréversible pour les versions publiées) ;
   GPL (obligation de publier les dérivés sous GPL).
@@ -180,12 +204,14 @@
   données dérivées d'Open Pet Food Facts soumises à l'ODbL indépendamment ; choix à réexaminer avant l'envoi du dossier final.
 
 ### Décision : plan du dossier de projet
+
 - Plan retenu : plan « projet en formation » du RE (compétences, expression des besoins, environnement technique, réalisations),
   avec une partie « réalisations » détaillée selon les éléments du plan « projet en entreprise », puis un bilan.
 - Raisons : conformité au RE pour un projet personnel ; couverture explicite des critères d'évaluation du jury.
 - Conséquences : « présentation de l'entreprise » remplacée par le contexte personnel du projet ; plan révisable.
 
 ### Étude : analyse de l'existant (septembre 2026)
+
 - Sites examinés : Une gamelle au top, macroquette.com, Le Bon Choix Croquettes, Gangdesmoustaches.fr,
   Mes-Croquettes.com (via extraits de recherche), Open Pet Food Facts.
 - Constats principaux :
@@ -205,12 +231,14 @@
   - la fraîcheur des données est un problème du secteur ; le coût de maintenance des données est un risque pour une exploitation réelle.
 
 ### Décision : aucune note ni classement subjectif
+
 - Règle : l'application n'attribue aucune note, aucun score et aucun classement de qualité ; seules des données factuelles
   sourcées ou des valeurs calculées selon une formule documentée sont affichées.
 - Raisons : neutralité ; les scores des concurrents reposent sur des méthodes propres et discutables ; limitation des risques juridiques.
 - Alternative écartée : score de qualité maison.
 
 ### Décision : positionnement du projet
+
 - Positionnement : comparateur factuel, centré sur le marché français (circuit spécialisé et vente en ligne),
   permettant de mettre côte à côte des produits précis avec leur coût réel (prix au kilo par format, relevé et daté)
   et la source de chaque donnée.
@@ -219,6 +247,7 @@
 - Alternatives écartées : catalogue exhaustif, score de qualité, questionnaire comme fonction principale.
 
 ### Livrable : expression des besoins v1.0
+
 - Fichier : `docs/expression-des-besoins.md`.
 - Contenu : contexte, problématique, objectifs, rôles et personas fictifs, périmètre, 20 règles métier,
   5 parcours, 22 user stories MVP avec critères d'acceptation, 5 user stories complémentaires,
@@ -233,6 +262,7 @@
 ### Issue #3 — Choix de la stack technique (25/09/2026)
 
 #### Décision : Next.js + API Express + MySQL + MongoDB
+
 - Raisons :
   - rendu côté serveur des pages publiques : référencement exigé par la CP3 et indispensable à l'exploitation réelle d'un comparateur ;
   - React conservé (technologie maîtrisée) ; Next.js déjà abordé en formation ;
@@ -250,7 +280,8 @@
   - Next.js à approfondir (composants serveur et client, mise en cache).
 
 #### Décision : choix secondaires
-- Langage : JavaScript, documenté avec JSDoc en anglais. 
+
+- Langage : JavaScript, documenté avec JSDoc en anglais.
 - Base relationnelle : MySQL (déjà pratiqué ; script SQL généré depuis le MLD de Looping).
 - Accès à MySQL : Sequelize, branché sur un schéma créé par un script SQL issu du MLD.
   La synchronisation automatique du schéma par Sequelize est écartée : le script SQL reste la source de vérité et la preuve de la CP5.
@@ -271,17 +302,20 @@
 ### Issue #4 — Architecture logicielle (29/09/2026)
 
 #### Décision : domaine unique pour Next.js et l'API
+
 - Règle : pages servies sur `/...` par Next.js, données servies sur `/api/...` par Express ; aiguillage par un reverse proxy
   en production et par les `rewrites` de Next.js en développement ; appels internes directs de Next.js vers l'API pour le rendu serveur.
 - Raisons : cookies de session sans configuration inter-domaines ; aucune configuration CORS (source d'erreurs de sécurité en moins).
 - Alternative écartée : API sur un domaine ou un port distinct, appelée directement par le navigateur.
 
 #### Décision : stratégie de rendu
+
 - Rendu serveur : accueil, résultats, fiche produit, pages légales (référencement).
 - Rendu client : filtres, tri, sélection, comparateur ; espace membre et back-office exclus de l'indexation.
 - Filtres et sélection de comparaison inscrits dans l'URL : partage par lien, bouton « Retour » fonctionnel, rendu serveur des bons résultats.
 
 #### Décision : sessions côté serveur stockées dans MySQL
+
 - Mesures : cookie `httpOnly`, `Secure` (production), `SameSite=Lax` ; vérification de l'en-tête `Origin` sur les requêtes
   de modification ; nouvel identifiant de session à la connexion ; session supprimée à la déconnexion et à la suppression du compte ;
   hachage Argon2id ; limitation des tentatives de connexion ; message d'erreur générique.
@@ -290,6 +324,7 @@
 - Principe : la sécurité est vérifiée par l'API, jamais seulement par l'interface.
 
 #### Décision : API en couches, en programmation orientée objet
+
 - Couches : routes, middlewares, contrôleurs, services (règles métier et transactions), calculateurs (calculs purs),
   repositories (accès aux données).
 - Injection des dépendances par constructeur (tests unitaires sans base de données) ; validation des entrées avec Zod ;
@@ -297,6 +332,7 @@
 - Raisons : séparation des responsabilités, testabilité, démonstration de la POO (CP7).
 
 #### Décision : structure du dépôt
+
 - Dossiers `api/`, `web/`, `database/`, `docs/`, `.github/` et `docker-compose.yml` à la racine ; un `package.json` par application,
   sans outil de monorepo.
 - Raison : preuves de la CP5 regroupées dans `database/` ; complexité limitée.
@@ -306,6 +342,7 @@
 ### Issue #5 — Modèle conceptuel de données (30/09/2026)
 
 #### Contenu
+
 - 17 entités : catalogue (BRAND, PRODUCT_LINE, PRODUCT, PACKAGING, SPECIES, FOOD_TYPE, LIFE_STAGE, BODY_SIZE, SPECIFIC_NEED),
   composition (INGREDIENT, ADDITIVE, CONSTITUENT), prix et traçabilité (PRICE_RECORD, SELLER, DATA_SOURCE),
   utilisateurs (USER_ACCOUNT, COMPARISON).
@@ -313,6 +350,7 @@
 - Livrables : `docs/data-model/mcd.loo`, `docs/data-model/mcd.png`, `docs/data-model/data-dictionary.md` (en anglais).
 
 #### Décision : constituants analytiques en entité (CONSTITUENT + association PRODUCT_CONSTITUENT)
+
 - Raisons : ajout d'un constituant sans modifier la structure de la base (ex. taurine pour les chats) ; affichage générique
   dans le comparateur.
 - Alternative écartée : une colonne par constituant dans PRODUCT (structure rigide, nombreuses colonnes vides).
@@ -320,18 +358,22 @@
   pour les quatre constituants obligatoires sur l'étiquette (protéines, matières grasses, fibres, cendres).
 
 #### Décision : « sans céréales » = déclaration du fabricant
+
 - Raison : donnée factuelle, cohérente avec la règle de neutralité (RG-12).
 - Alternative écartée : déduction à partir des ingrédients (frontière floue : quinoa, sarrasin…).
 
 #### Décision : pas d'entité fabricant (groupe industriel)
+
 - Raison : aucune fonctionnalité ne l'utilise ; ajout ultérieur possible sans refonte.
 
 #### Décision : noms en anglais, identifiants `<entité>_id`
+
 - Raisons : cohérence avec le code ; génération directe du script SQL ; clés étrangères aux noms explicites.
 - Mots réservés ou ambigus de MySQL évités (`range`, `rank`, `user`, `source`, `value`, `type`, `format`).
 - Entités en majuscules dans le MCD (convention Merise) ; tables en minuscules dans le script SQL.
 
 #### Choix de conception
+
 - Produit relié à la marque par sa gamme uniquement (pas de redondance, troisième forme normale).
 - Code EAN porté par le format (un code-barres par taille de sac).
 - Prix au kilo non stocké (calculé, RG-05).
@@ -341,6 +383,7 @@
   (RG-10), cohérence des stades de vie et gabarits avec l'espèce du produit.
 
 #### Erreurs initiales et corrections
+
 - Contrainte UNIQUE cochée sur des attributs non uniques (ex. `role`, `category`, `net_weight_g`) :
   une seule valeur aurait été autorisée par table. Corrigé après relecture du dictionnaire des données.
 - `amount` initialement en DECIMAL(6,3) (999,999 au maximum, insuffisant pour les valeurs en mg/kg) : passé en DECIMAL(10,3).
@@ -349,6 +392,7 @@
 ### Issue #6 — Modèle logique de données (01/10/2026)
 
 #### Contenu
+
 - MLD généré par Looping : 25 tables (17 entités, 8 tables de liaison).
 - Règles de passage : chaque entité devient une table ; association « un à plusieurs » → clé étrangère du côté (1,1) ;
   association « plusieurs à plusieurs » → table de liaison à clé primaire composée, avec ses attributs portés.
@@ -358,6 +402,7 @@
   - Fichier Looping renommé en `mcd.loo` (commité par erreur sous le nom `Looping1.loo` lors de l'issue #5).
 
 #### Décisions
+
 - Unicités composées : gamme par marque, stade de vie et gabarit par espèce, rang d'un ingrédient par produit.
 - Listes de valeurs en VARCHAR + CHECK plutôt qu'en ENUM (tri par ordre de déclaration, type propre à MySQL).
   Table de référence écartée (excessive pour trois valeurs).
@@ -368,6 +413,7 @@
 - Trois index ajoutés pour des requêtes identifiées ; index des clés étrangères créés automatiquement par InnoDB.
 
 #### Constat
+
 - Script SQL de Looping non exécutable tel quel sous MySQL : types génériques (COUNTER, LOGICAL), noms en majuscules,
   aucune règle de suppression, aucun CHECK ni unicité composée.
 - Script physique à écrire et tester dans le milestone M2, une fois MySQL disponible dans Docker. Le script de Looping
@@ -376,6 +422,7 @@
   ### Issue #7 — Rôle du NoSQL et flux d'import (05/10/2026)
 
 #### Décision : MongoDB stocke les réponses brutes de l'API Open Pet Food Facts
+
 - Raisons : documents volumineux, imbriqués et à structure évolutive (nouvelle structure des valeurs nutritionnelles en API v3.5) ;
   traçabilité de ce que disait la source à une date donnée (RG-08, RG-19) ; transformation rejouable sans nouvel appel
   (limites de débit) ; séparation entre données externes non vérifiées et données de référence vérifiées.
@@ -385,6 +432,7 @@
   validation déjà assurée par Zod). Validation `$jsonSchema` des métadonnées dans MongoDB.
 
 #### Décision : flux d'import
+
 - Vérification du code-barres (format, clé de contrôle, absence de doublon) avant tout appel externe.
 - Appel de l'API v3 avec sous-version fixée, User-Agent identifié, délai maximal et gestion des erreurs (inconnu, indisponible,
   limite de débit, produit non destiné aux animaux).
@@ -395,6 +443,7 @@
   empêchent une création automatique).
 
 #### Constats sur les données
+
 - Règles de l'API : v2 dépréciée, v3 recommandée ; 15 lectures par minute et par IP ; User-Agent obligatoire ;
   aucune garantie d'exactitude ; licences ODbL (base), DbCL (contenus), CC BY-SA (images).
 - Réponse réelle analysée (Royal Canin, code-barres 3182550846127) : complétude de 35 %, ni ingrédients ni valeurs nutritionnelles,
@@ -404,6 +453,7 @@
   officielles reste la source principale des données.
 
 #### Erreur initiale et correction
+
 - Une humidité de 40,81 % avait d'abord été lue comme une valeur du produit ; il s'agissait de la moyenne de la catégorie
   « nourriture pour chiens » (pâtées comprises). Corrigé après comparaison de plusieurs fiches et analyse de la réponse de l'API.
 
@@ -412,6 +462,7 @@
 ### Issue #8 — Contrat de l'API REST (05/10/2026)
 
 #### Décisions
+
 - Pas de version dans l'URL : un seul client, déployé avec l'API.
 - Erreurs au format standard RFC 9457 (Problem Details), avec un code lisible par le programme et la liste des champs invalides ;
   aucun détail technique renvoyé.
@@ -426,6 +477,7 @@
 - Spécification OpenAPI à rédiger pendant le développement, en parallèle du code.
 
 #### Évolution du modèle de données
+
 - Ajout de `constituent.code` (VARCHAR(30), obligatoire, unique) : identifiant technique stable nécessaire à la RG-07
   (humidité), au tri (US-04) et aux filtres par plage. Le nom affiché ne peut pas servir d'identifiant (fragile en cas de correction).
 - MCD, MLD et dictionnaire des données mis à jour.
@@ -435,6 +487,7 @@
 ### Issue #9 — Charte graphique (08/10/2026)
 
 #### Décision : palette « sauge et ardoise » (direction A)
+
 - Une seule couleur de marque (vert sauge), gris neutres, fonds clairs.
 - Raisons : sobriété demandée ; le vert sauge est une couleur de marque, pas d'évaluation.
 - Alternative écartée : palette « encre et ambre » (plus contrastée, mais l'ambre attire fortement l'œil).
@@ -444,23 +497,27 @@
 - Thème clair uniquement dans le MVP.
 
 #### Décision : police Source Sans 3
+
 - Raisons : humaniste et chaleureuse tout en restant sérieuse ; très lisible en tableau ; chiffres de largeur fixe pour aligner
   les valeurs du comparateur ; hébergée avec le site via `next/font` (aucun appel des visiteurs vers Google, RGPD).
 - Alternatives étudiées : Atkinson Hyperlegible Next, Inter, Nunito Sans, DM Sans, Lexend, Figtree, Public Sans.
 - Deux graisses (400 et 600), tailles en rem (respect du réglage de taille du navigateur).
 
 #### Erreur initiale et correction
+
 - Bordure des champs proposée en #8A948F : 3,13:1 sur blanc, mais 2,99:1 sur le fond de page (sous le seuil de 3:1).
   Remplacée par #7F8984 (au moins 3,24:1 sur les trois fonds). Enseignement : vérifier un contraste sur tous les fonds
   où la couleur apparaît.
 
   #### Réalisation dans Figma
+
 - Variables : 16 couleurs (collection « Colors »), 8 espacements (« Spacing »), 2 rayons (« Radius ») ; 7 styles de texte.
   Les éléments du guide de style sont liés aux variables, et non saisis en valeurs fixes.
 - Organisation du fichier imposée par le forfait gratuit (3 pages maximum) : « Charte et composants », « Wireframes »,
   « Maquettes », avec des sections Mobile et Desktop à l'intérieur des pages.
 
 #### Décision : pas de maquettes tablette
+
 - Raisons : le référentiel demande des maquettes web et mobile ; dessiner un troisième format alourdirait le travail
   sans apport pour l'évaluation.
 - Conséquence : maquettes mobile (375 px) et desktop (1 440 px) ; le comportement intermédiaire (points de rupture à 600,
@@ -474,7 +531,9 @@
   ### Issue #10 — Wireframes (10/10/2026 au 25/10/2026)
 
 #### Contenu
+
 #### Contenu
+
 - 26 wireframes en niveaux de gris, avec de vrais libellés et des annotations numérotées :
   - public, mobile et desktop (22 cadres) : E1 Accueil, E2 Résultats, E3 Fiche produit, E4 Comparateur, E5a Connexion,
     E5b Inscription, E5c Mot de passe oublié, E5d Nouveau mot de passe, E6 Espace membre, E6b Confirmation de suppression,
@@ -487,6 +546,7 @@
 - Livrables : `docs/design/wireframes/` (26 images), `docs/design/annotations-wireframes.md`.
 
 #### Décisions de conception
+
 - Nom du site conservé : « comparateur-croquettes » ; domaines `.fr` et `.com` non enregistrés d'après les registres (RDAP).
 - Pas de menu burger : en-tête à deux actions (« Comparer (n) » et compte), libellé du compte visible en desktop.
 - Bouton « Favori » visible pour les visiteurs ; un clic mène à la connexion puis ramène à la page.
@@ -503,11 +563,13 @@
   (indispensable pour les produits importés, RG-19).
 
 #### Décision : sources des données produit limitées aux sites officiels des marques
+
 - Constat : pour un même produit, Zooplus affichait 1,6 % de cellulose et 7,6 % de cendres, contre 1,3 % et 7,5 % sur le site
   officiel.
 - Conséquence : les sites des revendeurs servent uniquement aux relevés de prix.
 
 #### Évolutions du périmètre détectées pendant les wireframes
+
 - US-23 (modifier l'adresse e-mail), US-24 (modifier le mot de passe) et RG-21 : manque repéré en dessinant l'espace membre ;
   ajoutées au MVP (milestone M7). Raisons : droit de rectification (RGPD) ; changement de mot de passe exigé par les bonnes
   pratiques de sécurité (OWASP ASVS).
@@ -522,6 +584,7 @@
   issues créées (US-23, US-24) et mise à jour (US-25).
 
 #### Erreurs initiales et corrections
+
 - Pagination incohérente avec le nombre de résultats : corrigée (E2 : 24 résultats, 2 pages ; E7 : 43 produits, 3 pages),
   avec l'annotation « extrait : 20 produits par page ».
 - Cas « Prix non disponible » envisagé, puis écarté : impossible pour un produit publié, qui a au moins un relevé de prix (RG-10).
@@ -533,6 +596,7 @@
   ### Issue #11 — Maquettes et schéma d'enchaînement (25/10/2026 au 14/11/2026)
 
 #### Contenu
+
 - Bibliothèque de composants Figma : 9 composants de base (Button, TextField, Select, Checkbox, Tag, Chip, Alert,
   FilterSection, NavItem) et 10 composants composés (ProductCard, Header, Footer, Pagination, SegmentedControl, Dialog,
   TableCell, CompareBar, AdminSidebar, Brand). Noms et propriétés en anglais, identiques aux futurs composants React.
@@ -545,6 +609,7 @@
   l'application réelle sera présentée en fonctionnement.
 
 #### Décision : logo
+
 - Badge illustré (portrait de Staffordshire bleu), généré par un service d'IA (OpenAI, d'après les métadonnées C2PA),
   puis vectorisé (VTracer) et optimisé (Scour) : 224 Ko.
 - En-tête : badge seul en mobile (44 px), badge et nom du site en desktop. Favicon : recadrage du portrait du badge
@@ -552,6 +617,7 @@
 - Icône simplifiée dessinée en SVG puis abandonnée : le badge reste reconnaissable à 44 px.
 
 #### Décisions de conception
+
 - Icônes Lucide (licence ISC), identiques dans Figma et en React.
 - Libellé « Connexion » / « Mon compte » visible en mobile, après calcul de la largeur de l'en-tête à 360 px
   (311 px utilisés sur 328 disponibles). Wireframes mobiles mis à jour en conséquence.
@@ -569,6 +635,7 @@
   noms et marques clairement fictifs.
 
 #### Évolution des besoins (expression des besoins v1.4)
+
 - Connexion automatique après l'inscription (US-09).
 - Retour sur la page d'origine après la connexion (US-10), avec protection contre les redirections ouvertes : seuls les
   chemins internes au site sont acceptés.
@@ -576,6 +643,7 @@
 - Issues #21, #22 et #23 mises à jour.
 
 #### Difficultés et corrections
+
 - Premier fichier « SVG » du logo : une image PNG de 4,1 Mo encapsulée, sans tracé vectoriel. Vraie vectorisation réalisée.
 - Figma impose une seule position et une seule épaisseur pour toutes les bordures d'un calque : anneau de focus réalisé
   avec deux ombres sans flou, séparateur vertical des tableaux avec une ombre interne.
@@ -589,6 +657,7 @@
 ## 4. Mise en place du projet
 
 ### Étape 4.1 — Création du dépôt (24/09/2026)
+
 - Dépôt public créé avec GitHub CLI : https://github.com/ad-pgn/comparateur-croquettes (branche par défaut : `main`).
 - Premier commit : `.gitignore`, `README.md`, `docs/` (expression des besoins v1.1, journal de projet).
 - `.gitignore` créé avant le premier `git add` : secrets (`.env`), dépendances, builds, sauvegardes de base (`backups/`),
@@ -600,23 +669,27 @@
 ### Étape 4.2 — Conventions de travail (24/09/2026)
 
 #### Décision : GitHub Flow
+
 - Règle : `main` toujours stable, sans commit direct ; une branche courte par issue ; fusion par pull request.
 - Raisons : modèle simple adapté à un développeur seul ; traçabilité de chaque évolution par une pull request ;
   vérifications automatiques possibles avant fusion.
 - Alternatives écartées : Git Flow (complexité inutile sans versions planifiées) ; commits directs sur `main` (aucune trace de revue).
 
 #### Décision : Conventional Commits et « Squash and merge »
+
 - Règle : messages `type(portée): description` en anglais ; un commit par pull request sur `main`.
 - Raisons : historique de `main` lisible comme un journal des fonctionnalités ; détail conservé dans chaque pull request.
 - Conséquences : options du dépôt limitées au « Squash and merge » ; suppression automatique des branches fusionnées.
 
 #### Décision : répartition des langues
+
 - Règle : code, commits, branches, pull requests et documentation technique en anglais ;
   documentation fonctionnelle en français.
 - Raisons : pratique professionnelle courante ; démonstration de la compétence « anglais » ; documents d'examen en français.
 - Livrables : `CONTRIBUTING.md`, `.github/pull_request_template.md`.
 
 ### Étape 4.3 — Sécurisation du dépôt (24/09/2026)
+
 - Ruleset « Protect main » (branche par défaut) : suppression interdite, force push interdit,
   modifications uniquement par pull request (0 approbation requise : un auteur ne peut pas approuver sa propre pull request).
 - Détection de secrets et protection des push contre les secrets : activées.
@@ -630,6 +703,7 @@
 ### Étape 4.4 — Labels et milestones (24/09/2026)
 
 #### Décision : quatre familles de labels
+
 - Familles : `type:` (nature du travail), `area:` (partie du projet), `priority:` (MVP ou complémentaire),
   `cp1:` à `cp8:` (compétence du référentiel).
 - Raisons : filtrage des issues par compétence pour construire la matrice compétence → réalisation → preuve ;
@@ -637,6 +711,7 @@
 - Conséquences : labels par défaut de GitHub supprimés ; 24 labels créés.
 
 #### Décision : neuf milestones dans l'ordre de développement
+
 - Milestones : M1 Design, M2 Technical foundation, M3 Authentication, M4 Catalog administration,
   M5 Search and product pages, M6 Comparison, M7 Member area, M8 Quality and delivery, M9 Exam deliverables.
 - Raisons : l'authentification conditionne l'accès au back-office ; le back-office permet de saisir les données réelles
@@ -646,12 +721,14 @@
 ### Étape 4.5 — Issues et tableau de suivi (25/09/2026)
 
 #### Décision : issues rédigées en français
+
 - Raisons : issues issues directement de l'expression des besoins (user stories et critères d'acceptation repris à l'identique) ;
   lisibilité pour le mentor et le jury.
 - Alternative écartée : issues en anglais (cohérence avec les commits et pull requests).
 - Conséquences : `CONTRIBUTING.md` mis à jour ; labels et milestones conservés en anglais.
 
 #### Réalisation
+
 - 40 issues créées par un script PowerShell (liste JSON + un fichier Markdown par issue), conservé hors du dépôt :
   10 tâches de conception (M1), 22 user stories MVP, 5 user stories complémentaires, 3 livrables d'examen (M9).
 - Script sans effet de doublon : il ignore les issues dont le titre existe déjà ; exécution à blanc avant création.
@@ -664,6 +741,7 @@
   ajout automatique des nouvelles issues et pull requests.
 
   ### Étape 4.6 — Issues du socle technique (27/11/2026)
+
 - 9 tâches créées pour le milestone M2 (#56 à #64), dans l'ordre de réalisation : structure du dépôt, Docker,
   script SQL, utilisateurs MySQL, API, connexion aux bases, application Next.js, linting, intégration continue.
 - Création par `gh issue create` avec un fichier Markdown par issue (`--body-file`), labels et milestone.
@@ -672,6 +750,7 @@
 ## 5. Développement
 
 ### Issue #56 — Structure du dépôt (27/11/2026)
+
 - Dossiers `api/`, `web/` et `database/` créés, chacun avec un README.
 - Node.js 26 (LTS active depuis octobre 2026) fixé dans `.nvmrc`, utilisé aussi par l'intégration continue.
 - `.editorconfig` (UTF-8, LF, 2 espaces) et `.gitattributes` (fins de ligne LF imposées dans le dépôt,
@@ -679,6 +758,7 @@
 - Champ `engines` des `package.json` : renseigné à leur création (#60, #62).
 
 ### Issue #57 — Environnement Docker (27/11/2026)
+
 - `docker-compose.yml` : MySQL 9.7 (LTS), MongoDB 8.0, Adminer (administration MySQL), Mailpit (serveur SMTP de test).
 - Versions d'images fixées (pas de `latest`) ; volumes nommés pour conserver les données ; contrôles de santé
   sur MySQL et MongoDB.
@@ -690,6 +770,7 @@
 - MongoDB administré avec MongoDB Compass (application déjà installée) plutôt qu'avec un conteneur supplémentaire.
 
 ### Issue #58 — Script SQL du schéma physique (30/11/2026)
+
 - `database/init/01-schema.sql` : 26 tables du MLD + table `session`, InnoDB, `utf8mb4_0900_ai_ci`,
   contraintes nommées (`pk_`, `uq_`, `ck_`, `fk_`, `idx_`), règles `ON DELETE` du dictionnaire de données.
 - Script rejouable (suppression puis création des tables), exécuté automatiquement par MySQL au premier démarrage.
@@ -703,6 +784,7 @@
 - Aucun écart avec le MLD.
 
 ### Issue #59 — Utilisateurs MySQL et privilèges (30/11/2026)
+
 - Principe du moindre privilège : l'API utilise `cc_app` (lecture et écriture des données uniquement) ;
   `cc_admin` (tous les droits, sur la base du projet seulement) sert aux scripts de structure et d'import ; root n'est
   utilisé que pour l'initialisation.
@@ -714,6 +796,7 @@
   ni lire la base `mysql`, ni créer d'utilisateur.
 
 ### Issue #60 — Squelette de l'API Express (01/12/2026)
+
 - Express 5 (erreurs des fonctions asynchrones transmises automatiquement au gestionnaire d'erreurs), modules ES.
 - Couches créées : routes, middlewares, controllers, services, calculators, repositories, errors, config.
 - `createApp()` reçoit ses dépendances en paramètres (injection) : les tests construisent l'application avec des doublures.
@@ -727,6 +810,7 @@
   erreur inattendue sans fuite d'information, erreurs de validation, configuration.
 
 ### Issue #61 — Connexion de l'API aux bases de données (01/12/2026)
+
 - MySQL : Sequelize 6 (version stable ; la version 7 est encore en alpha) avec le pilote `mysql2`.
   27 modèles, un par table du script SQL, regroupés par domaine (`src/models/`), avec leurs associations
   (1-n et n-n via les tables de liaison). `sync()` n'est jamais appelé : le script SQL reste la source de vérité.
@@ -749,6 +833,7 @@
   validateur MongoDB, réponse 503 quand une base est arrêtée.
 
 ### Issue #62 — Squelette de l'application Next.js (01/12/2026)
+
 - Next.js 16 (App Router, Turbopack), React 19, JavaScript ; Sass en CSS Modules, un fichier de styles par composant.
 - Design tokens de `docs/visual-identity.md` traduits en propriétés personnalisées CSS (`src/styles/_tokens.scss`).
   Ajout de tokens pour la police, les graisses et les hauteurs de ligne, afin qu'aucun style ne contienne de valeur
@@ -772,6 +857,7 @@
   horizontal.
 
 ### Issue #63 — Linting et formatage (02/12/2026)
+
 - Prettier partagé : un seul fichier de configuration à la racine (`.prettierrc.json`), installé dans `api/` et `web/`
   avec la même version. Choix : apostrophes simples, virgules finales, 120 caractères par ligne (le code existant
   dépassait souvent 80 caractères), fins de ligne LF (cohérent avec `.gitattributes` et `.editorconfig`).
@@ -792,11 +878,40 @@
 - Scripts `lint`, `lint:fix`, `format`, `format:check` (ce dernier pour l'intégration continue, #64) ; extensions VS Code
   recommandées (ESLint, Prettier, EditorConfig, Vitest). Conventions décrites dans `CONTRIBUTING.md`.
 
+### Issue #64 — Intégration continue avec GitHub Actions (02/12/2026)
+
+- Workflow `.github/workflows/ci.yml`, déclenché sur chaque pull request vers `main` et sur chaque push sur `main`.
+  Trois jobs en parallèle :
+  - **API** : `npm ci`, lint, vérification du formatage, tests unitaires ;
+  - **Databases** : MySQL et MongoDB démarrés avec le même `docker-compose.yml` qu'en développement, vérifications du
+    schéma, des droits MySQL et MongoDB, puis tests d'intégration de l'API ;
+  - **Web** : `npm ci`, lint, vérification du formatage, tests unitaires, construction de production.
+- Node.js lu depuis `.nvmrc` (même version qu'en local) ; cache npm basé sur chaque `package-lock.json`.
+- Sécurité du workflow : jeton en lecture seule (`permissions: contents: read`), identifiants Git non conservés après
+  le clonage (`persist-credentials: false`), mots de passe des bases générés aléatoirement à chaque exécution et masqués
+  dans les journaux ; aucun secret stocké dans GitHub.
+- `run-schema-checks.sh` échoue désormais si le nombre d'erreurs obtenues diffère du nombre d'instructions marquées
+  « must fail » : la vérification, auparavant lue à l'œil, est automatisable. Testé dans les deux sens (contrôle valide :
+  9 erreurs attendues ; contrôle volontairement faussé : échec).
+- Une exécution annulée par un nouveau push sur la même branche libère les ressources (`concurrency`).
+- Badge de statut ajouté en tête du README.
+
+### Protection de `main` : intégration continue obligatoire (02/12/2026)
+
+- Suite de l'étape 4.3 : les trois jobs (`API`, `Databases`, `Web`) sont ajoutés comme vérifications obligatoires
+  (« Require status checks to pass ») dans le ruleset « Protect main ».
+- Conséquence : une pull request dont le lint, un test ou la construction échoue ne peut pas être fusionnée.
+- Test (PR #64) : commit volontairement fautif (`==` au lieu de `===`, JSDoc manquante) → job **API** en échec,
+  **Databases** et **Web** réussis ; bouton de fusion bloqué (« Required statuses must pass »). Commit annulé avec
+  `git revert` → les trois jobs repassent au vert, fusion de nouveau possible. Capture d'écran conservée comme preuve.
+- Durées observées : API environ 15 s, Databases environ 50 s (démarrage de MySQL et MongoDB compris), Web environ 25 s.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
 
 ### Difficulté : guillemets imbriqués dans une commande `gh` sous PowerShell (24/09/2026)
+
 - Problème : `gh api ... --jq ".[] | \"\(.number) - \(.title)\""` échoue avec
   « Le terme .number n'est pas reconnu comme nom d'applet de commande ».
 - Cause : PowerShell n'utilise pas la barre oblique inverse comme caractère d'échappement (c'est la syntaxe de Bash) ;
@@ -805,6 +920,7 @@
 - Enseignement : vérifier la compatibilité d'une commande avec le shell utilisé (PowerShell sous Windows, Bash sous Linux).
 
 ### Difficulté : `node -v` affiche l'ancienne version après installation (27/11/2026)
+
 - Problème : après l'installation de Node.js 26 depuis nodejs.org, `node -v` affichait toujours la version 24.10.
 - Cause : nvm-windows était déjà installé (`C:\nvm4w`) ; son dossier passe avant `C:\Program Files\nodejs`
   dans le PATH, donc Windows utilisait la version active de nvm.
@@ -814,6 +930,7 @@
   nvm-windows ne lit pas `.nvmrc`, qui sert de référence au projet et à l'intégration continue.
 
 ### Difficulté : connexion MySQL refusée après un redémarrage du serveur (01/12/2026)
+
 - Problème : l'API se connectait à MySQL, puis échouait après un redémarrage du conteneur avec le message
   « Server requested authentication using caching_sha2_password, which needs the server's RSA public key ».
 - Cause : la méthode d'authentification par défaut de MySQL (`caching_sha2_password`) garde en cache les connexions
@@ -827,6 +944,7 @@
 ## 8. Veille technologique et sécurité
 
 ### Vulnérabilité signalée par `npm audit` dans une dépendance de Sequelize (01/12/2026)
+
 - Constat : 2 vulnérabilités de gravité modérée (GHSA-w5hq-g745-h8pq) dans `uuid` (versions antérieures à 11.1.1),
   utilisé par Sequelize 6. `npm audit fix --force` proposait de revenir à Sequelize 3 (changement majeur, version
   obsolète).
@@ -838,6 +956,7 @@
 ## 9. Compétences du référentiel mobilisées
 
 ## 10. Évolutions futures
+
 - Extension aux autres aliments, friandises, chats et autres animaux.
 - Questionnaire de présélection (race, poids, allergies, stérilisation, activité) proposant 2-3 produits selon différents budgets.
   Point de vigilance : rester un filtrage factuel, pas une recommandation médicale.
