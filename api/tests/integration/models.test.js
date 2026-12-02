@@ -78,12 +78,7 @@ describe('Sequelize models', () => {
 
     const constituents = await repository.findAll();
 
-    expect(constituents.map((constituent) => constituent.code).slice(0, 4)).toEqual([
-      'protein',
-      'fat',
-      'fibre',
-      'ash',
-    ]);
+    expect(constituents.map((constituent) => constituent.code).slice(0, 4)).toEqual(['protein', 'fat', 'fibre', 'ash']);
     expect(constituents[0]).toMatchObject({ unit: '%', isMandatory: true, displayOrder: 1 });
   });
 

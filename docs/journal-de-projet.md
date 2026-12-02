@@ -771,6 +771,27 @@
 - Vérifié : `npm run build` réussit ; rendu comparé aux maquettes E1 à 1440, 393 et 360 px de large, sans défilement
   horizontal.
 
+### Issue #63 — Linting et formatage (02/12/2026)
+- Prettier partagé : un seul fichier de configuration à la racine (`.prettierrc.json`), installé dans `api/` et `web/`
+  avec la même version. Choix : apostrophes simples, virgules finales, 120 caractères par ligne (le code existant
+  dépassait souvent 80 caractères), fins de ligne LF (cohérent avec `.gitattributes` et `.editorconfig`).
+- ESLint 10 en configuration « flat » dans les deux dossiers : règles recommandées et règles Node.js pour l'API
+  (`eslint-plugin-n`), règles Next.js pour le front (React, hooks, accessibilité `jsx-a11y`, Core Web Vitals).
+  `eslint-config-prettier` désactive les règles de mise en forme qui entreraient en conflit avec Prettier.
+- ESLint 10 dans le front : la documentation de Next.js indique que `eslint-config-next` le prend en charge depuis la
+  version 16.4, mais que certains plugins (React, `jsx-a11y`, `import`) ne le déclarent pas encore dans leurs
+  dépendances : npm affiche des avertissements `ERESOLVE overriding peer dependency` à l'installation, attendus.
+  Vérifié : les règles s'exécutent sans erreur sur le code du projet.
+- Règle JSDoc (`eslint-plugin-jsdoc`) : commentaire obligatoire sur toute fonction, classe ou méthode exportée, noms
+  de paramètres vérifiés. La langue (anglais) est contrôlée en relecture.
+- Les avertissements comptent comme des erreurs (`--max-warnings 0`) : une règle d'accessibilité en avertissement
+  (`jsx-a11y/alt-text`, par exemple) bloque aussi.
+- Règles vérifiées sur un fichier de test volontairement fautif (JSDoc manquante, `==`, `var`, image sans `alt`)
+  avant d'être appliquées au projet. Le code existant ne présentait aucune erreur ESLint ; Prettier a reformaté
+  7 fichiers (longueur des lignes, tableaux Markdown des README).
+- Scripts `lint`, `lint:fix`, `format`, `format:check` (ce dernier pour l'intégration continue, #64) ; extensions VS Code
+  recommandées (ESLint, Prettier, EditorConfig, Vitest). Conventions décrites dans `CONTRIBUTING.md`.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

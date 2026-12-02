@@ -3,10 +3,13 @@ import { ApiError, apiRequest } from '../src/lib/api-client.js';
 
 /** Replaces fetch with a double answering the given response. */
 function mockFetch(status, body, contentType = 'application/json') {
-  const fetchMock = vi.fn(async () => new Response(body === undefined ? null : JSON.stringify(body), {
-    status,
-    headers: body === undefined ? {} : { 'Content-Type': contentType },
-  }));
+  const fetchMock = vi.fn(
+    async () =>
+      new Response(body === undefined ? null : JSON.stringify(body), {
+        status,
+        headers: body === undefined ? {} : { 'Content-Type': contentType },
+      }),
+  );
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
 }
@@ -65,7 +68,10 @@ describe('apiRequest', () => {
   });
 
   it('throws an ApiError when an error response is not JSON', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('Bad gateway', { status: 502 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('Bad gateway', { status: 502 })),
+    );
 
     await expect(apiRequest('/products')).rejects.toMatchObject({ status: 502, code: 'HTTP_ERROR' });
   });

@@ -12,7 +12,11 @@
     "build": "next build",
     "start": "next start --port 3000",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write . --ignore-path ../.gitignore --ignore-path ../.prettierignore",
+    "format:check": "prettier --check . --ignore-path ../.gitignore --ignore-path ../.prettierignore"
   },
   "license": "UNLICENSED",
   "dependencies": {
@@ -22,6 +26,11 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.4.6",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-jsdoc": "^65.6.3",
+    "prettier": "^3.10.1",
     "sass": "^1.108.2",
     "vitest": "^5.1.2"
   }
