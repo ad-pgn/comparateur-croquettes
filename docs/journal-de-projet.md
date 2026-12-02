@@ -748,6 +748,29 @@
   utilisateur connecté (pas root), droits refusés, modèles alignés, écriture puis annulation (transaction),
   validateur MongoDB, réponse 503 quand une base est arrêtée.
 
+### Issue #62 — Squelette de l'application Next.js (01/12/2026)
+- Next.js 16 (App Router, Turbopack), React 19, JavaScript ; Sass en CSS Modules, un fichier de styles par composant.
+- Design tokens de `docs/visual-identity.md` traduits en propriétés personnalisées CSS (`src/styles/_tokens.scss`).
+  Ajout de tokens pour la police, les graisses et les hauteurs de ligne, afin qu'aucun style ne contienne de valeur
+  brute ; la charte (section 8) est mise à jour en conséquence.
+- Sass utilisé pour ce que CSS ne permet pas : les points de rupture (une propriété personnalisée ne peut pas servir
+  dans une media query) sont une table Sass avec un mixin `from()`.
+- Source Sans 3 (400 et 600) chargée avec `next/font/google` : fichiers téléchargés à la construction et servis par
+  l'application, aucune requête des visiteurs vers Google.
+- Mise en page commune d'après les maquettes : lien d'évitement « Aller au contenu », en-tête (logo, « Comparer »,
+  « Connexion »), pied de page (liens légaux, avertissement vétérinaire) toujours en bas de l'écran, page 404 en français.
+- Logo de l'en-tête : PNG de 192 px généré à partir du SVG (231 ko, alourdi par ses métadonnées), redimensionné et
+  converti par `next/image` (écoconception).
+- Chemins des pages en français (`/connexion`, `/comparer`, `/mentions-legales`…), cohérents avec les annotations des
+  wireframes ; exemple corrigé dans `docs/architecture.md`.
+- Client d'API unique (`src/lib/api-client.js`) : URL de base (relative dans le navigateur, adresse interne côté
+  serveur), JSON, erreurs Problem Details transformées en `ApiError` ; 5 tests. En développement, `/api/*` est redirigé
+  vers l'API : le navigateur ne voit qu'une origine, comme en production derrière le proxy inverse.
+- Option `agentRules: false` : sans elle, `next dev` écrit un fichier `AGENTS.md` (consignes pour assistants de code) dans
+  le projet.
+- Vérifié : `npm run build` réussit ; rendu comparé aux maquettes E1 à 1440, 393 et 360 px de large, sans défilement
+  horizontal.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

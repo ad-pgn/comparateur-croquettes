@@ -1,0 +1,11 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lead {
+  max-width: 34em;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+}

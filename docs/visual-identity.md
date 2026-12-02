@@ -188,6 +188,9 @@ Component names and properties match the future React components and their props
 
 ## 8. CSS custom properties
 
+Implemented in `web/src/styles/_tokens.scss` (issue #62). The font family, weights and line heights of section 3 are
+also tokens, so that no style of the application contains a raw value. `--font-source-sans-3` is defined by `next/font`.
+
 ```css
 :root {
   --color-bg: #FAFAF7;
@@ -207,6 +210,10 @@ Component names and properties match the future React components and their props
   --color-warning: #8A5A00;
   --color-warning-bg: #FDF3E1;
 
+  --font-family-sans: var(--font-source-sans-3), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+
   --font-size-xs: 0.875rem;
   --font-size-sm: 1rem;
   --font-size-md: 1.125rem;
@@ -214,6 +221,14 @@ Component names and properties match the future React components and their props
   --font-size-xl: 1.5rem;
   --font-size-2xl: 1.875rem;
   --font-size-3xl: 2.25rem;
+
+  --line-height-xs: 1.4;
+  --line-height-sm: 1.5;
+  --line-height-md: 1.5;
+  --line-height-lg: 1.4;
+  --line-height-xl: 1.3;
+  --line-height-2xl: 1.25;
+  --line-height-3xl: 1.2;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;

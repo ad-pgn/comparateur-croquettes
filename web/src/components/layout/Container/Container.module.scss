@@ -1,0 +1,12 @@
+@use 'breakpoints' as bp;
+
+.container {
+  --container-margin: var(--space-4);
+
+  width: min(100% - 2 * var(--container-margin), var(--content-max));
+  margin-inline: auto;
+
+  @include bp.from('md') {
+    --container-margin: var(--space-5);
+  }
+}

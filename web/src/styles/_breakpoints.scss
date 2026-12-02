@@ -1,0 +1,22 @@
+@use 'sass:map';
+
+// Breakpoints (mobile first): docs/visual-identity.md, section 4.
+// CSS custom properties cannot be used in media queries, hence a Sass map and a mixin.
+
+$breakpoints: (
+  'sm': 600px, // large phones
+  'md': 900px, // tablets
+  'lg': 1200px, // desktop
+);
+
+/// Applies the content from the given breakpoint upwards.
+/// Usage: `@include bp.from('md') { ... }`
+@mixin from($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint "#{$name}". Expected one of: #{map.keys($breakpoints)}.';
+  }
+
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
