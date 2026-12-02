@@ -68,7 +68,10 @@ as the default formatter.
 - One pull request per issue; the title follows the Conventional Commits format.
 - Link the issue in the description with `Closes #<issue-number>`.
 - Fill in the pull request template and review your own diff before merging.
-- All checks must pass.
+- All checks must pass: the CI workflow (`.github/workflows/ci.yml`) runs three required jobs on every pull request:
+  - **API**: lint, formatting, unit tests;
+  - **Databases**: MySQL schema and privilege checks, MongoDB checks, API integration tests (Docker Compose);
+  - **Web**: lint, formatting, unit tests, production build.
 - Merge with **Squash and merge**; the branch is deleted automatically.
 
 ## Definition of done

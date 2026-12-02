@@ -1,0 +1,128 @@
+# Continuous integration: every pull request to main and every push on main.
+# The three jobs are required status checks of the "Protect main" ruleset: a pull request
+# cannot be merged unless they all pass (docs/journal-de-projet.md).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Read-only token: the workflow never writes to the repository.
+permissions:
+  contents: read
+
+# A new push on the same branch cancels the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  api:
+    name: API
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Check formatting
+        run: npm run format:check
+      - name: Unit tests
+        run: npm test
+
+  databases:
+    name: Databases
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Same configuration as on a developer machine (docker-compose.yml, database/), with random
+      # passwords generated for this run only and hidden in the logs.
+      - name: Create the environment files
+        run: |
+          cp .env.example .env
+          for var in MYSQL_ROOT_PASSWORD MYSQL_APP_PASSWORD MYSQL_ADMIN_PASSWORD MONGO_ROOT_PASSWORD MONGO_APP_PASSWORD; do
+            value="$(openssl rand -hex 16)"
+            echo "::add-mask::$value"
+            sed -i "s/^${var}=.*/${var}=${value}/" .env
+          done
+          cp api/.env.example api/.env
+          for var in MYSQL_APP_PASSWORD MONGO_APP_PASSWORD; do
+            sed -i "s/^${var}=.*/$(grep "^${var}=" .env)/" api/.env
+          done
+
+      - name: Start MySQL and MongoDB
+        run: docker compose up --detach --wait --wait-timeout 180 mysql mongo
+
+      - name: MySQL schema checks
+        run: docker compose exec -T mysql sh /database/tests/run-schema-checks.sh
+      - name: MySQL privilege checks
+        run: docker compose exec -T mysql sh /database/tests/run-privilege-checks.sh
+      - name: MongoDB checks
+        run: docker compose exec -T mongo sh /database/tests/run-mongo-checks.sh
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - name: Install API dependencies
+        working-directory: api
+        run: npm ci
+      - name: API integration tests
+        working-directory: api
+        run: npm run test:integration
+
+      - name: Database logs
+        if: failure()
+        run: docker compose logs mysql mongo
+      - name: Stop the databases
+        if: always()
+        run: docker compose down --volumes
+
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Check formatting
+        run: npm run format:check
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build

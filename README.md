@@ -1,8 +1,11 @@
 # comparateur-croquettes
 
+[![CI](https://github.com/ad-pgn/comparateur-croquettes/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ad-pgn/comparateur-croquettes/actions/workflows/ci.yml)
+
 Comparateur factuel de croquettes pour chiens commercialisées en France.
 
-> Projet en cours — phase de développement (socle technique). Aucune fonctionnalité n'est encore disponible.
+> Projet en cours — socle technique terminé (milestone M2) : API connectée aux bases, application web, linting et
+> intégration continue. Aucune fonctionnalité n'est encore disponible.
 
 ## Présentation
 

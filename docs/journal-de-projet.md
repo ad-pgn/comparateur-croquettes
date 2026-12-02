@@ -792,6 +792,30 @@
 - Scripts `lint`, `lint:fix`, `format`, `format:check` (ce dernier pour l'intégration continue, #64) ; extensions VS Code
   recommandées (ESLint, Prettier, EditorConfig, Vitest). Conventions décrites dans `CONTRIBUTING.md`.
 
+### Issue #64 — Intégration continue avec GitHub Actions (02/12/2026)
+- Workflow `.github/workflows/ci.yml`, déclenché sur chaque pull request vers `main` et sur chaque push sur `main`.
+  Trois jobs en parallèle :
+  - **API** : `npm ci`, lint, vérification du formatage, tests unitaires ;
+  - **Databases** : MySQL et MongoDB démarrés avec le même `docker-compose.yml` qu'en développement, vérifications du
+    schéma, des droits MySQL et MongoDB, puis tests d'intégration de l'API ;
+  - **Web** : `npm ci`, lint, vérification du formatage, tests unitaires, construction de production.
+- Node.js lu depuis `.nvmrc` (même version qu'en local) ; cache npm basé sur chaque `package-lock.json`.
+- Sécurité du workflow : jeton en lecture seule (`permissions: contents: read`), identifiants Git non conservés après
+  le clonage (`persist-credentials: false`), mots de passe des bases générés aléatoirement à chaque exécution et masqués
+  dans les journaux ; aucun secret stocké dans GitHub.
+- `run-schema-checks.sh` échoue désormais si le nombre d'erreurs obtenues diffère du nombre d'instructions marquées
+  « must fail » : la vérification, auparavant lue à l'œil, est automatisable. Testé dans les deux sens (contrôle valide :
+  9 erreurs attendues ; contrôle volontairement faussé : échec).
+- Une exécution annulée par un nouveau push sur la même branche libère les ressources (`concurrency`).
+- Badge de statut ajouté en tête du README.
+
+### Protection de `main` : intégration continue obligatoire (02/12/2026)
+- Suite de l'étape 4.3 : les trois jobs (`API`, `Databases`, `Web`) sont ajoutés comme vérifications obligatoires
+  (« Require status checks to pass ») dans le ruleset « Protect main ».
+- Conséquence : une pull request dont le lint, un test ou la construction échoue ne peut pas être fusionnée.
+- Test : <!-- À compléter : commit volontairement fautif sur une pull request, job en échec, bouton de fusion bloqué,
+  puis correction. Capture d'écran conservée comme preuve. -->
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
