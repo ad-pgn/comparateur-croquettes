@@ -906,6 +906,22 @@
   `git revert` → les trois jobs repassent au vert, fusion de nouveau possible. Capture d'écran conservée comme preuve.
 - Durées observées : API environ 15 s, Databases environ 50 s (démarrage de MySQL et MongoDB compris), Web environ 25 s.
 
+### Issue #76 — Validation des requêtes et vérification de l'origine (03/12/2026)
+- Middleware `validate({ body, params, query })` : schémas Zod appliqués avant le contrôleur ; toutes les erreurs de
+  toutes les parties de la requête sont renvoyées en une fois (400 `VALIDATION_ERROR`, liste des champs). Les valeurs
+  validées et converties sont placées dans `req.validated` : Express 5 ne permet plus de remplacer `req.query`, et le
+  contrôleur ne lit ainsi jamais la requête brute.
+- Champs et paramètres inconnus refusés (`z.strictObject`) : un champ `role: "admin"` glissé dans une inscription est
+  rejeté au lieu d'être ignoré silencieusement (protection contre l'affectation de masse).
+- Middleware `requireSameOrigin` : toute requête `POST`, `PUT`, `PATCH` ou `DELETE` dont l'en-tête `Origin` est absent ou
+  différent de l'origine de l'application (`APP_ORIGIN`) reçoit 403 `FORBIDDEN_ORIGIN`. Placé avant la lecture du corps :
+  une requête d'un autre site est refusée sans être analysée. Les navigateurs envoient toujours `Origin` sur ces
+  méthodes et une page ne peut pas le modifier ; c'est la seconde couche contre le CSRF, après le cookie `SameSite=Lax`.
+- `APP_ORIGIN` validée au démarrage : origine http(s) sans chemin, barre oblique finale retirée.
+- 17 tests ajoutés (35 tests unitaires au total) : valeurs converties, valeurs par défaut, erreurs multiples, champs
+  inconnus, corps absent ; requêtes sans origine, d'un autre site, d'un autre port, pour chaque méthode ; lecture non
+  concernée.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

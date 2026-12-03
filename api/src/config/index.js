@@ -10,6 +10,13 @@ const configSchema = z.object({
     .string()
     .regex(/^\d+(b|kb|mb)$/, 'Must be a size such as 100kb')
     .default('100kb'),
+  // Origin of the web application (scheme, host, port), e.g. https://example.com: state-changing
+  // requests coming from any other origin are refused.
+  APP_ORIGIN: z
+    .url({ protocol: /^https?$/ })
+    .refine((value) => new URL(value).origin === value.replace(/\/$/, ''), 'Must be an origin, without path')
+    .transform((value) => new URL(value).origin)
+    .default('http://localhost:3000'),
 
   MYSQL_HOST: z.string().min(1).default('127.0.0.1'),
   MYSQL_PORT: port(3307),
@@ -40,6 +47,7 @@ const configSchema = z.object({
  * @property {'development' | 'test' | 'production'} env
  * @property {number} port HTTP port of the API.
  * @property {string} bodyLimit Maximum size of a JSON request body (e.g. `100kb`).
+ * @property {string} appOrigin Origin of the web application, the only one allowed to change data.
  * @property {Readonly<DatabaseConfig>} mysql
  * @property {Readonly<DatabaseConfig>} mongo
  */
@@ -66,6 +74,7 @@ export function loadConfig(env = process.env) {
     env: values.NODE_ENV,
     port: values.PORT,
     bodyLimit: values.BODY_LIMIT,
+    appOrigin: values.APP_ORIGIN,
     mysql: Object.freeze({
       host: values.MYSQL_HOST,
       port: values.MYSQL_PORT,

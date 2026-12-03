@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: only `GET /api/health` and the error format are implemented so far (issues #60 and #61).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation and the `Origin` check are implemented so far (issues #60, #61 and #76).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -240,8 +240,8 @@ Values are illustrative only: they are not real product data.
 
 ## 6. Security rules applied to every endpoint
 
-- Every input (body, path, query) is validated with Zod schemas before reaching the controllers.
-- State-changing requests (`POST`, `PUT`, `PATCH`, `DELETE`) are rejected with 403 if the `Origin` header is not the application origin.
+- Every input (body, path, query) is validated with Zod schemas before reaching the controllers (`validate` middleware). Unknown body fields and query parameters are refused: each one is listed in `errors` with the message `Unknown field.`.
+- State-changing requests (`POST`, `PUT`, `PATCH`, `DELETE`) are rejected with 403 and the code `FORBIDDEN_ORIGIN` if the `Origin` header is missing or is not the application origin (`APP_ORIGIN`). The check runs before the body is read.
 - Roles are checked by middleware on the API, never only by the user interface.
 - Public routes only expose published products; drafts and archived products return 404.
 - Login is rate limited; request bodies are size limited.

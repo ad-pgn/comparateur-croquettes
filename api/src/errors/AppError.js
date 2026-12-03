@@ -53,11 +53,14 @@ export class UnauthorizedError extends AppError {
   }
 }
 
-/** The client is authenticated but not allowed to perform the action (403). */
+/** The client is not allowed to perform the action (403): role, or request from another origin. */
 export class ForbiddenError extends AppError {
-  /** @param {string} [detail] */
-  constructor(detail = 'You are not allowed to perform this action.') {
-    super({ status: 403, code: 'FORBIDDEN', title: 'Forbidden', detail });
+  /**
+   * @param {string} [detail]
+   * @param {string} [code] Specific code, e.g. `FORBIDDEN_ORIGIN`.
+   */
+  constructor(detail = 'You are not allowed to perform this action.', code = 'FORBIDDEN') {
+    super({ status: 403, code, title: 'Forbidden', detail });
   }
 }
 

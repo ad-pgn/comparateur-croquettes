@@ -8,6 +8,7 @@ describe('loadConfig', () => {
       env: 'development',
       port: 3001,
       bodyLimit: '100kb',
+      appOrigin: 'http://localhost:3000',
       mysql: {
         host: '127.0.0.1',
         port: 3307,
@@ -40,6 +41,19 @@ describe('loadConfig', () => {
     expect(config.mysql).toMatchObject({ host: 'mysql', port: 3306 });
     expect(config.mongo.port).toBe(27017);
   });
+
+  it('accepts an origin and removes a trailing slash', () => {
+    expect(loadConfig({ ...validEnv, APP_ORIGIN: 'https://croquettes.example/' }).appOrigin).toBe(
+      'https://croquettes.example',
+    );
+  });
+
+  it.each(['https://croquettes.example/app', 'ftp://croquettes.example', 'localhost:3000'])(
+    'refuses an APP_ORIGIN that is not an http(s) origin: %s',
+    (value) => {
+      expect(() => loadConfig({ ...validEnv, APP_ORIGIN: value })).toThrow(/APP_ORIGIN/);
+    },
+  );
 
   it('refuses an invalid configuration and lists every invalid variable', () => {
     expect(() => loadConfig({ ...validEnv, NODE_ENV: 'staging', PORT: 'abc' })).toThrow(/NODE_ENV[\s\S]*PORT/);
