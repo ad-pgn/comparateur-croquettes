@@ -102,6 +102,14 @@ Security measures:
 | Login rate limiting | Slows down brute-force attacks |
 | Generic login error message | Does not reveal whether an email address exists |
 
+Implementation (issue #77):
+
+- `express-session` with a store backed by the `session` table (`api/src/auth/SessionStore.js`); the `user_account_id` column lets the API close every session of a member at once.
+- No session and no cookie for anonymous visitors (`saveUninitialized: false`).
+- A session expires after `SESSION_TTL_HOURS` without activity (24 hours by default): the expiry date is extended on each request. Expired sessions are refused when read and deleted every 15 minutes.
+- The session holds the user id and role. Any change of email address, password or role closes the member's sessions, so a session never keeps outdated rights.
+- `requireAuth` and `requireRole('admin')` protect the routes: 401 without session, 403 with an insufficient role.
+
 Rejected alternative: **JWT**. A token stays valid until it expires (no immediate logout or revocation without a deny list), and storing it in `localStorage` exposes it to XSS. JWT fits multiple services or mobile clients, which is not the case here.
 
 **Rule: security is enforced by the API, never only by the user interface.** Next.js may redirect an anonymous visitor for convenience, but the API is what refuses access.

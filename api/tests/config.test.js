@@ -9,6 +9,11 @@ describe('loadConfig', () => {
       port: 3001,
       bodyLimit: '100kb',
       appOrigin: 'http://localhost:3000',
+      session: {
+        secret: 'test-session-secret-of-at-least-32-characters',
+        ttlMs: 24 * 60 * 60 * 1000,
+        secureCookie: false,
+      },
       mysql: {
         host: '127.0.0.1',
         port: 3307,
@@ -54,6 +59,16 @@ describe('loadConfig', () => {
       expect(() => loadConfig({ ...validEnv, APP_ORIGIN: value })).toThrow(/APP_ORIGIN/);
     },
   );
+
+  it('requires a session secret of at least 32 characters', () => {
+    expect(() => loadConfig({ ...validEnv, SESSION_SECRET: undefined })).toThrow(/SESSION_SECRET: Required/);
+    expect(() => loadConfig({ ...validEnv, SESSION_SECRET: 'too-short' })).toThrow(/SESSION_SECRET: Must contain/);
+  });
+
+  it('sends the session cookie over HTTPS only in production', () => {
+    expect(loadConfig({ ...validEnv, NODE_ENV: 'production' }).session.secureCookie).toBe(true);
+    expect(loadConfig({ ...validEnv, SESSION_TTL_HOURS: '2' }).session.ttlMs).toBe(2 * 60 * 60 * 1000);
+  });
 
   it('refuses an invalid configuration and lists every invalid variable', () => {
     expect(() => loadConfig({ ...validEnv, NODE_ENV: 'staging', PORT: 'abc' })).toThrow(/NODE_ENV[\s\S]*PORT/);

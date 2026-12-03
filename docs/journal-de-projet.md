@@ -922,6 +922,27 @@
   inconnus, corps absent ; requêtes sans origine, d'un autre site, d'un autre port, pour chaque méthode ; lecture non
   concernée.
 
+### Issue #77 — Sessions serveur et contrôle d'accès (03/12/2026)
+- `express-session` avec un stockage MySQL écrit pour le projet (`SessionStore`), à partir du modèle `Session` existant,
+  plutôt qu'un paquet tiers : la colonne `user_account_id` permet de fermer toutes les sessions d'un membre en une
+  requête (changement ou réinitialisation du mot de passe, suppression du compte).
+- Cookie `cc_session` : `HttpOnly`, `SameSite=Lax`, `Secure` en production ; nom neutre (le nom par défaut
+  `connect.sid` révèle la technologie). Aucun cookie pour un visiteur anonyme (`saveUninitialized: false`) :
+  rien à déclarer au titre des traceurs, et pas de sessions vides en base.
+- Expiration après 24 h sans activité (`SESSION_TTL_HOURS`), prolongée à chaque requête (`rolling`) ; sessions expirées
+  refusées à la lecture et supprimées toutes les 15 minutes.
+- Nouvel identifiant de session à l'ouverture (`regenerate`) contre la fixation de session ; à la fermeture, session
+  supprimée en base et cookie effacé.
+- `requireAuth` (401) et `requireRole('admin')` (401 ou 403), appliqués par l'API à chaque requête.
+- Clé de signature `SESSION_SECRET` (32 caractères minimum, vérifiée au démarrage) ; générée aléatoirement à chaque
+  exécution de l'intégration continue. En production, `trust proxy` pour détecter le HTTPS derrière le proxy inverse.
+- Choix : rôle conservé dans la session (pas de lecture de la base à chaque requête). Contrepartie : toute modification
+  du rôle ou des identifiants ferme les sessions du membre.
+- Tests : 10 tests unitaires (accès refusé ou accordé selon le rôle, attributs du cookie, `Secure` derrière un proxy
+  HTTPS, identifiant renouvelé à la connexion, accès impossible avec l'ancien cookie après déconnexion) et 7 tests
+  d'intégration du stockage MySQL (persistance après redémarrage, remplacement, expiration, prolongation, suppression,
+  fermeture de toutes les sessions d'un membre sauf la session en cours, nettoyage).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

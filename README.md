@@ -98,6 +98,8 @@ Les conteneurs doivent être démarrés (l'API refuse de démarrer si une base e
 
 1. Copier `api/.env.example` en `api/.env` et y reporter les identifiants des utilisateurs applicatifs
    (`MYSQL_APP_*` et `MONGO_APP_*`, mêmes valeurs que dans le `.env` de la racine).
+   Renseigner `SESSION_SECRET` avec une valeur aléatoire d'au moins 32 caractères :
+   `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
 2. Installer les dépendances et démarrer :
 
 ```powershell

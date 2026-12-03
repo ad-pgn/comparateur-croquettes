@@ -1,5 +1,6 @@
 import express from 'express';
 import helmet from 'helmet';
+import { createSessionMiddleware } from './auth/sessions.js';
 import { HealthController } from './controllers/HealthController.js';
 import { createErrorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import { requireSameOrigin } from './middlewares/requireSameOrigin.js';
@@ -13,11 +14,18 @@ import { HealthService } from './services/HealthService.js';
  * @param {object} params
  * @param {import('./config/index.js').Config} params.config
  * @param {import('./services/HealthService.js').HealthService} [params.healthService]
+ * @param {import('express-session').Store} [params.sessionStore] MySQL store in production; in-memory when omitted (tests).
  * @param {Pick<Console, 'error'>} [params.logger]
  * @returns {import('express').Express}
  */
-export function createApp({ config, healthService = new HealthService(), logger = console }) {
+export function createApp({ config, healthService = new HealthService(), sessionStore, logger = console }) {
   const app = express();
+
+  // Behind the reverse proxy (production), trust its X-Forwarded-* headers: real client address
+  // and HTTPS detection, needed to send the Secure session cookie.
+  if (config.env === 'production') {
+    app.set('trust proxy', 1);
+  }
 
   // Security headers (and removal of X-Powered-By).
   app.use(helmet());
@@ -25,6 +33,8 @@ export function createApp({ config, healthService = new HealthService(), logger 
   app.use(requireSameOrigin({ allowedOrigin: config.appOrigin }));
   // JSON bodies only, with a size limit.
   app.use(express.json({ limit: config.bodyLimit }));
+  // Server-side session (cookie with the session id only).
+  app.use(createSessionMiddleware({ config: config.session, store: sessionStore }));
 
   const healthController = new HealthController({ healthService });
   app.use('/api', createApiRouter({ healthController }));
