@@ -32,6 +32,7 @@ or if MySQL or MongoDB cannot be reached.
 | `src/repositories/` | Data access (MySQL through the models, MongoDB through the official driver)                                                                             |
 | `src/models/`       | Sequelize models: one per table of `database/init/01-schema.sql`, with their associations                                                               |
 | `src/database/`     | Connections to MySQL (Sequelize) and MongoDB (official driver), health checks                                                                           |
+| `src/validation/`   | Reusable Zod schemas (new password with rule RG-15, password typed at login)                                                                            |
 | `src/auth/`         | Server-side sessions: MySQL session store, session middleware, opening and closing a session                                                            |
 | `src/errors/`       | Typed errors, turned into Problem Details responses (RFC 9457)                                                                                          |
 | `src/config/`       | Configuration read from environment variables and validated with Zod                                                                                    |

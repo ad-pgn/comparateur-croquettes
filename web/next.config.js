@@ -1,5 +1,8 @@
 import path from 'node:path';
 
+// Root of the repository: the web application also builds the shared modules of `shared/`.
+const repositoryRoot = path.join(import.meta.dirname, '..');
+
 // API address used by the server (server-side rendering) and by the development proxy below.
 const apiInternalUrl = process.env.API_INTERNAL_URL ?? 'http://localhost:3001';
 
@@ -10,6 +13,9 @@ const nextConfig = {
   poweredByHeader: false,
   // `next dev` would otherwise write an AGENTS.md file (instructions for AI coding assistants) in the project.
   agentRules: false,
+  // Lets the application import `shared/` (rules shared with the API), outside the `web` folder.
+  turbopack: { root: repositoryRoot },
+  outputFileTracingRoot: repositoryRoot,
   sassOptions: {
     // Lets style modules write `@use 'breakpoints'` instead of a relative path.
     loadPaths: [path.join(import.meta.dirname, 'src/styles')],

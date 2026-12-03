@@ -943,6 +943,30 @@
   d'intégration du stockage MySQL (persistance après redémarrage, remplacement, expiration, prolongation, suppression,
   fermeture de toutes les sessions d'un membre sauf la session en cours, nettoyage).
 
+### Issue #78 — Hachage Argon2id et règle RG-15 (03/12/2026)
+- RG-15 arrêtée : 12 à 128 caractères, avec au moins une majuscule, une minuscule, un chiffre et un caractère spécial
+  (exemple 1 de la recommandation CNIL n° 2022-100). Alternatives écartées : 14 caractères sans caractère spécial
+  obligatoire, phrase de passe de 7 mots (équivalentes en entropie, moins proches des « 12 caractères » déjà écrits).
+  Expression des besoins passée en version 1.6.
+- Règle écrite une seule fois dans `shared/password-policy.js` (sans dépendance), utilisée par l'API (schéma Zod) et par
+  l'application web (vérification immédiate dans les formulaires). Chaque condition a un identifiant, un libellé en
+  français pour l'interface et un message en anglais pour les erreurs de l'API. Longueur comptée en caractères, pas
+  en octets : une lettre accentuée ou un emoji compte pour un.
+- Partage sans outil de monorepo : import par chemin relatif ; `turbopack.root` de Next.js élargi à la racine du dépôt
+  (sinon Next.js refuse d'importer un fichier hors de `web/`) ; `shared/` vérifié par le lint, le formatage et les tests
+  de l'API (ESLint 10 cherche sa configuration à côté de chaque fichier : `shared/eslint.config.js` reprend celle de
+  l'API). Alternative écartée : espaces de travail npm, qui auraient remplacé les deux `package-lock.json` et modifié
+  l'intégration continue pour un seul fichier partagé.
+- `PasswordService` : Argon2id avec la première configuration recommandée par l'OWASP (19 Mio de mémoire, 2 itérations,
+  parallélisme 1), environ 30 ms par hachage ; empreinte au format PHC (algorithme, paramètres et sel aléatoire inclus) ;
+  `needsRehash` pour renforcer les paramètres plus tard sans invalider les comptes existants.
+- Paquet `argon2` : binaires précompilés inclus (Windows, Linux, macOS), aucun script d'installation nécessaire.
+- Deux schémas : nouveau mot de passe (RG-15) et mot de passe saisi à la connexion (simple limite de taille : un ancien
+  mot de passe ne respecte pas forcément une règle plus récente).
+- Tests : 18 tests de l'API (règle valide et invalide condition par condition, caractères accentués et emojis, format
+  des erreurs, empreinte Argon2id, sel aléatoire, vérification, empreinte malformée, détection d'anciens paramètres)
+  et 2 tests du web (même règle, libellés en français).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

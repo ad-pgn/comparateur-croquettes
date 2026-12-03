@@ -49,6 +49,7 @@ Examples:
 - **JSDoc**: every exported function, class and method has a JSDoc comment, **in English** (enforced by
   `eslint-plugin-jsdoc`; the language is checked in review). Parameter names must match the code.
 - Warnings are treated as errors (`--max-warnings 0`).
+- `shared/` is linted, formatted and tested with the API (`npm run lint`, `npm run format` and `npm test` in `api/`).
 
 Commands, from `api/` or `web/`:
 

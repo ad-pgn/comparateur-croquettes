@@ -30,6 +30,7 @@ In development, `/api/*` requests are forwarded to the API, so the browser talks
 | `src/styles/_tokens.scss`      | Design tokens as CSS custom properties (docs/visual-identity.md, section 8)           |
 | `src/styles/_breakpoints.scss` | Breakpoints and the `from()` mixin (media queries cannot use CSS custom properties)   |
 | `src/styles/globals.scss`      | Base styles, focus indicator, skip link                                               |
+| `src/lib/password-policy.js`   | Password rule RG-15, re-exported from `shared/` (same rule as the API)                |
 | `src/lib/api-client.js`        | Single module calling the API (`apiRequest`, `ApiError`)                              |
 | `src/assets/`                  | Header badge (192 px PNG generated from the SVG logo, resized by `next/image`)        |
 | `public/brand/`                | Android icons referenced by the manifest                                              |

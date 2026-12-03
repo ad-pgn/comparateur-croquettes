@@ -63,6 +63,7 @@ Choix validés en phase de conception. Mise en place en cours (milestone M2).
 |---|---|
 | `api/` | API REST Express |
 | `web/` | Application Next.js |
+| `shared/` | Règles communes à l'API et à l'application web (ex. règle des mots de passe) |
 | `database/` | Scripts SQL et d'initialisation MongoDB |
 | `docs/` | Documentation |
 
