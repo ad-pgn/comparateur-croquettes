@@ -2,6 +2,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { HealthController } from './controllers/HealthController.js';
 import { createErrorHandler, notFoundHandler } from './middlewares/errorHandler.js';
+import { requireSameOrigin } from './middlewares/requireSameOrigin.js';
 import { createApiRouter } from './routes/index.js';
 import { HealthService } from './services/HealthService.js';
 
@@ -20,6 +21,8 @@ export function createApp({ config, healthService = new HealthService(), logger 
 
   // Security headers (and removal of X-Powered-By).
   app.use(helmet());
+  // CSRF: state-changing requests from another site are refused before their body is even read.
+  app.use(requireSameOrigin({ allowedOrigin: config.appOrigin }));
   // JSON bodies only, with a size limit.
   app.use(express.json({ limit: config.bodyLimit }));
 

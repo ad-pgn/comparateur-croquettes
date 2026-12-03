@@ -6,6 +6,7 @@ import {
   PayloadTooLargeError,
   ValidationError,
 } from '../errors/AppError.js';
+import { toFieldErrors } from '../errors/fieldErrors.js';
 
 /**
  * Converts any error into an `AppError`, the only kind of error sent to the client.
@@ -18,10 +19,7 @@ function toAppError(error) {
     return error;
   }
   if (error instanceof ZodError) {
-    return new ValidationError(
-      'Some fields are invalid.',
-      error.issues.map((issue) => ({ field: issue.path.join('.'), message: issue.message })),
-    );
+    return new ValidationError('Some fields are invalid.', toFieldErrors(error.issues));
   }
   // Errors raised by express.json() while reading the body.
   if (error?.type === 'entity.parse.failed') {

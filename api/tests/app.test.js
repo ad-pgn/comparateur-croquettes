@@ -6,6 +6,7 @@ import { HealthService } from '../src/services/HealthService.js';
 import { validEnv } from './helpers/env.js';
 
 const config = loadConfig({ ...validEnv, NODE_ENV: 'test', BODY_LIMIT: '1kb' });
+const APP_ORIGIN = config.appOrigin;
 const silentLogger = { error: vi.fn() };
 
 /** Builds the application with test doubles. */
@@ -69,6 +70,7 @@ describe('Error handling', () => {
   it('answers 400 INVALID_JSON for a malformed JSON body', async () => {
     const response = await request(buildApp())
       .post('/api/unknown')
+      .set('Origin', APP_ORIGIN)
       .set('Content-Type', 'application/json')
       .send('{"email": ');
 
@@ -79,6 +81,7 @@ describe('Error handling', () => {
   it('answers 413 PAYLOAD_TOO_LARGE above the body size limit', async () => {
     const response = await request(buildApp())
       .post('/api/unknown')
+      .set('Origin', APP_ORIGIN)
       .set('Content-Type', 'application/json')
       .send(JSON.stringify({ text: 'x'.repeat(2048) }));
 
@@ -106,5 +109,41 @@ describe('Error handling', () => {
     });
     expect(JSON.stringify(response.body)).not.toContain('secret');
     expect(logger.error).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Origin check (CSRF)', () => {
+  it.each([
+    ['without Origin header', undefined],
+    ['from another site', 'https://evil.example'],
+    ['from another port of the same host', 'http://localhost:4000'],
+  ])('refuses a state-changing request %s with 403 FORBIDDEN_ORIGIN', async (label, origin) => {
+    const pending = request(buildApp()).post('/api/unknown').send({ email: 'member@example.test' });
+    const response = await (origin ? pending.set('Origin', origin) : pending);
+
+    expect(response.status).toBe(403);
+    expect(response.headers['content-type']).toMatch(/application\/problem\+json/);
+    expect(response.body).toMatchObject({ status: 403, code: 'FORBIDDEN_ORIGIN' });
+  });
+
+  it.each(['PUT', 'PATCH', 'DELETE'])('also checks %s requests', async (method) => {
+    const response = await request(buildApp())
+      [method.toLowerCase()]('/api/unknown')
+      .set('Origin', 'https://evil.example');
+
+    expect(response.status).toBe(403);
+  });
+
+  it('lets a state-changing request from the application continue', async () => {
+    const response = await request(buildApp()).post('/api/unknown').set('Origin', APP_ORIGIN).send({});
+
+    // No route matches: the request went past the origin check.
+    expect(response.status).toBe(404);
+  });
+
+  it('does not check read requests', async () => {
+    const response = await request(buildApp()).get('/api/health').set('Origin', 'https://evil.example');
+
+    expect(response.status).toBe(200);
   });
 });
