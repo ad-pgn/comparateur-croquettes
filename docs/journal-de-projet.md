@@ -967,6 +967,26 @@
   des erreurs, empreinte Argon2id, sel aléatoire, vérification, empreinte malformée, détection d'anciens paramètres)
   et 2 tests du web (même règle, libellés en français).
 
+### Issue #81 — Composants de formulaire (03/12/2026)
+- Composants de la bibliothèque : `Button` (principal, secondaire, danger ; lien en forme de bouton ; état de
+  chargement), `TextField`, `PasswordField`, `Checkbox`, `Alert` ; styles en CSS Modules à partir des tokens, cibles
+  de 44 px.
+- Accessibilité : libellé visible relié au champ ; aide et erreur reliées par `aria-describedby` ; `aria-invalid` sur
+  un champ en erreur ; erreur signalée par une icône et un texte, jamais par la seule couleur ; case à cocher native
+  restylée (clavier et lecteurs d'écran conservés).
+- `PasswordField` : bouton « Afficher » / « Masquer » (nom accessible « Afficher le mot de passe », qui contient le texte
+  visible) ; liste des conditions RG-15 mise à jour pendant la saisie, avec la règle partagée avec l'API ; état de
+  chaque condition donné par une icône et un texte masqué (« respecté », « non respecté »).
+- `ErrorSummary` ajouté à la bibliothèque : récapitulatif des erreurs en haut du formulaire, qui reçoit le focus à chaque
+  envoi ; chaque erreur est un lien qui place le focus dans le champ concerné.
+- `toFormErrors` : l'API répond en anglais, l'interface n'affiche que du français. Chaque formulaire fournit ses messages
+  par champ et par code d'erreur (`EMAIL_ALREADY_USED` sous le champ e-mail, par exemple) ; une erreur inconnue donne un
+  message générique, jamais le texte technique de l'API ; serveur injoignable et trop de tentatives ont leur message.
+  7 tests.
+- Page de développement `/dev/composants` (404 en production, non indexée) : vérification visuelle et au clavier.
+  Contrôlé dans un navigateur : focus sur le récapitulatif après l'envoi, saisies conservées, `aria-invalid` et
+  `aria-describedby` présents, lien du récapitulatif qui place le focus dans le champ, bouton « Afficher » fonctionnel.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

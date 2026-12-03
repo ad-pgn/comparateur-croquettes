@@ -23,18 +23,21 @@ In development, `/api/*` requests are forwarded to the API, so the browser talks
 
 ## Structure
 
-| Path                           | Content                                                                               |
-| ------------------------------ | ------------------------------------------------------------------------------------- |
-| `src/app/`                     | Routes (App Router): layout shared by every page, pages, 404 page, icons and manifest |
-| `src/components/layout/`       | `Header`, `Footer`, `Brand`, `Container`                                              |
-| `src/styles/_tokens.scss`      | Design tokens as CSS custom properties (docs/visual-identity.md, section 8)           |
-| `src/styles/_breakpoints.scss` | Breakpoints and the `from()` mixin (media queries cannot use CSS custom properties)   |
-| `src/styles/globals.scss`      | Base styles, focus indicator, skip link                                               |
-| `src/lib/password-policy.js`   | Password rule RG-15, re-exported from `shared/` (same rule as the API)                |
-| `src/lib/api-client.js`        | Single module calling the API (`apiRequest`, `ApiError`)                              |
-| `src/assets/`                  | Header badge (192 px PNG generated from the SVG logo, resized by `next/image`)        |
-| `public/brand/`                | Android icons referenced by the manifest                                              |
-| `tests/`                       | Unit tests                                                                            |
+| Path                           | Content                                                                                      |
+| ------------------------------ | -------------------------------------------------------------------------------------------- |
+| `src/app/`                     | Routes (App Router): layout shared by every page, pages, 404 page, icons and manifest        |
+| `src/app/dev/composants/`      | Development page showing the form components (404 in production)                             |
+| `src/components/layout/`       | `Header`, `Footer`, `Brand`, `Container`                                                     |
+| `src/components/ui/`           | Form components: `Button`, `TextField`, `PasswordField`, `Checkbox`, `Alert`, `ErrorSummary` |
+| `src/styles/_tokens.scss`      | Design tokens as CSS custom properties (docs/visual-identity.md, section 8)                  |
+| `src/styles/_breakpoints.scss` | Breakpoints and the `from()` mixin (media queries cannot use CSS custom properties)          |
+| `src/styles/globals.scss`      | Base styles, focus indicator, skip link                                                      |
+| `src/lib/password-policy.js`   | Password rule RG-15, re-exported from `shared/` (same rule as the API)                       |
+| `src/lib/api-client.js`        | Single module calling the API (`apiRequest`, `ApiError`)                                     |
+| `src/lib/form-errors.js`       | Turns an API error into French messages, under each field or for the whole form              |
+| `src/assets/`                  | Header badge (192 px PNG generated from the SVG logo, resized by `next/image`)               |
+| `public/brand/`                | Android icons referenced by the manifest                                                     |
+| `tests/`                       | Unit tests                                                                                   |
 
 ## Style rules
 
