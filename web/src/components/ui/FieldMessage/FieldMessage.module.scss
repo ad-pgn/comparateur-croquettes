@@ -1,0 +1,23 @@
+.help,
+.error {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+.help {
+  color: var(--color-text-muted);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  color: var(--color-error);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-top: 0.15em;
+}

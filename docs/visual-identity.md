@@ -161,6 +161,11 @@ Component names and properties match the future React components and their props
 | `FilterSection` | `expanded`: true, false |
 | `NavItem` | `active`: true, false |
 
+Implemented in `web/src/components/ui/` (issue #81): `Button` (also as a link), `TextField`, `PasswordField`
+(`TextField` with the « Afficher » toggle and the RG-15 rules), `Checkbox` and `Alert`. `ErrorSummary` (summary of
+the errors at the top of a form) completes the library for accessibility (RGAA, topic 11). The development page
+`/dev/composants` shows them.
+
 ### Composed components
 
 | Component | Properties |
