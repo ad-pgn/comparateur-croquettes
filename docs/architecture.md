@@ -160,13 +160,14 @@ Design principles:
 comparateur-croquettes/
 ├── api/                 # Express API (layers, tests)
 ├── web/                 # Next.js application
+├── shared/              # Rules shared by the API and the web application (no dependency)
 ├── database/            # SQL scripts: schema, users and privileges, test data, backup
 ├── docs/                # Documentation
 ├── .github/             # Templates and continuous integration
 └── docker-compose.yml   # MySQL, MongoDB, administration tool
 ```
 
-Each application has its own `package.json`; no monorepo tooling is used.
+Each application has its own `package.json`; no monorepo tooling is used. `shared/` holds plain JavaScript modules without dependencies, imported by relative path (issue #78).
 
 ## 8. Development environment
 

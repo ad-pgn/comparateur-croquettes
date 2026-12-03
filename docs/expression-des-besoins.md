@@ -1,6 +1,6 @@
 # Expression des besoins — comparateur-croquettes
 
-> Version 1.5 — 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
+> Version 1.6 — 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
 > Les éléments marqués **(à valider)** restent à arrêter en conception.
 > Les éléments marqués **(hypothèse)** ne sont pas démontrés et ne doivent pas être présentés comme des faits.
 
@@ -194,7 +194,7 @@ Un administrateur n'est jamais créé par l'inscription publique (voir RG-15).
 | RG-12 | Neutralité | L'application n'attribue aucune note, aucun score et aucun classement de qualité. Les écarts sont mis en évidence sans jugement de valeur. |
 | RG-13 | Comparateur | Une comparaison contient de 2 à 4 produits. Un visiteur peut comparer, mais seul un membre peut sauvegarder une comparaison. |
 | RG-14 | Exclusion d'ingrédients | Le filtre repose sur la liste normalisée des ingrédients de la composition. Un avertissement précise qu'il ne tient pas compte des traces ni des contaminations croisées, et qu'il ne remplace pas un avis vétérinaire. |
-| RG-15 | Comptes | L'adresse e-mail est unique. Le mot de passe fait au moins 12 caractères, conformément aux recommandations de la CNIL (règle exacte à préciser en conception). Les comptes administrateurs sont créés hors de l'inscription publique. |
+| RG-15 | Comptes | L'adresse e-mail est unique. Le mot de passe compte au moins 12 et au plus 128 caractères, et contient au moins une majuscule, une minuscule, un chiffre et un caractère spécial (exemple 1 de la recommandation CNIL n° 2022-100 pour un mot de passe utilisé seul ; la longueur maximale évite qu'un mot de passe démesuré ralentisse le serveur). Les comptes administrateurs sont créés hors de l'inscription publique. |
 | RG-16 | Favoris | Un produit ne peut figurer qu'une fois dans les favoris d'un membre. |
 | RG-17 | Suppression de compte | La suppression exige une confirmation. Elle supprime les données personnelles du membre, ses favoris et ses comparaisons sauvegardées. |
 | RG-18 | Modifications concurrentes | Si un produit a été modifié par un autre administrateur depuis l'ouverture du formulaire, l'enregistrement est refusé et l'administrateur est invité à recharger la fiche. |
