@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation and the `Origin` check are implemented so far (issues #60, #61 and #76).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check and the session and access-control middlewares are implemented so far (issues #60, #61, #76 and #77).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -15,7 +15,7 @@
 | Public identifiers | Slugs for pages indexed by search engines (`/api/products/{slug}`); numeric ids elsewhere |
 | Dates | ISO 8601, UTC (`2026-10-05T14:30:00Z`); dates without time as `2026-10-05` |
 | Decimal values | JSON numbers (prices rounded to 2 decimals) |
-| Authentication | Session cookie (see `docs/architecture.md`, section 4) |
+| Authentication | Session cookie `cc_session` (`HttpOnly`, `SameSite=Lax`, `Secure` in production; see `docs/architecture.md`, section 4). Protected routes answer 401 `UNAUTHORIZED` without session and 403 `FORBIDDEN` with an insufficient role |
 | Access levels | **Public**, **Member** (logged-in user), **Admin** |
 
 ## 2. Responses

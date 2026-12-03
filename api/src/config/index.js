@@ -17,6 +17,10 @@ const configSchema = z.object({
     .refine((value) => new URL(value).origin === value.replace(/\/$/, ''), 'Must be an origin, without path')
     .transform((value) => new URL(value).origin)
     .default('http://localhost:3000'),
+  // Key used to sign the session cookie: a long random value, different in each environment.
+  SESSION_SECRET: z.string({ error: 'Required' }).min(32, 'Must contain at least 32 characters'),
+  // A session expires after this many hours without any request.
+  SESSION_TTL_HOURS: z.coerce.number().int().min(1).max(720).default(24),
 
   MYSQL_HOST: z.string().min(1).default('127.0.0.1'),
   MYSQL_PORT: port(3307),
@@ -43,11 +47,19 @@ const configSchema = z.object({
  */
 
 /**
+ * @typedef {object} SessionConfig
+ * @property {string} secret Key used to sign the session cookie.
+ * @property {number} ttlMs Inactivity time after which a session expires, in milliseconds.
+ * @property {boolean} secureCookie Cookie only sent over HTTPS (production).
+ */
+
+/**
  * @typedef {object} Config
  * @property {'development' | 'test' | 'production'} env
  * @property {number} port HTTP port of the API.
  * @property {string} bodyLimit Maximum size of a JSON request body (e.g. `100kb`).
  * @property {string} appOrigin Origin of the web application, the only one allowed to change data.
+ * @property {Readonly<SessionConfig>} session
  * @property {Readonly<DatabaseConfig>} mysql
  * @property {Readonly<DatabaseConfig>} mongo
  */
@@ -75,6 +87,11 @@ export function loadConfig(env = process.env) {
     port: values.PORT,
     bodyLimit: values.BODY_LIMIT,
     appOrigin: values.APP_ORIGIN,
+    session: Object.freeze({
+      secret: values.SESSION_SECRET,
+      ttlMs: values.SESSION_TTL_HOURS * 60 * 60 * 1000,
+      secureCookie: values.NODE_ENV === 'production',
+    }),
     mysql: Object.freeze({
       host: values.MYSQL_HOST,
       port: values.MYSQL_PORT,

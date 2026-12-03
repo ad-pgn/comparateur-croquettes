@@ -17,7 +17,7 @@ npm run lint              # ESLint (must report nothing, see CONTRIBUTING.md)
 npm run format            # format the code with Prettier
 ```
 
-Configuration: copy `.env.example` to `.env`. The API refuses to start with an invalid configuration,
+Configuration: copy `.env.example` to `.env` and set `SESSION_SECRET` (command given in the file). The API refuses to start with an invalid configuration,
 or if MySQL or MongoDB cannot be reached.
 
 ## Structure
@@ -32,6 +32,7 @@ or if MySQL or MongoDB cannot be reached.
 | `src/repositories/` | Data access (MySQL through the models, MongoDB through the official driver)                                                                             |
 | `src/models/`       | Sequelize models: one per table of `database/init/01-schema.sql`, with their associations                                                               |
 | `src/database/`     | Connections to MySQL (Sequelize) and MongoDB (official driver), health checks                                                                           |
+| `src/auth/`         | Server-side sessions: MySQL session store, session middleware, opening and closing a session                                                            |
 | `src/errors/`       | Typed errors, turned into Problem Details responses (RFC 9457)                                                                                          |
 | `src/config/`       | Configuration read from environment variables and validated with Zod                                                                                    |
 | `tests/`            | Unit tests (`tests/*.test.js`) and integration tests (`tests/integration/`)                                                                             |

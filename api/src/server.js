@@ -1,4 +1,5 @@
 import { createApp } from './app.js';
+import { SessionStore } from './auth/SessionStore.js';
 import { loadConfig } from './config/index.js';
 import { createMongoCheck, createMongoClient } from './database/mongodb.js';
 import { createMysqlCheck, createSequelize } from './database/mysql.js';
@@ -19,7 +20,7 @@ async function main() {
   }
 
   const sequelize = createSequelize(config.mysql);
-  initModels(sequelize);
+  const models = initModels(sequelize);
   const mongoClient = createMongoClient(config.mongo);
 
   try {
@@ -44,7 +45,17 @@ async function main() {
     checks: { mysql: createMysqlCheck(sequelize), mongodb: createMongoCheck(mongoDb) },
   });
 
-  const app = createApp({ config, healthService });
+  const sessionStore = new SessionStore({ models, ttlMs: config.session.ttlMs });
+  // Expired sessions are deleted every 15 minutes (they are already refused when read).
+  const cleanup = setInterval(
+    () => {
+      sessionStore.clearExpired().catch((error) => console.error('Expired sessions cleanup failed', error));
+    },
+    15 * 60 * 1000,
+  );
+  cleanup.unref();
+
+  const app = createApp({ config, healthService, sessionStore });
   const server = app.listen(config.port, () => {
     console.log(`API listening on http://localhost:${config.port} (${config.env})`);
   });
@@ -55,6 +66,7 @@ async function main() {
       return;
     }
     stopping = true;
+    clearInterval(cleanup);
     console.log(`${signal} received, closing the server and the database connections`);
     server.close(async () => {
       await Promise.allSettled([sequelize.close(), mongoClient.close()]);
