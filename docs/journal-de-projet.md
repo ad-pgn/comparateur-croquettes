@@ -1056,6 +1056,24 @@
   `loginPath`, `validateLogin`). Parcours complet vérifié dans un navigateur, y compris une tentative de redirection
   vers `//site-malveillant.example`, ramenée sur l'espace membre.
 
+### Issue #80 — Envoi d'e-mails (04/12/2026)
+- Nodemailer 10 avec un transport SMTP configuré par l'environnement (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`,
+  identifiants facultatifs, `MAIL_FROM`). En développement, Mailpit capture tous les e-mails (http://localhost:8025) :
+  aucun e-mail réel n'est envoyé. Le fournisseur de production sera choisi au déploiement (M8).
+- `EmailService` injecté par constructeur : un échec d'envoi ne remonte jamais à l'utilisateur ; il est journalisé
+  sans le destinataire ni le contenu (adresse personnelle, lien secret) et signalé par la valeur de retour.
+- Modèle « Réinitialisation de votre mot de passe » en français : version texte et version HTML simple, sans image,
+  police ni feuille de style chargée depuis Internet (bloquées par de nombreuses messageries, et moyen de savoir qui
+  ouvre l'e-mail). Lien affiché en clair sous le bouton, valeurs insérées échappées.
+- Liens construits uniquement à partir de `APP_ORIGIN` (`appLink`), jamais à partir d'un en-tête de la requête : sinon
+  un attaquant pourrait faire envoyer à un membre un lien de réinitialisation vers son propre site (injection
+  d'en-tête `Host`).
+- Commande `npm run mail:test -- adresse` pour vérifier les réglages SMTP ; Mailpit ajouté au job « Databases » de
+  l'intégration continue.
+- Tests : 9 tests unitaires (envoi avec l'expéditeur configuré, échec journalisé sans données personnelles, liens
+  internes uniquement, contenu en français, échappement, aucune ressource externe, réglages SMTP) et 1 test
+  d'intégration qui lit l'e-mail reçu par Mailpit avec son API (sujet, expéditeur, lien dans les deux versions).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

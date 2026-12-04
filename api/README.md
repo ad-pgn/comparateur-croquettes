@@ -12,7 +12,8 @@ npm install               # install the dependencies
 npm run dev               # start the API and restart it when a file changes
 npm start                 # start the API
 npm test                  # unit tests (Vitest, Supertest): no database needed
-npm run test:integration  # integration tests against the Docker databases (credentials from .env)
+npm run test:integration  # integration tests against the Docker databases and Mailpit (credentials from .env)
+npm run mail:test -- a@b.fr # send an example email (visible in Mailpit, http://localhost:8025)
 npm run lint              # ESLint (must report nothing, see CONTRIBUTING.md)
 npm run format            # format the code with Prettier
 ```
@@ -34,6 +35,7 @@ or if MySQL or MongoDB cannot be reached.
 | `src/database/`     | Connections to MySQL (Sequelize) and MongoDB (official driver), health checks                                                                                                                 |
 | `src/validation/`   | Reusable Zod schemas (new password with rule RG-15, password typed at login)                                                                                                                  |
 | `src/auth/`         | Server-side sessions: MySQL session store, session middleware, opening and closing a session                                                                                                  |
+| `src/email/`        | Email sending: SMTP transport (Nodemailer), `EmailService`, French templates                                                                                                                  |
 | `src/errors/`       | Typed errors, turned into Problem Details responses (RFC 9457)                                                                                                                                |
 | `src/config/`       | Configuration read from environment variables and validated with Zod                                                                                                                          |
 | `tests/`            | Unit tests (`tests/*.test.js`) and integration tests (`tests/integration/`)                                                                                                                   |

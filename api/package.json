@@ -17,7 +17,8 @@
     "lint": "eslint . ../shared --max-warnings 0",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write . ../shared --ignore-path ../.gitignore --ignore-path ../.prettierignore",
-    "format:check": "prettier --check . ../shared --ignore-path ../.gitignore --ignore-path ../.prettierignore"
+    "format:check": "prettier --check . ../shared --ignore-path ../.gitignore --ignore-path ../.prettierignore",
+    "mail:test": "node --env-file-if-exists=.env scripts/send-test-email.js"
   },
   "license": "UNLICENSED",
   "dependencies": {
@@ -28,6 +29,7 @@
     "helmet": "^8.3.0",
     "mongodb": "^7.9.1",
     "mysql2": "^3.26.0",
+    "nodemailer": "^10.6.3",
     "sequelize": "^6.37.8",
     "zod": "^4.6.7"
   },

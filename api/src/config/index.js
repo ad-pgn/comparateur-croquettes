@@ -29,6 +29,17 @@ const configSchema = z.object({
   MYSQL_APP_PASSWORD: required,
   MYSQL_SSL_CA: z.string().min(1).optional(),
 
+  // Email sending (SMTP). Development: Mailpit captures every email (http://localhost:8025).
+  SMTP_HOST: z.string().min(1).default('127.0.0.1'),
+  SMTP_PORT: port(1025),
+  SMTP_SECURE: z
+    .enum(['true', 'false'], 'Must be true or false')
+    .default('false')
+    .transform((value) => value === 'true'),
+  SMTP_USER: z.string().min(1).optional(),
+  SMTP_PASSWORD: z.string().min(1).optional(),
+  MAIL_FROM: z.string().min(3).default('comparateur-croquettes <no-reply@comparateur-croquettes.test>'),
+
   MONGO_HOST: z.string().min(1).default('127.0.0.1'),
   MONGO_PORT: port(27018),
   MONGO_DATABASE: z.string().min(1).default('comparateur_croquettes'),
@@ -54,12 +65,23 @@ const configSchema = z.object({
  */
 
 /**
+ * @typedef {object} MailConfig
+ * @property {string} host SMTP server.
+ * @property {number} port
+ * @property {boolean} secure TLS from the start of the connection (port 465).
+ * @property {string} [user]
+ * @property {string} [password]
+ * @property {string} from Sender, e.g. `comparateur-croquettes <no-reply@example.com>`.
+ */
+
+/**
  * @typedef {object} Config
  * @property {'development' | 'test' | 'production'} env
  * @property {number} port HTTP port of the API.
  * @property {string} bodyLimit Maximum size of a JSON request body (e.g. `100kb`).
  * @property {string} appOrigin Origin of the web application, the only one allowed to change data.
  * @property {Readonly<SessionConfig>} session
+ * @property {Readonly<MailConfig>} mail
  * @property {Readonly<DatabaseConfig>} mysql
  * @property {Readonly<DatabaseConfig>} mongo
  */
@@ -91,6 +113,14 @@ export function loadConfig(env = process.env) {
       secret: values.SESSION_SECRET,
       ttlMs: values.SESSION_TTL_HOURS * 60 * 60 * 1000,
       secureCookie: values.NODE_ENV === 'production',
+    }),
+    mail: Object.freeze({
+      host: values.SMTP_HOST,
+      port: values.SMTP_PORT,
+      secure: values.SMTP_SECURE,
+      user: values.SMTP_USER,
+      password: values.SMTP_PASSWORD,
+      from: values.MAIL_FROM,
     }),
     mysql: Object.freeze({
       host: values.MYSQL_HOST,
