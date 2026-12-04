@@ -116,3 +116,15 @@ export class TooManyRequestsError extends AppError {
     super({ status: 429, code: 'TOO_MANY_REQUESTS', title: 'Too many requests', detail });
   }
 }
+
+/** The password reset link is invalid, expired or already used (400, RG-22). */
+export class InvalidResetTokenError extends AppError {
+  constructor() {
+    super({
+      status: 400,
+      code: 'INVALID_RESET_TOKEN',
+      title: 'Invalid reset link',
+      detail: 'This reset link is invalid, has expired or has already been used.',
+    });
+  }
+}

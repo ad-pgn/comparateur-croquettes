@@ -24,3 +24,18 @@ export const loginSchema = z.strictObject({
   email: emailSchema,
   password: currentPasswordSchema,
 });
+
+/** Body of `POST /api/auth/password-reset` (US-25). */
+export const passwordResetRequestSchema = z.strictObject({ email: emailSchema });
+
+/**
+ * Body of `POST /api/auth/password-reset/confirm` (US-25). The token is only checked by the service, so that
+ * a malformed, unknown, expired or used token gives the same answer (`INVALID_RESET_TOKEN`).
+ */
+export const passwordResetConfirmSchema = z.strictObject({
+  token: z.string().min(1).max(200),
+  password: newPasswordSchema,
+});
+
+/** Body of `POST /api/auth/password-reset/verify` (US-25): checks a link when its page opens. */
+export const passwordResetVerifySchema = z.strictObject({ token: z.string().min(1).max(200) });

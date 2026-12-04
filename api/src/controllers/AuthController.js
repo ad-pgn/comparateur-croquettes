@@ -8,12 +8,17 @@ export class AuthController {
   /** @type {import('../services/AuthService.js').AuthService} */
   #authService;
 
+  /** @type {import('../services/PasswordResetService.js').PasswordResetService} */
+  #passwordResetService;
+
   /**
    * @param {object} deps
    * @param {import('../services/AuthService.js').AuthService} deps.authService
+   * @param {import('../services/PasswordResetService.js').PasswordResetService} [deps.passwordResetService]
    */
-  constructor({ authService }) {
+  constructor({ authService, passwordResetService }) {
     this.#authService = authService;
+    this.#passwordResetService = passwordResetService;
   }
 
   /**
@@ -45,6 +50,43 @@ export class AuthController {
    */
   logout = async (req, res) => {
     await closeSession(req, res);
+    res.status(204).end();
+  };
+
+  /**
+   * `POST /api/auth/password-reset` (US-25): always 202, at once, whether the address has an account or not.
+   * The work (token, email) goes on after the response, so that the response time does not tell either (RG-22).
+   *
+   * @type {import('express').RequestHandler}
+   */
+  requestPasswordReset = (req, res) => {
+    void this.#passwordResetService.requestReset(req.validated.body.email);
+    res.status(202).end();
+  };
+
+  /**
+   * `POST /api/auth/password-reset/verify` (US-25): 204 if the link can still be used, 400 `INVALID_RESET_TOKEN`
+   * otherwise. The link is not used up. POST rather than GET: the token travels in the body, never in an address
+   * that could be written in server logs.
+   *
+   * @type {import('express').RequestHandler}
+   */
+  verifyPasswordResetToken = async (req, res) => {
+    await this.#passwordResetService.checkToken(req.validated.body.token);
+    res.status(204).end();
+  };
+
+  /**
+   * `POST /api/auth/password-reset/confirm` (US-25): sets the new password and closes every session of the member,
+   * including the current one if it belongs to them.
+   *
+   * @type {import('express').RequestHandler}
+   */
+  confirmPasswordReset = async (req, res) => {
+    const userId = await this.#passwordResetService.resetPassword(req.validated.body);
+    if (req.session?.user?.id === userId) {
+      await closeSession(req, res);
+    }
     res.status(204).end();
   };
 

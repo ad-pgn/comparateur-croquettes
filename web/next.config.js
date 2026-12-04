@@ -22,6 +22,10 @@ const nextConfig = {
   },
   // Same origin for the browser: /api/* is forwarded to the API. In production the reverse proxy
   // sends /api/* to the API before it reaches Next.js (docs/architecture.md, section 2).
+  // The new password page holds the reset token in its address: never sent to other sites (screen E5d).
+  async headers() {
+    return [{ source: '/nouveau-mot-de-passe', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] }];
+  },
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${apiInternalUrl}/api/:path*` }];
   },

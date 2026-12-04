@@ -52,9 +52,10 @@ export function createRateLimiter({ windowMs, limit, key, skipSuccessfulRequests
  * | `register` | 10 per hour | IP address |
  * | `login` | 10 failures per 15 minutes | IP address and email address typed |
  * | `passwordResetRequest` | 5 per hour | IP address |
+ * | `passwordResetConfirm` | 10 per 15 minutes, link verification and confirmation together | IP address |
  * | `passwordChange` | 10 per 15 minutes | IP address |
  *
- * @returns {Record<'register' | 'login' | 'passwordResetRequest' | 'passwordChange', import('express').RequestHandler>}
+ * @returns {Record<'register' | 'login' | 'passwordResetRequest' | 'passwordResetConfirm' | 'passwordChange', import('express').RequestHandler>}
  */
 export function createRateLimits() {
   return {
@@ -70,6 +71,7 @@ export function createRateLimits() {
           .toLowerCase(),
     }),
     passwordResetRequest: createRateLimiter({ windowMs: HOUR, limit: 5 }),
+    passwordResetConfirm: createRateLimiter({ windowMs: 15 * MINUTE, limit: 10 }),
     passwordChange: createRateLimiter({ windowMs: 15 * MINUTE, limit: 10 }),
   };
 }

@@ -25,6 +25,12 @@ export class FakeUserRepository {
     return user ? { id: user.id, email: user.email, role: user.role } : null;
   }
 
+  /** @param {string} email */
+  async findByEmail(email) {
+    const user = this.users.find((candidate) => candidate.email === email);
+    return user ? { id: user.id, email: user.email, role: user.role } : null;
+  }
+
   /**
    * @param {number} id
    * @param {string} passwordHash

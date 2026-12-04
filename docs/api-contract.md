@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout and `GET /api/auth/me` are implemented so far (issues #60, #61, #76, #77, #21, #79 and #22).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me` and password reset are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80 and #36).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -151,13 +151,19 @@ Calculated values (price per kg, dry matter values, outdated price flag) are com
 | POST | `/api/auth/login` | Public | Log in (new session id). Body: `email`, `password`. Returns the account (`id`, `email`, `role`) | 200, 400, 401, 403, 429 | US-10 |
 | POST | `/api/auth/logout` | Member | Log out (session deleted, cookie cleared) | 204, 401, 403 | US-10 |
 | GET | `/api/auth/me` | Public | Current user (`id`, `email`, `role`), or 401 if not logged in; a session whose account no longer exists is closed | 200, 401 | US-09, US-10 |
-| POST | `/api/auth/password-reset` | Public | Request a reset link; the response is the same whether the email address exists or not | 202, 400, 429 | US-25 |
-| POST | `/api/auth/password-reset/confirm` | Public | Set a new password with a valid token; all sessions are revoked | 204, 400, 429 | US-25 |
+| POST | `/api/auth/password-reset` | Public | Request a reset link. Body: `email`. Always 202 without content, at once, whether the email address exists or not | 202, 400, 403, 429 | US-25 |
+| POST | `/api/auth/password-reset/verify` | Public | Check a reset link when its page opens, without using it up. Body: `token` | 204, 400, 403, 429 | US-25 |
+| POST | `/api/auth/password-reset/confirm` | Public | Set a new password with a valid token. Body: `token`, `password` (RG-15). All sessions of the member are revoked | 204, 400, 403, 429 | US-25 |
 
 Registration: the email address is stored trimmed and in lower case; an address already used, whatever its case, returns 409 with the code `EMAIL_ALREADY_USED`. Any other field (e.g. `role`) is refused with 400: an administrator is never created by registration (RG-15).
 Login errors always return the same generic message, whether the email address exists or not: 401 with the code `INVALID_CREDENTIALS`. A hash is checked in both cases, so that the response time does not reveal it either. The password typed at login is not checked against RG-15 (an older password may not meet it); a hash made with older settings is replaced at login.
-A password reset request always returns 202, whether or not an account exists for the address. An expired, used or
-invalid token returns 400 with the code `INVALID_RESET_TOKEN`.
+A password reset request always returns 202, whether or not an account exists for the address; the token and the
+email are handled after the response, so that the response time does not reveal it either. The email contains the
+link `{APP_ORIGIN}/nouveau-mot-de-passe#jeton={token}`: the token (256 random bits) is after `#`, a part of the address
+that browsers never send to a server or in the `Referer` header; only its SHA-256 hash is stored, valid 1 hour, and a
+new request deletes the unused previous tokens. An expired, used, unknown or malformed token returns 400 with the code
+`INVALID_RESET_TOKEN`; the token is marked as used, the password replaced and the other tokens deleted in one
+transaction.
 
 ### Member area
 
@@ -252,4 +258,5 @@ Values are illustrative only: they are not real product data.
   | `POST /api/auth/register` | 10 per hour | IP address |
   | `POST /api/auth/login` | 10 failures per 15 minutes (successful logins are not counted) | IP address and email address typed |
   | `POST /api/auth/password-reset` | 5 per hour | IP address |
+  | `POST /api/auth/password-reset/verify` and `/confirm` | 10 per 15 minutes, together | IP address |
   | `PATCH /api/me/email`, `PUT /api/me/password` | 10 per 15 minutes | IP address |
