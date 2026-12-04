@@ -64,6 +64,17 @@ export class UserRepository {
   }
 
   /**
+   * Replaces the password hash of an account (e.g. stronger hashing settings).
+   *
+   * @param {number} id
+   * @param {string} passwordHash
+   * @returns {Promise<void>}
+   */
+  async updatePasswordHash(id, passwordHash) {
+    await this.#UserAccount.update({ passwordHash }, { where: { id } });
+  }
+
+  /**
    * Finds an account by email address, with its password hash (for authentication only).
    *
    * @param {string} email

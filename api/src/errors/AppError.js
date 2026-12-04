@@ -45,11 +45,14 @@ export class InvalidJsonError extends AppError {
   }
 }
 
-/** The client is not authenticated (401). */
+/** The client is not authenticated (401), or its credentials are wrong. */
 export class UnauthorizedError extends AppError {
-  /** @param {string} [detail] */
-  constructor(detail = 'Authentication is required.') {
-    super({ status: 401, code: 'UNAUTHORIZED', title: 'Unauthorized', detail });
+  /**
+   * @param {string} [detail]
+   * @param {string} [code] Specific code, e.g. `INVALID_CREDENTIALS`.
+   */
+  constructor(detail = 'Authentication is required.', code = 'UNAUTHORIZED') {
+    super({ status: 401, code, title: 'Unauthorized', detail });
   }
 }
 

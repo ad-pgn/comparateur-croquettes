@@ -1,0 +1,117 @@
+'use client';
+
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { useAuth } from '@/components/auth/AuthProvider';
+import Alert from '@/components/ui/Alert/Alert';
+import Button from '@/components/ui/Button/Button';
+import ErrorSummary from '@/components/ui/ErrorSummary/ErrorSummary';
+import PasswordField from '@/components/ui/PasswordField/PasswordField';
+import TextField from '@/components/ui/TextField/TextField';
+import { apiRequest } from '@/lib/api-client';
+import { toFormErrors } from '@/lib/form-errors';
+import { safeReturnPath } from '@/lib/safe-return-path';
+import { LOGIN_MESSAGES, validateLogin } from '@/lib/validation/login';
+import styles from '../inscription/page.module.scss';
+
+const FIELD_IDS = { email: 'connexion-email', password: 'connexion-mot-de-passe' };
+
+/** French messages for the errors returned by the API. */
+const API_MESSAGES = {
+  fields: { email: LOGIN_MESSAGES.email, password: LOGIN_MESSAGES.password },
+  codes: { INVALID_CREDENTIALS: { message: LOGIN_MESSAGES.invalidCredentials } },
+};
+
+/**
+ * Login form (US-10). Wrong credentials give a single generic message, which does not tell whether the
+ * address has an account. After login, the member goes back to the page given by `?retour=` when it is a
+ * page of the site, to the member area otherwise.
+ */
+export default function LoginForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { status, signIn } = useAuth();
+  const target = safeReturnPath(searchParams.get('retour'));
+
+  const [values, setValues] = useState({ email: '', password: '' });
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState(null);
+  const [submitCount, setSubmitCount] = useState(0);
+  const [submitting, setSubmitting] = useState(false);
+
+  // Already logged in: no need to log in again.
+  useEffect(() => {
+    if (status === 'authenticated') {
+      router.replace(target);
+    }
+  }, [status, router, target]);
+
+  const update = (event) => {
+    const { name, value } = event.target;
+    setValues((current) => ({ ...current, [name]: value }));
+  };
+
+  const submit = async (event) => {
+    event.preventDefault();
+    setFormError(null);
+
+    const clientErrors = validateLogin(values);
+    setErrors(clientErrors);
+    setSubmitCount((count) => count + 1);
+    if (Object.keys(clientErrors).length > 0) {
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const { data } = await apiRequest('/auth/login', { method: 'POST', body: values });
+      signIn(data);
+      router.replace(target);
+    } catch (error) {
+      const result = toFormErrors(error, API_MESSAGES);
+      setErrors(result.fields);
+      setFormError(result.form);
+      setSubmitting(false);
+    }
+  };
+
+  const summary = Object.entries(errors).map(([field, message]) => ({ fieldId: FIELD_IDS[field], message }));
+
+  return (
+    <form className={styles.form} onSubmit={submit} noValidate>
+      {formError && <Alert variant="error">{formError}</Alert>}
+      <ErrorSummary errors={summary} submitCount={submitCount} />
+      <TextField
+        id={FIELD_IDS.email}
+        label="Adresse e-mail"
+        name="email"
+        type="email"
+        autoComplete="username"
+        value={values.email}
+        onChange={update}
+        error={errors.email}
+        required
+      />
+      <PasswordField
+        id={FIELD_IDS.password}
+        label="Mot de passe"
+        name="password"
+        autoComplete="current-password"
+        value={values.password}
+        onChange={update}
+        error={errors.password}
+        required
+      />
+      <p className={styles.forgotten}>
+        <Link href="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
+      </p>
+      <Button type="submit" fullWidth loading={submitting} loadingLabel="Connexion…">
+        Se connecter
+      </Button>
+      <p className={styles.alternative}>
+        Pas encore de compte ? <Link href="/inscription">Créer un compte</Link>
+      </p>
+    </form>
+  );
+}

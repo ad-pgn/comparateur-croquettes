@@ -1,4 +1,5 @@
 import { Source_Sans_3 } from 'next/font/google';
+import { AuthProvider } from '@/components/auth/AuthProvider';
 import Footer from '@/components/layout/Footer/Footer';
 import Header from '@/components/layout/Header/Header';
 import '@/styles/globals.scss';
@@ -28,14 +29,16 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={sourceSans.variable}>
       <body>
-        <a href="#contenu" className="skip-link">
-          Aller au contenu
-        </a>
-        <Header />
-        <main id="contenu" tabIndex={-1} className={styles.main}>
-          {children}
-        </main>
-        <Footer />
+        <AuthProvider>
+          <a href="#contenu" className="skip-link">
+            Aller au contenu
+          </a>
+          <Header />
+          <main id="contenu" tabIndex={-1} className={styles.main}>
+            {children}
+          </main>
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );
