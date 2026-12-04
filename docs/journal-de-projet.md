@@ -1011,6 +1011,25 @@
   membre, cookie `HttpOnly` et `SameSite=Lax`, doublon affiché sous le champ, redirection sans session.
 - Reste pour US-10 : l'en-tête affiche encore « Connexion » une fois connecté (il dépendra de la session).
 
+### Issue #79 — Limitation des tentatives répétées (04/12/2026)
+- `express-rate-limit` 8, encapsulé dans `createRateLimiter` : au-delà de la limite, 429 `TOO_MANY_REQUESTS` au format
+  Problem Details, avec l'en-tête `Retry-After` (secondes à attendre) et les en-têtes `RateLimit` du brouillon IETF.
+- Limites prêtes pour toutes les routes sensibles (`createRateLimits`), appliquées au fil de leur création :
+  inscription 10 par heure ; connexion 10 échecs par 15 minutes, comptés par adresse IP et adresse e-mail saisie
+  (une connexion réussie ne compte pas, la casse de l'adresse ne donne pas de tentatives en plus) ; demande de
+  réinitialisation 5 par heure ; changement d'identifiants 10 par 15 minutes. Appliquée dès maintenant à
+  l'inscription, ce qui limite l'énumération des comptes signalée pour US-09.
+- La limite est vérifiée avant la validation : une requête invalide compte aussi, et aucun hachage n'est lancé pour
+  une requête bloquée (un hachage Argon2id coûte 19 Mio de mémoire).
+- Client identifié par son adresse IP ; une adresse IPv6 par son réseau /56, pour qu'une machine ne puisse pas changer
+  d'adresse et recommencer. En production, `trust proxy` donne l'adresse réelle derrière le proxy inverse.
+- Choix et limite : compteurs en mémoire, suffisants pour une seule instance de l'API ; ils repartent de zéro au
+  redémarrage, et plusieurs instances demanderaient un stockage partagé (Redis), non prévu. Chaque application de test
+  a ses propres compteurs.
+- Côté web, le message « Trop de tentatives. Patientez quelques minutes avant de réessayer. » existait déjà (#81).
+- 5 tests : 429 avec `Retry-After` et format Problem Details, remise à zéro après la fenêtre, comptage des seuls
+  échecs, comptage par adresse quelle que soit la casse, 11e inscription refusée dans l'heure.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

@@ -16,6 +16,8 @@ import { HealthService } from './services/HealthService.js';
  * @param {import('./config/index.js').Config} params.config
  * @param {import('./services/HealthService.js').HealthService} [params.healthService]
  * @param {import('./services/AuthService.js').AuthService} [params.authService]
+ * @param {ReturnType<import('./middlewares/rateLimit.js').createRateLimits>} [params.rateLimits] Limits of the
+ *   sensitive routes (tests may use lower ones).
  * @param {import('express-session').Store} [params.sessionStore] MySQL store in production; in-memory when omitted (tests).
  * @param {Pick<Console, 'error'>} [params.logger]
  * @returns {import('express').Express}
@@ -24,6 +26,7 @@ export function createApp({
   config,
   healthService = new HealthService(),
   authService,
+  rateLimits,
   sessionStore,
   logger = console,
 }) {
@@ -46,7 +49,7 @@ export function createApp({
 
   const healthController = new HealthController({ healthService });
   const authController = new AuthController({ authService });
-  app.use('/api', createApiRouter({ healthController, authController }));
+  app.use('/api', createApiRouter({ healthController, authController }, rateLimits));
 
   app.use(notFoundHandler);
   app.use(createErrorHandler({ logger }));

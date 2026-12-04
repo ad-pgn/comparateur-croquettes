@@ -22,21 +22,21 @@ or if MySQL or MongoDB cannot be reached.
 
 ## Structure
 
-| Folder              | Layer                                                                                                                                                   |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/routes/`       | Map a URL and a method to a controller                                                                                                                  |
-| `src/middlewares/`  | Cross-cutting concerns: error handling, input validation (`validate`), `Origin` check against CSRF (`requireSameOrigin`), then authentication and roles |
-| `src/controllers/`  | Read the request, call a service, send the HTTP response                                                                                                |
-| `src/services/`     | Business rules and transactions                                                                                                                         |
-| `src/calculators/`  | Pure business calculations (price per kg, dry matter)                                                                                                   |
-| `src/repositories/` | Data access (MySQL through the models, MongoDB through the official driver)                                                                             |
-| `src/models/`       | Sequelize models: one per table of `database/init/01-schema.sql`, with their associations                                                               |
-| `src/database/`     | Connections to MySQL (Sequelize) and MongoDB (official driver), health checks                                                                           |
-| `src/validation/`   | Reusable Zod schemas (new password with rule RG-15, password typed at login)                                                                            |
-| `src/auth/`         | Server-side sessions: MySQL session store, session middleware, opening and closing a session                                                            |
-| `src/errors/`       | Typed errors, turned into Problem Details responses (RFC 9457)                                                                                          |
-| `src/config/`       | Configuration read from environment variables and validated with Zod                                                                                    |
-| `tests/`            | Unit tests (`tests/*.test.js`) and integration tests (`tests/integration/`)                                                                             |
+| Folder              | Layer                                                                                                                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/routes/`       | Map a URL and a method to a controller                                                                                                                                                        |
+| `src/middlewares/`  | Cross-cutting concerns: error handling, input validation (`validate`), `Origin` check against CSRF (`requireSameOrigin`), rate limits (`rateLimit`), authentication and roles (`requireAuth`) |
+| `src/controllers/`  | Read the request, call a service, send the HTTP response                                                                                                                                      |
+| `src/services/`     | Business rules and transactions                                                                                                                                                               |
+| `src/calculators/`  | Pure business calculations (price per kg, dry matter)                                                                                                                                         |
+| `src/repositories/` | Data access (MySQL through the models, MongoDB through the official driver)                                                                                                                   |
+| `src/models/`       | Sequelize models: one per table of `database/init/01-schema.sql`, with their associations                                                                                                     |
+| `src/database/`     | Connections to MySQL (Sequelize) and MongoDB (official driver), health checks                                                                                                                 |
+| `src/validation/`   | Reusable Zod schemas (new password with rule RG-15, password typed at login)                                                                                                                  |
+| `src/auth/`         | Server-side sessions: MySQL session store, session middleware, opening and closing a session                                                                                                  |
+| `src/errors/`       | Typed errors, turned into Problem Details responses (RFC 9457)                                                                                                                                |
+| `src/config/`       | Configuration read from environment variables and validated with Zod                                                                                                                          |
+| `tests/`            | Unit tests (`tests/*.test.js`) and integration tests (`tests/integration/`)                                                                                                                   |
 
 `src/app.js` builds the application from its dependencies (dependency injection), so that tests use test doubles
 instead of databases. `src/server.js` opens the database connections, starts the HTTP server and closes everything

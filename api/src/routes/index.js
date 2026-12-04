@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { createRateLimits } from '../middlewares/rateLimit.js';
 import { validate } from '../middlewares/validate.js';
 import { registerSchema } from '../validation/auth.js';
 
@@ -8,14 +9,16 @@ import { registerSchema } from '../validation/auth.js';
  * @param {object} controllers
  * @param {import('../controllers/HealthController.js').HealthController} controllers.healthController
  * @param {import('../controllers/AuthController.js').AuthController} controllers.authController
+ * @param {ReturnType<typeof createRateLimits>} [rateLimits] Limits of the sensitive routes (new counters by default).
  * @returns {import('express').Router}
  */
-export function createApiRouter({ healthController, authController }) {
+export function createApiRouter({ healthController, authController }, rateLimits = createRateLimits()) {
   const router = Router();
 
   router.get('/health', healthController.getHealth);
 
-  router.post('/auth/register', validate({ body: registerSchema }), authController.register);
+  // The limit is checked before validation: invalid requests count too.
+  router.post('/auth/register', rateLimits.register, validate({ body: registerSchema }), authController.register);
   router.get('/auth/me', authController.me);
 
   return router;
