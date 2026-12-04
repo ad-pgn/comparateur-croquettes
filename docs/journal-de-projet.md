@@ -1074,6 +1074,42 @@
   internes uniquement, contenu en français, échappement, aucune ressource externe, réglages SMTP) et 1 test
   d'intégration qui lit l'e-mail reçu par Mailpit avec son API (sujet, expéditeur, lien dans les deux versions).
 
+### Issue #36 — US-25 Réinitialiser son mot de passe (04/12/2026)
+- API : `POST /api/auth/password-reset` (5 demandes par heure) et `POST /api/auth/password-reset/confirm` (10 par
+  15 minutes), service dédié `PasswordResetService` et `PasswordResetTokenRepository`.
+- Demande : réponse 202 immédiate et identique, que l'adresse ait un compte ou non ; le jeton et l'e-mail sont traités
+  après la réponse, pour que le temps de réponse ne trahisse rien non plus (énumération des comptes). Un échec d'envoi
+  est journalisé, jamais montré.
+- Jeton : 256 bits aléatoires (`crypto.randomBytes`), seule son empreinte SHA-256 est enregistrée (hachage rapide
+  suffisant pour une valeur aléatoire, cf. dictionnaire de données), valable 1 heure ; une nouvelle demande supprime
+  les jetons non utilisés.
+- Lien `…/nouveau-mot-de-passe#jeton=…` : le jeton est placé après `#`, partie de l'adresse que le navigateur n'envoie
+  jamais au serveur ni dans l'en-tête `Referer` ; il n'apparaît donc dans aucun journal de serveur. La page le lit
+  puis le retire de la barre d'adresse et de l'historique ; en-tête `Referrer-Policy: no-referrer` en plus
+  (annotation E5d). Page rendue uniquement dans le navigateur, puisque le serveur ne reçoit pas le jeton.
+- Confirmation dans une transaction : jeton verrouillé (`SELECT … FOR UPDATE`), marqué comme utilisé, mot de passe
+  remplacé, autres jetons supprimés ; puis toutes les sessions du membre sont fermées. Deux utilisations simultanées du
+  même lien : une seule réussit (vérifié par un test d'intégration). Le mot de passe est haché avant la transaction,
+  pour garder le verrou le moins longtemps possible. Jeton inconnu, expiré, utilisé ou malformé : même réponse
+  400 `INVALID_RESET_TOKEN`.
+- Front : pages `/mot-de-passe-oublie` (E5c) et `/nouveau-mot-de-passe` (E5d, règles RG-15, double saisie) ; lien
+  invalide : « Ce lien n'est plus valable. » et « Faire une nouvelle demande » ; après la réinitialisation,
+  redirection vers la connexion avec « Votre mot de passe a été modifié. Vous pouvez vous connecter. ».
+- Amélioration décidée pendant les tests : un lien déjà utilisé n'était refusé qu'à l'envoi du formulaire, après que
+  le membre l'avait rempli pour rien. Ajout de `POST /api/auth/password-reset/verify` (204 ou 400, le lien n'est pas
+  consommé), appelée dès l'ouverture de la page ; le formulaire n'apparaît que pour un lien valable. La vérification à
+  l'envoi reste en place (le lien peut expirer entre-temps). POST plutôt que GET : le jeton voyage dans le corps de la
+  requête, jamais dans une adresse susceptible d'être journalisée ; même compteur de tentatives que la confirmation.
+- Difficulté : la règle `react-hooks/set-state-in-effect` refusait la lecture de l'adresse dans un `useEffect` suivie
+  d'un `setState` (rendu en cascade). Solution : formulaire chargé uniquement dans le navigateur (`next/dynamic`,
+  `ssr: false`), état initialisé directement à partir de l'adresse.
+- Tests : 13 tests d'API avec dépôts en mémoire (lien valable 1 heure et empreinte seule enregistrée, réponse
+  identique pour une adresse inconnue, anciens liens invalidés, limite de 5 demandes, mot de passe remplacé et
+  sessions fermées, lien expiré, jeton inconnu ou malformé, mot de passe faible sans consommer le lien, déconnexion du
+  membre connecté, vérification d'un lien sans le consommer, lien utilisé ou expiré refusé, limite partagée),
+  4 tests d'intégration MySQL (empreinte et un seul lien actif, sessions supprimées en base, vérification avant et
+  après utilisation, utilisations simultanées) et 9 tests web. Parcours complet vérifié dans un navigateur avec Mailpit.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

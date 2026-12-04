@@ -2,7 +2,13 @@ import { Router } from 'express';
 import { createRateLimits } from '../middlewares/rateLimit.js';
 import { requireAuth } from '../middlewares/requireAuth.js';
 import { validate } from '../middlewares/validate.js';
-import { loginSchema, registerSchema } from '../validation/auth.js';
+import {
+  loginSchema,
+  passwordResetConfirmSchema,
+  passwordResetRequestSchema,
+  passwordResetVerifySchema,
+  registerSchema,
+} from '../validation/auth.js';
 
 /**
  * Builds the router mounted on `/api`.
@@ -23,6 +29,25 @@ export function createApiRouter({ healthController, authController }, rateLimits
   router.post('/auth/login', rateLimits.login, validate({ body: loginSchema }), authController.login);
   router.post('/auth/logout', requireAuth, authController.logout);
   router.get('/auth/me', authController.me);
+  router.post(
+    '/auth/password-reset',
+    rateLimits.passwordResetRequest,
+    validate({ body: passwordResetRequestSchema }),
+    authController.requestPasswordReset,
+  );
+  // Verification and confirmation share the same counter.
+  router.post(
+    '/auth/password-reset/verify',
+    rateLimits.passwordResetConfirm,
+    validate({ body: passwordResetVerifySchema }),
+    authController.verifyPasswordResetToken,
+  );
+  router.post(
+    '/auth/password-reset/confirm',
+    rateLimits.passwordResetConfirm,
+    validate({ body: passwordResetConfirmSchema }),
+    authController.confirmPasswordReset,
+  );
 
   return router;
 }

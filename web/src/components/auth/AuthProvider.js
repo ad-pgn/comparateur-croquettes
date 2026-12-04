@@ -9,6 +9,7 @@ import { ApiError, apiRequest } from '@/lib/api-client';
  * @property {{ id: number, email: string, role: 'member' | 'admin' } | null} user
  * @property {(user: NonNullable<AuthState['user']>) => void} signIn To call after a login or a registration.
  * @property {() => Promise<void>} signOut Closes the session on the API.
+ * @property {() => void} markSignedOut Records that the API has already closed the session (password reset).
  */
 
 const AuthContext = createContext(/** @type {AuthState | null} */ (null));
@@ -52,7 +53,9 @@ export function AuthProvider({ children }) {
     setState({ status: 'anonymous', user: null });
   }, []);
 
-  const value = useMemo(() => ({ ...state, signIn, signOut }), [state, signIn, signOut]);
+  const markSignedOut = useCallback(() => setState({ status: 'anonymous', user: null }), []);
+
+  const value = useMemo(() => ({ ...state, signIn, signOut, markSignedOut }), [state, signIn, signOut, markSignedOut]);
   return <AuthContext value={value}>{children}</AuthContext>;
 }
 

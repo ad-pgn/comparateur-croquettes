@@ -3,10 +3,14 @@ import { SessionStore } from './auth/SessionStore.js';
 import { loadConfig } from './config/index.js';
 import { createMongoCheck, createMongoClient } from './database/mongodb.js';
 import { createMysqlCheck, createSequelize } from './database/mysql.js';
+import { EmailService } from './email/EmailService.js';
+import { createMailTransport } from './email/transport.js';
 import { initModels } from './models/index.js';
+import { PasswordResetTokenRepository } from './repositories/PasswordResetTokenRepository.js';
 import { UserRepository } from './repositories/UserRepository.js';
 import { AuthService } from './services/AuthService.js';
 import { HealthService } from './services/HealthService.js';
+import { PasswordResetService } from './services/PasswordResetService.js';
 import { PasswordService } from './services/PasswordService.js';
 
 /**
@@ -58,12 +62,22 @@ async function main() {
   );
   cleanup.unref();
 
-  const authService = new AuthService({
-    userRepository: new UserRepository({ models }),
-    passwordService: new PasswordService(),
+  const userRepository = new UserRepository({ models });
+  const passwordService = new PasswordService();
+  const mailTransport = createMailTransport(config.mail);
+  const authService = new AuthService({ userRepository, passwordService });
+  const passwordResetService = new PasswordResetService({
+    userRepository,
+    tokenRepository: new PasswordResetTokenRepository({ models }),
+    passwordService,
+    emailService: new EmailService({ transport: mailTransport, from: config.mail.from }),
+    sessions: sessionStore,
+    // Managed transaction: committed at the end, rolled back if the work throws.
+    runInTransaction: (work) => sequelize.transaction(work),
+    appOrigin: config.appOrigin,
   });
 
-  const app = createApp({ config, healthService, authService, sessionStore });
+  const app = createApp({ config, healthService, authService, passwordResetService, sessionStore });
   const server = app.listen(config.port, () => {
     console.log(`API listening on http://localhost:${config.port} (${config.env})`);
   });
@@ -77,6 +91,7 @@ async function main() {
     clearInterval(cleanup);
     console.log(`${signal} received, closing the server and the database connections`);
     server.close(async () => {
+      mailTransport.close();
       await Promise.allSettled([sequelize.close(), mongoClient.close()]);
       process.exit(0);
     });

@@ -13,6 +13,7 @@ import { apiRequest } from '@/lib/api-client';
 import { toFormErrors } from '@/lib/form-errors';
 import { safeReturnPath } from '@/lib/safe-return-path';
 import { LOGIN_MESSAGES, validateLogin } from '@/lib/validation/login';
+import { PASSWORD_RESET_MESSAGES } from '@/lib/validation/password-reset';
 import styles from '../inscription/page.module.scss';
 
 const FIELD_IDS = { email: 'connexion-email', password: 'connexion-mot-de-passe' };
@@ -33,6 +34,8 @@ export default function LoginForm() {
   const searchParams = useSearchParams();
   const { status, signIn } = useAuth();
   const target = safeReturnPath(searchParams.get('retour'));
+  // Arrival after a password reset (US-25).
+  const passwordChanged = searchParams.get('motDePasse') === 'modifie';
 
   const [values, setValues] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
@@ -80,6 +83,7 @@ export default function LoginForm() {
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
+      {passwordChanged && !formError && <Alert variant="success">{PASSWORD_RESET_MESSAGES.passwordChanged}</Alert>}
       {formError && <Alert variant="error">{formError}</Alert>}
       <ErrorSummary errors={summary} submitCount={submitCount} />
       <TextField

@@ -64,14 +64,25 @@ export class UserRepository {
   }
 
   /**
-   * Replaces the password hash of an account (e.g. stronger hashing settings).
+   * @param {string} email Normalised address (lower case).
+   * @returns {Promise<PublicUser | null>}
+   */
+  async findByEmail(email) {
+    const user = await this.#UserAccount.findOne({ where: { email } });
+    return user ? toPublicUser(user) : null;
+  }
+
+  /**
+   * Replaces the password hash of an account (new password, or stronger hashing settings).
    *
    * @param {number} id
    * @param {string} passwordHash
+   * @param {object} [options]
+   * @param {import('sequelize').Transaction} [options.transaction]
    * @returns {Promise<void>}
    */
-  async updatePasswordHash(id, passwordHash) {
-    await this.#UserAccount.update({ passwordHash }, { where: { id } });
+  async updatePasswordHash(id, passwordHash, { transaction } = {}) {
+    await this.#UserAccount.update({ passwordHash }, { where: { id }, transaction });
   }
 
   /**
