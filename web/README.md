@@ -23,29 +23,33 @@ In development, `/api/*` requests are forwarded to the API, so the browser talks
 
 ## Structure
 
-| Path                            | Content                                                                                                                          |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/`                      | Routes (App Router): layout shared by every page, pages, 404 page, icons and manifest                                            |
-| `src/app/dev/composants/`       | Development page showing the form components (404 in production)                                                                 |
-| `src/app/inscription/`          | Registration page (screen E5b, US-09)                                                                                            |
-| `src/app/mon-compte/`           | Member area (screen E6), not indexed: email address and logout; redirects to the login page without session                      |
-| `src/app/connexion/`            | Login page (screen E5a, US-10), back to the `?retour=` page after login                                                          |
-| `src/app/mot-de-passe-oublie/`  | Password reset request (screen E5c, US-25): same message whether the address has an account or not                               |
-| `src/app/nouveau-mot-de-passe/` | New password (screen E5d), token read after `#jeton=` then removed from the address; not indexed, `Referrer-Policy: no-referrer` |
-| `src/components/layout/`        | `Header`, `Footer`, `Brand`, `Container`, `Breadcrumb`                                                                           |
-| `src/components/auth/`          | `AuthProvider` and `useAuth`: state of the session shared by the header and the pages (the API remains the judge)                |
-| `src/components/ui/`            | Form components: `Button`, `TextField`, `PasswordField`, `Checkbox`, `Alert`, `ErrorSummary`                                     |
-| `src/styles/_tokens.scss`       | Design tokens as CSS custom properties (docs/visual-identity.md, section 8)                                                      |
-| `src/styles/_breakpoints.scss`  | Breakpoints and the `from()` mixin (media queries cannot use CSS custom properties)                                              |
-| `src/styles/globals.scss`       | Base styles, focus indicator, skip link                                                                                          |
-| `src/lib/password-policy.js`    | Password rule RG-15, re-exported from `shared/` (same rule as the API)                                                           |
-| `src/lib/api-client.js`         | Single module calling the API (`apiRequest`, `ApiError`)                                                                         |
-| `src/lib/form-errors.js`        | Turns an API error into French messages, under each field or for the whole form                                                  |
-| `src/lib/safe-return-path.js`   | Page to go back to after login: internal paths only (protection against open redirects)                                          |
-| `src/lib/validation/`           | Checks of each form before sending, with French messages (the API checks again)                                                  |
-| `src/assets/`                   | Header badge (192 px PNG generated from the SVG logo, resized by `next/image`)                                                   |
-| `public/brand/`                 | Android icons referenced by the manifest                                                                                         |
-| `tests/`                        | Unit tests                                                                                                                       |
+| Path                                   | Content                                                                                                                                                  |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/`                             | Root layout (document, font, session state), 404 page, icons and manifest                                                                                |
+| `src/app/(site)/`                      | Public site and member area, inside the header and footer frame; the parentheses keep `(site)` out of the addresses                                      |
+| `src/app/(site)/dev/composants/`       | Development page showing the form components (404 in production)                                                                                         |
+| `src/app/(site)/inscription/`          | Registration page (screen E5b, US-09)                                                                                                                    |
+| `src/app/(site)/mon-compte/`           | Member area (screen E6), not indexed: email address, link to the back office for an administrator, logout; redirects to the login page without session   |
+| `src/app/(site)/connexion/`            | Login page (screen E5a, US-10), back to the `?retour=` page after login                                                                                  |
+| `src/app/(site)/mot-de-passe-oublie/`  | Password reset request (screen E5c, US-25): same message whether the address has an account or not                                                       |
+| `src/app/(site)/nouveau-mot-de-passe/` | New password (screen E5d), token read after `#jeton=` then removed from the address; not indexed, `Referrer-Policy: no-referrer`                         |
+| `src/app/back-office/`                 | Back office (screen E7, US-15), not indexed: administrators only, refusal page for a member, login page for a visitor; `/back-office` opens the products |
+| `src/components/layout/`               | `SiteShell`, `Header`, `Footer`, `Brand`, `Container`, `Breadcrumb`                                                                                      |
+| `src/components/back-office/`          | `AdminGate` (who sees the back office), `BackOfficeShell` (side navigation), `AccessDenied`                                                              |
+| `src/components/auth/`                 | `AuthProvider` and `useAuth`: state of the session shared by the header and the pages (the API remains the judge)                                        |
+| `src/components/ui/`                   | Form components: `Button`, `TextField`, `PasswordField`, `Checkbox`, `Alert`, `ErrorSummary`                                                             |
+| `src/styles/_tokens.scss`              | Design tokens as CSS custom properties (docs/visual-identity.md, section 8)                                                                              |
+| `src/styles/_breakpoints.scss`         | Breakpoints and the `from()` mixin (media queries cannot use CSS custom properties)                                                                      |
+| `src/styles/globals.scss`              | Base styles, focus indicator, skip link                                                                                                                  |
+| `src/lib/password-policy.js`           | Password rule RG-15, re-exported from `shared/` (same rule as the API)                                                                                   |
+| `src/lib/api-client.js`                | Single module calling the API (`apiRequest`, `ApiError`)                                                                                                 |
+| `src/lib/form-errors.js`               | Turns an API error into French messages, under each field or for the whole form                                                                          |
+| `src/lib/back-office-access.js`        | What the back office shows from the state of the session (the API checks the role again)                                                                 |
+| `src/lib/safe-return-path.js`          | Page to go back to after login: internal paths only (protection against open redirects)                                                                  |
+| `src/lib/validation/`                  | Checks of each form before sending, with French messages (the API checks again)                                                                          |
+| `src/assets/`                          | Header badge (192 px PNG generated from the SVG logo, resized by `next/image`)                                                                           |
+| `public/brand/`                        | Android icons referenced by the manifest                                                                                                                 |
+| `tests/`                               | Unit tests                                                                                                                                               |
 
 ## Style rules
 

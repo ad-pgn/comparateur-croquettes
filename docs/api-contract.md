@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me` and password reset are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80 and #36).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset and the access check of the back office (`/api/admin`) are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36 and #27).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -186,6 +186,7 @@ Account deletion uses `POST` with a body rather than `DELETE`, because a body on
 ### Back office
 
 All routes under `/api/admin` require the **Admin** role: 401 if not logged in, 403 for a member (US-15).
+The role is checked before the route is looked up: an unknown address under `/api/admin` also answers 401 or 403, so the list of back-office routes is not revealed.
 
 | Method | Path | Description | Responses | Story |
 |---|---|---|---|---|

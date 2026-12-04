@@ -109,6 +109,8 @@ Implementation (issue #77):
 - A session expires after `SESSION_TTL_HOURS` without activity (24 hours by default): the expiry date is extended on each request. Expired sessions are refused when read and deleted every 15 minutes.
 - The session holds the user id and role. Any change of email address, password or role closes the member's sessions, so a session never keeps outdated rights.
 - `requireAuth` and `requireRole('admin')` protect the routes: 401 without session, 403 with an insufficient role.
+- The role is read from the session stored on the server, never from the request: the cookie only holds the signed session id, so a member cannot claim the admin role.
+- Back office (issue #27): the router of `/api/admin` applies `requireRole('admin')` once, before all its routes; a back-office route added later is protected without anything to remember. In the web application, the back-office layout shows the back office to administrators, a refusal page to members, and sends visitors to the login page; this only adapts the display, the API refuses the data.
 
 Rejected alternative: **JWT**. A token stays valid until it expires (no immediate logout or revocation without a deny list), and storing it in `localStorage` exposes it to XSS. JWT fits multiple services or mobile clients, which is not the case here.
 
@@ -148,7 +150,7 @@ Design principles:
 
 ## 6. Web application organisation
 
-- **Routes**: Next.js file-based routing.
+- **Routes**: Next.js file-based routing. Two frames: the group `(site)` (header and footer) for the public site and the member area, and `back-office` (side navigation, screen E7). The parentheses keep the group name out of the addresses.
 - **UI components**: a small internal component library (button, form field, card, table, dialog) styled with Sass and CSS Modules, based on design tokens (CSS custom properties) from the visual identity.
 - **Feature components**: search, filters, comparator, member area, back office.
 - **API client**: a single module wrapping `fetch` calls to the API.
