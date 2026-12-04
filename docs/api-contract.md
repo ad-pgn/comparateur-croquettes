@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, `POST /api/auth/register` and `GET /api/auth/me` are implemented so far (issues #60, #61, #76, #77 and #21).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, `POST /api/auth/register`, `GET /api/auth/me` and rate limiting are implemented so far (issues #60, #61, #76, #77, #21 and #79).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -71,7 +71,7 @@ No stack trace, SQL message or internal detail is ever returned.
 | 409 Conflict | Uniqueness violation, resource in use, concurrent modification (`VERSION_CONFLICT`) |
 | 413 Content Too Large | Request body above the size limit (`PAYLOAD_TOO_LARGE`, 100 kB by default) |
 | 422 Unprocessable Content | Valid input breaking a business rule that cannot be checked by validation alone (e.g. publication conditions, RG-10) |
-| 429 Too Many Requests | Rate limit reached (login attempts) |
+| 429 Too Many Requests | Rate limit reached (code `TOO_MANY_REQUESTS`); the `Retry-After` header gives the number of seconds to wait |
 | 500 Internal Server Error | Unexpected error |
 | 502 / 503 / 504 | External service error (Open Pet Food Facts import) |
 
@@ -147,7 +147,7 @@ Calculated values (price per kg, dry matter values, outdated price flag) are com
 
 | Method | Path | Access | Description | Responses | Story |
 |---|---|---|---|---|---|
-| POST | `/api/auth/register` | Public | Create a member account and log it in. Body: `email`, `password` (RG-15), `privacyAccepted: true`. Returns the account (`id`, `email`, `role`), `Location: /api/auth/me` | 201, 400, 403, 409 | US-09 |
+| POST | `/api/auth/register` | Public | Create a member account and log it in. Body: `email`, `password` (RG-15), `privacyAccepted: true`. Returns the account (`id`, `email`, `role`), `Location: /api/auth/me` | 201, 400, 403, 409, 429 | US-09 |
 | POST | `/api/auth/login` | Public | Log in (new session id) | 200, 400, 401, 429 | US-10 |
 | POST | `/api/auth/logout` | Member | Log out (session deleted) | 204 | US-10 |
 | GET | `/api/auth/me` | Public | Current user (`id`, `email`, `role`), or 401 if not logged in; a session whose account no longer exists is closed | 200, 401 | US-09, US-10 |
@@ -245,4 +245,11 @@ Values are illustrative only: they are not real product data.
 - State-changing requests (`POST`, `PUT`, `PATCH`, `DELETE`) are rejected with 403 and the code `FORBIDDEN_ORIGIN` if the `Origin` header is missing or is not the application origin (`APP_ORIGIN`). The check runs before the body is read.
 - Roles are checked by middleware on the API, never only by the user interface.
 - Public routes only expose published products; drafts and archived products return 404.
-- Login is rate limited; request bodies are size limited.
+- Sensitive routes are rate limited (counters kept in memory, per IP address; invalid requests count too) and request bodies are size limited:
+
+  | Route | Limit | Counted by |
+  |---|---|---|
+  | `POST /api/auth/register` | 10 per hour | IP address |
+  | `POST /api/auth/login` | 10 failures per 15 minutes (successful logins are not counted) | IP address and email address typed |
+  | `POST /api/auth/password-reset` | 5 per hour | IP address |
+  | `PATCH /api/me/email`, `PUT /api/me/password` | 10 per 15 minutes | IP address |

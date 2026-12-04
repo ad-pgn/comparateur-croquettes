@@ -105,3 +105,11 @@ export class BusinessRuleError extends AppError {
     super({ status: 422, code, title: 'Business rule violation', detail });
   }
 }
+
+/** Too many attempts in a short time (429). The `Retry-After` header tells when to try again. */
+export class TooManyRequestsError extends AppError {
+  /** @param {string} [detail] */
+  constructor(detail = 'Too many attempts. Try again later.') {
+    super({ status: 429, code: 'TOO_MANY_REQUESTS', title: 'Too many requests', detail });
+  }
+}
