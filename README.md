@@ -110,6 +110,7 @@ npm run dev
 ```
 
 3. Vérifier : http://localhost:3001/api/health doit répondre `200` avec `mysql` et `mongodb` à `up`.
+4. Créer un compte administrateur (accès au back-office) : `npm run admin:create`, puis répondre aux questions.
 
 Tests : `npm test` (tests unitaires, sans base) et `npm run test:integration` (avec les bases Docker).
 

@@ -42,12 +42,34 @@ export class AuthService {
    * @throws {ConflictError} `EMAIL_ALREADY_USED`
    */
   async register({ email, password }) {
+    return this.#createAccount({ email, password, role: 'member' });
+  }
+
+  /**
+   * Creates an administrator account. Only used by the `npm run admin:create` command, run on the server: no route
+   * of the API creates an administrator (RG-15).
+   *
+   * @param {object} input Validated by `adminAccountSchema`.
+   * @param {string} input.email
+   * @param {string} input.password
+   * @returns {Promise<import('../repositories/UserRepository.js').PublicUser>}
+   * @throws {ConflictError} `EMAIL_ALREADY_USED`
+   */
+  async createAdministrator({ email, password }) {
+    return this.#createAccount({ email, password, role: 'admin' });
+  }
+
+  /**
+   * @param {{ email: string, password: string, role: 'member' | 'admin' }} account
+   * @returns {Promise<import('../repositories/UserRepository.js').PublicUser>}
+   */
+  async #createAccount({ email, password, role }) {
     if (await this.#users.existsByEmail(email)) {
       throw new ConflictError('An account already exists with this email address.', 'EMAIL_ALREADY_USED');
     }
     const passwordHash = await this.#passwords.hash(password);
-    // The repository also refuses a duplicate (unique index): two simultaneous registrations cannot both succeed.
-    return this.#users.create({ email, passwordHash, privacyAcceptedAt: this.#now(), role: 'member' });
+    // The repository also refuses a duplicate (unique index): two simultaneous creations cannot both succeed.
+    return this.#users.create({ email, passwordHash, privacyAcceptedAt: this.#now(), role });
   }
 
   /**

@@ -39,3 +39,9 @@ export const passwordResetConfirmSchema = z.strictObject({
 
 /** Body of `POST /api/auth/password-reset/verify` (US-25): checks a link when its page opens. */
 export const passwordResetVerifySchema = z.strictObject({ token: z.string().min(1).max(200) });
+
+/** Administrator created by `npm run admin:create` (RG-15): same rules as a registration. */
+export const adminAccountSchema = z.strictObject({
+  email: emailSchema,
+  password: newPasswordSchema,
+});

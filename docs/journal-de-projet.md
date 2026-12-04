@@ -1110,6 +1110,21 @@
   4 tests d'intégration MySQL (empreinte et un seul lien actif, sessions supprimées en base, vérification avant et
   après utilisation, utilisations simultanées) et 9 tests web. Parcours complet vérifié dans un navigateur avec Mailpit.
 
+### Issue #82 — Commande de création d'un administrateur (04/12/2026)
+- RG-15 : un administrateur n'est jamais créé par l'inscription publique. Commande `npm run admin:create`, exécutée sur
+  le serveur depuis le dossier `api` ; aucune route de l'API ne crée d'administrateur.
+- Questions dans le terminal : adresse e-mail, puis mot de passe saisi deux fois sans être affiché. Le mot de passe
+  n'est jamais passé en argument : il apparaîtrait dans la liste des processus et dans l'historique du terminal.
+  Quand l'entrée n'est pas un terminal (tests, script), les réponses sont lues ligne par ligne.
+- Mêmes règles que l'inscription, sans duplication : mêmes schémas Zod (adresse normalisée, RG-15) et même méthode du
+  service (`AuthService`, création de compte commune à l'inscription et aux administrateurs, avec le rôle en
+  paramètre) ; adresse déjà utilisée, y compris par un membre, refusée sans modifier ce compte.
+- Messages explicites et code de sortie 1 en cas d'échec (adresse invalide ou utilisée, mot de passe non conforme,
+  mots de passe différents), pour qu'un script de déploiement puisse le détecter.
+- Tests : 4 tests unitaires (rôle `admin`, empreinte Argon2id et date d'acceptation, refus d'une adresse de membre,
+  lecture des réponses) et 3 tests d'intégration qui lancent réellement la commande contre MySQL (création, doublon,
+  mot de passe faible ou différent). Mode interactif vérifié dans un pseudo-terminal : le mot de passe ne s'affiche pas.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
