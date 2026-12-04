@@ -49,6 +49,15 @@ export default function MemberArea() {
         <h2 id="mes-informations">Mes informations</h2>
         <p>{user.email}</p>
       </section>
+      {/* Shown to administrators only (screen E6, annotation 1); the back office checks the role again. */}
+      {user.role === 'admin' && (
+        <section className={styles.section} aria-labelledby="administration">
+          <h2 id="administration">Administration</h2>
+          <Button variant="secondary" href="/back-office" fullWidth>
+            Accéder au back-office
+          </Button>
+        </section>
+      )}
       <div className={`${styles.section} ${styles.logout}`}>
         {logoutError && <Alert variant="error">{GENERIC_ERROR_MESSAGE}</Alert>}
         <Button variant="secondary" fullWidth onClick={logout} loading={loggingOut} loadingLabel="Déconnexion…">

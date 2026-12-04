@@ -9,6 +9,7 @@ import {
   passwordResetVerifySchema,
   registerSchema,
 } from '../validation/auth.js';
+import { createAdminRouter } from './admin.js';
 
 /**
  * Builds the router mounted on `/api`.
@@ -48,6 +49,9 @@ export function createApiRouter({ healthController, authController }, rateLimits
     validate({ body: passwordResetConfirmSchema }),
     authController.confirmPasswordReset,
   );
+
+  // Back office: administrators only (US-15).
+  router.use('/admin', createAdminRouter());
 
   return router;
 }

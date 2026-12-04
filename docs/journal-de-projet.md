@@ -1125,6 +1125,28 @@
   lecture des réponses) et 3 tests d'intégration qui lancent réellement la commande contre MySQL (création, doublon,
   mot de passe faible ou différent). Mode interactif vérifié dans un pseudo-terminal : le mot de passe ne s'affiche pas.
 
+### Issue #27 — US-15 Accéder au back-office (04/12/2026)
+- API : toutes les routes sous `/api/admin` passent par un routeur qui vérifie le rôle une seule fois, avant toutes
+  ses routes (`requireRole('admin')`) : 401 sans session, 403 pour un membre. Une route du back-office ajoutée plus
+  tard est protégée sans rien avoir à ajouter. Une adresse inconnue sous `/api/admin` répond aussi 401 ou 403 avant 404 :
+  un visiteur ou un membre ne peut pas découvrir la liste des routes.
+- Le rôle est lu dans la session stockée sur le serveur, jamais dans la requête : le cookie ne contient que
+  l'identifiant signé de la session, un membre ne peut donc pas se déclarer administrateur.
+- Interface : deux cadres grâce aux groupes de routes de Next.js. `(site)` (en-tête et pied de page) pour le site
+  public et l'espace membre ; `back-office` (barre latérale, écran E7). Les parenthèses n'apparaissent pas dans les
+  adresses : `/connexion` reste `/connexion`.
+- Mise en page du back-office : un administrateur voit le back-office ; un membre voit la page « Accès refusé », dans
+  le cadre du site public, sans rien du back-office ; un visiteur est envoyé vers la connexion, puis ramené au
+  back-office. Ce contrôle n'adapte que l'affichage : c'est l'API qui refuse les données.
+- Espace membre : lien « Accéder au back-office » pour un administrateur uniquement (E6, annotation 1).
+- Barre latérale : section courante annoncée comme page courante (E7, annotation 5) ; « Retour au site » et
+  « Se déconnecter ». Pour l'instant, seule la section « Produits » existe ; les autres sections sont ajoutées avec leur
+  user story (US-16 à US-20), pour ne jamais proposer un lien vers une page absente.
+- Pages non indexées (`noindex`). `/back-office` ouvre la liste des produits.
+- Tests : 5 tests unitaires et 1 test d'intégration côté API (visiteur, membre en lecture et en écriture,
+  administrateur, après déconnexion, rôle refusé à l'inscription), 5 tests côté web (décision d'accès). Parcours
+  vérifié dans un navigateur : visiteur, membre, administrateur, déconnexion, écran mobile.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

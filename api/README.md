@@ -53,6 +53,9 @@ the `api` folder. The command asks for the email address and the password twice;
 typed and is never passed as an argument (it would appear in the list of processes and in the terminal history). Same
 rules as a registration: valid and unused address, password meeting RG-15, Argon2id hash.
 
+Every route under `/api/admin` (back office, US-15) is reserved for administrators: `src/routes/admin.js` checks the
+role once, before all its routes (401 without session, 403 for a member), so a route added later cannot forget it.
+
 ## Database access
 
 - The schema is created by the SQL script, never by Sequelize: `sequelize.sync()` is not used, and the application

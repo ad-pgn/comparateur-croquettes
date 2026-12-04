@@ -1,9 +1,6 @@
 import { Source_Sans_3 } from 'next/font/google';
 import { AuthProvider } from '@/components/auth/AuthProvider';
-import Footer from '@/components/layout/Footer/Footer';
-import Header from '@/components/layout/Header/Header';
 import '@/styles/globals.scss';
-import styles from './layout.module.scss';
 
 // Downloaded at build time and served by the application: browsers never contact Google servers.
 const sourceSans = Source_Sans_3({
@@ -23,22 +20,15 @@ export const metadata = {
 };
 
 /**
- * Layout shared by every page: skip link, header, main content and footer.
+ * Root layout, shared by every page: document, font and session state. The frame of the page comes from the
+ * layout of each group of routes: `(site)` for the public site and the member area, `back-office` for the
+ * administration.
  */
 export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={sourceSans.variable}>
       <body>
-        <AuthProvider>
-          <a href="#contenu" className="skip-link">
-            Aller au contenu
-          </a>
-          <Header />
-          <main id="contenu" tabIndex={-1} className={styles.main}>
-            {children}
-          </main>
-          <Footer />
-        </AuthProvider>
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );

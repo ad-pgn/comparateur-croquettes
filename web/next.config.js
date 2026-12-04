@@ -26,6 +26,10 @@ const nextConfig = {
   async headers() {
     return [{ source: '/nouveau-mot-de-passe', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] }];
   },
+  // The back office opens on its first section, the products (screen E7).
+  async redirects() {
+    return [{ source: '/back-office', destination: '/back-office/produits', permanent: false }];
+  },
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${apiInternalUrl}/api/:path*` }];
   },
