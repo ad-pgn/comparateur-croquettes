@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { createRateLimits } from '../middlewares/rateLimit.js';
+import { requireAuth } from '../middlewares/requireAuth.js';
 import { validate } from '../middlewares/validate.js';
-import { registerSchema } from '../validation/auth.js';
+import { loginSchema, registerSchema } from '../validation/auth.js';
 
 /**
  * Builds the router mounted on `/api`.
@@ -19,6 +20,8 @@ export function createApiRouter({ healthController, authController }, rateLimits
 
   // The limit is checked before validation: invalid requests count too.
   router.post('/auth/register', rateLimits.register, validate({ body: registerSchema }), authController.register);
+  router.post('/auth/login', rateLimits.login, validate({ body: loginSchema }), authController.login);
+  router.post('/auth/logout', requireAuth, authController.logout);
   router.get('/auth/me', authController.me);
 
   return router;

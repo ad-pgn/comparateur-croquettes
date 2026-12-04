@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, `POST /api/auth/register`, `GET /api/auth/me` and rate limiting are implemented so far (issues #60, #61, #76, #77, #21 and #79).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout and `GET /api/auth/me` are implemented so far (issues #60, #61, #76, #77, #21, #79 and #22).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -148,14 +148,14 @@ Calculated values (price per kg, dry matter values, outdated price flag) are com
 | Method | Path | Access | Description | Responses | Story |
 |---|---|---|---|---|---|
 | POST | `/api/auth/register` | Public | Create a member account and log it in. Body: `email`, `password` (RG-15), `privacyAccepted: true`. Returns the account (`id`, `email`, `role`), `Location: /api/auth/me` | 201, 400, 403, 409, 429 | US-09 |
-| POST | `/api/auth/login` | Public | Log in (new session id) | 200, 400, 401, 429 | US-10 |
-| POST | `/api/auth/logout` | Member | Log out (session deleted) | 204 | US-10 |
+| POST | `/api/auth/login` | Public | Log in (new session id). Body: `email`, `password`. Returns the account (`id`, `email`, `role`) | 200, 400, 401, 403, 429 | US-10 |
+| POST | `/api/auth/logout` | Member | Log out (session deleted, cookie cleared) | 204, 401, 403 | US-10 |
 | GET | `/api/auth/me` | Public | Current user (`id`, `email`, `role`), or 401 if not logged in; a session whose account no longer exists is closed | 200, 401 | US-09, US-10 |
 | POST | `/api/auth/password-reset` | Public | Request a reset link; the response is the same whether the email address exists or not | 202, 400, 429 | US-25 |
 | POST | `/api/auth/password-reset/confirm` | Public | Set a new password with a valid token; all sessions are revoked | 204, 400, 429 | US-25 |
 
 Registration: the email address is stored trimmed and in lower case; an address already used, whatever its case, returns 409 with the code `EMAIL_ALREADY_USED`. Any other field (e.g. `role`) is refused with 400: an administrator is never created by registration (RG-15).
-Login errors always return the same generic message, whether the email address exists or not.
+Login errors always return the same generic message, whether the email address exists or not: 401 with the code `INVALID_CREDENTIALS`. A hash is checked in both cases, so that the response time does not reveal it either. The password typed at login is not checked against RG-15 (an older password may not meet it); a hash made with older settings is replaced at login.
 A password reset request always returns 202, whether or not an account exists for the address. An expired, used or
 invalid token returns 400 with the code `INVALID_RESET_TOKEN`.
 

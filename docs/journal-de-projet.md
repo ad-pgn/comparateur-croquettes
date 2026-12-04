@@ -1030,6 +1030,32 @@
 - 5 tests : 429 avec `Retry-After` et format Problem Details, remise à zéro après la fenêtre, comptage des seuls
   échecs, comptage par adresse quelle que soit la casse, 11e inscription refusée dans l'heure.
 
+### Issue #22 — US-10 Se connecter et se déconnecter (04/12/2026)
+- API : `POST /api/auth/login` (limite de 10 échecs par 15 minutes, validation, vérification de l'empreinte, nouvelle
+  session) et `POST /api/auth/logout` (membre uniquement, session supprimée en base et cookie effacé).
+- Message générique : adresse inconnue et mot de passe faux donnent exactement la même réponse (401
+  `INVALID_CREDENTIALS`). Une empreinte est aussi vérifiée quand l'adresse est inconnue, pour que le temps de
+  réponse ne la révèle pas non plus (attaque temporelle).
+- La règle RG-15 ne s'applique pas à la connexion : un mot de passe plus ancien doit rester utilisable. Une empreinte
+  créée avec des réglages plus faibles est remplacée au moment de la connexion (`needsRehash`), le seul moment où le
+  mot de passe est connu.
+- Retour après connexion : paramètre `?retour=`, n'accepte que les chemins du site (`safeReturnPath`). Refusés :
+  `https://…`, `//site`, `/\site`, caractères de contrôle (un navigateur ignore la tabulation de `/\t/site`),
+  `javascript:` ; à défaut, espace membre. Le lien « Connexion » de l'en-tête transmet la page en cours.
+- En-tête : « Mon compte » pour un membre connecté, « Connexion » sinon. État de session partagé par un contexte React
+  (`AuthProvider`) alimenté par `GET /api/auth/me`, plutôt que par une lecture du cookie côté serveur, qui aurait rendu
+  toutes les pages dynamiques : elles restent générées une seule fois (écoconception). L'API reste seule juge :
+  ce contexte n'adapte que l'affichage.
+- Espace membre renommé « Mon compte » (maquette E6) : section « Mes informations » et bouton « Se déconnecter ».
+  Après déconnexion : retour à l'accueil, en-tête « Connexion », espace membre de nouveau redirigé vers la connexion.
+  Pages de connexion et d'inscription redirigées vers l'espace membre si le membre est déjà connecté.
+- Tests : 11 tests d'API (connexion, casse de l'adresse, réponse identique adresse inconnue / mot de passe faux,
+  empreinte vérifiée dans les deux cas, nouvel identifiant de session, ancien mot de passe accepté, empreinte
+  renforcée, champs invalides, 429 après 10 échecs sans compter les réussites, déconnexion puis cookie inutilisable,
+  401 et 403), 1 test d'intégration MySQL (session créée puis supprimée) et 19 tests web (`safeReturnPath`,
+  `loginPath`, `validateLogin`). Parcours complet vérifié dans un navigateur, y compris une tentative de redirection
+  vers `//site-malveillant.example`, ramenée sur l'espace membre.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

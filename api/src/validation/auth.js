@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { newPasswordSchema } from './password.js';
+import { currentPasswordSchema, newPasswordSchema } from './password.js';
 
 /**
  * Email address: spaces removed and lower case, so that `Membre@Exemple.fr` and `membre@exemple.fr` are the
@@ -17,4 +17,10 @@ export const registerSchema = z.strictObject({
   email: emailSchema,
   password: newPasswordSchema,
   privacyAccepted: z.literal(true, 'The privacy policy must be accepted.'),
+});
+
+/** Body of `POST /api/auth/login` (US-10): no strength rule on the password, only a size limit. */
+export const loginSchema = z.strictObject({
+  email: emailSchema,
+  password: currentPasswordSchema,
 });

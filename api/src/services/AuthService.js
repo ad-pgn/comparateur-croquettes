@@ -1,7 +1,10 @@
-import { ConflictError } from '../errors/AppError.js';
+import { ConflictError, UnauthorizedError } from '../errors/AppError.js';
+
+/** Same answer whether the address is unknown or the password wrong: it does not reveal which accounts exist. */
+const invalidCredentials = () => new UnauthorizedError('Invalid email address or password.', 'INVALID_CREDENTIALS');
 
 /**
- * Business rules of the accounts: registration (US-09), current user.
+ * Business rules of the accounts: registration (US-09), login (US-10), current user.
  */
 export class AuthService {
   /** @type {import('../repositories/UserRepository.js').UserRepository} */
@@ -12,6 +15,9 @@ export class AuthService {
 
   /** @type {() => Date} */
   #now;
+
+  /** @type {Promise<string> | undefined} Hash checked when the address is unknown (see `authenticate`). */
+  #dummyHash;
 
   /**
    * @param {object} deps
@@ -42,6 +48,37 @@ export class AuthService {
     const passwordHash = await this.#passwords.hash(password);
     // The repository also refuses a duplicate (unique index): two simultaneous registrations cannot both succeed.
     return this.#users.create({ email, passwordHash, privacyAcceptedAt: this.#now(), role: 'member' });
+  }
+
+  /**
+   * Checks the credentials typed at login (US-10).
+   *
+   * An unknown address and a wrong password give the same error, in about the same time: a hash is checked
+   * in both cases, so that the response time does not reveal whether the address has an account. A hash made
+   * with older settings is replaced, since the password is known at this moment.
+   *
+   * @param {object} input Validated by `loginSchema`.
+   * @param {string} input.email
+   * @param {string} input.password
+   * @returns {Promise<import('../repositories/UserRepository.js').PublicUser>}
+   * @throws {UnauthorizedError} `INVALID_CREDENTIALS`
+   */
+  async authenticate({ email, password }) {
+    const user = await this.#users.findByEmailWithPasswordHash(email);
+    if (!user) {
+      this.#dummyHash ??= this.#passwords.hash('unused-password-to-equalise-response-time');
+      await this.#passwords.verify(await this.#dummyHash, password);
+      throw invalidCredentials();
+    }
+
+    if (!(await this.#passwords.verify(user.passwordHash, password))) {
+      throw invalidCredentials();
+    }
+
+    if (this.#passwords.needsRehash(user.passwordHash)) {
+      await this.#users.updatePasswordHash(user.id, await this.#passwords.hash(password));
+    }
+    return { id: user.id, email: user.email, role: user.role };
   }
 
   /**

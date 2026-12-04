@@ -2,9 +2,11 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useAuth } from '@/components/auth/AuthProvider';
 import Alert from '@/components/ui/Alert/Alert';
-import { ApiError, apiRequest } from '@/lib/api-client';
+import Button from '@/components/ui/Button/Button';
 import { GENERIC_ERROR_MESSAGE } from '@/lib/form-errors';
+import styles from './page.module.scss';
 
 /**
  * Content of the member area. The API decides whether the visitor is logged in (`GET /api/auth/me`):
@@ -12,31 +14,47 @@ import { GENERIC_ERROR_MESSAGE } from '@/lib/form-errors';
  */
 export default function MemberArea() {
   const router = useRouter();
-  const [state, setState] = useState({ status: 'loading' });
+  const { status, user, signOut } = useAuth();
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
-    apiRequest('/auth/me', { signal: controller.signal })
-      .then(({ data }) => setState({ status: 'ready', user: data }))
-      .catch((error) => {
-        if (error instanceof ApiError && error.status === 401) {
-          router.replace(`/connexion?retour=${encodeURIComponent('/mon-compte')}`);
-        } else if (error.name !== 'AbortError') {
-          setState({ status: 'error' });
-        }
-      });
-    return () => controller.abort();
-  }, [router]);
+    if (status === 'anonymous' && !loggingOut) {
+      router.replace(`/connexion?retour=${encodeURIComponent('/mon-compte')}`);
+    }
+  }, [status, loggingOut, router]);
 
-  if (state.status === 'loading') {
-    return <p role="status">Chargement de votre espace…</p>;
-  }
-  if (state.status === 'error') {
+  const logout = async () => {
+    setLoggingOut(true);
+    setLogoutError(false);
+    try {
+      await signOut();
+      router.replace('/');
+    } catch {
+      setLogoutError(true);
+      setLoggingOut(false);
+    }
+  };
+
+  if (status === 'unknown') {
     return <Alert variant="error">{GENERIC_ERROR_MESSAGE}</Alert>;
   }
+  if (status !== 'authenticated') {
+    return <p role="status">Chargement de votre compte…</p>;
+  }
+
   return (
-    <p>
-      Vous êtes connecté avec l’adresse <strong>{state.user.email}</strong>.
-    </p>
+    <>
+      <section className={styles.section} aria-labelledby="mes-informations">
+        <h2 id="mes-informations">Mes informations</h2>
+        <p>{user.email}</p>
+      </section>
+      <div className={`${styles.section} ${styles.logout}`}>
+        {logoutError && <Alert variant="error">{GENERIC_ERROR_MESSAGE}</Alert>}
+        <Button variant="secondary" fullWidth onClick={logout} loading={loggingOut} loadingLabel="Déconnexion…">
+          Se déconnecter
+        </Button>
+      </div>
+    </>
   );
 }

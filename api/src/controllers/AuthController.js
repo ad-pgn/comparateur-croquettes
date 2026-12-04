@@ -28,6 +28,27 @@ export class AuthController {
   };
 
   /**
+   * `POST /api/auth/login` (US-10): checks the credentials, then opens a session with a new id.
+   *
+   * @type {import('express').RequestHandler}
+   */
+  login = async (req, res) => {
+    const user = await this.#authService.authenticate(req.validated.body);
+    await openSession(req, user);
+    res.json({ data: user });
+  };
+
+  /**
+   * `POST /api/auth/logout` (US-10): deletes the session and its cookie.
+   *
+   * @type {import('express').RequestHandler}
+   */
+  logout = async (req, res) => {
+    await closeSession(req, res);
+    res.status(204).end();
+  };
+
+  /**
    * `GET /api/auth/me`: the logged-in user, or 401. A session whose account no longer exists is closed.
    *
    * @type {import('express').RequestHandler}

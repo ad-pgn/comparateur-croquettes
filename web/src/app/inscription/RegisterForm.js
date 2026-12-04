@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useAuth } from '@/components/auth/AuthProvider';
 import Button from '@/components/ui/Button/Button';
 import Checkbox from '@/components/ui/Checkbox/Checkbox';
 import ErrorSummary from '@/components/ui/ErrorSummary/ErrorSummary';
@@ -38,11 +39,19 @@ const API_MESSAGES = {
  */
 export default function RegisterForm() {
   const router = useRouter();
+  const { status, signIn } = useAuth();
   const [values, setValues] = useState({ email: '', password: '', passwordConfirmation: '', privacyAccepted: false });
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [submitCount, setSubmitCount] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+
+  // Already logged in: no account to create.
+  useEffect(() => {
+    if (status === 'authenticated' && !submitting) {
+      router.replace('/mon-compte');
+    }
+  }, [status, submitting, router]);
 
   const update = (event) => {
     const { name, type, checked, value } = event.target;
@@ -62,10 +71,11 @@ export default function RegisterForm() {
 
     setSubmitting(true);
     try {
-      await apiRequest('/auth/register', {
+      const { data } = await apiRequest('/auth/register', {
         method: 'POST',
         body: { email: values.email, password: values.password, privacyAccepted: true },
       });
+      signIn(data);
       router.replace('/mon-compte');
     } catch (error) {
       const result = toFormErrors(error, API_MESSAGES);
