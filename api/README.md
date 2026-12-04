@@ -14,6 +14,7 @@ npm start                 # start the API
 npm test                  # unit tests (Vitest, Supertest): no database needed
 npm run test:integration  # integration tests against the Docker databases and Mailpit (credentials from .env)
 npm run mail:test -- a@b.fr # send an example email (visible in Mailpit, http://localhost:8025)
+npm run admin:create      # create an administrator account (questions in the terminal)
 npm run lint              # ESLint (must report nothing, see CONTRIBUTING.md)
 npm run format            # format the code with Prettier
 ```
@@ -36,6 +37,7 @@ or if MySQL or MongoDB cannot be reached.
 | `src/validation/`   | Reusable Zod schemas (new password with rule RG-15, password typed at login)                                                                                                                  |
 | `src/auth/`         | Server-side sessions: MySQL session store, session middleware, opening and closing a session                                                                                                  |
 | `src/email/`        | Email sending: SMTP transport (Nodemailer), `EmailService`, French templates                                                                                                                  |
+| `src/cli/`          | Helpers of the command-line scripts (questions in the terminal, hidden password)                                                                                                              |
 | `src/errors/`       | Typed errors, turned into Problem Details responses (RFC 9457)                                                                                                                                |
 | `src/config/`       | Configuration read from environment variables and validated with Zod                                                                                                                          |
 | `tests/`            | Unit tests (`tests/*.test.js`) and integration tests (`tests/integration/`)                                                                                                                   |
@@ -43,6 +45,13 @@ or if MySQL or MongoDB cannot be reached.
 `src/app.js` builds the application from its dependencies (dependency injection), so that tests use test doubles
 instead of databases. `src/server.js` opens the database connections, starts the HTTP server and closes everything
 on shutdown.
+
+## Administrator accounts
+
+An administrator is never created by the public registration (RG-15): run `npm run admin:create` on the server, from
+the `api` folder. The command asks for the email address and the password twice; the password is not shown while it is
+typed and is never passed as an argument (it would appear in the list of processes and in the terminal history). Same
+rules as a registration: valid and unused address, password meeting RG-15, Argon2id hash.
 
 ## Database access
 
