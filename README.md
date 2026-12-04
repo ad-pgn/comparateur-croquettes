@@ -4,8 +4,9 @@
 
 Comparateur factuel de croquettes pour chiens commercialisées en France.
 
-> Projet en cours — socle technique terminé (milestone M2) : API connectée aux bases, application web, linting et
-> intégration continue. Aucune fonctionnalité n'est encore disponible.
+> Projet en cours. Socle technique (milestone M2) et gestion des comptes (milestone M3) terminés : inscription,
+> connexion, mot de passe oublié, accès au back-office réservé aux administrateurs. Le catalogue (recherche, fiches
+> produits, comparateur) n'est pas encore disponible.
 
 ## Présentation
 
@@ -18,7 +19,8 @@ Projet réalisé dans le cadre du titre professionnel Développeur Web et Web Mo
 Fact-based web app to compare dog kibble sold in France: compare specific products side by side,
 with their real cost (price per kg by bag size, dated) and the source of every data point.
 Final project for the French "Développeur Web et Web Mobile" professional certification.
-Status: development phase (technical foundation) — no feature available yet.
+Status: development phase. Done: technical foundation and accounts (registration, login, password reset, back-office
+access for administrators). The catalogue is not available yet.
 
 ## Documentation
 
@@ -35,7 +37,7 @@ Status: development phase (technical foundation) — no feature available yet.
 
 ## Stack technique
 
-Choix validés en phase de conception. Mise en place en cours (milestone M2).
+Choix validés en phase de conception, mis en place au milestone M2.
 
 | Couche | Technologies |
 |---|---|
@@ -49,13 +51,21 @@ Choix validés en phase de conception. Mise en place en cours (milestone M2).
 
 ## Installation
 
-> Section complétée au fil du milestone M2.
+Installation en local, en quatre étapes dans cet ordre : récupérer le projet, démarrer les bases de données (Docker),
+puis l'API et l'application web (Node.js). Les commandes sont écrites pour PowerShell (Windows).
 
 ### Prérequis
 
 - [Node.js](https://nodejs.org/) 26 (version fixée dans `.nvmrc`)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (bases de données en conteneurs)
 - [Git](https://git-scm.com/)
+
+### Récupérer le projet
+
+```powershell
+git clone https://github.com/ad-pgn/comparateur-croquettes.git
+cd comparateur-croquettes
+```
 
 ### Structure du dépôt
 
