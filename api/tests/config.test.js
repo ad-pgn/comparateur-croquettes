@@ -14,6 +14,14 @@ describe('loadConfig', () => {
         ttlMs: 24 * 60 * 60 * 1000,
         secureCookie: false,
       },
+      mail: {
+        host: '127.0.0.1',
+        port: 1025,
+        secure: false,
+        user: undefined,
+        password: undefined,
+        from: 'comparateur-croquettes <no-reply@comparateur-croquettes.test>',
+      },
       mysql: {
         host: '127.0.0.1',
         port: 3307,
@@ -68,6 +76,19 @@ describe('loadConfig', () => {
   it('sends the session cookie over HTTPS only in production', () => {
     expect(loadConfig({ ...validEnv, NODE_ENV: 'production' }).session.secureCookie).toBe(true);
     expect(loadConfig({ ...validEnv, SESSION_TTL_HOURS: '2' }).session.ttlMs).toBe(2 * 60 * 60 * 1000);
+  });
+
+  it('reads the SMTP settings', () => {
+    const { mail } = loadConfig({
+      ...validEnv,
+      SMTP_PORT: '465',
+      SMTP_SECURE: 'true',
+      SMTP_USER: 'u',
+      SMTP_PASSWORD: 'p',
+    });
+
+    expect(mail).toMatchObject({ port: 465, secure: true, user: 'u', password: 'p' });
+    expect(() => loadConfig({ ...validEnv, SMTP_SECURE: 'yes' })).toThrow(/SMTP_SECURE/);
   });
 
   it('refuses an invalid configuration and lists every invalid variable', () => {

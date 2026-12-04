@@ -74,8 +74,8 @@ jobs:
           echo "::add-mask::$session_secret"
           sed -i "s/^SESSION_SECRET=.*/SESSION_SECRET=${session_secret}/" api/.env
 
-      - name: Start MySQL and MongoDB
-        run: docker compose up --detach --wait --wait-timeout 180 mysql mongo
+      - name: Start MySQL, MongoDB and Mailpit
+        run: docker compose up --detach --wait --wait-timeout 180 mysql mongo mailpit
 
       - name: MySQL schema checks
         run: docker compose exec -T mysql sh /database/tests/run-schema-checks.sh
@@ -98,7 +98,7 @@ jobs:
 
       - name: Database logs
         if: failure()
-        run: docker compose logs mysql mongo
+        run: docker compose logs mysql mongo mailpit
       - name: Stop the databases
         if: always()
         run: docker compose down --volumes
