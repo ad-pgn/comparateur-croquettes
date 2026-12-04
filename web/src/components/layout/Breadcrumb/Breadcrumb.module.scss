@@ -1,0 +1,19 @@
+.breadcrumb {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Separator drawn in CSS: not read by screen readers.
+.item + .item::before {
+  content: '›';
+  margin-inline: var(--space-1);
+  color: var(--color-text-muted);
+}

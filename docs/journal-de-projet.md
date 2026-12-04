@@ -987,6 +987,30 @@
   Contrôlé dans un navigateur : focus sur le récapitulatif après l'envoi, saisies conservées, `aria-invalid` et
   `aria-describedby` présents, lien du récapitulatif qui place le focus dans le champ, bouton « Afficher » fonctionnel.
 
+### Issue #21 — US-09 Créer un compte (03/12/2026)
+- API : `POST /api/auth/register` (201, compte renvoyé sans empreinte, en-tête `Location`) et `GET /api/auth/me`.
+  Couches : route → `validate(registerSchema)` → `AuthController` → `AuthService` → `UserRepository` ; hachage
+  Argon2id ; date d'acceptation de la politique de confidentialité enregistrée ; session ouverte aussitôt (nouvel
+  identifiant), le membre est donc connecté dès l'inscription.
+- Adresse e-mail enregistrée sans espaces et en minuscules : `Membre@Exemple.fr` et `membre@exemple.fr` désignent le
+  même compte. Doublon refusé en 409 `EMAIL_ALREADY_USED`, y compris si deux inscriptions arrivent en même temps :
+  l'index unique de la base est le dernier rempart (erreur convertie par le repository).
+- Champ inconnu refusé : impossible de s'inscrire avec `role: "admin"` (RG-15).
+- Limite assumée : le message « adresse déjà utilisée » révèle qu'un compte existe (énumération), car la maquette
+  E5b le prévoit pour aider l'utilisateur. Le risque est réduit par la limitation des tentatives (#79) ; l'alternative
+  (toujours répondre « vérifiez vos e-mails ») suppose une confirmation par e-mail, hors du périmètre du MVP.
+- Front : page `/inscription` d'après la maquette E5b (fil d'Ariane, confirmation du mot de passe, liste des règles
+  RG-15, lien vers la politique de confidentialité signalé « nouvel onglet ») ; vérification avant envoi avec les mêmes
+  règles que l'API ; erreurs de l'API traduites en français sous chaque champ ; saisies conservées.
+- Page `/mon-compte` minimale (non indexée) : l'API décide si le visiteur est connecté (`GET /api/auth/me`) ; sans
+  session, redirection vers `/connexion?retour=/mon-compte` (page créée avec US-10). Favoris et comparaisons : M7.
+- Tests : 8 tests d'API avec un repository en mémoire (création, connexion automatique, minuscules, doublon quelle que
+  soit la casse, champs invalides, rôle refusé, origine étrangère, `me` sans session et compte supprimé), 2 tests
+  d'intégration MySQL (empreinte Argon2id, session enregistrée avec l'identifiant du membre, doublon) et 7 tests de la
+  vérification côté web. Parcours complet vérifié dans un navigateur : erreurs, inscription, arrivée sur l'espace
+  membre, cookie `HttpOnly` et `SameSite=Lax`, doublon affiché sous le champ, redirection sans session.
+- Reste pour US-10 : l'en-tête affiche encore « Connexion » une fois connecté (il dépendra de la session).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
