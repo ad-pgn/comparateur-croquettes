@@ -1,0 +1,18 @@
+// Single column centred on large screens (screen E5b).
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.alternative {
+  text-align: center;
+}

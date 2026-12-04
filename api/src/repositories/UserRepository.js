@@ -1,0 +1,84 @@
+import { UniqueConstraintError } from 'sequelize';
+import { ConflictError } from '../errors/AppError.js';
+
+/**
+ * @typedef {object} PublicUser Data of a user that the API may return: never the password hash.
+ * @property {number} id
+ * @property {string} email
+ * @property {'member' | 'admin'} role
+ */
+
+/**
+ * Data access for user accounts (MySQL, through Sequelize).
+ */
+export class UserRepository {
+  /** @type {import('sequelize').ModelStatic<import('sequelize').Model>} */
+  #UserAccount;
+
+  /**
+   * @param {object} deps
+   * @param {{ UserAccount: import('sequelize').ModelStatic<import('sequelize').Model> }} deps.models
+   */
+  constructor({ models }) {
+    this.#UserAccount = models.UserAccount;
+  }
+
+  /**
+   * Creates a member account.
+   *
+   * @param {object} account
+   * @param {string} account.email
+   * @param {string} account.passwordHash
+   * @param {Date} account.privacyAcceptedAt
+   * @param {'member' | 'admin'} [account.role]
+   * @returns {Promise<PublicUser>}
+   * @throws {ConflictError} `EMAIL_ALREADY_USED` if the address is already used (unique index).
+   */
+  async create({ email, passwordHash, privacyAcceptedAt, role = 'member' }) {
+    try {
+      const user = await this.#UserAccount.create({ email, passwordHash, privacyAcceptedAt, role });
+      return toPublicUser(user);
+    } catch (error) {
+      if (error instanceof UniqueConstraintError) {
+        throw new ConflictError('An account already exists with this email address.', 'EMAIL_ALREADY_USED');
+      }
+      throw error;
+    }
+  }
+
+  /**
+   * @param {string} email Normalised address (lower case).
+   * @returns {Promise<boolean>}
+   */
+  async existsByEmail(email) {
+    return (await this.#UserAccount.count({ where: { email } })) > 0;
+  }
+
+  /**
+   * @param {number} id
+   * @returns {Promise<PublicUser | null>}
+   */
+  async findById(id) {
+    const user = await this.#UserAccount.findByPk(id);
+    return user ? toPublicUser(user) : null;
+  }
+
+  /**
+   * Finds an account by email address, with its password hash (for authentication only).
+   *
+   * @param {string} email
+   * @returns {Promise<(PublicUser & { passwordHash: string }) | null>}
+   */
+  async findByEmailWithPasswordHash(email) {
+    const user = await this.#UserAccount.scope('withPasswordHash').findOne({ where: { email } });
+    return user ? { ...toPublicUser(user), passwordHash: user.passwordHash } : null;
+  }
+}
+
+/**
+ * @param {import('sequelize').Model} user
+ * @returns {PublicUser}
+ */
+function toPublicUser(user) {
+  return { id: user.id, email: user.email, role: user.role };
+}

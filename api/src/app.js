@@ -1,6 +1,7 @@
 import express from 'express';
 import helmet from 'helmet';
 import { createSessionMiddleware } from './auth/sessions.js';
+import { AuthController } from './controllers/AuthController.js';
 import { HealthController } from './controllers/HealthController.js';
 import { createErrorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import { requireSameOrigin } from './middlewares/requireSameOrigin.js';
@@ -14,11 +15,18 @@ import { HealthService } from './services/HealthService.js';
  * @param {object} params
  * @param {import('./config/index.js').Config} params.config
  * @param {import('./services/HealthService.js').HealthService} [params.healthService]
+ * @param {import('./services/AuthService.js').AuthService} [params.authService]
  * @param {import('express-session').Store} [params.sessionStore] MySQL store in production; in-memory when omitted (tests).
  * @param {Pick<Console, 'error'>} [params.logger]
  * @returns {import('express').Express}
  */
-export function createApp({ config, healthService = new HealthService(), sessionStore, logger = console }) {
+export function createApp({
+  config,
+  healthService = new HealthService(),
+  authService,
+  sessionStore,
+  logger = console,
+}) {
   const app = express();
 
   // Behind the reverse proxy (production), trust its X-Forwarded-* headers: real client address
@@ -37,7 +45,8 @@ export function createApp({ config, healthService = new HealthService(), session
   app.use(createSessionMiddleware({ config: config.session, store: sessionStore }));
 
   const healthController = new HealthController({ healthService });
-  app.use('/api', createApiRouter({ healthController }));
+  const authController = new AuthController({ authService });
+  app.use('/api', createApiRouter({ healthController, authController }));
 
   app.use(notFoundHandler);
   app.use(createErrorHandler({ logger }));

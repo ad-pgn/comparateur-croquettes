@@ -4,7 +4,10 @@ import { loadConfig } from './config/index.js';
 import { createMongoCheck, createMongoClient } from './database/mongodb.js';
 import { createMysqlCheck, createSequelize } from './database/mysql.js';
 import { initModels } from './models/index.js';
+import { UserRepository } from './repositories/UserRepository.js';
+import { AuthService } from './services/AuthService.js';
 import { HealthService } from './services/HealthService.js';
+import { PasswordService } from './services/PasswordService.js';
 
 /**
  * Entry point: reads the configuration, connects to the databases, starts the HTTP server
@@ -55,7 +58,12 @@ async function main() {
   );
   cleanup.unref();
 
-  const app = createApp({ config, healthService, sessionStore });
+  const authService = new AuthService({
+    userRepository: new UserRepository({ models }),
+    passwordService: new PasswordService(),
+  });
+
+  const app = createApp({ config, healthService, authService, sessionStore });
   const server = app.listen(config.port, () => {
     console.log(`API listening on http://localhost:${config.port} (${config.env})`);
   });
