@@ -80,11 +80,13 @@ No stack trace, SQL message or internal detail is ever returned.
 ### Pagination
 
 Page-based: `?page=2&pageSize=20`. Default page size 20, maximum 50.
+A page after the last one returns an empty `data` list with the real totals; an empty list has `totalPages: 0`.
+A repeated parameter (`?page=1&page=2`) is invalid (400).
 Page numbers fit the user interface (numbered pages) and give shareable URLs; cursor-based pagination is not needed for a catalogue of this size.
 
 ### Sorting
 
-`?sort=<field>`; a leading `-` means descending order.
+`?sort=<field>`; a leading `-` means descending order. Each list declares the fields it can be sorted by; any other value returns 400. Items with the same value are then ordered by id, so that the order stays the same from one page to the next.
 
 | Value | Order |
 |---|---|

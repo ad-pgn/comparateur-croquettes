@@ -1147,6 +1147,21 @@
   administrateur, après déconnexion, rôle refusé à l'inscription), 5 tests côté web (décision d'accès). Parcours
   vérifié dans un navigateur : visiteur, membre, administrateur, déconnexion, écran mobile.
 
+### Issue #94 — Pagination, tri et filtres des listes de l'API (07/12/2026)
+- Démarrage du M4 : 4 tâches techniques créées (#94 à #97) avant les user stories US-16 à US-21. Ordre retenu : #94,
+  #95, US-18, US-16, US-17 (en deux pull requests : API puis interface), US-21, US-19, #96, #97, US-20. Collecte des
+  données du catalogue (#96) : réalisée par Claude depuis les fiches officielles, échantillon contrôlé par Adrian.
+- `listQuerySchema()` : schéma commun de la requête d'une liste (`page`, `pageSize` de 1 à 50, `sort`), complété par
+  les filtres propres à chaque liste. Paramètre inconnu, répété ou invalide refusé (400) avec le champ concerné.
+- Tri par liste blanche : chaque liste déclare ses champs de tri, et le dépôt de données les traduit en colonnes
+  connues. La valeur reçue n'est jamais écrite telle quelle dans la requête SQL.
+- Ordre stable : l'identifiant est ajouté en dernier critère de tri, pour qu'un élément ne soit ni répété ni sauté
+  d'une page à l'autre quand plusieurs éléments ont la même valeur.
+- `findPage()` : lecture d'une page et du total (`findAndCountAll`), réponse `{ data, meta }` du contrat d'API ; une
+  page au-delà de la dernière renvoie une liste vide avec les vrais totaux.
+- Tests : 19 tests unitaires, 4 tests d'intégration sur la table `ingredient`. Première utilisation dans une route :
+  US-18.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
