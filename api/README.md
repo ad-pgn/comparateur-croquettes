@@ -64,3 +64,6 @@ role once, before all its routes (401 without session, 403 for a member), so a r
 - Connections use the application users (least privilege), never root.
 - MySQL connections are encrypted (TLS); dates are stored in UTC.
 - Repositories receive their connection (models or MongoDB database) through their constructor.
+- Lists (docs/api-contract.md, section 3): the route validates its query string with `listQuerySchema()`
+  (`src/validation/list.js`), and the repository reads the page with `findPage()` (`src/repositories/pagination.js`),
+  which only sorts by the columns it declares.
