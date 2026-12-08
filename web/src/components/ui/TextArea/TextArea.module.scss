@@ -1,0 +1,22 @@
+@use '../Field/control';
+
+.textarea {
+  @include control.frame;
+
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  line-height: var(--line-height-sm);
+  resize: vertical;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:focus-visible {
+    @include control.focus;
+  }
+}
+
+.invalid {
+  @include control.invalid;
+}

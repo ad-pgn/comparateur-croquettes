@@ -22,3 +22,15 @@
   gap: var(--space-5);
   max-width: 28rem;
 }
+
+// Second line of a cell (brand and product line, screen E7).
+.secondary {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+.count {
+  color: var(--color-text-muted);
+}

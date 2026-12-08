@@ -1,0 +1,21 @@
+// Look shared by the form controls (TextField, Select, TextArea): border, invalid state and focus.
+
+@mixin frame {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+// Focus: thicker border in the primary colour, plus the common focus ring.
+@mixin focus {
+  border-color: var(--color-primary);
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
+@mixin invalid {
+  border-color: var(--color-error);
+  box-shadow: inset 0 0 0 1px var(--color-error);
+}
