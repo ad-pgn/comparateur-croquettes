@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { atLeastOneField, idParams, optionalText, requiredText, searchFilter } from './fields.js';
 import { listQuerySchema } from './list.js';
 
 /**
@@ -24,25 +25,6 @@ export const ADDITIVE_CATEGORIES = /** @type {const} */ ([
   'zootechnical',
   'coccidiostats',
 ]);
-
-/** Required text: spaces trimmed, then from 1 to `max` characters. */
-function requiredText(max) {
-  return z.string().trim().min(1, 'Required.').max(max, `Must contain at most ${max} characters.`);
-}
-
-/** Optional text: an empty value is stored as `null`. */
-function optionalText(max) {
-  return z
-    .string()
-    .trim()
-    .max(max, `Must contain at most ${max} characters.`)
-    .nullable()
-    .optional()
-    .transform((value) => (value === '' ? null : value));
-}
-
-/** Search on the name (and the code, for additives and constituents). */
-const searchFilter = { q: z.string().trim().min(2, 'Must contain at least 2 characters.').max(100).optional() };
 
 /** Names only: ingredients, specific needs, life stages and sizes. */
 function namedReference(max, { defaultSort = 'name' } = {}) {
@@ -110,14 +92,5 @@ export const REFERENCE_SCHEMAS = {
   },
 };
 
-/** Refuses an empty update: nothing to change is most likely an error of the client. */
-function atLeastOneField(schema) {
-  return schema.refine((value) => Object.values(value).some((field) => field !== undefined), {
-    message: 'At least one field is required.',
-  });
-}
-
 /** Path parameter `id` of an item: a positive whole number. */
-export const referenceIdParams = z.strictObject({
-  id: z.coerce.number('Must be a whole number.').int('Must be a whole number.').min(1, 'Must be at least 1.'),
-});
+export const referenceIdParams = idParams;

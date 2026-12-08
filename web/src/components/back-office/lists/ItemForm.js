@@ -9,8 +9,8 @@ import Select from '@/components/ui/Select/Select';
 import TextField from '@/components/ui/TextField/TextField';
 import { ApiError, apiRequest } from '@/lib/api-client';
 import { toFormErrors } from '@/lib/form-errors';
-import { formFields, initialValues, toPayload, validateReference } from '@/lib/references';
-import styles from './References.module.scss';
+import { formFields, initialValues, listMessages, toPayload, validateItem } from '@/lib/item-form';
+import styles from './Lists.module.scss';
 
 /** French messages for the errors of the API (which answers in English). */
 const API_MESSAGES = {
@@ -32,28 +32,31 @@ const API_MESSAGES = {
 };
 
 /**
- * Form to add an item to a reference list, or to update one (US-18). The fields depend on the list.
+ * Form to add an item to a list of the back office, or to update one (US-16, US-18). The fields depend on the list.
  *
  * @param {object} props
- * @param {import('@/lib/references').ReferenceDefinition} props.reference
+ * @param {import('@/lib/item-form').ListDefinition} props.definition
  * @param {object | null} props.item Item to update; null to add one.
+ * @param {object} [props.extraBody] Sent with a new item, e.g. the brand of a product line.
+ * @param {Record<string, string>} [props.fieldMessages] French messages for the invalid fields reported by the API.
  * @param {(item: object) => void} props.onSaved
  * @param {() => void} [props.onCancel] Leaves the update.
  * @param {import('react').Ref<HTMLHeadingElement>} [props.headingRef] Title of the form, focused when it changes.
  */
-export default function ReferenceForm({ reference, item, onSaved, onCancel, headingRef }) {
+export default function ItemForm({ definition, item, extraBody, fieldMessages, onSaved, onCancel, headingRef }) {
   const mode = item ? 'edit' : 'create';
   const { markSignedOut } = useAuth();
   const idPrefix = useId();
-  const [values, setValues] = useState(() => initialValues(reference, item));
+  const [values, setValues] = useState(() => initialValues(definition, item));
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [submitCount, setSubmitCount] = useState(0);
   const [submitting, setSubmitting] = useState(false);
 
-  const fields = formFields(reference, mode);
+  const fields = formFields(definition, mode);
+  const readOnlyFields = mode === 'edit' ? definition.fields.filter((field) => field.createOnly) : [];
   const fieldId = (name) => `${idPrefix}-${name}`;
-  const title = item ? `Modifier « ${item.name} »` : `Ajouter un ${reference.singular}`;
+  const title = item ? `Modifier « ${item.name} »` : listMessages(definition).add;
 
   const update = (name, value) => {
     setValues((current) => ({ ...current, [name]: value }));
@@ -66,7 +69,7 @@ export default function ReferenceForm({ reference, item, onSaved, onCancel, head
     setSubmitCount((count) => count + 1);
     setFormError(null);
 
-    const clientErrors = validateReference(reference, values, mode);
+    const clientErrors = validateItem(definition, values, mode);
     setErrors(clientErrors);
     if (Object.keys(clientErrors).length > 0) {
       return;
@@ -74,10 +77,10 @@ export default function ReferenceForm({ reference, item, onSaved, onCancel, head
 
     setSubmitting(true);
     try {
-      const path = item ? `/admin/${reference.slug}/${item.id}` : `/admin/${reference.slug}`;
-      const { data } = await apiRequest(path, {
+      const payload = toPayload(definition, values, mode);
+      const { data } = await apiRequest(item ? `${definition.endpoint}/${item.id}` : definition.endpoint, {
         method: item ? 'PATCH' : 'POST',
-        body: toPayload(reference, values, mode),
+        body: item ? payload : { ...payload, ...extraBody },
       });
       onSaved(data);
     } catch (error) {
@@ -85,7 +88,7 @@ export default function ReferenceForm({ reference, item, onSaved, onCancel, head
         markSignedOut();
         return;
       }
-      const result = toFormErrors(error, API_MESSAGES);
+      const result = toFormErrors(error, { ...API_MESSAGES, fields: fieldMessages });
       setErrors(result.fields);
       setFormError(result.form);
       setSubmitting(false);
@@ -103,11 +106,11 @@ export default function ReferenceForm({ reference, item, onSaved, onCancel, head
       </h2>
       <form className={styles.form} onSubmit={submit} noValidate>
         <ErrorSummary errors={summary} message={formError} submitCount={submitCount} />
-        {item && reference.slug === 'constituents' && (
-          <p className={styles.readOnly}>
-            Code technique : <code>{item.code}</code> (il ne peut pas être modifié).
+        {readOnlyFields.map((field) => (
+          <p key={field.name} className={styles.readOnly}>
+            {field.label} : <code>{item[field.name]}</code> (ne peut pas être modifié).
           </p>
-        )}
+        ))}
         {fields.map((field) => {
           const common = { id: fieldId(field.name), name: field.name, error: errors[field.name] };
           if (field.type === 'checkbox') {
@@ -144,6 +147,7 @@ export default function ReferenceForm({ reference, item, onSaved, onCancel, head
               help={field.help}
               required={Boolean(field.requiredMessage)}
               maxLength={field.maxLength}
+              type={field.type === 'url' ? 'url' : 'text'}
               inputMode={field.type === 'number' ? 'numeric' : undefined}
               autoComplete="off"
               value={values[field.name]}

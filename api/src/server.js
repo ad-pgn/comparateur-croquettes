@@ -6,10 +6,12 @@ import { createMysqlCheck, createSequelize } from './database/mysql.js';
 import { EmailService } from './email/EmailService.js';
 import { createMailTransport } from './email/transport.js';
 import { initModels } from './models/index.js';
+import { BrandRepository } from './repositories/BrandRepository.js';
 import { PasswordResetTokenRepository } from './repositories/PasswordResetTokenRepository.js';
 import { ReferenceRepository } from './repositories/ReferenceRepository.js';
 import { UserRepository } from './repositories/UserRepository.js';
 import { AuthService } from './services/AuthService.js';
+import { BrandService } from './services/BrandService.js';
 import { HealthService } from './services/HealthService.js';
 import { PasswordResetService } from './services/PasswordResetService.js';
 import { PasswordService } from './services/PasswordService.js';
@@ -80,8 +82,17 @@ async function main() {
   });
 
   const referenceService = new ReferenceService({ referenceRepository: new ReferenceRepository({ models }) });
+  const brandService = new BrandService({ brandRepository: new BrandRepository({ models }) });
 
-  const app = createApp({ config, healthService, authService, passwordResetService, referenceService, sessionStore });
+  const app = createApp({
+    config,
+    healthService,
+    authService,
+    passwordResetService,
+    referenceService,
+    brandService,
+    sessionStore,
+  });
   const server = app.listen(config.port, () => {
     console.log(`API listening on http://localhost:${config.port} (${config.env})`);
   });

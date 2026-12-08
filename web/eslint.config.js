@@ -1,6 +1,7 @@
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import prettier from 'eslint-config-prettier/flat';
 import jsdoc from 'eslint-plugin-jsdoc';
+import globals from 'globals';
 
 /**
  * ESLint configuration of the web application (flat config): Next.js rules (React, hooks,
@@ -12,6 +13,8 @@ const config = [
   ...nextVitals,
 
   {
+    // Code runs in the browser and on the Next.js server: both sets of global variables are known.
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
     plugins: { jsdoc },
     rules: {
       // Exported functions and components are documented (in English, see CONTRIBUTING.md).
@@ -33,6 +36,8 @@ const config = [
       'prefer-const': 'error',
       'object-shorthand': 'error',
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      // An undefined variable is an error at once, not a crash in the browser (found during US-16).
+      'no-undef': 'error',
     },
   },
 
