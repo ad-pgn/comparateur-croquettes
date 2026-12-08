@@ -1232,6 +1232,34 @@
   navigateur (adresse de site refusée puis acceptée, gammes d'une marque, doublon, suppression avec les gammes,
   marque inexistante) et non-régression des référentiels.
 
+### Issue #29 — US-17 Créer ou modifier un produit, partie API (08/12/2026)
+- Découpage décidé au début du M4 : une première pull request pour l'API, une seconde pour l'interface (liste E7 et
+  formulaire E8). Les deux ferment la même issue.
+- Routes : liste de tous les produits, quel que soit leur statut (filtres statut, marque, recherche), lecture d'un
+  produit complet, création (`POST`), remplacement (`PUT`), et `GET /api/admin/products/form-options`, ajoutée au
+  contrat : les choix du formulaire (marques et leurs gammes, référentiels) en un seul appel.
+- Brouillon incomplet : seuls la gamme, l'espèce, le type d'aliment et le nom sont obligatoires pour enregistrer
+  (annotation 3 de E8). Les conditions de publication (RG-10) seront contrôlées au changement de statut (US-21), qui
+  ne fait pas partie du produit envoyé.
+- Validation : chaque élément cité doit exister (erreur avec le chemin du champ, par exemple
+  `ingredients.2.ingredientId`) ; un même ingrédient ne peut pas être cité deux fois ; pourcentages et valeurs
+  limités en décimales ; date de consultation d'une source pas dans le futur ; code-barres contrôlé avec sa clé
+  (calcul GS1), ce qui détecte presque toutes les fautes de frappe.
+- Transaction : le produit et toutes ses parties (cibles, composition, constituants, additifs, formats, sources) sont
+  enregistrés ensemble ou pas du tout. Test d'intégration : un code-barres déjà utilisé par un autre produit fait
+  échouer l'insertion d'un format, après celle du produit et de ses ingrédients ; rien n'est conservé.
+- Modifications concurrentes (RG-18) : verrouillage optimiste. La version est vérifiée et augmentée par la même
+  requête (`UPDATE … SET version = version + 1 WHERE … AND version = ?`). Lire la version puis écrire laisserait
+  passer deux enregistrements simultanés ; ici MySQL n'en laisse passer qu'un. Test d'intégration : deux
+  enregistrements lancés en même temps avec la même version donnent un 200 et un 409.
+- Formats : reconnus par leur identifiant, pour garder les relevés de prix d'un format conservé (US-19). Un format
+  retiré du formulaire est supprimé avec ses relevés ; un identifiant de format d'un autre produit est refusé.
+- Difficulté : le premier test de conflit de version répondait 500. La traduction des erreurs d'unicité lisait la
+  liste des champs d'une erreur de conflit qui n'en avait pas ; corrigé, et couvert par le test.
+- Tests : 11 tests unitaires (clé GS1, schémas, service) et 9 tests d'intégration (choix du formulaire, création
+  complète, élément inexistant, annulation de la transaction, remplacement avec relevés conservés, version
+  périmée, enregistrements simultanés, format d'un autre produit, liste).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

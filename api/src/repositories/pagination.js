@@ -63,12 +63,14 @@ export function toFindOptions({ page, pageSize, sort }, sortColumns, primaryKey 
  * @param {string} [options.primaryKey]
  * @param {import('sequelize').WhereOptions} [options.where] Filters of the list.
  * @param {import('sequelize').FindAttributeOptions} [options.attributes] Columns read; all by default.
+ * @param {import('sequelize').Includeable[]} [options.include] Associated rows read with each row (one per row).
  * @returns {Promise<Page<object>>} Rows as plain objects.
  */
-export async function findPage(model, query, { sortColumns, primaryKey, where, attributes }) {
+export async function findPage(model, query, { sortColumns, primaryKey, where, attributes, include }) {
   const { rows, count } = await model.findAndCountAll({
     where,
     attributes,
+    include,
     ...toFindOptions(query, sortColumns, primaryKey),
   });
   return { items: rows.map((row) => row.get({ plain: true })), meta: pageMeta(query, count) };

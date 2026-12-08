@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset, the access check of the back office (`/api/admin`), the pagination of lists, the reference lists, and the brands and product lines of the back office are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36, #27, #94, #30 and #28).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset, the access check of the back office (`/api/admin`), the pagination of lists, the reference lists, the brands and product lines, and the complete products of the back office are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36, #27, #94, #30, #28 and #29).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -202,6 +202,7 @@ The role is checked before the route is looked up: an unknown address under `/ap
 | GET, POST | `/api/admin/sellers` | List, create sellers | 200, 201, 400, 409 | US-19 |
 | PATCH, DELETE | `/api/admin/sellers/{id}` | Update, delete (refused if in use) | 200, 204, 400, 404, 409 | US-19 |
 | GET | `/api/admin/products?status=draft` | All products, any status | 200, 400 | US-17 |
+| GET | `/api/admin/products/form-options` | Choices of the product form: brands with their product lines, species, food types, reference lists | 200 | US-17 |
 | POST | `/api/admin/products` | Create a complete product in one transaction (optional `importId`) | 201, 400, 409, 422 | US-17, US-20 |
 | GET | `/api/admin/products/{id}` | Complete product, including its `version` | 200, 404 | US-17 |
 | PUT | `/api/admin/products/{id}` | Replace a complete product; the request must contain the `version` read | 200, 400, 404, 409, 422 | US-17 |
@@ -239,7 +240,16 @@ The role is checked before the route is looked up: an unknown address under `/ap
 - `DELETE` of an item used by a product returns 409 `REFERENCE_IN_USE`.
 - The constituents `protein`, `fat`, `fibre`, `ash` (mandatory on every label, used by RG-10) and `moisture` (RG-07) cannot be deleted, and their `isMandatory` cannot change: 409 `REFERENCE_PROTECTED`.
 
-**Concurrent modification (RG-18)**: `PUT /api/admin/products/{id}` compares the `version` sent with the stored one. If they differ, the update is refused with 409 and the code `VERSION_CONFLICT`; the administrator reloads the product.
+**Complete product (US-17)**:
+
+- Body of `POST` and `PUT`: `productLineId`, `speciesId`, `foodTypeId`, `name` (max 200) are required, which is enough for a draft; `slug` (lowercase words separated by hyphens, max 220, unique) is optional: the API makes it from the brand and the name. Optional: `labelComposition` (max 10,000), `grainFree`, `verificationStatus` (`unverified` by default, or `verified`), `lifeStageIds`, `bodySizeIds`, `specificNeedIds`, `ingredients` (in the order of the label: `ingredientId`, `percentage` with 2 decimals at most, `labelWording`), `constituents` (`constituentId`, `amount` with 3 decimals at most), `additives` (`additiveId`, `quantity`, `unit`), `packagings` (`id` of an existing package size or none for a new one, `netWeightG`, `ean` with a valid GS1 check digit), `sources` (`sourceType`, `url`, `consultedOn` not in the future, `externalId`).
+- The same item cannot be listed twice; every item referred to must exist (400 with the path of the field, e.g. `ingredients.2.ingredientId`). A slug or a barcode already used returns 409 `ALREADY_EXISTS` with the field.
+- The status is not part of the body: a new product is a draft, and the status changes with `PATCH /status` (US-21).
+- The product is saved with all its parts in one transaction: if one part is refused, nothing is saved.
+- `PUT` replaces the product. Package sizes are matched by `id`: a kept package size keeps its price records; a package size missing from the body is deleted with its price records; an `id` that is not a package size of this product returns 400.
+- The response is the complete product: the body fields plus `id`, `status`, `version`, `createdAt`, `updatedAt`, `brand`, `productLine`, and the names of the ingredients, constituents (in their display order) and additives.
+
+**Concurrent modification (RG-18)**: `PUT /api/admin/products/{id}` compares the `version` sent with the stored one. If they differ, the update is refused with 409 and the code `VERSION_CONFLICT`; the administrator reloads the product. The version is checked and increased by the same SQL statement (`UPDATE … SET version = version + 1 WHERE product_id = ? AND version = ?`), so that of two simultaneous saves of the same version, only one passes.
 
 **Publication (RG-10)**: if conditions are not met, `PATCH /api/admin/products/{id}/status` returns 422 with the code `PUBLICATION_REQUIREMENTS_NOT_MET` and the list of missing items in `errors`.
 

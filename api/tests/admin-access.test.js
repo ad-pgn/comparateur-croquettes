@@ -60,10 +60,10 @@ describe('Access to /api/admin (US-15)', () => {
     }
   });
 
-  it('lets an administrator through the check (404 until the back-office routes exist)', async () => {
+  it('lets an administrator through the check (then 404 for an unknown back-office address)', async () => {
     const agent = await loggedIn('admin@exemple.fr');
 
-    const response = await agent.get('/api/admin/products');
+    const response = await agent.get('/api/admin/section-inconnue');
 
     expect(response.status).toBe(404);
     expect(response.body.code).toBe('NOT_FOUND');

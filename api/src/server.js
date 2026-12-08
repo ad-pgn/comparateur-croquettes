@@ -7,6 +7,7 @@ import { EmailService } from './email/EmailService.js';
 import { createMailTransport } from './email/transport.js';
 import { initModels } from './models/index.js';
 import { BrandRepository } from './repositories/BrandRepository.js';
+import { ProductRepository } from './repositories/ProductRepository.js';
 import { PasswordResetTokenRepository } from './repositories/PasswordResetTokenRepository.js';
 import { ReferenceRepository } from './repositories/ReferenceRepository.js';
 import { UserRepository } from './repositories/UserRepository.js';
@@ -15,6 +16,7 @@ import { BrandService } from './services/BrandService.js';
 import { HealthService } from './services/HealthService.js';
 import { PasswordResetService } from './services/PasswordResetService.js';
 import { PasswordService } from './services/PasswordService.js';
+import { ProductService } from './services/ProductService.js';
 import { ReferenceService } from './services/ReferenceService.js';
 
 /**
@@ -83,6 +85,7 @@ async function main() {
 
   const referenceService = new ReferenceService({ referenceRepository: new ReferenceRepository({ models }) });
   const brandService = new BrandService({ brandRepository: new BrandRepository({ models }) });
+  const productService = new ProductService({ productRepository: new ProductRepository({ models }) });
 
   const app = createApp({
     config,
@@ -91,6 +94,7 @@ async function main() {
     passwordResetService,
     referenceService,
     brandService,
+    productService,
     sessionStore,
   });
   const server = app.listen(config.port, () => {

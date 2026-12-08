@@ -43,11 +43,11 @@ async function loggedIn(email) {
 }
 
 describe('Access to the back office with the MySQL database (US-15)', () => {
-  it('reads the role stored with the session: 404 for the administrator, 403 for the member, 401 without session', async () => {
+  it('reads the role stored with the session: 404 (unknown address) for the administrator, 403 for the member, 401 without session', async () => {
     const admin = await loggedIn(adminEmail);
     const member = await loggedIn(memberEmail);
 
-    expect((await admin.get('/api/admin/products')).status).toBe(404);
+    expect((await admin.get('/api/admin/section-inconnue')).status).toBe(404);
     expect((await member.get('/api/admin/products')).status).toBe(403);
     expect((await request(app).get('/api/admin/products')).status).toBe(401);
   });

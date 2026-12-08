@@ -4,6 +4,7 @@ import { createSessionMiddleware } from './auth/sessions.js';
 import { AuthController } from './controllers/AuthController.js';
 import { BrandController } from './controllers/BrandController.js';
 import { HealthController } from './controllers/HealthController.js';
+import { ProductController } from './controllers/ProductController.js';
 import { ReferenceController } from './controllers/ReferenceController.js';
 import { createErrorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import { requireSameOrigin } from './middlewares/requireSameOrigin.js';
@@ -21,6 +22,7 @@ import { HealthService } from './services/HealthService.js';
  * @param {import('./services/PasswordResetService.js').PasswordResetService} [params.passwordResetService]
  * @param {import('./services/ReferenceService.js').ReferenceService} [params.referenceService]
  * @param {import('./services/BrandService.js').BrandService} [params.brandService]
+ * @param {import('./services/ProductService.js').ProductService} [params.productService]
  * @param {ReturnType<import('./middlewares/rateLimit.js').createRateLimits>} [params.rateLimits] Limits of the
  *   sensitive routes (tests may use lower ones).
  * @param {import('express-session').Store} [params.sessionStore] MySQL store in production; in-memory when omitted (tests).
@@ -34,6 +36,7 @@ export function createApp({
   passwordResetService,
   referenceService,
   brandService,
+  productService,
   rateLimits,
   sessionStore,
   logger = console,
@@ -59,9 +62,13 @@ export function createApp({
   const authController = new AuthController({ authService, passwordResetService });
   const referenceController = new ReferenceController({ referenceService });
   const brandController = new BrandController({ brandService });
+  const productController = new ProductController({ productService });
   app.use(
     '/api',
-    createApiRouter({ healthController, authController, referenceController, brandController }, rateLimits),
+    createApiRouter(
+      { healthController, authController, referenceController, brandController, productController },
+      rateLimits,
+    ),
   );
 
   app.use(notFoundHandler);
