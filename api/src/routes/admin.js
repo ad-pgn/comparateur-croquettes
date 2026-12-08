@@ -10,6 +10,7 @@ import {
   productLineUpdateSchema,
 } from '../validation/brands.js';
 import { idParams } from '../validation/fields.js';
+import { productCreateSchema, productListSchema, productUpdateSchema } from '../validation/products.js';
 import { REFERENCE_NAMES, REFERENCE_SCHEMAS, referenceIdParams } from '../validation/references.js';
 
 /**
@@ -22,9 +23,10 @@ import { REFERENCE_NAMES, REFERENCE_SCHEMAS, referenceIdParams } from '../valida
  * @param {object} controllers
  * @param {import('../controllers/ReferenceController.js').ReferenceController} controllers.referenceController
  * @param {import('../controllers/BrandController.js').BrandController} controllers.brandController
+ * @param {import('../controllers/ProductController.js').ProductController} controllers.productController
  * @returns {import('express').Router}
  */
-export function createAdminRouter({ referenceController, brandController }) {
+export function createAdminRouter({ referenceController, brandController, productController }) {
   const router = Router();
 
   router.use(requireRole('admin'));
@@ -58,7 +60,14 @@ export function createAdminRouter({ referenceController, brandController }) {
     router.delete(`/${reference}/:id`, validate({ params: referenceIdParams }), referenceController.remove(reference));
   }
 
-  // The catalogue management routes are added here with US-17 and US-19 to US-21 (docs/api-contract.md).
+  // Complete products (US-17). `form-options` comes before `/:id`, which only accepts numbers.
+  router.get('/products', validate({ query: productListSchema }), productController.list);
+  router.get('/products/form-options', productController.formOptions);
+  router.get('/products/:id', validate({ params: idParams }), productController.get);
+  router.post('/products', validate({ body: productCreateSchema }), productController.create);
+  router.put('/products/:id', validate({ params: idParams, body: productUpdateSchema }), productController.replace);
+
+  // The routes of the price records, imports and statuses are added here with US-19 to US-21.
 
   return router;
 }
