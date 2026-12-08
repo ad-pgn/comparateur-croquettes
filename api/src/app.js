@@ -2,6 +2,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { createSessionMiddleware } from './auth/sessions.js';
 import { AuthController } from './controllers/AuthController.js';
+import { BrandController } from './controllers/BrandController.js';
 import { HealthController } from './controllers/HealthController.js';
 import { ReferenceController } from './controllers/ReferenceController.js';
 import { createErrorHandler, notFoundHandler } from './middlewares/errorHandler.js';
@@ -19,6 +20,7 @@ import { HealthService } from './services/HealthService.js';
  * @param {import('./services/AuthService.js').AuthService} [params.authService]
  * @param {import('./services/PasswordResetService.js').PasswordResetService} [params.passwordResetService]
  * @param {import('./services/ReferenceService.js').ReferenceService} [params.referenceService]
+ * @param {import('./services/BrandService.js').BrandService} [params.brandService]
  * @param {ReturnType<import('./middlewares/rateLimit.js').createRateLimits>} [params.rateLimits] Limits of the
  *   sensitive routes (tests may use lower ones).
  * @param {import('express-session').Store} [params.sessionStore] MySQL store in production; in-memory when omitted (tests).
@@ -31,6 +33,7 @@ export function createApp({
   authService,
   passwordResetService,
   referenceService,
+  brandService,
   rateLimits,
   sessionStore,
   logger = console,
@@ -55,7 +58,11 @@ export function createApp({
   const healthController = new HealthController({ healthService });
   const authController = new AuthController({ authService, passwordResetService });
   const referenceController = new ReferenceController({ referenceService });
-  app.use('/api', createApiRouter({ healthController, authController, referenceController }, rateLimits));
+  const brandController = new BrandController({ brandService });
+  app.use(
+    '/api',
+    createApiRouter({ healthController, authController, referenceController, brandController }, rateLimits),
+  );
 
   app.use(notFoundHandler);
   app.use(createErrorHandler({ logger }));

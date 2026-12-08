@@ -1208,6 +1208,30 @@
 - Tests : 12 tests unitaires et 8 tests d'intégration côté API, 8 tests côté web ; parcours vérifié dans un
   navigateur (ajout, doublon, recherche, modification, suppression, constituant protégé, écran mobile).
 
+### Issue #28 — US-16 Gérer les marques et les gammes (08/12/2026)
+- API : routes des marques (`/api/admin/brands`) et des gammes (`/api/admin/product-lines?brand=3`), plus la lecture
+  d'une marque (`GET /api/admin/brands/{id}`), ajoutée au contrat pour le titre de la page de ses gammes.
+- Unicité dans le périmètre : une marque est unique ; une gamme est unique au sein de sa marque (« Adulte » peut
+  exister dans deux marques). Comme pour les référentiels, « Santé » et « SANTE » sont le même nom.
+- Le slug (nom pour les adresses, par exemple `nature-sante`) est fabriqué par l'API à partir du nom : sans accents,
+  en minuscules, mots séparés par des tirets. Un nom sans lettre ni chiffre est refusé.
+- La marque d'une gamme est choisie à la création et ne change plus : déplacer une gamme changerait la marque de tous
+  ses produits sans que l'administrateur le voie.
+- Suppression d'une marque sans produit : ses gammes sont supprimées avec elle, dans une seule transaction. Si une
+  clé étrangère refuse une gamme, toute la transaction est annulée (vérifié par un test d'intégration). Une marque
+  ou une gamme utilisée par un produit reste refusée (409), avec le nombre de produits.
+- Interface : section « Marques et gammes » ; chaque marque mène à la page de ses gammes. La gestion de liste de
+  la US-18 est devenue générique (`ListManager`, `ItemForm`) : une même mécanique sert les référentiels, les marques
+  et les gammes ; seuls les champs, les colonnes et les messages changent. Les messages s'accordent au féminin
+  (« Marque ajoutée. »).
+- Difficulté : pendant cette généralisation, une variable renommée oubliée faisait planter le formulaire dans le
+  navigateur, sans que le lint le signale. La règle ESLint `no-undef` n'était pas active côté web (la configuration
+  Next.js la laisse à TypeScript, que le projet n'utilise pas). Elle est maintenant activée, avec les variables
+  globales du navigateur et de Node.js (paquet `globals`, en dépendance de développement comme côté API).
+- Tests : 11 tests unitaires et 7 tests d'intégration côté API, 3 tests côté web ; parcours vérifié dans un
+  navigateur (adresse de site refusée puis acceptée, gammes d'une marque, doublon, suppression avec les gammes,
+  marque inexistante) et non-régression des référentiels.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

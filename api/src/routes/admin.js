@@ -1,6 +1,15 @@
 import { Router } from 'express';
 import { requireRole } from '../middlewares/requireAuth.js';
 import { validate } from '../middlewares/validate.js';
+import {
+  brandCreateSchema,
+  brandListSchema,
+  brandUpdateSchema,
+  productLineCreateSchema,
+  productLineListSchema,
+  productLineUpdateSchema,
+} from '../validation/brands.js';
+import { idParams } from '../validation/fields.js';
 import { REFERENCE_NAMES, REFERENCE_SCHEMAS, referenceIdParams } from '../validation/references.js';
 
 /**
@@ -12,12 +21,28 @@ import { REFERENCE_NAMES, REFERENCE_SCHEMAS, referenceIdParams } from '../valida
  *
  * @param {object} controllers
  * @param {import('../controllers/ReferenceController.js').ReferenceController} controllers.referenceController
+ * @param {import('../controllers/BrandController.js').BrandController} controllers.brandController
  * @returns {import('express').Router}
  */
-export function createAdminRouter({ referenceController }) {
+export function createAdminRouter({ referenceController, brandController }) {
   const router = Router();
 
   router.use(requireRole('admin'));
+
+  // Brands and product lines (US-16).
+  router.get('/brands', validate({ query: brandListSchema }), brandController.listBrands);
+  router.post('/brands', validate({ body: brandCreateSchema }), brandController.createBrand);
+  router.get('/brands/:id', validate({ params: idParams }), brandController.getBrand);
+  router.patch('/brands/:id', validate({ params: idParams, body: brandUpdateSchema }), brandController.updateBrand);
+  router.delete('/brands/:id', validate({ params: idParams }), brandController.deleteBrand);
+  router.get('/product-lines', validate({ query: productLineListSchema }), brandController.listProductLines);
+  router.post('/product-lines', validate({ body: productLineCreateSchema }), brandController.createProductLine);
+  router.patch(
+    '/product-lines/:id',
+    validate({ params: idParams, body: productLineUpdateSchema }),
+    brandController.updateProductLine,
+  );
+  router.delete('/product-lines/:id', validate({ params: idParams }), brandController.deleteProductLine);
 
   // Reference lists (US-18): the same four routes for each list, with the schemas of that list.
   // An unknown list name matches no route: 404.
@@ -33,7 +58,7 @@ export function createAdminRouter({ referenceController }) {
     router.delete(`/${reference}/:id`, validate({ params: referenceIdParams }), referenceController.remove(reference));
   }
 
-  // The catalogue management routes are added here with US-16, US-17, US-19 to US-21 (docs/api-contract.md).
+  // The catalogue management routes are added here with US-17 and US-19 to US-21 (docs/api-contract.md).
 
   return router;
 }

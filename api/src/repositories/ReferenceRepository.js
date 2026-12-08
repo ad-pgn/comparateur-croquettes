@@ -1,6 +1,7 @@
-import { ForeignKeyConstraintError, Op, UniqueConstraintError } from 'sequelize';
+import { Op } from 'sequelize';
 import { ConflictError } from '../errors/AppError.js';
 import { findPage } from './pagination.js';
+import { escapeLike, isReferencedRowError, translateUniqueError } from './sql.js';
 
 /** The project covers dogs only: life stages and sizes are created for this species (02-reference-data.sql). */
 const DOG_SPECIES_NAME = 'Chien';
@@ -89,31 +90,6 @@ export const REFERENCE_TABLES = {
 };
 
 /**
- * Tells whether a deletion was refused by a foreign key. MySQL answers `ER_ROW_IS_REFERENCED_2` (1451) with the
- * details of the constraint, but only `ER_ROW_IS_REFERENCED` (1217) when the database user does not have enough
- * privileges to see these details, which is the case of the application user (least privilege). Sequelize only
- * recognises the first one, so both are checked (found by the integration tests).
- *
- * @param {unknown} error
- */
-function isReferencedRowError(error) {
-  return (
-    error instanceof ForeignKeyConstraintError ||
-    ['ER_ROW_IS_REFERENCED', 'ER_ROW_IS_REFERENCED_2'].includes(/** @type {any} */ (error)?.parent?.code)
-  );
-}
-
-/**
- * Escapes the wildcards of a `LIKE` pattern (`%`, `_` and the escape character), so that a search for `50%` looks
- * for these characters instead of matching everything.
- *
- * @param {string} text
- */
-export function escapeLike(text) {
-  return text.replace(/[\\%_]/g, (character) => `\\${character}`);
-}
-
-/**
  * Data access for the reference lists of the back office (US-18), one configuration per table.
  */
 export class ReferenceRepository {
@@ -172,7 +148,7 @@ export class ReferenceRepository {
       const row = await this.#model(table).create(data);
       return this.findById(reference, row.id);
     } catch (error) {
-      throw this.#translateUniqueError(table, error);
+      throw translateUniqueError(error, table.unique);
     }
   }
 
@@ -190,7 +166,7 @@ export class ReferenceRepository {
       await this.#model(table).update(values, { where: { id } });
       return this.findById(reference, id);
     } catch (error) {
-      throw this.#translateUniqueError(table, error);
+      throw translateUniqueError(error, table.unique);
     }
   }
 
@@ -238,20 +214,5 @@ export class ReferenceRepository {
       throw new Error(`The species "${DOG_SPECIES_NAME}" is missing from the reference data.`);
     }
     return species.id;
-  }
-
-  /**
-   * Turns the violation of a unique constraint into a 409 naming the field concerned. MySQL gives the name of the
-   * constraint in its message (`Duplicate entry 'x' for key 'ingredient.uq_ingredient_name'`).
-   */
-  #translateUniqueError(table, error) {
-    if (!(error instanceof UniqueConstraintError)) {
-      return error;
-    }
-    const message = error.parent?.sqlMessage ?? error.message;
-    const field = Object.entries(table.unique).find(([constraint]) => message.includes(constraint))?.[1] ?? 'name';
-    return new ConflictError('An item with this value already exists.', 'ALREADY_EXISTS', [
-      { field, message: 'Already used.' },
-    ]);
   }
 }

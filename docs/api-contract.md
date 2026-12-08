@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset, the access check of the back office (`/api/admin`), the pagination of lists and the reference lists of the back office are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36, #27, #94 and #30).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset, the access check of the back office (`/api/admin`), the pagination of lists, the reference lists, and the brands and product lines of the back office are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36, #27, #94, #30 and #28).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -193,8 +193,9 @@ The role is checked before the route is looked up: an unknown address under `/ap
 | Method | Path | Description | Responses | Story |
 |---|---|---|---|---|
 | GET, POST | `/api/admin/brands` | List, create brands | 200, 201, 400, 409 | US-16 |
+| GET | `/api/admin/brands/{id}` | Brand, with its numbers of product lines and products | 200, 404 | US-16 |
 | PATCH, DELETE | `/api/admin/brands/{id}` | Update, delete (refused if in use) | 200, 204, 400, 404, 409 | US-16 |
-| GET, POST | `/api/admin/product-lines` | List, create product lines | 200, 201, 400, 409 | US-16 |
+| GET, POST | `/api/admin/product-lines?brand=3` | List (optionally of a brand), create product lines | 200, 201, 400, 409 | US-16 |
 | PATCH, DELETE | `/api/admin/product-lines/{id}` | Update, delete (refused if in use) | 200, 204, 400, 404, 409 | US-16 |
 | GET, POST | `/api/admin/{reference}` | List, create reference items | 200, 201, 400, 409 | US-18 |
 | PATCH, DELETE | `/api/admin/{reference}/{id}` | Update, delete (refused if in use) | 200, 204, 400, 404, 409 | US-18 |
@@ -213,6 +214,13 @@ The role is checked before the route is looked up: an unknown address under `/ap
 | PATCH | `/api/admin/imports/{id}` | Reject an import (`status: rejected`) | 200, 400, 404 | US-20 |
 
 `{reference}` is one of: `ingredients`, `additives`, `constituents`, `specific-needs`, `life-stages`, `body-sizes`.
+
+**Brands and product lines (US-16)**:
+
+- Brand: `name` (max 100, unique whatever its case and accents), `websiteUrl` (optional, `http` or `https` only, max 2048); the API also returns `slug`, `productLineCount` and `productCount`.
+- Product line: `name` (max 100, unique within its brand) and `brandId`, chosen at creation only; the API also returns `slug` and `productCount`. An unknown `brandId` returns 400.
+- The `slug` is made by the API from the name (lower case, no accents, hyphens) and follows it when the name changes; a name without any letter or digit is refused (400).
+- `DELETE` of a brand or a product line used by a product returns 409 `REFERENCE_IN_USE`. A brand without products is deleted together with its product lines, in one transaction.
 
 **Reference lists (US-18)**:
 

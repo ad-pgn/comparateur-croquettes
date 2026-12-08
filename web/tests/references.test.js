@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  countLabel,
-  findReference,
-  formFields,
-  initialValues,
-  REFERENCES,
-  toPayload,
-  validateReference,
-} from '../src/lib/references.js';
+import { findReference, REFERENCES } from '../src/lib/references.js';
+import { countLabel, formFields, initialValues, listMessages, toPayload, validateItem } from '../src/lib/item-form.js';
 
 const ingredients = findReference('ingredients');
 const additives = findReference('additives');
@@ -47,17 +40,17 @@ describe('initialValues', () => {
   });
 });
 
-describe('validateReference', () => {
+describe('validateItem', () => {
   it('asks for the required fields, in French', () => {
-    expect(validateReference(ingredients, { name: '  ' }, 'create')).toEqual({ name: 'Indiquez le nom.' });
-    expect(validateReference(additives, initialValues(additives), 'create')).toEqual({
+    expect(validateItem(ingredients, { name: '  ' }, 'create')).toEqual({ name: 'Indiquez le nom.' });
+    expect(validateItem(additives, initialValues(additives), 'create')).toEqual({
       name: 'Indiquez le nom.',
       category: 'Choisissez la catégorie.',
     });
   });
 
   it('asks for every required field of a constituent', () => {
-    expect(Object.values(validateReference(constituents, initialValues(constituents), 'create'))).toEqual([
+    expect(Object.values(validateItem(constituents, initialValues(constituents), 'create'))).toEqual([
       'Indiquez le code technique.',
       'Indiquez le nom.',
       'Indiquez l’unité.',
@@ -67,7 +60,17 @@ describe('validateReference', () => {
 
   it('checks that the display order is a whole number', () => {
     const values = { ...initialValues(constituents), code: 'zinc', name: 'Zinc', unit: 'mg/kg', displayOrder: '2,5' };
-    expect(validateReference(constituents, values, 'create')).toEqual({ displayOrder: 'Indiquez un nombre entier.' });
+    expect(validateItem(constituents, values, 'create')).toEqual({ displayOrder: 'Indiquez un nombre entier.' });
+  });
+});
+
+describe('listMessages', () => {
+  it('agrees the messages with the gender of the items', () => {
+    expect(listMessages(ingredients).added('Riz')).toBe('Ingrédient « Riz » ajouté.');
+    expect(listMessages(ingredients).empty).toBe('Aucun ingrédient pour le moment.');
+    expect(listMessages(constituents).inUse('2 produits')).toBe(
+      'Ce constituant est utilisé par 2 produits : il ne peut pas être supprimé.',
+    );
   });
 });
 

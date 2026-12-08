@@ -139,3 +139,10 @@
   flex-wrap: wrap;
   gap: var(--space-3);
 }
+
+// Link inside a list (e.g. « 3 gammes »): at least 44 px high, like the other targets.
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { REFERENCES } from '@/lib/references';
-import styles from './References.module.scss';
+import styles from '../lists/Lists.module.scss';
 
 /**
  * Navigation between the six reference lists. The current list is announced (`aria-current="page"`).

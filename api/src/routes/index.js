@@ -18,11 +18,12 @@ import { createAdminRouter } from './admin.js';
  * @param {import('../controllers/HealthController.js').HealthController} controllers.healthController
  * @param {import('../controllers/AuthController.js').AuthController} controllers.authController
  * @param {import('../controllers/ReferenceController.js').ReferenceController} controllers.referenceController
+ * @param {import('../controllers/BrandController.js').BrandController} controllers.brandController
  * @param {ReturnType<typeof createRateLimits>} [rateLimits] Limits of the sensitive routes (new counters by default).
  * @returns {import('express').Router}
  */
 export function createApiRouter(
-  { healthController, authController, referenceController },
+  { healthController, authController, referenceController, brandController },
   rateLimits = createRateLimits(),
 ) {
   const router = Router();
@@ -55,7 +56,7 @@ export function createApiRouter(
   );
 
   // Back office: administrators only (US-15).
-  router.use('/admin', createAdminRouter({ referenceController }));
+  router.use('/admin', createAdminRouter({ referenceController, brandController }));
 
   return router;
 }
