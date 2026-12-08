@@ -28,7 +28,11 @@ const nextConfig = {
   },
   // The back office opens on its first section, the products (screen E7).
   async redirects() {
-    return [{ source: '/back-office', destination: '/back-office/produits', permanent: false }];
+    return [
+      { source: '/back-office', destination: '/back-office/produits', permanent: false },
+      // The reference lists open on the first one, the ingredients (US-18).
+      { source: '/back-office/referentiels', destination: '/back-office/referentiels/ingredients', permanent: false },
+    ];
   },
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${apiInternalUrl}/api/:path*` }];

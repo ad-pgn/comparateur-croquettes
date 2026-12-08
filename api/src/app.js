@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import { createSessionMiddleware } from './auth/sessions.js';
 import { AuthController } from './controllers/AuthController.js';
 import { HealthController } from './controllers/HealthController.js';
+import { ReferenceController } from './controllers/ReferenceController.js';
 import { createErrorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import { requireSameOrigin } from './middlewares/requireSameOrigin.js';
 import { createApiRouter } from './routes/index.js';
@@ -17,6 +18,7 @@ import { HealthService } from './services/HealthService.js';
  * @param {import('./services/HealthService.js').HealthService} [params.healthService]
  * @param {import('./services/AuthService.js').AuthService} [params.authService]
  * @param {import('./services/PasswordResetService.js').PasswordResetService} [params.passwordResetService]
+ * @param {import('./services/ReferenceService.js').ReferenceService} [params.referenceService]
  * @param {ReturnType<import('./middlewares/rateLimit.js').createRateLimits>} [params.rateLimits] Limits of the
  *   sensitive routes (tests may use lower ones).
  * @param {import('express-session').Store} [params.sessionStore] MySQL store in production; in-memory when omitted (tests).
@@ -28,6 +30,7 @@ export function createApp({
   healthService = new HealthService(),
   authService,
   passwordResetService,
+  referenceService,
   rateLimits,
   sessionStore,
   logger = console,
@@ -51,7 +54,8 @@ export function createApp({
 
   const healthController = new HealthController({ healthService });
   const authController = new AuthController({ authService, passwordResetService });
-  app.use('/api', createApiRouter({ healthController, authController }, rateLimits));
+  const referenceController = new ReferenceController({ referenceService });
+  app.use('/api', createApiRouter({ healthController, authController, referenceController }, rateLimits));
 
   app.use(notFoundHandler);
   app.use(createErrorHandler({ logger }));

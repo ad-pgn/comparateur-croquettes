@@ -147,6 +147,7 @@ Design principles:
 - **Validation at the edge**: every input is validated with Zod schemas before reaching the controllers.
 - **Typed errors, centralised handling**: services throw typed errors (`NotFoundError`, `ValidationError`, `ConflictError`, `ForbiddenError`…); a single error-handling middleware turns them into JSON responses with a consistent format. No stack trace or internal detail is sent to the client.
 - **HTTP hardening**: security headers with Helmet, request body size limit.
+- **Reference lists** (US-18): one repository configured per table (model, unique constraints, link table to products) serves the six lists, so the four routes of each list share the same code. The number of products using each item is read in the same query (subquery); the foreign keys `ON DELETE RESTRICT` refuse the deletion of an item in use even if a product uses it between the check and the deletion.
 - **Lists written once** (issue #94): `listQuerySchema()` validates `page`, `pageSize`, `sort` and the filters of a list; `findPage()` reads one page and the total in two queries. The sort value is looked up in the columns declared by the repository (allow list), so a request never chooses what is written in the SQL query.
 
 ## 6. Web application organisation

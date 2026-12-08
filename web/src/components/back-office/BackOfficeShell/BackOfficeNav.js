@@ -8,10 +8,13 @@ import { GENERIC_ERROR_MESSAGE } from '@/lib/form-errors';
 import styles from './BackOfficeShell.module.scss';
 
 /**
- * Sections of the back office. The other sections of screen E7 (brands and product lines, reference data, sellers,
- * price records, imports) are added with their user stories (US-16 to US-20).
+ * Sections of the back office. The other sections of screen E7 (brands and product lines, sellers, price records,
+ * imports) are added with their user stories (US-16, US-19 and US-20).
  */
-const SECTIONS = [{ href: '/back-office/produits', label: 'Produits' }];
+const SECTIONS = [
+  { href: '/back-office/produits', label: 'Produits' },
+  { href: '/back-office/referentiels', label: 'Référentiels' },
+];
 
 /**
  * Side navigation of the back office: sections, back to the site and logout. The current section is announced

@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset and the access check of the back office (`/api/admin`) are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36 and #27).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset, the access check of the back office (`/api/admin`), the pagination of lists and the reference lists of the back office are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36, #27, #94 and #30).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -213,6 +213,23 @@ The role is checked before the route is looked up: an unknown address under `/ap
 | PATCH | `/api/admin/imports/{id}` | Reject an import (`status: rejected`) | 200, 400, 404 | US-20 |
 
 `{reference}` is one of: `ingredients`, `additives`, `constituents`, `specific-needs`, `life-stages`, `body-sizes`.
+
+**Reference lists (US-18)**:
+
+| Reference | Fields (besides `id` and `productCount`) | Sort | Default sort |
+|---|---|---|---|
+| `ingredients` | `name` (max 150) | `name`, `id` | `name` |
+| `additives` | `name` (max 150), `euCode` (optional, unique, max 20), `category` (`technological`, `sensory`, `nutritional`, `zootechnical`, `coccidiostats`), `functionalGroup` (optional, max 100) | `name`, `euCode`, `id` | `name` |
+| `constituents` | `code` (`^[a-z][a-z0-9_]*$`, max 30, unique, cannot be changed), `name` (unique, max 100), `unit` (max 20), `isMandatory` (default `false`), `displayOrder` (1 to 999) | `displayOrder`, `name`, `code`, `id` | `displayOrder` |
+| `specific-needs` | `name` (max 100) | `name`, `id` | `name` |
+| `life-stages`, `body-sizes` | `name` (max 50), created for dogs | `name`, `id` | `id` (natural order: Chiot, Adulte, Senior) |
+
+- Lists accept `?q=` (at least 2 characters), searched in the name (and the code of additives and constituents); `%` and `_` are searched literally.
+- `productCount` is the number of products using the item, whatever their status.
+- Names are unique whatever their case and accents (`Maïs` and `MAIS` are the same name): 409 `ALREADY_EXISTS`, with the field in `errors`.
+- `PATCH` changes the fields sent; an empty body returns 400.
+- `DELETE` of an item used by a product returns 409 `REFERENCE_IN_USE`.
+- The constituents `protein`, `fat`, `fibre`, `ash` (mandatory on every label, used by RG-10) and `moisture` (RG-07) cannot be deleted, and their `isMandatory` cannot change: 409 `REFERENCE_PROTECTED`.
 
 **Concurrent modification (RG-18)**: `PUT /api/admin/products/{id}` compares the `version` sent with the stored one. If they differ, the update is refused with 409 and the code `VERSION_CONFLICT`; the administrator reloads the product.
 

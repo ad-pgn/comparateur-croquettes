@@ -1181,6 +1181,33 @@
 - Vérifié dans un navigateur : ordre de tri et page courante annoncés, focus de la fenêtre (ouverture, Échap,
   confirmation), affichage mobile. 10 tests des fonctions de tri et de pagination.
 
+### Issue #30 — US-18 Gérer les référentiels (08/12/2026)
+- API : quatre routes par liste (`GET`, `POST`, `PATCH`, `DELETE` sur `/api/admin/{référentiel}`) pour les six
+  référentiels : ingrédients, additifs, constituants analytiques, besoins spécifiques, stades de vie, gabarits. Un
+  seul dépôt de données, configuré par table, sert les six listes : pas de code répété.
+- Chaque élément indique le nombre de produits qui l'utilisent (`productCount`), lu dans la même requête.
+- Suppression d'un élément utilisé : refusée (409 `REFERENCE_IN_USE`) avec le nombre de produits. Deux protections :
+  le service vérifie le nombre, et la clé étrangère `ON DELETE RESTRICT` refuse la suppression si un produit utilise
+  l'élément entre-temps.
+- Constituants protégés : protéines, matières grasses, cellulose, cendres (obligatoires sur toute étiquette, utilisés
+  par la RG-10) et humidité (RG-07) ne peuvent pas être supprimés, et leur caractère obligatoire ne peut pas changer
+  (409 `REFERENCE_PROTECTED`). Le code d'un constituant ne peut plus changer après sa création : il est utilisé par
+  les règles de gestion et les filtres de recherche.
+- Doublons : « Maïs » et « MAIS » sont refusés comme le même nom (409 `ALREADY_EXISTS`), grâce à l'interclassement
+  insensible à la casse et aux accents choisi au M2. Le message indique le champ concerné (nom ou code d'un
+  constituant), d'après le nom de la contrainte d'unicité.
+- Recherche : les caractères `%` et `_` sont échappés, pour qu'une recherche « 50% » ne renvoie pas tout.
+- Difficulté : la suppression d'un élément utilisé ne renvoyait pas 409 mais 500 dans le test d'intégration. MySQL
+  répond `ER_ROW_IS_REFERENCED` (1217) au lieu de `ER_ROW_IS_REFERENCED_2` (1451) quand l'utilisateur n'a pas les
+  droits de voir le détail de la contrainte, ce qui est le cas de l'utilisateur applicatif (moindre privilège), et
+  Sequelize ne reconnaît que le second. Les deux codes sont maintenant traités. Sans test d'intégration sur la vraie
+  base, cette erreur serait passée inaperçue.
+- Interface : section « Référentiels » du back-office, une page par liste, avec recherche, tri, pagination, ajout,
+  modification et suppression après confirmation. Le titre du formulaire reçoit le focus quand on choisit un élément
+  à modifier ; les messages de l'API sont traduits en français.
+- Tests : 12 tests unitaires et 8 tests d'intégration côté API, 8 tests côté web ; parcours vérifié dans un
+  navigateur (ajout, doublon, recherche, modification, suppression, constituant protégé, écran mobile).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
