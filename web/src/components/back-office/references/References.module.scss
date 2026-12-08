@@ -1,0 +1,141 @@
+@use 'breakpoints' as bp;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: var(--content-max);
+}
+
+// Navigation between the lists: a row of links that wraps; the current list is filled.
+.navList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  &[aria-current='page'] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+// Search: the field and its button on one line from the `sm` breakpoint.
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  @include bp.from('sm') {
+    flex-direction: row;
+    align-items: flex-end;
+
+    > :first-child {
+      flex: 0 1 24rem;
+    }
+  }
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+.count {
+  color: var(--color-text-muted);
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+// Actions of a row: text buttons, 44 px high, so that the table stays light.
+.rowAction {
+  min-height: var(--target-min);
+  padding-inline: var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-primary-soft);
+    text-decoration: underline;
+  }
+}
+
+.danger {
+  color: var(--color-error);
+
+  &:hover {
+    background: var(--color-error-bg);
+  }
+}
+
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  // Short form: a readable width, not the width of the table.
+  max-width: 36rem;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.formTitle:focus {
+  outline: none;
+}
+
+.formTitle:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.readOnly {
+  color: var(--color-text-muted);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

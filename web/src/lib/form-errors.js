@@ -9,8 +9,10 @@ export const GENERIC_ERROR_MESSAGE = 'Une erreur est survenue. Réessayez dans q
 /**
  * @typedef {object} FormMessages French messages of a form.
  * @property {Record<string, string>} [fields] Message for an invalid field (`VALIDATION_ERROR`), by field name.
- * @property {Record<string, { field?: string, message: string }>} [codes] Message for an API error code
- *   (e.g. `EMAIL_ALREADY_USED`), shown under a field when `field` is given, at the top of the form otherwise.
+ * @property {Record<string, { field?: string, message?: string, fields?: Record<string, string> }>} [codes]
+ *   Message for an API error code (e.g. `EMAIL_ALREADY_USED`), shown under a field when `field` is given, at the
+ *   top of the form otherwise. With `fields`, the message depends on the field named by the API in `errors`
+ *   (e.g. `ALREADY_EXISTS` for the code or the name of a constituent).
  */
 
 /**
@@ -35,7 +37,18 @@ export function toFormErrors(error, { fields = {}, codes = {} } = {}) {
   }
 
   const known = codes[error.code];
-  if (known) {
+  if (known?.fields) {
+    const result = {};
+    for (const { field } of error.errors) {
+      if (known.fields[field]) {
+        result[field] ??= known.fields[field];
+      }
+    }
+    if (Object.keys(result).length > 0) {
+      return { fields: result, form: null };
+    }
+  }
+  if (known?.message) {
     return known.field ? { fields: { [known.field]: known.message }, form: null } : { fields: {}, form: known.message };
   }
 

@@ -80,9 +80,10 @@ export class ConflictError extends AppError {
   /**
    * @param {string} [detail]
    * @param {string} [code] More specific code, e.g. `VERSION_CONFLICT`.
+   * @param {Array<{field: string, message: string}>} [errors] Fields concerned, e.g. a name already used.
    */
-  constructor(detail = 'The request conflicts with the current state of the resource.', code = 'CONFLICT') {
-    super({ status: 409, code, title: 'Conflict', detail });
+  constructor(detail = 'The request conflicts with the current state of the resource.', code = 'CONFLICT', errors) {
+    super({ status: 409, code, title: 'Conflict', detail, errors });
   }
 }
 
