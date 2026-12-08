@@ -1,7 +1,7 @@
 'use client';
 
 import { useId } from 'react';
-import FieldMessage from '../FieldMessage/FieldMessage';
+import Field, { describedByIds } from '../Field/Field';
 import styles from './TextField.module.scss';
 
 /**
@@ -21,36 +21,20 @@ import styles from './TextField.module.scss';
 export default function TextField({ label, help, error, id, action, describedBy, ref, ...inputProps }) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
-  const helpId = `${inputId}-help`;
-  const errorId = `${inputId}-error`;
-  const describedByIds = [error ? errorId : null, help ? helpId : null, describedBy].filter(Boolean).join(' ');
 
   return (
-    <div className={styles.field}>
-      <label htmlFor={inputId} className={styles.label}>
-        {label}
-      </label>
+    <Field controlId={inputId} label={label} help={help} error={error}>
       <div className={`${styles.control} ${error ? styles.invalid : ''}`}>
         <input
           ref={ref}
           id={inputId}
           className={styles.input}
           aria-invalid={error ? true : undefined}
-          aria-describedby={describedByIds || undefined}
+          aria-describedby={describedByIds({ controlId: inputId, help, error, describedBy })}
           {...inputProps}
         />
         {action}
       </div>
-      {error && (
-        <FieldMessage id={errorId} type="error">
-          {error}
-        </FieldMessage>
-      )}
-      {help && (
-        <FieldMessage id={helpId} type="help">
-          {help}
-        </FieldMessage>
-      )}
-    </div>
+    </Field>
   );
 }

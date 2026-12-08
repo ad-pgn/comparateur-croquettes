@@ -1,3 +1,4 @@
+import PageHeader from '@/components/back-office/PageHeader/PageHeader';
 import styles from './page.module.scss';
 
 export const metadata = { title: 'Produits' };
@@ -9,7 +10,7 @@ export const metadata = { title: 'Produits' };
 export default function BackOfficeProductsPage() {
   return (
     <div className={styles.page}>
-      <h1>Produits</h1>
+      <PageHeader title="Produits" />
       <p>La liste des produits sera disponible prochainement.</p>
     </div>
   );

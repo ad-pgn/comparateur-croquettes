@@ -1162,6 +1162,25 @@
 - Tests : 19 tests unitaires, 4 tests d'intégration sur la table `ingredient`. Première utilisation dans une route :
   US-18.
 
+### Issue #95 — Composants d'interface du back-office (07/12/2026)
+- Nouveaux composants : liste déroulante (`Select`), zone de texte multiligne (`TextArea`), étiquette (`Tag`), tableau de
+  liste (`DataTable`), pagination, fenêtre de confirmation (`ConfirmDialog`), message de réussite (`StatusMessage`) et
+  en-tête de page du back-office (`PageHeader`), d'après les maquettes E7 et E8.
+- `TextField`, `Select` et `TextArea` partagent le même cadre (`Field`) : libellé, message d'erreur, aide et liaison
+  `aria-describedby`, écrits une seule fois.
+- Tri et pagination par des liens : l'état d'une liste est dans son adresse (`?sort=-name&page=2`), qu'on peut
+  partager, mettre en favori ou recharger. Changer le tri ou un filtre ramène à la page 1.
+- Tableau : légende, en-têtes `scope`, ordre de tri annoncé (`aria-sort`) et signalé par une flèche, en-tête de ligne
+  pour le nom ; sur un petit écran, défilement horizontal dans un cadre atteignable au clavier.
+- Fenêtre de confirmation : élément `dialog` natif ouvert avec `showModal()` (le reste de la page devient
+  inaccessible), focus initial sur « Annuler » pour qu'un appui trop rapide sur Entrée ne supprime rien, touche Échap,
+  focus rendu au bouton d'origine. Une erreur de l'API (élément utilisé) s'affiche dans la fenêtre.
+- Message de réussite : la zone `role="status"` est toujours présente dans la page, même vide, car un lecteur d'écran
+  n'annonce que les changements dans une zone qui existe déjà.
+- Page `/dev/composants` complétée (produits fictifs) ; la page produits du back-office utilise `PageHeader`.
+- Vérifié dans un navigateur : ordre de tri et page courante annoncés, focus de la fenêtre (ouverture, Échap,
+  confirmation), affichage mobile. 10 tests des fonctions de tri et de pagination.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

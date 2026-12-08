@@ -166,6 +166,12 @@ Implemented in `web/src/components/ui/` (issue #81): `Button` (also as a link), 
 the errors at the top of a form) completes the library for accessibility (RGAA, topic 11). The development page
 `/dev/composants` shows them.
 
+Added for the back office (issue #95): `Select` (native `<select>`), `TextArea`, `Tag`, `DataTable` (the `TableCell`
+of back-office lists), `Pagination`, `ConfirmDialog` (the `Dialog`, native `<dialog>` element), `StatusMessage`
+(success message in a live region that is always present) and `PageHeader` (title and actions of a back-office page).
+`TextField`, `Select` and `TextArea` share the same frame (`Field`): label, error, help and `aria-describedby`.
+Sorting and pagination are links, so the state of a list is in its address and can be shared.
+
 ### Composed components
 
 | Component | Properties |

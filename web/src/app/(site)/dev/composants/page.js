@@ -2,23 +2,57 @@ import { notFound } from 'next/navigation';
 import Container from '@/components/layout/Container/Container';
 import Alert from '@/components/ui/Alert/Alert';
 import Button from '@/components/ui/Button/Button';
+import DataTable from '@/components/ui/DataTable/DataTable';
+import Pagination from '@/components/ui/Pagination/Pagination';
+import Tag from '@/components/ui/Tag/Tag';
+import { listHref } from '@/lib/list-params';
+import BackOfficeDemo from './BackOfficeDemo';
 import DemoForm from './DemoForm';
+import { demoProductPage } from './demo-products';
 import styles from './page.module.scss';
 
-export const metadata = { title: 'Composants de formulaire', robots: { index: false, follow: false } };
+export const metadata = { title: 'Composants d’interface', robots: { index: false, follow: false } };
+
+const PATH = '/dev/composants';
+
+const COLUMNS = [
+  {
+    key: 'name',
+    label: 'Produit',
+    sortField: 'name',
+    rowHeader: true,
+    render: (product) => (
+      <>
+        {product.name}
+        <span className={styles.secondary}>{product.brand}</span>
+      </>
+    ),
+  },
+  { key: 'status', label: 'Statut', render: (product) => <Tag>{product.status}</Tag> },
+  {
+    key: 'updatedAt',
+    label: 'Mis à jour le',
+    sortField: 'updatedAt',
+    render: (product) => new Date(product.updatedAt).toLocaleDateString('fr-FR', { timeZone: 'UTC' }),
+  },
+];
 
 /**
- * Development page showing the form components (issue #81), to check them visually and with the keyboard.
- * Not available in production.
+ * Development page showing the interface components (issues #81 and #95), to check them visually and with the
+ * keyboard. Not available in production.
  */
-export default function ComponentsPage() {
+export default async function ComponentsPage({ searchParams }) {
   if (process.env.NODE_ENV === 'production') {
     notFound();
   }
 
+  const params = await searchParams;
+  const list = demoProductPage({ sort: params.sort, page: params.page });
+  const current = { sort: list.sort, page: String(list.page) };
+
   return (
     <Container className={styles.page}>
-      <h1>Composants de formulaire</h1>
+      <h1>Composants d’interface</h1>
       <p>Page de développement, absente en production.</p>
 
       <section className={styles.section} aria-labelledby="titre-boutons">
@@ -46,6 +80,39 @@ export default function ComponentsPage() {
       <section className={styles.section} aria-labelledby="titre-formulaire">
         <h2 id="titre-formulaire">Formulaire</h2>
         <DemoForm />
+      </section>
+
+      <section className={styles.section} aria-labelledby="titre-liste">
+        <h2 id="titre-liste">Liste du back-office</h2>
+        <p>
+          Produits fictifs. Le tri et la page sont dans l’adresse : <code>?sort=-updatedAt&amp;page=2</code>.
+        </p>
+        <div className={styles.row}>
+          <Tag>Publié</Tag>
+          <Tag>Brouillon</Tag>
+          <Tag>Archivé</Tag>
+        </div>
+        <p className={styles.count}>{list.totalItems} produits</p>
+        <DataTable
+          caption="Produits fictifs"
+          captionHidden
+          columns={COLUMNS}
+          rows={list.rows}
+          sort={list.sort}
+          sortHref={(sort) => listHref(PATH, current, { sort })}
+          emptyMessage="Aucun produit pour le moment."
+        />
+        <Pagination
+          page={list.page}
+          totalPages={list.totalPages}
+          hrefFor={(page) => listHref(PATH, current, { page })}
+        />
+        <DataTable caption="Liste vide" columns={COLUMNS} rows={[]} emptyMessage="Aucune enseigne pour le moment." />
+      </section>
+
+      <section className={styles.section} aria-labelledby="titre-back-office">
+        <h2 id="titre-back-office">Saisie et confirmation</h2>
+        <BackOfficeDemo />
       </section>
     </Container>
   );

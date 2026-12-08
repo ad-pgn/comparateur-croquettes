@@ -9,12 +9,15 @@ const ICONS = { error: TriangleAlert, warning: TriangleAlert, success: Check };
  *
  * @param {object} props
  * @param {'error' | 'warning' | 'success'} props.variant
+ * @param {boolean} [props.live] False when the message is placed in a live region that already exists
+ *   (`StatusMessage`): the block then has no role of its own.
  * @param {import('react').ReactNode} props.children
  */
-export default function Alert({ variant, children }) {
+export default function Alert({ variant, live = true, children }) {
   const Icon = ICONS[variant];
+  const role = variant === 'error' ? 'alert' : 'status';
   return (
-    <div className={`${styles.alert} ${styles[variant]}`} role={variant === 'error' ? 'alert' : 'status'}>
+    <div className={`${styles.alert} ${styles[variant]}`} role={live ? role : undefined}>
       <Icon aria-hidden="true" className={styles.icon} />
       <div>{children}</div>
     </div>
