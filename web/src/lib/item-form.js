@@ -29,6 +29,15 @@
  * @property {string} defaultSort Sort of the API when the address gives none.
  * @property {ListField[]} fields
  * @property {ListColumn[]} columns Columns shown besides the name and the number of products.
+ * @property {ListUsage} [usage] What uses the items; the products by default.
+ */
+
+/**
+ * @typedef {object} ListUsage What uses the items of a list, e.g. the price records for the sellers.
+ * @property {string} field Number returned by the API, e.g. `priceRecordCount`.
+ * @property {string} label Header of its column, e.g. « Relevés ».
+ * @property {string} one e.g. « un relevé de prix »
+ * @property {string} plural e.g. « relevés de prix »
  */
 
 /**
@@ -147,4 +156,9 @@ export function listMessages(definition) {
     inUse: (products) =>
       `${definition.demonstrative} est utilisé${e} par ${products} : ${definition.feminine ? 'elle' : 'il'} ne peut pas être supprimé${e}.`,
   };
+}
+
+/** What uses the items of a list: the products, unless the list says otherwise. */
+export function usageOf(definition) {
+  return definition.usage ?? { field: 'productCount', label: 'Produits', one: 'un produit', plural: 'produits' };
 }

@@ -31,6 +31,13 @@ export function optionalUrl(max = 2048) {
     .transform((value) => (value === '' ? null : value));
 }
 
+/** Required web address (`http` or `https` only). */
+export function requiredUrl(max = 2048) {
+  return z
+    .url({ protocol: /^https?$/, error: 'Must be a web address (https://…).' })
+    .max(max, `Must contain at most ${max} characters.`);
+}
+
 /** Search of a list: at least 2 characters. */
 export const searchFilter = {
   q: z.string().trim().min(2, 'Must contain at least 2 characters.').max(100).optional(),

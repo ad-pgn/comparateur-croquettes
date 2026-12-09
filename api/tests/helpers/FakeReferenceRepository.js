@@ -61,6 +61,13 @@ export class FakeReferenceRepository {
     return item;
   }
 
+  /** Same contract as ReferenceRepository#usage. */
+  usage(reference) {
+    return reference === 'sellers'
+      ? { field: 'priceRecordCount', singular: 'price record', plural: 'price records' }
+      : { field: 'productCount', singular: 'product', plural: 'products' };
+  }
+
   /** Same contract as ReferenceRepository#delete. */
   async delete(reference, id) {
     const items = this.#of(reference);

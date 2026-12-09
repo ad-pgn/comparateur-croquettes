@@ -19,7 +19,8 @@ const DOG_SPECIES_NAME = 'Chien';
  * @property {Record<string, string>} sortColumns Sort field of the API → model attribute.
  * @property {readonly string[]} searchFields Attributes searched by `q`.
  * @property {Record<string, string>} unique
- * @property {{ table: string, column: string }} usage
+ * @property {{ table: string, column: string, field?: string, singular?: string, plural?: string }} usage
+ *   Rows that use an item; `field` is the name of their number in the API (`productCount` by default).
  * @property {boolean} [dogSpecies] Items belong to a species (life stages and sizes).
  */
 
@@ -75,6 +76,22 @@ export const REFERENCE_TABLES = {
     unique: { uq_life_stage_species_name: 'name' },
     usage: { table: 'product_life_stage', column: 'life_stage_id' },
     dogSpecies: true,
+  },
+  sellers: {
+    model: 'Seller',
+    table: 'seller',
+    idColumn: 'seller_id',
+    fields: ['id', 'name', 'websiteUrl'],
+    sortColumns: { name: 'name', id: 'id' },
+    searchFields: ['name'],
+    unique: { uq_seller_name: 'name' },
+    usage: {
+      table: 'price_record',
+      column: 'seller_id',
+      field: 'priceRecordCount',
+      singular: 'price record',
+      plural: 'price records',
+    },
   },
   'body-sizes': {
     model: 'BodySize',
@@ -191,6 +208,17 @@ export class ReferenceRepository {
     }
   }
 
+  /**
+   * What uses the items of a reference, for the messages of the service.
+   *
+   * @param {string} reference
+   * @returns {{ field: string, singular: string, plural: string }}
+   */
+  usage(reference) {
+    const { field = 'productCount', singular = 'product', plural = 'products' } = REFERENCE_TABLES[reference].usage;
+    return { field, singular, plural };
+  }
+
   #model(table) {
     return this.#models[table.model];
   }
@@ -205,7 +233,7 @@ export class ReferenceRepository {
       `(SELECT COUNT(*) FROM ${table.usage.table} AS usage_link ` +
         `WHERE usage_link.${table.usage.column} = ${table.model}.${table.idColumn})`,
     );
-    return [...table.fields, [count, 'productCount']];
+    return [...table.fields, [count, table.usage.field ?? 'productCount']];
   }
 
   async #dogSpeciesId() {

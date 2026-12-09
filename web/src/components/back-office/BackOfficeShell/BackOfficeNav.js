@@ -8,13 +8,14 @@ import { GENERIC_ERROR_MESSAGE } from '@/lib/form-errors';
 import styles from './BackOfficeShell.module.scss';
 
 /**
- * Sections of the back office. The other sections of screen E7 (sellers, price records, imports) are added with
- * their user stories (US-19 and US-20).
+ * Sections of the back office (screen E7). The imports are added with US-20.
  */
 const SECTIONS = [
   { href: '/back-office/produits', label: 'Produits' },
   { href: '/back-office/marques', label: 'Marques et gammes' },
   { href: '/back-office/referentiels', label: 'Référentiels' },
+  { href: '/back-office/enseignes', label: 'Enseignes' },
+  { href: '/back-office/releves', label: 'Relevés de prix' },
 ];
 
 /**

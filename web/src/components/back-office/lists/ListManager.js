@@ -14,7 +14,7 @@ import TextField from '@/components/ui/TextField/TextField';
 import { ApiError, apiRequest } from '@/lib/api-client';
 import { GENERIC_ERROR_MESSAGE, NETWORK_ERROR_MESSAGE } from '@/lib/form-errors';
 import { listHref } from '@/lib/list-params';
-import { countLabel, listMessages } from '@/lib/item-form';
+import { countLabel, listMessages, usageOf } from '@/lib/item-form';
 import PageHeader from '../PageHeader/PageHeader';
 import ItemForm from './ItemForm';
 import styles from './Lists.module.scss';
@@ -31,9 +31,10 @@ function listErrorMessage(error) {
 }
 
 /** French message when a deletion is refused. */
-function deletionErrorMessage(error, item, messages) {
+function deletionErrorMessage(error, item, messages, usage) {
   if (error instanceof ApiError && error.code === 'REFERENCE_IN_USE') {
-    return messages.inUse(item.productCount > 1 ? `${item.productCount} produits` : 'un produit');
+    const count = item[usage.field];
+    return messages.inUse(count > 1 ? `${count} ${usage.plural}` : usage.one);
   }
   if (error instanceof ApiError && error.code === 'REFERENCE_PROTECTED') {
     return 'Ce constituant est utilisé par les règles de l’application : il ne peut pas être supprimé.';
@@ -60,6 +61,7 @@ function deletionErrorMessage(error, item, messages) {
  */
 export default function ListManager({ definition, title, navigation, fixedQuery, extraBody, fieldMessages }) {
   const messages = listMessages(definition);
+  const usage = usageOf(definition);
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -147,7 +149,7 @@ export default function ListManager({ definition, title, navigation, fixedQuery,
         markSignedOut();
         return;
       }
-      setDeletion({ item, pending: false, error: deletionErrorMessage(error, item, messages) });
+      setDeletion({ item, pending: false, error: deletionErrorMessage(error, item, messages, usage) });
     }
   };
 
@@ -160,7 +162,7 @@ export default function ListManager({ definition, title, navigation, fixedQuery,
   const columns = [
     { key: 'name', label: 'Nom', sortField: 'name', rowHeader: true, render: (item) => item.name },
     ...definition.columns.map((column) => ({ ...column, render: column.value })),
-    { key: 'productCount', label: 'Produits', render: (item) => item.productCount },
+    { key: usage.field, label: usage.label, render: (item) => item[usage.field] },
     {
       key: 'actions',
       label: 'Actions',
@@ -265,7 +267,7 @@ export default function ListManager({ definition, title, navigation, fixedQuery,
         onCancel={() => setDeletion({ item: null, pending: false, error: '' })}
       >
         <p>{messages.deletion}</p>
-        <p>Un élément utilisé par au moins un produit ne peut pas être supprimé.</p>
+        <p>Un élément utilisé par au moins {usage.one} ne peut pas être supprimé.</p>
       </ConfirmDialog>
     </div>
   );
