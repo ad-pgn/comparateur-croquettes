@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { slugify } from '../utils/slug.js';
+import { slugify } from '../../../shared/slug.js';
 import { atLeastOneField, optionalUrl, positiveId, requiredText, searchFilter } from './fields.js';
 import { listQuerySchema } from './list.js';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { BrandService } from '../src/services/BrandService.js';
-import { slugify } from '../src/utils/slug.js';
+import { slugify } from '../../shared/slug.js';
 import {
   brandCreateSchema,
   brandUpdateSchema,

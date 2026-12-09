@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ProductService } from '../src/services/ProductService.js';
-import { isValidGtin } from '../src/utils/gtin.js';
+import { isValidGtin } from '../../shared/gtin.js';
 import { productCreateSchema, productListSchema, productUpdateSchema } from '../src/validation/products.js';
 
 const minimal = { productLineId: 1, speciesId: 1, foodTypeId: 1, name: 'Adulte grand chien' };

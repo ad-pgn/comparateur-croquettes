@@ -38,7 +38,6 @@ or if MySQL or MongoDB cannot be reached.
 | `src/auth/`         | Server-side sessions: MySQL session store, session middleware, opening and closing a session                                                                                                  |
 | `src/email/`        | Email sending: SMTP transport (Nodemailer), `EmailService`, French templates                                                                                                                  |
 | `src/cli/`          | Helpers of the command-line scripts (questions in the terminal, hidden password)                                                                                                              |
-| `src/utils/`        | Small pure helpers: slugs (`slug.js`), barcode check digit (`gtin.js`)                                                                                                                        |
 | `src/errors/`       | Typed errors, turned into Problem Details responses (RFC 9457)                                                                                                                                |
 | `src/config/`       | Configuration read from environment variables and validated with Zod                                                                                                                          |
 | `tests/`            | Unit tests (`tests/*.test.js`) and integration tests (`tests/integration/`)                                                                                                                   |

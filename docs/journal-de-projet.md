@@ -1260,6 +1260,34 @@
   complète, élément inexistant, annulation de la transaction, remplacement avec relevés conservés, version
   périmée, enregistrements simultanés, format d'un autre produit, liste).
 
+### Issue #29 — US-17 Créer ou modifier un produit, partie interface (08/12/2026)
+- Liste des produits (E7) : tous les statuts, filtres (recherche, statut, marque), tri, pagination ; le nom mène à
+  la fiche. Les filtres, le tri et la page sont dans l'adresse, comme pour les autres listes.
+- Formulaire complet (E8), en sept sections : identification, cibles, composition, constituants analytiques,
+  additifs, formats, sources. Un seul envoi à l'API, donc une seule transaction (partie API).
+- Règles d'enchaînement de E8 : la liste des gammes ne propose que celles de la marque choisie (annotation 4) ; le
+  slug est proposé à partir de la marque et du nom tant qu'il n'a pas été modifié à la main (annotation 5), et n'est
+  plus recalculé pour un produit existant, pour ne pas changer l'adresse de sa fiche publique ; la version lue est
+  renvoyée avec le formulaire (annotation 6).
+- Même règle des deux côtés : le calcul du slug et la clé des codes-barres sont passés dans `shared/`, utilisés par
+  l'API et par le formulaire, comme la règle du mot de passe au M3.
+- Saisie française : les décimales s'écrivent avec une virgule (« 1,3 ») ; le formulaire les convertit avant l'envoi.
+- Accessibilité des listes de lignes (ingrédients, additifs, formats, sources) : chaque ligne est un groupe nommé
+  (« Ingrédient 2 ») ; les boutons d'icône ont un nom (« Monter l'ingrédient 2 ») ; après un ajout, le focus va sur
+  le premier champ de la nouvelle ligne ; après un déplacement, il suit la ligne déplacée, et le nouveau rang est
+  annoncé ; après une suppression, il revient sur « Ajouter… ».
+- Erreurs : contrôlées avant l'envoi, puis celles de l'API traduites en français et rattachées au bon champ, y
+  compris pour les constituants (l'API ne reçoit que ceux qui sont renseignés : leur position dans la requête
+  redonne leur identifiant). Le récapitulatif en haut du formulaire nomme chaque champ (« Ingrédient 2 : … »).
+- Conflit de version (RG-18) : message en haut du formulaire, qui reçoit le focus, et bouton « Recharger la fiche »
+  qui relit la version actuelle. Vérifié dans un navigateur avec deux administrateurs sur la même fiche.
+- Difficulté : sur grand écran, les lignes de saisie s'affichaient les unes sous les autres. La grille CSS mélangeait
+  une colonne de taille automatique et `repeat(auto-fit, …)`, combinaison interdite par la spécification : le
+  navigateur ignorait toute la déclaration. Chaque liste a maintenant ses colonnes explicites.
+- Tests : 9 tests côté web (état du formulaire, conversions, contrôles, traduction des erreurs, déplacement) ;
+  parcours complet dans un navigateur (formulaire vide, slug proposé, ajout et déplacement d'ingrédients,
+  code-barres refusé puis corrigé, création, conflit entre deux administrateurs, liste filtrée, écran mobile).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

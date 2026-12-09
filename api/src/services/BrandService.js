@@ -1,5 +1,5 @@
 import { ConflictError, NotFoundError, ValidationError } from '../errors/AppError.js';
-import { slugify } from '../utils/slug.js';
+import { slugify } from '../../../shared/slug.js';
 
 /** « 1 product », « 3 products ». */
 function products(count) {

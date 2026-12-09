@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isValidGtin } from '../utils/gtin.js';
+import { isValidGtin } from '../../../shared/gtin.js';
 import { optionalText, optionalUrl, positiveId, requiredText, searchFilter } from './fields.js';
 import { listQuerySchema } from './list.js';
 
