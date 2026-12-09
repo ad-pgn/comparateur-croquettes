@@ -1,5 +1,5 @@
 import { NotFoundError, ValidationError } from '../errors/AppError.js';
-import { slugify } from '../utils/slug.js';
+import { slugify } from '../../../shared/slug.js';
 
 /**
  * Business rules of the complete products of the back office (US-17):
