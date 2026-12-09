@@ -1314,6 +1314,28 @@
   jour annulée, formulaire périmé, suppression refusée puis archivage, produit en favori, suppression d'un brouillon
   avec ses parties, 404) ; 2 tests côté web ; parcours vérifié dans un navigateur.
 
+### Issue #31 — US-19 Enregistrer un relevé de prix (09/12/2026)
+- Enseignes : gérées comme les référentiels (même routes, même interface générique), avec le nombre de relevés qui
+  les utilisent ; une enseigne utilisée ne peut pas être supprimée. La liste générique accepte maintenant un autre
+  usage que les produits (« utilisée par 2 relevés de prix »).
+- Relevés : un relevé n'est jamais modifié ; un nouveau prix est un nouveau relevé, l'historique est conservé. Le
+  formulaire de la fiche produit reprend les éléments de la RG-03 (format, enseigne, type de prix, prix TTC, date,
+  adresse de la page) et rappelle la règle du prix public standard.
+- Prix au kilo (RG-05) : calculé par l'API, jamais saisi, dans une fonction pure testée. Le calcul se fait en
+  centimes : en binaire, 1,15 × 10 vaut 11,4999…, et un arrondi direct donnerait 11,49 € au lieu de 11,50 €/kg.
+- Ancienneté (RG-06) : seul le dernier relevé d'un format chez une enseigne compte ; il est « à actualiser » après
+  90 jours. La page « Relevés de prix » liste ces relevés, les plus anciens d'abord, sans les produits archivés. Les
+  dates sont comparées dans le fuseau de la France, pour qu'un relevé ne change pas d'état à 1 h du matin.
+- Le dernier relevé de prix d'un produit publié ne peut pas être supprimé (RG-10), avec le même verrou de ligne que
+  pour le changement de statut.
+- La règle de la RG-04 sur Zooplus (source valable seulement si le produit est vendu dans un autre circuit) a été
+  appliquée lors de la sélection des produits (`selection-produits.md`) ; elle n'est pas contrôlée à la saisie.
+- Après un nouveau relevé, la fiche relit les conditions de publication : « Publier » apparaît dès que le premier
+  relevé est enregistré, sans perdre les modifications en cours du formulaire.
+- Tests : 10 tests unitaires et 6 tests d'intégration côté API (prix au kilo, ancienneté, fuseau, validation,
+  historique, relevés à actualiser, suppression refusée, enseignes), 3 tests côté web ; parcours vérifié dans un
+  navigateur.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

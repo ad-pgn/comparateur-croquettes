@@ -24,6 +24,7 @@ import {
 } from '@/lib/product-form';
 import { publicationGapLabel, statusLabel, verificationLabel } from '@/lib/products';
 import ProductForm from './ProductForm';
+import PriceRecordsPanel from './PriceRecordsPanel';
 import ProductStatusPanel from './ProductStatusPanel';
 import styles from './Products.module.scss';
 
@@ -171,6 +172,16 @@ export default function ProductEditor({ productId }) {
     }
     setSaving(false);
   };
+
+  /**
+   * Reads the saved product again after a change of its price records: its conditions of publication may change.
+   * The form is not touched, so unsaved changes are kept (the version does not change).
+   */
+  const refreshProduct = useCallback(() => {
+    apiRequest(`/admin/products/${productId}`)
+      .then(({ data }) => setState((current) => ({ ...current, product: data })))
+      .catch((error) => handleSessionEnd(error));
+  }, [productId, handleSessionEnd]);
 
   /** Publishes, unpublishes or archives the saved product (US-21). */
   const changeStatus = async (action) => {
@@ -326,6 +337,8 @@ export default function ProductEditor({ productId }) {
         onSubmit={submit}
       />
       <div className={styles.footerActions}>{actions}</div>
+
+      {product && <PriceRecordsPanel product={product} onChanged={refreshProduct} />}
     </div>
   );
 }

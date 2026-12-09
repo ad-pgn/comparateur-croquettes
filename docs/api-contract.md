@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset, the access check of the back office (`/api/admin`), the pagination of lists, the reference lists, the brands and product lines, the complete products and their status of the back office are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36, #27, #94, #30, #28, #29 and #33).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset, the access check of the back office (`/api/admin`), the pagination of lists, the reference lists, the brands and product lines, the complete products and their status, the sellers and the price records of the back office are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36, #27, #94, #30, #28, #29, #33 and #31).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -208,8 +208,10 @@ The role is checked before the route is looked up: an unknown address under `/ap
 | PUT | `/api/admin/products/{id}` | Replace a complete product; the request must contain the `version` read | 200, 400, 404, 409, 422 | US-17 |
 | DELETE | `/api/admin/products/{id}` | Delete (refused if published or used by members: archive instead) | 204, 404, 409 | US-21 |
 | PATCH | `/api/admin/products/{id}/status` | Change status (`draft`, `published`, `archived`) | 200, 400, 404, 422 | US-21 |
-| POST | `/api/admin/price-records` | Record a dated price for a package size | 201, 400, 404 | US-19 |
-| GET | `/api/admin/price-records?outdated=true` | Price records to update (older than 90 days) | 200 | US-19 |
+| POST | `/api/admin/price-records` | Record a dated price for a package size | 201, 400 | US-19 |
+| GET | `/api/admin/price-records?product=12` | Price records of a product (history) | 200, 400 | US-19 |
+| GET | `/api/admin/price-records?outdated=true` | Price records to update (older than 90 days) | 200, 400 | US-19 |
+| DELETE | `/api/admin/price-records/{id}` | Delete a record typed by mistake | 204, 404, 422 | US-19 |
 | POST | `/api/admin/imports` | Import a barcode from Open Pet Food Facts; returns the pre-filled proposal | 201, 400, 404, 409, 502, 503, 504 | US-20 |
 | GET | `/api/admin/imports/{id}` | Import and its proposal | 200, 404 | US-20 |
 | PATCH | `/api/admin/imports/{id}` | Reject an import (`status: rejected`) | 200, 400, 404 | US-20 |
@@ -222,6 +224,15 @@ The role is checked before the route is looked up: an unknown address under `/ap
 - Product line: `name` (max 100, unique within its brand) and `brandId`, chosen at creation only; the API also returns `slug` and `productCount`. An unknown `brandId` returns 400.
 - The `slug` is made by the API from the name (lower case, no accents, hyphens) and follows it when the name changes; a name without any letter or digit is refused (400).
 - `DELETE` of a brand or a product line used by a product returns 409 `REFERENCE_IN_USE`. A brand without products is deleted together with its product lines, in one transaction.
+
+**Sellers and price records (US-19)**:
+
+- Sellers are managed like the reference lists (`/api/admin/sellers`): `name` (max 100, unique whatever its case and accents), `websiteUrl` (optional); the API returns `priceRecordCount`, and a seller used by price records cannot be deleted (409 `REFERENCE_IN_USE`).
+- Body of `POST /api/admin/price-records` (RG-03): `packagingId`, `sellerId` (unknown: 400 with the field), `price` (euros including VAT, more than 0, 2 decimals at most), `priceType` (`rrp`: recommended retail price of the brand, `direct`: direct sale by the brand, `retailer`), `recordedOn` (not in the future), `url` (page of the price, `http` or `https`). The price per kg is never sent.
+- A record is never modified: a new price is a new record, and the previous ones are kept.
+- Each record returned has `pricePerKg` (price ÷ net weight in kg, rounded to the cent, RG-05), `isLatest` (latest record of its package size at its seller) and `isOutdated` (latest record older than 90 days, RG-06), with its `seller`, `packaging` and `product` (name, status, brand and product line).
+- `?outdated=true` lists, for each package size and seller, the latest record when it is older than 90 days, archived products excepted; the oldest first with `sort=recordedOn`. Dates are compared in the time zone of France.
+- The last price record of a published product cannot be deleted: 422 `PUBLICATION_REQUIREMENTS_NOT_MET` (RG-10).
 
 **Reference lists (US-18)**:
 

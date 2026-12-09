@@ -10,6 +10,7 @@ import {
   productLineUpdateSchema,
 } from '../validation/brands.js';
 import { idParams } from '../validation/fields.js';
+import { priceRecordCreateSchema, priceRecordListSchema } from '../validation/prices.js';
 import {
   productCreateSchema,
   productListSchema,
@@ -29,9 +30,10 @@ import { REFERENCE_NAMES, REFERENCE_SCHEMAS, referenceIdParams } from '../valida
  * @param {import('../controllers/ReferenceController.js').ReferenceController} controllers.referenceController
  * @param {import('../controllers/BrandController.js').BrandController} controllers.brandController
  * @param {import('../controllers/ProductController.js').ProductController} controllers.productController
+ * @param {import('../controllers/PriceRecordController.js').PriceRecordController} controllers.priceRecordController
  * @returns {import('express').Router}
  */
-export function createAdminRouter({ referenceController, brandController, productController }) {
+export function createAdminRouter({ referenceController, brandController, productController, priceRecordController }) {
   const router = Router();
 
   router.use(requireRole('admin'));
@@ -51,7 +53,7 @@ export function createAdminRouter({ referenceController, brandController, produc
   );
   router.delete('/product-lines/:id', validate({ params: idParams }), brandController.deleteProductLine);
 
-  // Reference lists (US-18): the same four routes for each list, with the schemas of that list.
+  // Reference lists (US-18) and sellers (US-19): the same four routes for each list, with its schemas.
   // An unknown list name matches no route: 404.
   for (const reference of REFERENCE_NAMES) {
     const { listSchema, createSchema, updateSchema } = REFERENCE_SCHEMAS[reference];
@@ -79,7 +81,12 @@ export function createAdminRouter({ referenceController, brandController, produc
   );
   router.delete('/products/:id', validate({ params: idParams }), productController.remove);
 
-  // The routes of the price records and imports are added here with US-19 and US-20.
+  // Price records (US-19). The sellers are managed with the reference lists above.
+  router.get('/price-records', validate({ query: priceRecordListSchema }), priceRecordController.list);
+  router.post('/price-records', validate({ body: priceRecordCreateSchema }), priceRecordController.create);
+  router.delete('/price-records/:id', validate({ params: idParams }), priceRecordController.remove);
+
+  // The routes of the imports are added here with US-20.
 
   return router;
 }

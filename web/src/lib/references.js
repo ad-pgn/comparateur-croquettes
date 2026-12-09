@@ -165,3 +165,39 @@ export const REFERENCES = [
 export function findReference(slug) {
   return REFERENCES.find((reference) => reference.slug === slug);
 }
+
+/**
+ * Sellers: allowed sources of prices (RG-04). Managed like a reference list, but used by the price records
+ * (US-19).
+ *
+ * @type {import('./item-form').ListDefinition}
+ */
+export const SELLERS = {
+  slug: 'sellers',
+  endpoint: '/admin/sellers',
+  title: 'Enseignes',
+  singular: 'enseigne',
+  plural: 'enseignes',
+  indefinite: 'une enseigne',
+  demonstrative: 'Cette enseigne',
+  feminine: true,
+  defaultSort: 'name',
+  fields: [
+    { name: 'name', label: 'Nom', type: 'text', requiredMessage: 'Indiquez le nom.', maxLength: 100 },
+    {
+      name: 'websiteUrl',
+      label: 'Site',
+      type: 'url',
+      maxLength: 2048,
+      help: 'Facultatif. Adresse complète, par exemple https://www.exemple.fr.',
+    },
+  ],
+  columns: [
+    {
+      key: 'websiteUrl',
+      label: 'Site',
+      value: (seller) => (seller.websiteUrl ? new URL(seller.websiteUrl).host : '—'),
+    },
+  ],
+  usage: { field: 'priceRecordCount', label: 'Relevés', one: 'un relevé de prix', plural: 'relevés de prix' },
+};

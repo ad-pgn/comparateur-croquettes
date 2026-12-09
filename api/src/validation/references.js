@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { atLeastOneField, idParams, optionalText, requiredText, searchFilter } from './fields.js';
+import { atLeastOneField, idParams, optionalText, optionalUrl, requiredText, searchFilter } from './fields.js';
 import { listQuerySchema } from './list.js';
 
 /**
@@ -15,6 +15,7 @@ export const REFERENCE_NAMES = /** @type {const} */ ([
   'specific-needs',
   'life-stages',
   'body-sizes',
+  'sellers',
 ]);
 
 /** Categories of feed additives (Regulation (EC) No 1831/2003, article 6). */
@@ -71,6 +72,12 @@ export const REFERENCE_SCHEMAS = {
   // Life stages and sizes keep their natural order (Chiot, Adulte, Senior): the order of creation.
   'life-stages': namedReference(50, { defaultSort: 'id' }),
   'body-sizes': namedReference(50, { defaultSort: 'id' }),
+  // Sellers: allowed sources of prices (RG-04), used by the price records (US-19).
+  sellers: {
+    createSchema: z.strictObject({ name: requiredText(100), websiteUrl: optionalUrl() }),
+    updateSchema: atLeastOneField(z.strictObject({ name: requiredText(100), websiteUrl: optionalUrl() }).partial()),
+    listSchema: listQuerySchema({ sortFields: ['name', 'id'], filters: searchFilter }),
+  },
   additives: {
     createSchema: z.strictObject(additiveFields),
     updateSchema: atLeastOneField(z.strictObject(additiveFields).partial()),

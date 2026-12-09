@@ -78,9 +78,11 @@ export class ReferenceService {
         'REFERENCE_PROTECTED',
       );
     }
-    if (item.productCount > 0) {
-      const products = item.productCount === 1 ? '1 product' : `${item.productCount} products`;
-      throw new ConflictError(`This item is used by ${products} and cannot be deleted.`, 'REFERENCE_IN_USE');
+    const usage = this.#references.usage(reference);
+    const count = item[usage.field];
+    if (count > 0) {
+      const users = `${count} ${count === 1 ? usage.singular : usage.plural}`;
+      throw new ConflictError(`This item is used by ${users} and cannot be deleted.`, 'REFERENCE_IN_USE');
     }
     // The foreign keys still refuse the deletion if a product started using the item in the meantime.
     if (!(await this.#references.delete(reference, id))) {
