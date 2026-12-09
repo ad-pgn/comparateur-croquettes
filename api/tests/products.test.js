@@ -140,3 +140,14 @@ describe('ProductService', () => {
     await expect(service.get(99)).rejects.toMatchObject({ status: 404 });
   });
 });
+
+describe('Product status schema (US-21)', () => {
+  it('accepts the three statuses only', async () => {
+    const { productStatusSchema } = await import('../src/validation/products.js');
+    for (const status of ['draft', 'published', 'archived']) {
+      expect(productStatusSchema.parse({ status })).toEqual({ status });
+    }
+    expect(productStatusSchema.safeParse({ status: 'deleted' }).success).toBe(false);
+    expect(productStatusSchema.safeParse({ status: 'draft', version: 2 }).success).toBe(false);
+  });
+});

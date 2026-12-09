@@ -104,9 +104,10 @@ export class BusinessRuleError extends AppError {
   /**
    * @param {string} detail
    * @param {string} [code]
+   * @param {Array<{field: string, message: string}>} [errors] What is missing, e.g. the conditions of publication.
    */
-  constructor(detail, code = 'BUSINESS_RULE_VIOLATION') {
-    super({ status: 422, code, title: 'Business rule violation', detail });
+  constructor(detail, code = 'BUSINESS_RULE_VIOLATION', errors) {
+    super({ status: 422, code, title: 'Business rule violation', detail, errors });
   }
 }
 

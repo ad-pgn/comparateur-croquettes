@@ -10,7 +10,12 @@ import {
   productLineUpdateSchema,
 } from '../validation/brands.js';
 import { idParams } from '../validation/fields.js';
-import { productCreateSchema, productListSchema, productUpdateSchema } from '../validation/products.js';
+import {
+  productCreateSchema,
+  productListSchema,
+  productStatusSchema,
+  productUpdateSchema,
+} from '../validation/products.js';
 import { REFERENCE_NAMES, REFERENCE_SCHEMAS, referenceIdParams } from '../validation/references.js';
 
 /**
@@ -66,8 +71,15 @@ export function createAdminRouter({ referenceController, brandController, produc
   router.get('/products/:id', validate({ params: idParams }), productController.get);
   router.post('/products', validate({ body: productCreateSchema }), productController.create);
   router.put('/products/:id', validate({ params: idParams, body: productUpdateSchema }), productController.replace);
+  // Status and deletion (US-21).
+  router.patch(
+    '/products/:id/status',
+    validate({ params: idParams, body: productStatusSchema }),
+    productController.changeStatus,
+  );
+  router.delete('/products/:id', validate({ params: idParams }), productController.remove);
 
-  // The routes of the price records, imports and statuses are added here with US-19 to US-21.
+  // The routes of the price records and imports are added here with US-19 and US-20.
 
   return router;
 }

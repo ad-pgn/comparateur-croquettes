@@ -1,6 +1,6 @@
 # REST API contract
 
-> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset, the access check of the back office (`/api/admin`), the pagination of lists, the reference lists, the brands and product lines, and the complete products of the back office are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36, #27, #94, #30, #28 and #29).
+> Status: designed during the design phase (issue #8). Implementation in progress: `GET /api/health`, the error format, input validation, the `Origin` check, the session and access-control middlewares, rate limiting, registration, login, logout, `GET /api/auth/me`, password reset, the access check of the back office (`/api/admin`), the pagination of lists, the reference lists, the brands and product lines, the complete products and their status of the back office are implemented so far (issues #60, #61, #76, #77, #21, #79, #22, #80, #36, #27, #94, #30, #28, #29 and #33).
 > An OpenAPI specification will be written alongside the code during development.
 
 ## 1. General conventions
@@ -206,7 +206,7 @@ The role is checked before the route is looked up: an unknown address under `/ap
 | POST | `/api/admin/products` | Create a complete product in one transaction (optional `importId`) | 201, 400, 409, 422 | US-17, US-20 |
 | GET | `/api/admin/products/{id}` | Complete product, including its `version` | 200, 404 | US-17 |
 | PUT | `/api/admin/products/{id}` | Replace a complete product; the request must contain the `version` read | 200, 400, 404, 409, 422 | US-17 |
-| DELETE | `/api/admin/products/{id}` | Delete (refused if used by members: archive instead) | 204, 404, 409 | US-21 |
+| DELETE | `/api/admin/products/{id}` | Delete (refused if published or used by members: archive instead) | 204, 404, 409 | US-21 |
 | PATCH | `/api/admin/products/{id}/status` | Change status (`draft`, `published`, `archived`) | 200, 400, 404, 422 | US-21 |
 | POST | `/api/admin/price-records` | Record a dated price for a package size | 201, 400, 404 | US-19 |
 | GET | `/api/admin/price-records?outdated=true` | Price records to update (older than 90 days) | 200 | US-19 |
@@ -252,6 +252,13 @@ The role is checked before the route is looked up: an unknown address under `/ap
 **Concurrent modification (RG-18)**: `PUT /api/admin/products/{id}` compares the `version` sent with the stored one. If they differ, the update is refused with 409 and the code `VERSION_CONFLICT`; the administrator reloads the product. The version is checked and increased by the same SQL statement (`UPDATE … SET version = version + 1 WHERE product_id = ? AND version = ?`), so that of two simultaneous saves of the same version, only one passes.
 
 **Publication (RG-10)**: if conditions are not met, `PATCH /api/admin/products/{id}/status` returns 422 with the code `PUBLICATION_REQUIREMENTS_NOT_MET` and the list of missing items in `errors`.
+
+**Status and deletion (US-21)**:
+
+- Body of `PATCH /api/admin/products/{id}/status`: `{ "status": "draft" | "published" | "archived" }`. Every change is allowed; publishing checks RG-10. The response is the complete product; its `version` increases, so that a form opened before the change is refused (RG-18). The same status again changes nothing.
+- The complete product contains `publication: { ready, missing }`, read from the database. Possible `missing` fields: `ingredients` (at least one), `constituents.{code}` (each mandatory constituent), `sources` (at least one), `verificationStatus` (must be `verified`), `priceRecords` (at least one, on any package size). Brand, product line and name are always present.
+- A published product must stay publishable: a `PUT` that would remove a condition returns 422 `PUBLICATION_REQUIREMENTS_NOT_MET`, and nothing is saved.
+- `DELETE` removes the product with its targets, composition, package sizes, price records and sources. A published product returns 409 `PRODUCT_PUBLISHED`; a product kept in the favourites or saved comparisons of members returns 409 `PRODUCT_IN_USE`: archive it instead (RG-11).
 
 ## 5. Examples
 

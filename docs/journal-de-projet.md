@@ -1288,6 +1288,32 @@
   parcours complet dans un navigateur (formulaire vide, slug proposé, ajout et déplacement d'ingrédients,
   code-barres refusé puis corrigé, création, conflit entre deux administrateurs, liste filtrée, écran mobile).
 
+### Issue #33 — US-21 Publier, dépublier, archiver (09/12/2026)
+- API : `PATCH /api/admin/products/{id}/status` change le statut ; `DELETE /api/admin/products/{id}` supprime un
+  produit. Le produit complet indique maintenant `publication: { ready, missing }`, calculé par l'API à partir de la
+  base : l'interface affiche ce que le serveur vérifiera.
+- Conditions de la RG-10 contrôlées : au moins un ingrédient, les constituants obligatoires de l'étiquette, au moins
+  une source, des données vérifiées, au moins un relevé de prix. Marque, gamme et dénomination sont toujours
+  présentes (colonnes obligatoires). Refus : 422 avec la liste de ce qui manque.
+- Verrou : le changement de statut verrouille la ligne du produit (`SELECT … FOR UPDATE`) jusqu'à la fin de sa
+  transaction. Un enregistrement simultané du produit attend : les conditions sont vérifiées sur les données qui
+  seront réellement publiées.
+- Un produit publié doit rester publiable : un enregistrement qui retirerait une condition (par exemple la dernière
+  source) est annulé, rien n'est conservé (test d'intégration).
+- Le changement de statut augmente la version : un formulaire ouvert avant ne peut plus écraser le produit (RG-18).
+- Suppression : refusée pour un produit publié (le dépublier ou l'archiver d'abord) et pour un produit gardé par des
+  membres en favori ou dans une comparaison (clé étrangère `ON DELETE RESTRICT`) : il faut l'archiver (RG-11). Sinon
+  le produit est supprimé avec ses formats, relevés de prix et sources (`ON DELETE CASCADE`).
+- Interface : encadré « Statut et publication » sur la fiche du produit. « Publier » n'apparaît que si les conditions
+  sont remplies ; sinon l'encadré « Conditions de publication manquantes » les liste (annotations 1 et 2 de E8). Un
+  statut s'applique au produit enregistré : avec des modifications non enregistrées, l'administrateur est invité à
+  enregistrer d'abord.
+- La saisie des relevés de prix arrive avec la US-19 : pour vérifier une publication, un relevé est ajouté à la main
+  dans Adminer.
+- Tests : 1 test unitaire et 9 tests d'intégration côté API (conditions manquantes, refus 422, publication, mise à
+  jour annulée, formulaire périmé, suppression refusée puis archivage, produit en favori, suppression d'un brouillon
+  avec ses parties, 404) ; 2 tests côté web ; parcours vérifié dans un navigateur.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

@@ -189,3 +189,24 @@ describe('Product form (US-17)', () => {
     expect(moveRow(['a', 'b'], 0, -1)).toEqual(['a', 'b']);
   });
 });
+
+describe('Status of a product (US-21)', () => {
+  it('offers « Publier » only when the conditions of RG-10 are met', async () => {
+    const { statusActions } = await import('../src/lib/products.js');
+    const labels = (status, ready) => statusActions(status, ready).map((action) => action.label);
+
+    expect(labels('draft', true)).toEqual(['Publier', 'Archiver']);
+    expect(labels('draft', false)).toEqual(['Archiver']);
+    expect(labels('published', true)).toEqual(['Dépublier', 'Archiver']);
+    expect(labels('archived', true)).toEqual(['Remettre en brouillon']);
+  });
+
+  it('writes the missing conditions in French, with the name of the constituents', async () => {
+    const { publicationGapLabel } = await import('../src/lib/products.js');
+
+    expect(publicationGapLabel({ field: 'constituents.protein' }, options)).toBe(
+      'Constituant obligatoire non renseigné : Protéines brutes',
+    );
+    expect(publicationGapLabel({ field: 'priceRecords' }, options)).toBe('Au moins un relevé de prix');
+  });
+});

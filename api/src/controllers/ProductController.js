@@ -39,4 +39,16 @@ export class ProductController {
   replace = async (req, res) => {
     res.json({ data: await this.#productService.replace(req.validated.params.id, req.validated.body) });
   };
+
+  /** `PATCH /api/admin/products/{id}/status`: publish, unpublish or archive (US-21). */
+  changeStatus = async (req, res) => {
+    const product = await this.#productService.changeStatus(req.validated.params.id, req.validated.body.status);
+    res.json({ data: product });
+  };
+
+  /** `DELETE /api/admin/products/{id}`: 204. */
+  remove = async (req, res) => {
+    await this.#productService.delete(req.validated.params.id);
+    res.status(204).end();
+  };
 }
