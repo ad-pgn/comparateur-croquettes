@@ -22,8 +22,9 @@ import {
   productToForm,
   validateProductForm,
 } from '@/lib/product-form';
-import { statusLabel, verificationLabel } from '@/lib/products';
+import { publicationGapLabel, statusLabel, verificationLabel } from '@/lib/products';
 import ProductForm from './ProductForm';
+import ProductStatusPanel from './ProductStatusPanel';
 import styles from './Products.module.scss';
 
 const FORM_ID = 'product-form';
@@ -57,6 +58,9 @@ export default function ProductEditor({ productId }) {
   const [submitCount, setSubmitCount] = useState(0);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState(peekFlash);
+  const [dirty, setDirty] = useState(false);
+  const [busyStatus, setBusyStatus] = useState(null);
+  const [deletion, setDeletion] = useState({ open: false, pending: false, error: '' });
   const conflictRef = useRef(null);
 
   useEffect(clearFlash, []);
@@ -85,6 +89,7 @@ export default function ProductEditor({ productId }) {
         const product = productBody?.data ?? null;
         setState({ options, product, error: null });
         setForm(product ? productToForm(product) : emptyProductForm(options));
+        setDirty(false);
         setErrors({});
         setFormError(null);
         setConflict(false);
@@ -137,6 +142,7 @@ export default function ProductEditor({ productId }) {
       if (productId) {
         setState((current) => ({ ...current, product: data }));
         setForm(productToForm(data));
+        setDirty(false);
         setMessage(`Produit « ${data.name} » enregistré.`);
       } else {
         setFlash(`Produit « ${data.name} » créé en brouillon.`);
@@ -149,6 +155,12 @@ export default function ProductEditor({ productId }) {
       }
       if (error instanceof ApiError && error.code === 'VERSION_CONFLICT') {
         setConflict(true);
+      } else if (error instanceof ApiError && error.code === 'PUBLICATION_REQUIREMENTS_NOT_MET') {
+        // A published product must stay publishable (RG-10): nothing was saved.
+        const gaps = error.errors.map((gap) => publicationGapLabel(gap, state.options).toLowerCase());
+        setFormError(
+          `Ce produit est publié : l’enregistrement retirerait une condition de publication (${gaps.join(' ; ')}). Rien n’a été enregistré. Dépubliez-le d’abord pour le modifier ainsi.`,
+        );
       } else if (error instanceof ApiError && error.errors.length > 0) {
         setErrors(apiErrorsToForm(error.errors, form, state.options));
       } else if (error instanceof ApiError && error.status === 404) {
@@ -158,6 +170,61 @@ export default function ProductEditor({ productId }) {
       }
     }
     setSaving(false);
+  };
+
+  /** Publishes, unpublishes or archives the saved product (US-21). */
+  const changeStatus = async (action) => {
+    setBusyStatus(action.status);
+    setMessage('');
+    setFormError(null);
+    try {
+      const { data } = await apiRequest(`/admin/products/${productId}/status`, {
+        method: 'PATCH',
+        body: { status: action.status },
+      });
+      setState((current) => ({ ...current, product: data }));
+      // The version increased: the form takes the new one.
+      setForm(productToForm(data));
+      setDirty(false);
+      setMessage(`Produit « ${data.name} » ${action.done}.`);
+    } catch (error) {
+      if (handleSessionEnd(error)) {
+        return;
+      }
+      if (error instanceof ApiError && error.code === 'PUBLICATION_REQUIREMENTS_NOT_MET') {
+        // Another administrator changed the product in the meantime: show the conditions read by the API.
+        setState((current) => ({
+          ...current,
+          product: { ...current.product, publication: { ready: false, missing: error.errors } },
+        }));
+        setFormError('La publication est refusée : des conditions de publication manquent (RG-10).');
+      } else {
+        setFormError(error instanceof TypeError ? NETWORK_ERROR_MESSAGE : GENERIC_ERROR_MESSAGE);
+      }
+    }
+    setBusyStatus(null);
+  };
+
+  /** Deletes the product after confirmation, then goes back to the list. */
+  const deleteProduct = async () => {
+    setDeletion({ open: true, pending: true, error: '' });
+    try {
+      await apiRequest(`/admin/products/${productId}`, { method: 'DELETE' });
+      setFlash(`Produit « ${state.product.name} » supprimé.`);
+      router.push('/back-office/produits');
+    } catch (error) {
+      if (handleSessionEnd(error)) {
+        return;
+      }
+      const messages = {
+        PRODUCT_IN_USE: 'Ce produit est gardé par des membres (favoris ou comparaisons) : archivez-le plutôt.',
+        PRODUCT_PUBLISHED: 'Ce produit est publié : dépubliez-le ou archivez-le avant de le supprimer.',
+      };
+      const text =
+        (error instanceof ApiError && messages[error.code]) ||
+        (error instanceof TypeError ? NETWORK_ERROR_MESSAGE : GENERIC_ERROR_MESSAGE);
+      setDeletion({ open: true, pending: false, error: text });
+    }
   };
 
   const product = state.product;
@@ -232,10 +299,27 @@ export default function ProductEditor({ productId }) {
       )}
       <ErrorSummary errors={summary} message={formError} submitCount={submitCount} />
 
+      {product && (
+        <ProductStatusPanel
+          product={product}
+          options={state.options}
+          dirty={dirty}
+          busyStatus={busyStatus}
+          onChangeStatus={changeStatus}
+          deletion={deletion}
+          onAskDeletion={() => setDeletion({ open: true, pending: false, error: '' })}
+          onConfirmDeletion={deleteProduct}
+          onCancelDeletion={() => setDeletion({ open: false, pending: false, error: '' })}
+        />
+      )}
+
       <ProductForm
         id={FORM_ID}
         form={form}
-        onChange={setForm}
+        onChange={(update) => {
+          setDirty(true);
+          setForm(update);
+        }}
         errors={errors}
         onFieldEdited={removeError}
         options={state.options}

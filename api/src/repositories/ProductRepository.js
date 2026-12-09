@@ -1,7 +1,7 @@
 import { Op } from 'sequelize';
-import { ConflictError, NotFoundError, ValidationError } from '../errors/AppError.js';
+import { BusinessRuleError, ConflictError, NotFoundError, ValidationError } from '../errors/AppError.js';
 import { findPage } from './pagination.js';
-import { escapeLike, translateUniqueError } from './sql.js';
+import { escapeLike, isReferencedRowError, translateUniqueError } from './sql.js';
 
 /** Fields of the `product` table written by the back office (the status changes with US-21). */
 const PRODUCT_COLUMNS = [
@@ -238,6 +238,7 @@ export class ProductRepository {
       names(Additive, additives, 'additiveId', ['id', 'name', 'euCode']),
     ]);
 
+    const missing = await this.findPublicationGaps(id, transaction);
     const { productLine, createdAt, updatedAt, ...fields } = product.get({ plain: true });
     return {
       ...fields,
@@ -276,7 +277,127 @@ export class ProductRepository {
         consultedOn,
         externalId,
       })),
+      publication: { ready: missing.length === 0, missing },
     };
+  }
+
+  /**
+   * What prevents the publication of a product (RG-10), read from the database. The brand, the product line and
+   * the name are always present (required columns), so they are never missing.
+   *
+   * @param {number} productId
+   * @param {import('sequelize').Transaction} [transaction]
+   * @returns {Promise<{ field: string, message: string }[]>} Empty when the product can be published.
+   */
+  async findPublicationGaps(productId, transaction) {
+    const { Product, ProductIngredient, ProductConstituent, Constituent, DataSource, PriceRecord, Packaging } =
+      this.#models;
+    const byProduct = { where: { productId }, transaction };
+    const [product, ingredientCount, declared, mandatory, sourceCount, priceRecordCount] = await Promise.all([
+      Product.findByPk(productId, { attributes: ['verificationStatus'], transaction }),
+      ProductIngredient.count(byProduct),
+      ProductConstituent.findAll({ ...byProduct, attributes: ['constituentId'] }),
+      Constituent.findAll({ where: { isMandatory: true }, order: [['displayOrder', 'ASC']], transaction }),
+      DataSource.count(byProduct),
+      PriceRecord.count({
+        include: [{ model: Packaging, as: 'packaging', attributes: [], where: { productId } }],
+        transaction,
+      }),
+    ]);
+
+    const declaredIds = new Set(declared.map((row) => row.constituentId));
+    const missing = [];
+    if (ingredientCount === 0) {
+      missing.push({ field: 'ingredients', message: 'At least one ingredient of the composition is required.' });
+    }
+    for (const constituent of mandatory.filter((item) => !declaredIds.has(item.id))) {
+      missing.push({ field: `constituents.${constituent.code}`, message: `${constituent.name} is required.` });
+    }
+    if (sourceCount === 0) {
+      missing.push({ field: 'sources', message: 'At least one source is required.' });
+    }
+    if (product.verificationStatus !== 'verified') {
+      missing.push({ field: 'verificationStatus', message: 'The data must be verified.' });
+    }
+    if (priceRecordCount === 0) {
+      missing.push({ field: 'priceRecords', message: 'At least one price record is required.' });
+    }
+    return missing;
+  }
+
+  /**
+   * Changes the status of a product (US-21). The row of the product is locked until the end of the transaction
+   * (`SELECT … FOR UPDATE`): a simultaneous update of the product waits, so the conditions of publication are
+   * checked on the data that will really be published. The version increases, so that a form opened before the
+   * change can no longer overwrite it (RG-18).
+   *
+   * @param {number} id
+   * @param {'draft' | 'published' | 'archived'} status
+   * @returns {Promise<object>} The complete product.
+   * @throws {NotFoundError}
+   * @throws {BusinessRuleError} Conditions of publication not met (422, with the missing items).
+   */
+  async changeStatus(id, status) {
+    const { Product } = this.#models;
+    await this.#sequelize.transaction(async (transaction) => {
+      const product = await Product.findByPk(id, { attributes: ['id', 'status'], transaction, lock: true });
+      if (!product) {
+        throw new NotFoundError();
+      }
+      if (product.status === status) {
+        return;
+      }
+      if (status === 'published') {
+        await this.#assertPublishable(id, transaction);
+      }
+      await Product.update({ status, version: this.#sequelize.literal('version + 1') }, { where: { id }, transaction });
+    });
+    return this.findById(id);
+  }
+
+  /**
+   * Deletes a product and everything that belongs to it (targets, composition, package sizes, price records,
+   * sources: `ON DELETE CASCADE`). A published product must be unpublished or archived first; a product kept by
+   * members (favourites, saved comparisons: `ON DELETE RESTRICT`) can only be archived (RG-11).
+   *
+   * @param {number} id
+   * @throws {NotFoundError}
+   * @throws {ConflictError} Published (409 `PRODUCT_PUBLISHED`) or used by members (409 `PRODUCT_IN_USE`).
+   */
+  async delete(id) {
+    const { Product } = this.#models;
+    try {
+      await this.#sequelize.transaction(async (transaction) => {
+        const product = await Product.findByPk(id, { attributes: ['id', 'status'], transaction, lock: true });
+        if (!product) {
+          throw new NotFoundError();
+        }
+        if (product.status === 'published') {
+          throw new ConflictError('Unpublish or archive this product before deleting it.', 'PRODUCT_PUBLISHED');
+        }
+        await product.destroy({ transaction });
+      });
+    } catch (error) {
+      if (isReferencedRowError(error)) {
+        throw new ConflictError(
+          'This product is kept by members (favourites or saved comparisons): archive it instead.',
+          'PRODUCT_IN_USE',
+        );
+      }
+      throw error;
+    }
+  }
+
+  /** Refuses the publication when conditions of RG-10 are missing, with the list of what is missing. */
+  async #assertPublishable(id, transaction) {
+    const missing = await this.findPublicationGaps(id, transaction);
+    if (missing.length > 0) {
+      throw new BusinessRuleError(
+        'This product does not meet the conditions of publication (RG-10).',
+        'PUBLICATION_REQUIREMENTS_NOT_MET',
+        missing,
+      );
+    }
   }
 
   /**
@@ -308,6 +429,7 @@ export class ProductRepository {
    * @returns {Promise<object>} The complete product, with its new version.
    * @throws {NotFoundError}
    * @throws {ConflictError} Saved by someone else in the meantime (409 `VERSION_CONFLICT`).
+   * @throws {BusinessRuleError} The product is published and would no longer meet RG-10 (422).
    */
   async replace(id, values) {
     const { Product, Packaging } = this.#models;
@@ -327,6 +449,11 @@ export class ProductRepository {
       }
       const existingPackagings = await Packaging.findAll({ where: { productId: id }, transaction });
       await this.#writeParts(id, values, transaction, existingPackagings);
+      // A published product must stay publishable: an update that removes a condition of RG-10 is cancelled.
+      const { status } = await Product.findByPk(id, { attributes: ['status'], transaction });
+      if (status === 'published') {
+        await this.#assertPublishable(id, transaction);
+      }
       return id;
     });
   }

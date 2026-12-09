@@ -159,3 +159,8 @@ export const productListSchema = listQuerySchema({
     brand: positiveId.optional(),
   },
 });
+
+/** `PATCH /api/admin/products/{id}/status` (US-21). */
+export const productStatusSchema = z.strictObject({
+  status: z.enum(PRODUCT_STATUSES, `Must be one of: ${PRODUCT_STATUSES.join(', ')}.`),
+});

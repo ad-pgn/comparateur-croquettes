@@ -5,7 +5,8 @@ import { slugify } from '../../../shared/slug.js';
  * Business rules of the complete products of the back office (US-17):
  * - every item the product refers to must exist;
  * - the slug is proposed from the brand and the name when the form does not send one;
- * - a product is created as a draft; its version protects it from concurrent updates (RG-18).
+ * - a product is created as a draft; its version protects it from concurrent updates (RG-18);
+ * - it is published only if it meets the conditions of RG-10, and a published product must keep meeting them.
  */
 export class ProductService {
   /** @type {import('../repositories/ProductRepository.js').ProductRepository} */
@@ -57,6 +58,27 @@ export class ProductService {
    */
   async replace(id, values) {
     return this.#products.replace(id, await this.#prepare(values));
+  }
+
+  /**
+   * Publishes, unpublishes or archives a product (US-21). Publishing checks the conditions of RG-10.
+   *
+   * @param {number} id
+   * @param {'draft' | 'published' | 'archived'} status
+   * @throws {NotFoundError}
+   * @throws {import('../errors/AppError.js').BusinessRuleError} Conditions of publication not met (422).
+   */
+  changeStatus(id, status) {
+    return this.#products.changeStatus(id, status);
+  }
+
+  /**
+   * Deletes a product that is not published and not kept by members (otherwise: archive it).
+   *
+   * @param {number} id
+   */
+  delete(id) {
+    return this.#products.delete(id);
   }
 
   /** Checks the items the product refers to, then completes the slug. */
