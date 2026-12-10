@@ -1,0 +1,2729 @@
+{
+  "brand": {
+    "name": "Acana",
+    "websiteUrl": "https://emea.acana.com/fr-FR"
+  },
+  "productLines": ["Gamme principale"],
+  "products": [
+    {
+      "slug": "acana-adult-small-breed-recipe",
+      "productLine": "Gamme principale",
+      "name": "Adult Small Breed Recipe",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 14.0,
+          "labelWording": "Poulet frais (14 %)"
+        },
+        {
+          "name": "Poulet déshydraté",
+          "percentage": 14.0,
+          "labelWording": "poulet déshydraté (14 %)"
+        },
+        {
+          "name": "Lentilles rouges entières",
+          "percentage": null,
+          "labelWording": "lentilles rouges entières"
+        },
+        {
+          "name": "Petits pois entiers",
+          "percentage": null,
+          "labelWording": "petits pois entiers"
+        },
+        {
+          "name": "Pois chiches entiers",
+          "percentage": null,
+          "labelWording": "pois chiches entiers"
+        },
+        {
+          "name": "Dinde déshydratée",
+          "percentage": 6.5,
+          "labelWording": "dinde déshydratée (6,5 %)"
+        },
+        {
+          "name": "Gras de poulet",
+          "percentage": 6.0,
+          "labelWording": "gras de poulet (6 %)"
+        },
+        {
+          "name": "Abats de poulet frais",
+          "percentage": 4.0,
+          "labelWording": "abats de poulet frais (foie, cœur) (4 %)"
+        },
+        {
+          "name": "Hareng déshydraté",
+          "percentage": 3.0,
+          "labelWording": "hareng déshydraté (3 %)"
+        },
+        {
+          "name": "Œufs",
+          "percentage": 4.0,
+          "labelWording": "œufs (4 %)"
+        },
+        {
+          "name": "Plie crue",
+          "percentage": 4.0,
+          "labelWording": "plie crue (4 %)"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": 4.0,
+          "labelWording": "huile de poisson (4 %)"
+        },
+        {
+          "name": "Lentilles vertes entières",
+          "percentage": null,
+          "labelWording": "lentilles vertes entières"
+        },
+        {
+          "name": "Pois jaunes entiers",
+          "percentage": null,
+          "labelWording": "pois jaunes entiers"
+        },
+        {
+          "name": "Fibre de pois",
+          "percentage": null,
+          "labelWording": "fibre de pois"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "amidon de pois"
+        },
+        {
+          "name": "Foie de dinde cru",
+          "percentage": 0.5,
+          "labelWording": "foie de dinde cru (0,5 %)"
+        },
+        {
+          "name": "Sel",
+          "percentage": null,
+          "labelWording": "sel"
+        },
+        {
+          "name": "Varech séché",
+          "percentage": null,
+          "labelWording": "varech séché"
+        },
+        {
+          "name": "Citrouille entière fraîche",
+          "percentage": null,
+          "labelWording": "citrouille entière fraîche"
+        },
+        {
+          "name": "Courge musquée entière fraîche",
+          "percentage": null,
+          "labelWording": "courge musquée entière fraîche"
+        },
+        {
+          "name": "Carottes entières fraîches",
+          "percentage": null,
+          "labelWording": "carottes entières fraîches"
+        },
+        {
+          "name": "Pommes entières fraîches",
+          "percentage": null,
+          "labelWording": "pommes entières fraîches"
+        },
+        {
+          "name": "Poires entières fraîches",
+          "percentage": null,
+          "labelWording": "poires entières fraîches"
+        },
+        {
+          "name": "Courgettes entières fraîches",
+          "percentage": null,
+          "labelWording": "courgettes entières fraîches"
+        },
+        {
+          "name": "Racine de chicorée séchée",
+          "percentage": null,
+          "labelWording": "racine de chicorée séchée"
+        },
+        {
+          "name": "Chou frisé frais",
+          "percentage": null,
+          "labelWording": "chou frisé frais"
+        },
+        {
+          "name": "Épinards frais",
+          "percentage": null,
+          "labelWording": "épinards frais"
+        },
+        {
+          "name": "Feuilles de navet fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de navet fraîches"
+        },
+        {
+          "name": "Feuilles de betteraves fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de betteraves fraîches"
+        },
+        {
+          "name": "Canneberges entières fraîches",
+          "percentage": null,
+          "labelWording": "canneberges entières fraîches"
+        },
+        {
+          "name": "Myrtilles entières fraîches",
+          "percentage": null,
+          "labelWording": "myrtilles entières fraîches (bleuets)"
+        },
+        {
+          "name": "Baies de Saskatoon entières fraîches",
+          "percentage": null,
+          "labelWording": "baies de Saskatoon entières fraîches"
+        },
+        {
+          "name": "Curcuma",
+          "percentage": null,
+          "labelWording": "curcuma"
+        },
+        {
+          "name": "Racine de curcuma",
+          "percentage": null,
+          "labelWording": "racine de curcuma"
+        },
+        {
+          "name": "Chardon marie",
+          "percentage": null,
+          "labelWording": "chardon marie"
+        },
+        {
+          "name": "Lavande",
+          "percentage": null,
+          "labelWording": "lavande"
+        },
+        {
+          "name": "Racine de guimauve",
+          "percentage": null,
+          "labelWording": "racine de guimauve"
+        },
+        {
+          "name": "Fruits de l'églantier",
+          "percentage": null,
+          "labelWording": "fruits de l'églantier"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 31
+        },
+        {
+          "code": "fat",
+          "amount": 17
+        },
+        {
+          "code": "fibre",
+          "amount": 5
+        },
+        {
+          "code": "ash",
+          "amount": 7
+        },
+        {
+          "code": "moisture",
+          "amount": 12
+        },
+        {
+          "code": "calcium",
+          "amount": 1.4
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.1
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.6
+        },
+        {
+          "code": "energy",
+          "amount": 3510
+        }
+      ],
+      "additives": [
+        {
+          "name": "Extrait de tocophérol issu d'huiles végétales",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 121,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide citrique",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 40,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": null,
+          "quantity": 80,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Chlorure de choline",
+          "euCode": "3a890",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 700,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b606",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 75,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b406",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 11,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": "3a821",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B5",
+          "euCode": "3a841",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": "3a831",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine A",
+          "euCode": "3a672a",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1875,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": "3a671",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": "3a700",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 115,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Enterococcus faecium NCIMB 10415",
+          "euCode": "4b1707",
+          "category": "zootechnical",
+          "functionalGroup": null,
+          "quantity": 2200000,
+          "unit": "UFC/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2000,
+          "ean": null
+        },
+        {
+          "netWeightG": 6000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://emea.acana.com/fr-FR/pour-chiens/eu-aca-adult-small.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 2000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 18.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-heritage-adult-small-breed-pour-chien-PM600001_M.html"
+        },
+        {
+          "netWeightG": 6000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 46.9,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-heritage-adult-small-breed-pour-chien-PM600001_M.html"
+        }
+      ]
+    },
+    {
+      "slug": "acana-adult-dog-recipe",
+      "productLine": "Gamme principale",
+      "name": "Adult Dog Recipe",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 14.0,
+          "labelWording": "Poulet frais (14 %)"
+        },
+        {
+          "name": "Poulet déshydraté",
+          "percentage": 14.0,
+          "labelWording": "poulet déshydraté (14 %)"
+        },
+        {
+          "name": "Lentilles rouges entières",
+          "percentage": null,
+          "labelWording": "lentilles rouges entières"
+        },
+        {
+          "name": "Petits pois entiers",
+          "percentage": null,
+          "labelWording": "petits pois entiers"
+        },
+        {
+          "name": "Pois chiches entiers",
+          "percentage": null,
+          "labelWording": "pois chiches entiers"
+        },
+        {
+          "name": "Abats de poulet frais",
+          "percentage": 5.5,
+          "labelWording": "abats de poulet frais (foie, cœur) (5,5 %)"
+        },
+        {
+          "name": "Hareng déshydraté",
+          "percentage": 5.0,
+          "labelWording": "hareng déshydraté (5 %)"
+        },
+        {
+          "name": "Gras de poulet",
+          "percentage": 5.0,
+          "labelWording": "gras de poulet (5 %)"
+        },
+        {
+          "name": "Dinde déshydratée",
+          "percentage": 5.0,
+          "labelWording": "dinde déshydratée (5 %)"
+        },
+        {
+          "name": "Œufs",
+          "percentage": 4.0,
+          "labelWording": "œufs (4 %)"
+        },
+        {
+          "name": "Plie crue",
+          "percentage": 4.0,
+          "labelWording": "plie crue (4 %)"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": 3.0,
+          "labelWording": "huile de poisson (3 %)"
+        },
+        {
+          "name": "Lentilles vertes entières",
+          "percentage": null,
+          "labelWording": "lentilles vertes entières"
+        },
+        {
+          "name": "Pois jaunes entiers",
+          "percentage": null,
+          "labelWording": "pois jaunes entiers"
+        },
+        {
+          "name": "Fibre de pois",
+          "percentage": null,
+          "labelWording": "fibre de pois"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "amidon de pois"
+        },
+        {
+          "name": "Foie de dinde cru",
+          "percentage": 0.5,
+          "labelWording": "foie de dinde cru (0,5 %)"
+        },
+        {
+          "name": "Sel",
+          "percentage": null,
+          "labelWording": "sel"
+        },
+        {
+          "name": "Varech séché",
+          "percentage": null,
+          "labelWording": "varech séché"
+        },
+        {
+          "name": "Pommes entières fraîches",
+          "percentage": null,
+          "labelWording": "pommes entières fraîches"
+        },
+        {
+          "name": "Courge musquée entière fraîche",
+          "percentage": null,
+          "labelWording": "courge musquée entière fraîche"
+        },
+        {
+          "name": "Carottes entières fraîches",
+          "percentage": null,
+          "labelWording": "carottes entières fraîches"
+        },
+        {
+          "name": "Poires entières fraîches",
+          "percentage": null,
+          "labelWording": "poires entières fraîches"
+        },
+        {
+          "name": "Citrouille entière fraîche",
+          "percentage": null,
+          "labelWording": "citrouille entière fraîche"
+        },
+        {
+          "name": "Courgettes entières fraîches",
+          "percentage": null,
+          "labelWording": "courgettes entières fraîches"
+        },
+        {
+          "name": "Feuilles de betteraves fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de betteraves fraîches"
+        },
+        {
+          "name": "Chou frisé frais",
+          "percentage": null,
+          "labelWording": "chou frisé frais"
+        },
+        {
+          "name": "Épinards frais",
+          "percentage": null,
+          "labelWording": "épinards frais"
+        },
+        {
+          "name": "Feuilles de navets fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de navets fraîches"
+        },
+        {
+          "name": "Myrtilles entières fraîches",
+          "percentage": null,
+          "labelWording": "myrtilles entières fraîches (bleuets)"
+        },
+        {
+          "name": "Canneberges entières fraîches",
+          "percentage": null,
+          "labelWording": "canneberges entières fraîches"
+        },
+        {
+          "name": "Baies de Saskatoon entières fraîches",
+          "percentage": null,
+          "labelWording": "baies de Saskatoon entières fraîches"
+        },
+        {
+          "name": "Chardon marie",
+          "percentage": null,
+          "labelWording": "chardon marie"
+        },
+        {
+          "name": "Lavande",
+          "percentage": null,
+          "labelWording": "lavande"
+        },
+        {
+          "name": "Racine de guimauve",
+          "percentage": null,
+          "labelWording": "racine de guimauve"
+        },
+        {
+          "name": "Racine de curcuma",
+          "percentage": null,
+          "labelWording": "racine de curcuma"
+        },
+        {
+          "name": "Fruits de l'églantier",
+          "percentage": null,
+          "labelWording": "fruits de l'églantier"
+        },
+        {
+          "name": "Curcuma",
+          "percentage": null,
+          "labelWording": "curcuma"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 29
+        },
+        {
+          "code": "fat",
+          "amount": 17
+        },
+        {
+          "code": "fibre",
+          "amount": 5
+        },
+        {
+          "code": "ash",
+          "amount": 7
+        },
+        {
+          "code": "moisture",
+          "amount": 12
+        },
+        {
+          "code": "calcium",
+          "amount": 1.3
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.6
+        },
+        {
+          "code": "energy",
+          "amount": 3510
+        }
+      ],
+      "additives": [
+        {
+          "name": "Extrait de tocophérol issu d'huiles végétales",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 121,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide citrique",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 40,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": null,
+          "quantity": 80,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Chlorure de choline",
+          "euCode": "3a890",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 700,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b606",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 75,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b406",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 11,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": "3a821",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B5",
+          "euCode": "3a841",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": "3a831",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine A",
+          "euCode": "3a672a",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1875,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": "3a671",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": "3a700",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 115,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Enterococcus faecium NCIMB 10415",
+          "euCode": "4b1707",
+          "category": "zootechnical",
+          "functionalGroup": null,
+          "quantity": 2200000,
+          "unit": "UFC/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2000,
+          "ean": null
+        },
+        {
+          "netWeightG": 6000,
+          "ean": null
+        },
+        {
+          "netWeightG": 11400,
+          "ean": null
+        },
+        {
+          "netWeightG": 17000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://emea.acana.com/fr-FR/pour-chiens/eu-aca-adult.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 2000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 19.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-adult-dog-recipe-au-poulet-pour-chiens-PM221907_M.html"
+        },
+        {
+          "netWeightG": 6000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 45.89,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-adult-dog-recipe-au-poulet-pour-chiens-PM221907_M.html"
+        },
+        {
+          "netWeightG": 11400,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 68.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-adult-dog-recipe-au-poulet-pour-chiens-PM221907_M.html"
+        },
+        {
+          "netWeightG": 17000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 81.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-adult-dog-recipe-au-poulet-pour-chiens-PM221907_M.html"
+        }
+      ]
+    },
+    {
+      "slug": "acana-adult-large-breed-recipe",
+      "productLine": "Gamme principale",
+      "name": "Adult Large Breed Recipe",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Grand"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 16.0,
+          "labelWording": "Poulet frais (16 %)"
+        },
+        {
+          "name": "Poulet déshydraté",
+          "percentage": 16.0,
+          "labelWording": "poulet déshydraté (16 %)"
+        },
+        {
+          "name": "Lentilles rouges entières",
+          "percentage": null,
+          "labelWording": "lentilles rouges entières"
+        },
+        {
+          "name": "Petits pois entiers",
+          "percentage": null,
+          "labelWording": "petits pois entiers"
+        },
+        {
+          "name": "Dinde déshydratée",
+          "percentage": 6.0,
+          "labelWording": "dinde déshydratée (6 %)"
+        },
+        {
+          "name": "Pois chiches entiers",
+          "percentage": null,
+          "labelWording": "pois chiches entiers"
+        },
+        {
+          "name": "Abats de poulet frais",
+          "percentage": 4.0,
+          "labelWording": "abats de poulet frais (foie, cœur) (4 %)"
+        },
+        {
+          "name": "Hareng déshydraté",
+          "percentage": 4.0,
+          "labelWording": "hareng déshydraté (4 %)"
+        },
+        {
+          "name": "Œufs",
+          "percentage": 4.0,
+          "labelWording": "œufs (4 %)"
+        },
+        {
+          "name": "Plie crue",
+          "percentage": 4.0,
+          "labelWording": "plie crue (4 %)"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": 3.0,
+          "labelWording": "huile de poisson (3 %)"
+        },
+        {
+          "name": "Gras de poulet",
+          "percentage": 2.5,
+          "labelWording": "gras de poulet (2,5 %)"
+        },
+        {
+          "name": "Lentilles vertes entières",
+          "percentage": null,
+          "labelWording": "lentilles vertes entières"
+        },
+        {
+          "name": "Pois jaunes entiers",
+          "percentage": null,
+          "labelWording": "pois jaunes entiers"
+        },
+        {
+          "name": "Fibre de pois",
+          "percentage": null,
+          "labelWording": "fibre de pois"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "amidon de pois"
+        },
+        {
+          "name": "Foie de dinde cru",
+          "percentage": 0.5,
+          "labelWording": "foie de dinde cru (0,5 %)"
+        },
+        {
+          "name": "Sel",
+          "percentage": null,
+          "labelWording": "sel"
+        },
+        {
+          "name": "Varech séché",
+          "percentage": null,
+          "labelWording": "varech séché"
+        },
+        {
+          "name": "Citrouille entière fraîche",
+          "percentage": null,
+          "labelWording": "citrouille entière fraîche"
+        },
+        {
+          "name": "Courge musquée entière fraîche",
+          "percentage": null,
+          "labelWording": "courge musquée entière fraîche"
+        },
+        {
+          "name": "Carottes entières fraîches",
+          "percentage": null,
+          "labelWording": "carottes entières fraîches"
+        },
+        {
+          "name": "Pommes entières fraîches",
+          "percentage": null,
+          "labelWording": "pommes entières fraîches"
+        },
+        {
+          "name": "Poires entières fraîches",
+          "percentage": null,
+          "labelWording": "poires entières fraîches"
+        },
+        {
+          "name": "Courgettes entières fraîches",
+          "percentage": null,
+          "labelWording": "courgettes entières fraîches"
+        },
+        {
+          "name": "Racine de chicorée séchée",
+          "percentage": null,
+          "labelWording": "racine de chicorée séchée"
+        },
+        {
+          "name": "Chou frisé frais",
+          "percentage": null,
+          "labelWording": "chou frisé frais"
+        },
+        {
+          "name": "Épinards frais",
+          "percentage": null,
+          "labelWording": "épinards frais"
+        },
+        {
+          "name": "Feuilles de navet fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de navet fraîches"
+        },
+        {
+          "name": "Feuilles de betteraves fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de betteraves fraîches"
+        },
+        {
+          "name": "Canneberges entières fraîches",
+          "percentage": null,
+          "labelWording": "canneberges entières fraîches"
+        },
+        {
+          "name": "Myrtilles entières fraîches",
+          "percentage": null,
+          "labelWording": "myrtilles entières fraîches (bleuets)"
+        },
+        {
+          "name": "Baies de Saskatoon entières fraîches",
+          "percentage": null,
+          "labelWording": "baies de Saskatoon entières fraîches"
+        },
+        {
+          "name": "Curcuma",
+          "percentage": null,
+          "labelWording": "curcuma"
+        },
+        {
+          "name": "Racine de curcuma",
+          "percentage": null,
+          "labelWording": "racine de curcuma"
+        },
+        {
+          "name": "Chardon marie",
+          "percentage": null,
+          "labelWording": "chardon marie"
+        },
+        {
+          "name": "Lavande",
+          "percentage": null,
+          "labelWording": "lavande"
+        },
+        {
+          "name": "Racine de guimauve",
+          "percentage": null,
+          "labelWording": "racine de guimauve"
+        },
+        {
+          "name": "Fruits de l'églantier",
+          "percentage": null,
+          "labelWording": "fruits de l'églantier"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 31
+        },
+        {
+          "code": "fat",
+          "amount": 15
+        },
+        {
+          "code": "fibre",
+          "amount": 6
+        },
+        {
+          "code": "ash",
+          "amount": 7
+        },
+        {
+          "code": "moisture",
+          "amount": 12
+        },
+        {
+          "code": "calcium",
+          "amount": 1.4
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.1
+        },
+        {
+          "code": "omega_3",
+          "amount": 1.2
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.4
+        },
+        {
+          "code": "energy",
+          "amount": 3375
+        }
+      ],
+      "additives": [
+        {
+          "name": "Extrait de tocophérol issu d'huiles végétales",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 121,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide citrique",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 40,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": null,
+          "quantity": 80,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Chlorure de choline",
+          "euCode": "3a890",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 700,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b606",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 112.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b406",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 11,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": "3a821",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B5",
+          "euCode": "3a841",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": "3a831",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine A",
+          "euCode": "3a672a",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5625,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": "3a671",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 750,
+          "unit": null
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": "3a700",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 75,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Enterococcus faecium NCIMB 10415",
+          "euCode": "4b1707",
+          "category": "zootechnical",
+          "functionalGroup": null,
+          "quantity": 2200000,
+          "unit": "UFC/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 11400,
+          "ean": null
+        },
+        {
+          "netWeightG": 17000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://emea.acana.com/fr-FR/pour-chiens/eu-aca-adult-large.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 11400,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 73.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-adult-large-breed-au-poulet-pour-chien-PM600000_M.html"
+        },
+        {
+          "netWeightG": 17000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 84.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-adult-large-breed-au-poulet-pour-chien-PM600000_M.html"
+        }
+      ]
+    },
+    {
+      "slug": "acana-puppy-large-breed-recipe",
+      "productLine": "Gamme principale",
+      "name": "Puppy Large Breed Recipe",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 22.0,
+          "labelWording": "Poulet frais (22 %)"
+        },
+        {
+          "name": "Poulet déshydraté",
+          "percentage": 21.0,
+          "labelWording": "poulet déshydraté (21 %)"
+        },
+        {
+          "name": "Lentilles rouges entières",
+          "percentage": null,
+          "labelWording": "lentilles rouges entières"
+        },
+        {
+          "name": "Petits pois entiers",
+          "percentage": null,
+          "labelWording": "petits pois entiers"
+        },
+        {
+          "name": "Abats de poulet frais",
+          "percentage": 6.0,
+          "labelWording": "abats de poulet frais (foie, cœur) (6 %)"
+        },
+        {
+          "name": "Hareng déshydraté",
+          "percentage": 4.0,
+          "labelWording": "hareng déshydraté (4 %)"
+        },
+        {
+          "name": "Œufs",
+          "percentage": 4.0,
+          "labelWording": "œufs (4 %)"
+        },
+        {
+          "name": "Plie crue",
+          "percentage": 4.0,
+          "labelWording": "plie crue (4 %)"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": 4.0,
+          "labelWording": "huile de poisson (4 %)"
+        },
+        {
+          "name": "Pois chiches entiers",
+          "percentage": null,
+          "labelWording": "pois chiches entiers"
+        },
+        {
+          "name": "Fibres de pois",
+          "percentage": null,
+          "labelWording": "fibres de pois"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "amidon de pois"
+        },
+        {
+          "name": "Dinde déshydratée",
+          "percentage": 2.5,
+          "labelWording": "dinde déshydratée (2,5 %)"
+        },
+        {
+          "name": "Lentilles vertes entières",
+          "percentage": null,
+          "labelWording": "lentilles vertes entières"
+        },
+        {
+          "name": "Pois jaunes entiers",
+          "percentage": null,
+          "labelWording": "pois jaunes entiers"
+        },
+        {
+          "name": "Gras de poulet",
+          "percentage": 2.0,
+          "labelWording": "gras de poulet (2 %)"
+        },
+        {
+          "name": "Foie de dinde cru",
+          "percentage": 0.5,
+          "labelWording": "foie de dinde cru (0,5 %)"
+        },
+        {
+          "name": "Sel",
+          "percentage": null,
+          "labelWording": "sel"
+        },
+        {
+          "name": "Varech séché",
+          "percentage": null,
+          "labelWording": "varech séché"
+        },
+        {
+          "name": "Pommes entières fraîches",
+          "percentage": null,
+          "labelWording": "pommes entières fraîches"
+        },
+        {
+          "name": "Courge musquée entière fraîche",
+          "percentage": null,
+          "labelWording": "courge musquée entière fraîche"
+        },
+        {
+          "name": "Carottes entières fraîches",
+          "percentage": null,
+          "labelWording": "carottes entières fraîches"
+        },
+        {
+          "name": "Poires entières fraîches",
+          "percentage": null,
+          "labelWording": "poires entières fraîches"
+        },
+        {
+          "name": "Citrouille entière fraîche",
+          "percentage": null,
+          "labelWording": "citrouille entière fraîche"
+        },
+        {
+          "name": "Courgettes entières fraîches",
+          "percentage": null,
+          "labelWording": "courgettes entières fraîches"
+        },
+        {
+          "name": "Chou frisé frais",
+          "percentage": null,
+          "labelWording": "chou frisé frais"
+        },
+        {
+          "name": "Épinards frais",
+          "percentage": null,
+          "labelWording": "épinards frais"
+        },
+        {
+          "name": "Feuilles de navet fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de navet fraîches"
+        },
+        {
+          "name": "Feuilles de betteraves fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de betteraves fraîches"
+        },
+        {
+          "name": "Myrtilles entières fraîches",
+          "percentage": null,
+          "labelWording": "myrtilles entières fraîches (bleuets)"
+        },
+        {
+          "name": "Canneberges entières fraîches",
+          "percentage": null,
+          "labelWording": "canneberges entières fraîches"
+        },
+        {
+          "name": "Baies de Saskatoon entières",
+          "percentage": null,
+          "labelWording": "baies de Saskatoon entières"
+        },
+        {
+          "name": "Chardon marie",
+          "percentage": null,
+          "labelWording": "chardon marie"
+        },
+        {
+          "name": "Lavande",
+          "percentage": null,
+          "labelWording": "lavande"
+        },
+        {
+          "name": "Racine de guimauve",
+          "percentage": null,
+          "labelWording": "racine de guimauve"
+        },
+        {
+          "name": "Racine de curcuma",
+          "percentage": null,
+          "labelWording": "racine de curcuma"
+        },
+        {
+          "name": "Fruits de l'églantier",
+          "percentage": null,
+          "labelWording": "fruits de l'églantier"
+        },
+        {
+          "name": "Curcuma",
+          "percentage": null,
+          "labelWording": "curcuma"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 33
+        },
+        {
+          "code": "fat",
+          "amount": 15
+        },
+        {
+          "code": "fibre",
+          "amount": 6
+        },
+        {
+          "code": "ash",
+          "amount": 7
+        },
+        {
+          "code": "moisture",
+          "amount": 12
+        },
+        {
+          "code": "calcium",
+          "amount": 1.4
+        },
+        {
+          "code": "omega_3",
+          "amount": 1.2
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.4
+        },
+        {
+          "code": "energy",
+          "amount": 3375
+        }
+      ],
+      "additives": [
+        {
+          "name": "Extrait de tocophérol issu d'huiles végétales",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 121,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide citrique",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 40,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": null,
+          "quantity": 80,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Chlorure de choline",
+          "euCode": "3a890",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 700,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b606",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 112.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b406",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 11,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": "3a821",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B5",
+          "euCode": "3a841",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": "3a831",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": "3a700",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 60,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Enterococcus faecium NCIMB 10415",
+          "euCode": "4b1707",
+          "category": "zootechnical",
+          "functionalGroup": null,
+          "quantity": 2200000,
+          "unit": "UFC/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 11400,
+          "ean": null
+        },
+        {
+          "netWeightG": 17000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://emea.acana.com/fr-FR/pour-chiens/eu-aca-puppy-large.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 11400,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 73.8,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-heritage-puppy-large-breed-pour-chiot-PM600010_M.html"
+        },
+        {
+          "netWeightG": 17000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 84.15,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-heritage-puppy-large-breed-pour-chiot-PM600010_M.html"
+        }
+      ]
+    },
+    {
+      "slug": "acana-senior-recipe",
+      "productLine": "Gamme principale",
+      "name": "Senior Recipe",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Senior"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "verified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 19.0,
+          "labelWording": "Poulet frais (19 %)"
+        },
+        {
+          "name": "Poulet déshydraté",
+          "percentage": 18.5,
+          "labelWording": "poulet déshydraté (18,5 %)"
+        },
+        {
+          "name": "Lentilles rouges entières",
+          "percentage": null,
+          "labelWording": "lentilles rouges entières"
+        },
+        {
+          "name": "Petits pois entiers",
+          "percentage": null,
+          "labelWording": "petits pois entiers"
+        },
+        {
+          "name": "Dinde déshydratée",
+          "percentage": 6.0,
+          "labelWording": "dinde déshydratée (6 %)"
+        },
+        {
+          "name": "Abats de poulet frais",
+          "percentage": 5.0,
+          "labelWording": "abats de poulet frais (foie, cœur) (5 %)"
+        },
+        {
+          "name": "Hareng déshydraté",
+          "percentage": 4.0,
+          "labelWording": "hareng déshydraté (4 %)"
+        },
+        {
+          "name": "Fibres de pois",
+          "percentage": null,
+          "labelWording": "fibres de pois"
+        },
+        {
+          "name": "Œufs",
+          "percentage": 4.0,
+          "labelWording": "œufs (4 %)"
+        },
+        {
+          "name": "Plie crue",
+          "percentage": 4.0,
+          "labelWording": "plie crue (4 %)"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": 3.0,
+          "labelWording": "huile de poisson (3 %)"
+        },
+        {
+          "name": "Pois chiches entiers",
+          "percentage": null,
+          "labelWording": "pois chiches entiers"
+        },
+        {
+          "name": "Lentilles vertes entières",
+          "percentage": null,
+          "labelWording": "lentilles vertes entières"
+        },
+        {
+          "name": "Pois jaunes entiers",
+          "percentage": null,
+          "labelWording": "pois jaunes entiers"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "amidon de pois"
+        },
+        {
+          "name": "Gras de poulet",
+          "percentage": 1.0,
+          "labelWording": "gras de poulet (1 %)"
+        },
+        {
+          "name": "Foie de dinde cru",
+          "percentage": 0.5,
+          "labelWording": "foie de dinde cru (0,5 %)"
+        },
+        {
+          "name": "Varech séché",
+          "percentage": null,
+          "labelWording": "varech séché"
+        },
+        {
+          "name": "Citrouille entière fraîche",
+          "percentage": null,
+          "labelWording": "citrouille entière fraîche"
+        },
+        {
+          "name": "Entière fraîche",
+          "percentage": null,
+          "labelWording": "entière fraîche"
+        },
+        {
+          "name": "Carottes entières fraîches",
+          "percentage": null,
+          "labelWording": "carottes entières fraîches"
+        },
+        {
+          "name": "Pommes entières fraîches",
+          "percentage": null,
+          "labelWording": "pommes entières fraîches"
+        },
+        {
+          "name": "Poires entières fraîches",
+          "percentage": null,
+          "labelWording": "poires entières fraîches"
+        },
+        {
+          "name": "Courgettes entières fraîches",
+          "percentage": null,
+          "labelWording": "courgettes entières fraîches"
+        },
+        {
+          "name": "Racine de chicorée",
+          "percentage": null,
+          "labelWording": "racine de chicorée"
+        },
+        {
+          "name": "Chou frisé frais",
+          "percentage": null,
+          "labelWording": "chou frisé frais"
+        },
+        {
+          "name": "Épinards frais",
+          "percentage": null,
+          "labelWording": "épinards frais"
+        },
+        {
+          "name": "Feuilles de navet fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de navet fraîches"
+        },
+        {
+          "name": "Feuilles de betteraves fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de betteraves fraîches"
+        },
+        {
+          "name": "Canneberges entières fraîches",
+          "percentage": null,
+          "labelWording": "canneberges entières fraîches"
+        },
+        {
+          "name": "Myrtilles entières fraîches",
+          "percentage": null,
+          "labelWording": "myrtilles entières fraîches (bleuets)"
+        },
+        {
+          "name": "Baies de Saskatoon entières fraîches",
+          "percentage": null,
+          "labelWording": "baies de Saskatoon entières fraîches"
+        },
+        {
+          "name": "Curcuma",
+          "percentage": null,
+          "labelWording": "curcuma"
+        },
+        {
+          "name": "Racine de curcuma",
+          "percentage": null,
+          "labelWording": "racine de curcuma"
+        },
+        {
+          "name": "Chardon marie",
+          "percentage": null,
+          "labelWording": "chardon marie"
+        },
+        {
+          "name": "Lavande",
+          "percentage": null,
+          "labelWording": "lavande"
+        },
+        {
+          "name": "Racine de guimauve",
+          "percentage": null,
+          "labelWording": "racine de guimauve"
+        },
+        {
+          "name": "Fruits de l'églantier",
+          "percentage": null,
+          "labelWording": "fruits de l'églantier"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 33
+        },
+        {
+          "code": "fat",
+          "amount": 14
+        },
+        {
+          "code": "fibre",
+          "amount": 6
+        },
+        {
+          "code": "ash",
+          "amount": 7
+        },
+        {
+          "code": "moisture",
+          "amount": 12
+        },
+        {
+          "code": "calcium",
+          "amount": 1.5
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.1
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.2
+        },
+        {
+          "code": "energy",
+          "amount": 3325
+        }
+      ],
+      "additives": [
+        {
+          "name": "Extrait de tocophérol issu d'huiles végétales",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 121,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide citrique",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 40,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": null,
+          "quantity": 80,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Chlorure de choline",
+          "euCode": "3a890",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 700,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b606",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 75,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b406",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": "3a821",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B5",
+          "euCode": "3a841",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": "3a831",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine A",
+          "euCode": "3a672a",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": "3a671",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": "3a700",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Enterococcus faecium NCIMB 10415",
+          "euCode": "4b1707",
+          "category": "zootechnical",
+          "functionalGroup": null,
+          "quantity": 2200000,
+          "unit": "UFC/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2000,
+          "ean": null
+        },
+        {
+          "netWeightG": 6000,
+          "ean": null
+        },
+        {
+          "netWeightG": 11400,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://emea.acana.com/fr-FR/pour-chiens/eu-aca-senior.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 2000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 23.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-heritage-senior-pour-chien-PM221906_M.html"
+        },
+        {
+          "netWeightG": 6000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 44.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-heritage-senior-pour-chien-PM221906_M.html"
+        },
+        {
+          "netWeightG": 11400,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 63.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-heritage-senior-pour-chien-PM221906_M.html"
+        }
+      ]
+    },
+    {
+      "slug": "acana-light-fit-recipe",
+      "productLine": "Gamme principale",
+      "name": "Light & Fit Recipe",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": ["Contrôle du poids"],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 20.5,
+          "labelWording": "Poulet frais (20,5 %)"
+        },
+        {
+          "name": "Poulet déshydraté",
+          "percentage": 20.0,
+          "labelWording": "poulet déshydraté (20 %)"
+        },
+        {
+          "name": "Lentilles rouges entières",
+          "percentage": null,
+          "labelWording": "lentilles rouges entières"
+        },
+        {
+          "name": "Petits pois entiers",
+          "percentage": null,
+          "labelWording": "petits pois entiers"
+        },
+        {
+          "name": "Fibres de pois",
+          "percentage": null,
+          "labelWording": "fibres de pois"
+        },
+        {
+          "name": "Abats de poulet frais",
+          "percentage": 5.0,
+          "labelWording": "abats de poulet frais (foie, cœur) (5 %)"
+        },
+        {
+          "name": "Dinde déshydratée",
+          "percentage": 5.0,
+          "labelWording": "dinde déshydratée (5 %)"
+        },
+        {
+          "name": "Hareng déshydraté",
+          "percentage": 4.0,
+          "labelWording": "hareng déshydraté (4 %)"
+        },
+        {
+          "name": "Œufs",
+          "percentage": 4.0,
+          "labelWording": "œufs (4 %)"
+        },
+        {
+          "name": "Plie crue",
+          "percentage": 4.0,
+          "labelWording": "plie crue (4 %)"
+        },
+        {
+          "name": "Pois chiches entiers",
+          "percentage": null,
+          "labelWording": "pois chiches entiers"
+        },
+        {
+          "name": "Lentilles vertes entières",
+          "percentage": null,
+          "labelWording": "lentilles vertes entières"
+        },
+        {
+          "name": "Pois jaunes entiers",
+          "percentage": null,
+          "labelWording": "pois jaunes entiers"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "amidon de pois"
+        },
+        {
+          "name": "Gras de poulet",
+          "percentage": 1.0,
+          "labelWording": "gras de poulet (1 %)"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": 1.0,
+          "labelWording": "huile de poisson (1 %)"
+        },
+        {
+          "name": "Foie de dinde cru",
+          "percentage": 0.5,
+          "labelWording": "foie de dinde cru (0,5 %)"
+        },
+        {
+          "name": "Sel",
+          "percentage": null,
+          "labelWording": "sel"
+        },
+        {
+          "name": "Varech séché",
+          "percentage": null,
+          "labelWording": "varech séché"
+        },
+        {
+          "name": "Citrouille entière fraîche",
+          "percentage": null,
+          "labelWording": "citrouille entière fraîche"
+        },
+        {
+          "name": "Courge musquée entière fraîche",
+          "percentage": null,
+          "labelWording": "courge musquée entière fraîche"
+        },
+        {
+          "name": "Carottes entières fraîches",
+          "percentage": null,
+          "labelWording": "carottes entières fraîches"
+        },
+        {
+          "name": "Pommes entières fraîches",
+          "percentage": null,
+          "labelWording": "pommes entières fraîches"
+        },
+        {
+          "name": "Poires entières fraîches",
+          "percentage": null,
+          "labelWording": "poires entières fraîches"
+        },
+        {
+          "name": "Courgettes entières fraîches",
+          "percentage": null,
+          "labelWording": "courgettes entières fraîches"
+        },
+        {
+          "name": "Racine de chicorée",
+          "percentage": null,
+          "labelWording": "racine de chicorée"
+        },
+        {
+          "name": "Chou frisé frais",
+          "percentage": null,
+          "labelWording": "chou frisé frais"
+        },
+        {
+          "name": "Épinards frais",
+          "percentage": null,
+          "labelWording": "épinards frais"
+        },
+        {
+          "name": "Feuilles de navet fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de navet fraîches"
+        },
+        {
+          "name": "Feuilles de betteraves fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de betteraves fraîches"
+        },
+        {
+          "name": "Canneberges entières fraîches",
+          "percentage": null,
+          "labelWording": "canneberges entières fraîches"
+        },
+        {
+          "name": "Myrtilles entières fraîches",
+          "percentage": null,
+          "labelWording": "myrtilles entières fraîches (bleuets)"
+        },
+        {
+          "name": "Baies de Saskatoon entières fraîches",
+          "percentage": null,
+          "labelWording": "baies de Saskatoon entières fraîches"
+        },
+        {
+          "name": "Curcuma",
+          "percentage": null,
+          "labelWording": "curcuma"
+        },
+        {
+          "name": "Racine de curcuma",
+          "percentage": null,
+          "labelWording": "racine de curcuma"
+        },
+        {
+          "name": "Chardon marie",
+          "percentage": null,
+          "labelWording": "chardon marie"
+        },
+        {
+          "name": "Lavande",
+          "percentage": null,
+          "labelWording": "lavande"
+        },
+        {
+          "name": "Racine de guimauve",
+          "percentage": null,
+          "labelWording": "racine de guimauve"
+        },
+        {
+          "name": "Fruits de l'églantier",
+          "percentage": null,
+          "labelWording": "fruits de l'églantier"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 35
+        },
+        {
+          "code": "fat",
+          "amount": 11
+        },
+        {
+          "code": "fibre",
+          "amount": 8
+        },
+        {
+          "code": "ash",
+          "amount": 7
+        },
+        {
+          "code": "moisture",
+          "amount": 12
+        },
+        {
+          "code": "calcium",
+          "amount": 1.7
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.1
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.9
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.2
+        },
+        {
+          "code": "energy",
+          "amount": 3070
+        }
+      ],
+      "additives": [
+        {
+          "name": "Extrait de tocophérol issu d'huiles végétales",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 121,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide citrique",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 40,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": null,
+          "quantity": 80,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Chlorure de choline",
+          "euCode": "3a890",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 700,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b606",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 112.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b406",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 11,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": "3a821",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B5",
+          "euCode": "3a841",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": "3a831",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine A",
+          "euCode": "3a672a",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": "3a671",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": "3a700",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Enterococcus faecium NCIMB 10415",
+          "euCode": "4b1707",
+          "category": "zootechnical",
+          "functionalGroup": null,
+          "quantity": 2200000,
+          "unit": "UFC/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2000,
+          "ean": null
+        },
+        {
+          "netWeightG": 6000,
+          "ean": null
+        },
+        {
+          "netWeightG": 11400,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://emea.acana.com/fr-FR/pour-chiens/eu-aca-light-fit.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 11400,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 65.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-heritage-light-fit-pour-chien-PM600006_M.html"
+        }
+      ]
+    },
+    {
+      "slug": "acana-puppy-small-breed-recipe",
+      "productLine": "Gamme principale",
+      "name": "Puppy Small Breed Recipe",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 18.0,
+          "labelWording": "Poulet frais (18 %)"
+        },
+        {
+          "name": "Poulet déshydraté",
+          "percentage": 18.0,
+          "labelWording": "poulet déshydraté (18 %)"
+        },
+        {
+          "name": "Lentilles rouges entières",
+          "percentage": null,
+          "labelWording": "lentilles rouges entières"
+        },
+        {
+          "name": "Petits pois entiers",
+          "percentage": null,
+          "labelWording": "petits pois entiers"
+        },
+        {
+          "name": "Abats de poulet frais",
+          "percentage": 7.0,
+          "labelWording": "abats de poulet frais (foie, cœur) (7 %)"
+        },
+        {
+          "name": "Gras de poulet",
+          "percentage": 7.0,
+          "labelWording": "gras de poulet (7 %)"
+        },
+        {
+          "name": "Dinde déshydratée",
+          "percentage": 4.0,
+          "labelWording": "dinde déshydratée (4 %)"
+        },
+        {
+          "name": "Œufs",
+          "percentage": 4.0,
+          "labelWording": "œufs (4 %)"
+        },
+        {
+          "name": "Plie crue",
+          "percentage": 4.0,
+          "labelWording": "plie crue (4 %)"
+        },
+        {
+          "name": "Hareng déshydraté",
+          "percentage": 4.0,
+          "labelWording": "hareng déshydraté (4 %)"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": 3.0,
+          "labelWording": "huile de poisson (3 %)"
+        },
+        {
+          "name": "Lentilles vertes entières",
+          "percentage": null,
+          "labelWording": "lentilles vertes entières"
+        },
+        {
+          "name": "Pois chiches entiers",
+          "percentage": null,
+          "labelWording": "pois chiches entiers"
+        },
+        {
+          "name": "Pois jaunes entiers",
+          "percentage": null,
+          "labelWording": "pois jaunes entiers"
+        },
+        {
+          "name": "Fibres de pois",
+          "percentage": null,
+          "labelWording": "fibres de pois"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "amidon de pois"
+        },
+        {
+          "name": "Foie de dinde cru",
+          "percentage": 1.0,
+          "labelWording": "foie de dinde cru (1 %)"
+        },
+        {
+          "name": "Sel",
+          "percentage": null,
+          "labelWording": "sel"
+        },
+        {
+          "name": "Varech séché",
+          "percentage": null,
+          "labelWording": "varech séché"
+        },
+        {
+          "name": "Citrouille entière fraîche",
+          "percentage": null,
+          "labelWording": "citrouille entière fraîche"
+        },
+        {
+          "name": "Courge musquée entière fraîche",
+          "percentage": null,
+          "labelWording": "courge musquée entière fraîche"
+        },
+        {
+          "name": "Carottes entières fraîches",
+          "percentage": null,
+          "labelWording": "carottes entières fraîches"
+        },
+        {
+          "name": "Pommes entières fraîches",
+          "percentage": null,
+          "labelWording": "pommes entières fraîches"
+        },
+        {
+          "name": "Poires entières fraîches",
+          "percentage": null,
+          "labelWording": "poires entières fraîches"
+        },
+        {
+          "name": "Courgettes entières fraîches",
+          "percentage": null,
+          "labelWording": "courgettes entières fraîches"
+        },
+        {
+          "name": "Racine de chicorée",
+          "percentage": null,
+          "labelWording": "racine de chicorée"
+        },
+        {
+          "name": "Chou frisé frais",
+          "percentage": null,
+          "labelWording": "chou frisé frais"
+        },
+        {
+          "name": "Épinards frais",
+          "percentage": null,
+          "labelWording": "épinards frais"
+        },
+        {
+          "name": "Feuilles de navet fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de navet fraîches"
+        },
+        {
+          "name": "Feuilles de betteraves fraîches",
+          "percentage": null,
+          "labelWording": "feuilles de betteraves fraîches"
+        },
+        {
+          "name": "Canneberges entières fraîches",
+          "percentage": null,
+          "labelWording": "canneberges entières fraîches"
+        },
+        {
+          "name": "Myrtilles entières fraîches",
+          "percentage": null,
+          "labelWording": "myrtilles entières fraîches (bleuets)"
+        },
+        {
+          "name": "Baies de Saskatoon entières fraîches",
+          "percentage": null,
+          "labelWording": "baies de Saskatoon entières fraîches"
+        },
+        {
+          "name": "Curcuma",
+          "percentage": null,
+          "labelWording": "curcuma"
+        },
+        {
+          "name": "Racine de curcuma",
+          "percentage": null,
+          "labelWording": "racine de curcuma"
+        },
+        {
+          "name": "Chardon marie",
+          "percentage": null,
+          "labelWording": "chardon marie"
+        },
+        {
+          "name": "Lavande",
+          "percentage": null,
+          "labelWording": "lavande"
+        },
+        {
+          "name": "Racine de guimauve",
+          "percentage": null,
+          "labelWording": "racine de guimauve"
+        },
+        {
+          "name": "Fruits de l'églantier",
+          "percentage": null,
+          "labelWording": "fruits de l'églantier"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 33
+        },
+        {
+          "code": "fat",
+          "amount": 20
+        },
+        {
+          "code": "fibre",
+          "amount": 5
+        },
+        {
+          "code": "ash",
+          "amount": 7
+        },
+        {
+          "code": "moisture",
+          "amount": 12
+        },
+        {
+          "code": "calcium",
+          "amount": 1.5
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.1
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.7
+        },
+        {
+          "code": "energy",
+          "amount": 3660
+        }
+      ],
+      "additives": [
+        {
+          "name": "Extrait de tocophérol issu d'huiles végétales",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 121,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide citrique",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": null,
+          "quantity": 40,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": null,
+          "quantity": 80,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Chlorure de choline",
+          "euCode": "3a890",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 700,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b606",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 112.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b406",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 11,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": "3a821",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B5",
+          "euCode": "3a841",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": "3a831",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine A",
+          "euCode": "3a672a",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 3750,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": "3a671",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": "3a700",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Enterococcus faecium NCIMB 10415",
+          "euCode": "4b1707",
+          "category": "zootechnical",
+          "functionalGroup": null,
+          "quantity": 2200000,
+          "unit": "UFC/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2000,
+          "ean": null
+        },
+        {
+          "netWeightG": 6000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://emea.acana.com/fr-FR/pour-chiens/eu-aca-puppy-small.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 6000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 40.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/acana-croquettes-heritage-puppy-small-breed-pour-chiot-PM221902_M.html"
+        }
+      ]
+    }
+  ]
+}

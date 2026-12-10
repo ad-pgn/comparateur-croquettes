@@ -164,3 +164,6 @@ export const productListSchema = listQuerySchema({
 export const productStatusSchema = z.strictObject({
   status: z.enum(PRODUCT_STATUSES, `Must be one of: ${PRODUCT_STATUSES.join(', ')}.`),
 });
+
+/** Items of a product, also used by the catalogue data files (`database/catalog/`, issue #96). */
+export { ingredient as ingredientItemSchema, constituent as constituentItemSchema, additive as additiveItemSchema };

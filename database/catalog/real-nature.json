@@ -1,0 +1,1397 @@
+{
+  "brand": {
+    "name": "Real Nature",
+    "websiteUrl": null
+  },
+  "productLines": ["Wilderness"],
+  "products": [
+    {
+      "slug": "real-nature-mini-adult-green-coast-canard-saumon-et-crevettes",
+      "productLine": "Wilderness",
+      "name": "Mini Adult Green Coast canard, saumon et crevettes",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande de canard fraîche",
+          "percentage": 26.0,
+          "labelWording": "Viande de canard fraîche (26 %)"
+        },
+        {
+          "name": "Farine de pomme de terre",
+          "percentage": 22.0,
+          "labelWording": "farine de pomme de terre (22 %)"
+        },
+        {
+          "name": "Saumon frais",
+          "percentage": 14.0,
+          "labelWording": "saumon frais (14 %)"
+        },
+        {
+          "name": "Protéines de canard",
+          "percentage": 14.0,
+          "labelWording": "protéines de canard (hydrolysées, 14 %)"
+        },
+        {
+          "name": "Protéines de crevettes",
+          "percentage": 10.0,
+          "labelWording": "protéines de crevettes (10 %)"
+        },
+        {
+          "name": "Pulpe de pomme",
+          "percentage": 4.0,
+          "labelWording": "pulpe de pomme (4 %)"
+        },
+        {
+          "name": "Graisse de canard",
+          "percentage": 3.0,
+          "labelWording": "graisse de canard (3 %)"
+        },
+        {
+          "name": "Huile de saumon",
+          "percentage": 3.0,
+          "labelWording": "huile de saumon (3 %)"
+        },
+        {
+          "name": "Carottes",
+          "percentage": 1.0,
+          "labelWording": "carottes (1 %)"
+        },
+        {
+          "name": "Épinards",
+          "percentage": 1.0,
+          "labelWording": "épinards (1 %)"
+        },
+        {
+          "name": "Pois",
+          "percentage": 1.0,
+          "labelWording": "pois (1 %)"
+        },
+        {
+          "name": "Glucosamine",
+          "percentage": null,
+          "labelWording": "glucosamine (0,026 %)"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": null,
+          "labelWording": "sulfate de chondroïtine (0,018 %)"
+        },
+        {
+          "name": "Mannan-oligosaccharides",
+          "percentage": null,
+          "labelWording": "mannan-oligosaccharides (0,015 %)"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": 0.01,
+          "labelWording": "fructo-oligosaccharides (0,01 %)"
+        },
+        {
+          "name": "Poudre de Yucca schidigera",
+          "percentage": 0.01,
+          "labelWording": "poudre de Yucca schidigera (0,01 %)"
+        },
+        {
+          "name": "Canneberges",
+          "percentage": null,
+          "labelWording": "canneberges (0,005 %)"
+        },
+        {
+          "name": "Romarin",
+          "percentage": null,
+          "labelWording": "romarin (0,004 %)"
+        },
+        {
+          "name": "Enveloppes et graines de psyllium",
+          "percentage": null,
+          "labelWording": "enveloppes & graines de psyllium (0,002 %)"
+        },
+        {
+          "name": "Algues",
+          "percentage": null,
+          "labelWording": "algues (Ascophyllum nodosum, 0,002 %)"
+        },
+        {
+          "name": "Thym",
+          "percentage": null,
+          "labelWording": "thym (0,001 %)"
+        },
+        {
+          "name": "Menthe poivrée",
+          "percentage": null,
+          "labelWording": "menthe poivrée (0,001 %)"
+        },
+        {
+          "name": "Persil",
+          "percentage": null,
+          "labelWording": "persil (0,001 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 30
+        },
+        {
+          "code": "fat",
+          "amount": 18
+        },
+        {
+          "code": "ash",
+          "amount": 8
+        },
+        {
+          "code": "fibre",
+          "amount": 2.8
+        },
+        {
+          "code": "calcium",
+          "amount": 1.9
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.3
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 500,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B2",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 4,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": "3b106",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 72,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b406",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b201",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.65,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b504",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 35,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b810",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b606",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 80,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 1000,
+          "ean": null
+        },
+        {
+          "netWeightG": 2500,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-mini-adult-green-coast-canard-au-saumon-et-aux-crevettes-1-kg-1083996008/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 1000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 11.29,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-mini-adult-green-coast-canard-au-saumon-et-aux-crevettes-1-kg-1083996008/"
+        },
+        {
+          "netWeightG": 2500,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 25.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-mini-adult-green-coast-canard-au-saumon-et-aux-crevettes-1-kg-1083996008/"
+        }
+      ]
+    },
+    {
+      "slug": "real-nature-adult-true-country-poulet-et-poisson",
+      "productLine": "Wilderness",
+      "name": "Adult True Country poulet et poisson",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande fraîche de poulet",
+          "percentage": 30.0,
+          "labelWording": "Viande fraîche de poulet (30 %)"
+        },
+        {
+          "name": "Protéines de poulet",
+          "percentage": 18.0,
+          "labelWording": "protéines de poulet (18 %)"
+        },
+        {
+          "name": "Flocons de pomme de terre",
+          "percentage": 12.5,
+          "labelWording": "flocons de pomme de terre (12,5 %)"
+        },
+        {
+          "name": "Pois",
+          "percentage": 12.5,
+          "labelWording": "pois (12,5 %)"
+        },
+        {
+          "name": "Protéines de saumon",
+          "percentage": 10.0,
+          "labelWording": "protéines de saumon (10 %)"
+        },
+        {
+          "name": "Graisse de poulet",
+          "percentage": 5.0,
+          "labelWording": "graisse de poulet (5 %)"
+        },
+        {
+          "name": "Bouillon de poulet",
+          "percentage": 4.0,
+          "labelWording": "bouillon de poulet (4 %)"
+        },
+        {
+          "name": "Huile de saumon",
+          "percentage": 3.0,
+          "labelWording": "huile de saumon (3 %)"
+        },
+        {
+          "name": "Pommes",
+          "percentage": 2.0,
+          "labelWording": "pommes (2 %)"
+        },
+        {
+          "name": "Carbonate de calcium",
+          "percentage": 0.5,
+          "labelWording": "carbonate de calcium (0,5 %)"
+        },
+        {
+          "name": "Carottes",
+          "percentage": 0.5,
+          "labelWording": "carottes (0,5 %)"
+        },
+        {
+          "name": "Chicorée",
+          "percentage": 0.3,
+          "labelWording": "chicorée (0,3 %, source naturelle de FOS et d'inuline)"
+        },
+        {
+          "name": "Parois cellulaires de levure",
+          "percentage": 0.3,
+          "labelWording": "parois cellulaires de levure (0,3 %, source naturelle de MOS et de bêta-glucanes)"
+        },
+        {
+          "name": "Épinards",
+          "percentage": 0.1,
+          "labelWording": "épinards (0,1 %)"
+        },
+        {
+          "name": "Chlorhydrate de glucosamine",
+          "percentage": null,
+          "labelWording": "chlorhydrate de glucosamine (issu de la fermentation, 0,026 %)"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": null,
+          "labelWording": "sulfate de chondroïtine (0,016 %)"
+        },
+        {
+          "name": "Yucca schidigera",
+          "percentage": 0.01,
+          "labelWording": "Yucca schidigera (0,01 %)"
+        },
+        {
+          "name": "Canneberges",
+          "percentage": 0.01,
+          "labelWording": "canneberges (0,01 %)"
+        },
+        {
+          "name": "Romarin",
+          "percentage": 0.01,
+          "labelWording": "romarin (0,01 %)"
+        },
+        {
+          "name": "Téguments de psyllium",
+          "percentage": 0.01,
+          "labelWording": "téguments de psyllium (0,01 %)"
+        },
+        {
+          "name": "Algues",
+          "percentage": 0.01,
+          "labelWording": "algues (Ascophyllum nodosum, 0,01 %)"
+        },
+        {
+          "name": "Thym",
+          "percentage": 0.01,
+          "labelWording": "thym (0,01 %)"
+        },
+        {
+          "name": "Menthe poivrée",
+          "percentage": 0.01,
+          "labelWording": "menthe poivrée (0,01 %)"
+        },
+        {
+          "name": "Pissenlit",
+          "percentage": 0.01,
+          "labelWording": "pissenlit (0,01 %)"
+        },
+        {
+          "name": "Persil",
+          "percentage": 0.01,
+          "labelWording": "persil (0,01 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 37
+        },
+        {
+          "code": "fat",
+          "amount": 20
+        },
+        {
+          "code": "ash",
+          "amount": 8
+        },
+        {
+          "code": "fibre",
+          "amount": 3
+        },
+        {
+          "code": "calcium",
+          "amount": 1.8
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.1
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b405",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 10,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b502",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b605",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 62.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxydants",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2500,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-croquettes-chien-adulte-true-country-poulet-avec-poisson-12-kg-1083998001/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 2500,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 25.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-croquettes-chien-adulte-true-country-poulet-avec-poisson-12-kg-1083998001/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 78.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-croquettes-chien-adulte-true-country-poulet-avec-poisson-12-kg-1083998001/"
+        }
+      ]
+    },
+    {
+      "slug": "real-nature-maxi-adult-wide-savannah-sanglier-agneau-et-canard",
+      "productLine": "Wilderness",
+      "name": "Maxi Adult Wide Savannah sanglier, agneau et canard",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Protéines de sanglier",
+          "percentage": 26.0,
+          "labelWording": "Protéines de sanglier (26 %)"
+        },
+        {
+          "name": "Pois",
+          "percentage": 25.0,
+          "labelWording": "pois (25 %)"
+        },
+        {
+          "name": "Viande de canard fraîche",
+          "percentage": 12.0,
+          "labelWording": "viande de canard fraîche (12 %)"
+        },
+        {
+          "name": "Flocons de pomme de terre",
+          "percentage": 12.0,
+          "labelWording": "flocons de pommes de terre (12 %)"
+        },
+        {
+          "name": "Protéines d'agneau",
+          "percentage": 10.0,
+          "labelWording": "protéines d'agneau (10 %)"
+        },
+        {
+          "name": "Graisse de canard",
+          "percentage": 7.0,
+          "labelWording": "graisse de canard (7 %)"
+        },
+        {
+          "name": "Pulpe de pomme",
+          "percentage": 2.5,
+          "labelWording": "pulpe de pomme (2,5 %)"
+        },
+        {
+          "name": "Huile de saumon",
+          "percentage": 1.0,
+          "labelWording": "huile de saumon (1 %)"
+        },
+        {
+          "name": "Carottes",
+          "percentage": 1.0,
+          "labelWording": "carottes (1 %)"
+        },
+        {
+          "name": "Épinards",
+          "percentage": 1.0,
+          "labelWording": "épinards (1 %)"
+        },
+        {
+          "name": "Carbonate de calcium",
+          "percentage": 1.0,
+          "labelWording": "carbonate de calcium (1 %)"
+        },
+        {
+          "name": "Chlorure de potassium",
+          "percentage": 0.5,
+          "labelWording": "chlorure de potassium (0,5 %)"
+        },
+        {
+          "name": "Calcaire coquillier",
+          "percentage": 0.09,
+          "labelWording": "calcaire coquillier (calcaire de coquilles de mollusques, 0,09 %)"
+        },
+        {
+          "name": "Glucosamine",
+          "percentage": null,
+          "labelWording": "glucosamine (0,026 %)"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": null,
+          "labelWording": "sulfate de chondroïtine (0,016 %)"
+        },
+        {
+          "name": "Mannan-oligosaccharides",
+          "percentage": null,
+          "labelWording": "mannan-oligosaccharides (0,015 %)"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": 0.01,
+          "labelWording": "fructo-oligosaccharides (0,01 %)"
+        },
+        {
+          "name": "Yucca schidigera",
+          "percentage": 0.01,
+          "labelWording": "Yucca schidigera (0,01 %)"
+        },
+        {
+          "name": "Canneberges",
+          "percentage": null,
+          "labelWording": "canneberges (0,005 %)"
+        },
+        {
+          "name": "Romarin",
+          "percentage": null,
+          "labelWording": "romarin (0,004 %)"
+        },
+        {
+          "name": "Graines et téguments de psyllium",
+          "percentage": null,
+          "labelWording": "graines et téguments de psyllium (0,002 %)"
+        },
+        {
+          "name": "Algues",
+          "percentage": null,
+          "labelWording": "algues (Ascophyllum nodosum, 0,002 %)"
+        },
+        {
+          "name": "Thym",
+          "percentage": null,
+          "labelWording": "thym (0,001 %)"
+        },
+        {
+          "name": "Menthe poivrée",
+          "percentage": null,
+          "labelWording": "menthe poivrée (0,001 %)"
+        },
+        {
+          "name": "Pissenlit",
+          "percentage": null,
+          "labelWording": "pissenlit (0,001 %)"
+        },
+        {
+          "name": "Persil",
+          "percentage": null,
+          "labelWording": "persil (0,001 %)"
+        },
+        {
+          "name": "Myrtilles",
+          "percentage": null,
+          "labelWording": "myrtilles (0,001 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 29
+        },
+        {
+          "code": "fat",
+          "amount": 15
+        },
+        {
+          "code": "ash",
+          "amount": 8
+        },
+        {
+          "code": "fibre",
+          "amount": 3.5
+        },
+        {
+          "code": "calcium",
+          "amount": 1.5
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.2
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1350,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b407",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": "3b107",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 62,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b201",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b505",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 30,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b612",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 105,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxydants",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-croquettes-pour-chien-adulte-de-grande-taille-wide-savannah-sanglier-avec-agneau-et-canard-12-kg-1083998010/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 78.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-croquettes-pour-chien-adulte-de-grande-taille-wide-savannah-sanglier-avec-agneau-et-canard-12-kg-1083998010/"
+        }
+      ]
+    },
+    {
+      "slug": "real-nature-maxi-junior-pur-canard",
+      "productLine": "Wilderness",
+      "name": "Maxi Junior Pur Canard",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "verified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Protéines de canard",
+          "percentage": 27.0,
+          "labelWording": "protéines de canard (27 %)"
+        },
+        {
+          "name": "Viande fraîche de canard",
+          "percentage": 25.0,
+          "labelWording": "viande fraîche de canard (25 %)"
+        },
+        {
+          "name": "Flocons de pomme de terre",
+          "percentage": 23.6,
+          "labelWording": "flocons de pomme de terre (23,6 %)"
+        },
+        {
+          "name": "Graisse de canard",
+          "percentage": 5.1,
+          "labelWording": "graisse de canard (5,1 %)"
+        },
+        {
+          "name": "Pois",
+          "percentage": 4.5,
+          "labelWording": "pois (4,5 %)"
+        },
+        {
+          "name": "Pommes",
+          "percentage": 4.0,
+          "labelWording": "pommes (4 %)"
+        },
+        {
+          "name": "Protéines de canard (hydrolysées)",
+          "percentage": 3.0,
+          "labelWording": "protéines de canard (hydrolysées, 3 %)"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": 2.0,
+          "labelWording": "graines de lin (2 %)"
+        },
+        {
+          "name": "Levure de bière",
+          "percentage": 1.0,
+          "labelWording": "levure de bière (1 %)"
+        },
+        {
+          "name": "Carottes",
+          "percentage": 1.0,
+          "labelWording": "carottes (1 %)"
+        },
+        {
+          "name": "Épinards",
+          "percentage": 0.8,
+          "labelWording": "épinards (0,8 %)"
+        },
+        {
+          "name": "Farine d'algues marines",
+          "percentage": 0.2,
+          "labelWording": "farine d'algues marines (0,2 %, ascophyllum nodosum)"
+        },
+        {
+          "name": "Chlorure de sodium",
+          "percentage": 0.15,
+          "labelWording": "chlorure de sodium (0,15 %)"
+        },
+        {
+          "name": "Canneberges",
+          "percentage": 0.1,
+          "labelWording": "canneberges (0,1 %)"
+        },
+        {
+          "name": "Inuline de chicorée",
+          "percentage": 0.1,
+          "labelWording": "inuline de chicorée (0,1 %)"
+        },
+        {
+          "name": "Parois de levures",
+          "percentage": 0.1,
+          "labelWording": "parois de levures (0,1 %, correspond à 0,02 % mannane-oligosaccharides et 0,02 % de bêta-glucanes)"
+        },
+        {
+          "name": "Enveloppes de psyllium",
+          "percentage": 0.03,
+          "labelWording": "enveloppes de psyllium (0,03 %)"
+        },
+        {
+          "name": "Thym",
+          "percentage": 0.02,
+          "labelWording": "thym (0,02 %)"
+        },
+        {
+          "name": "Menthe poivrée",
+          "percentage": 0.02,
+          "labelWording": "menthe poivrée (0,02 %)"
+        },
+        {
+          "name": "Pissenlit",
+          "percentage": 0.02,
+          "labelWording": "pissenlit (0,02 %)"
+        },
+        {
+          "name": "Romarin",
+          "percentage": 0.02,
+          "labelWording": "romarin (0,02 %)"
+        },
+        {
+          "name": "Persil",
+          "percentage": 0.02,
+          "labelWording": "persil (0,02 %)"
+        },
+        {
+          "name": "Glucosamine de tissu animal",
+          "percentage": 0.02,
+          "labelWording": "glucosamine de tissu animal (0,02 %)"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": 0.01,
+          "labelWording": "sulfate de chondroïtine (0,01 %)"
+        },
+        {
+          "name": "Yucca schidigera",
+          "percentage": 0.01,
+          "labelWording": "yucca schidigera (0,01 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 31
+        },
+        {
+          "code": "fat",
+          "amount": 16
+        },
+        {
+          "code": "ash",
+          "amount": 7.8
+        },
+        {
+          "code": "fibre",
+          "amount": 3
+        },
+        {
+          "code": "calcium",
+          "amount": 1.6
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.1
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 16000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1600,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 400,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 200,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": "3b106",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 170,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b406",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 14,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b201",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.4,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b504",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 23,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b810",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.45,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b606",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 4000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-maxi-junior-pur-canard-4-kg-1297082/",
+          "consultedOn": "2026-11-27"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 4000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 41.99,
+          "recordedOn": "2026-11-27",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-maxi-junior-pur-canard-4-kg-1297082/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 79.99,
+          "recordedOn": "2026-11-27",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-maxi-junior-pur-canard-4-kg-1297082/"
+        }
+      ]
+    },
+    {
+      "slug": "real-nature-senior-true-country-poulet-et-poisson",
+      "productLine": "Wilderness",
+      "name": "Senior True Country poulet et poisson",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Senior"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande de poulet fraîche",
+          "percentage": 43.0,
+          "labelWording": "viande de poulet fraîche (43 %)"
+        },
+        {
+          "name": "Flocons de pomme de terre",
+          "percentage": 33.0,
+          "labelWording": "flocons de pomme de terre (33 %)"
+        },
+        {
+          "name": "Saumon frais",
+          "percentage": 4.0,
+          "labelWording": "saumon frais (4 %)"
+        },
+        {
+          "name": "Hareng frais",
+          "percentage": 4.0,
+          "labelWording": "hareng frais (4 %)"
+        },
+        {
+          "name": "Foie de poulet frais",
+          "percentage": 4.0,
+          "labelWording": "foie de poulet frais (4 %)"
+        },
+        {
+          "name": "Huile de saumon",
+          "percentage": 3.0,
+          "labelWording": "huile de saumon (3 %)"
+        },
+        {
+          "name": "Pulpe de pomme",
+          "percentage": 3.0,
+          "labelWording": "pulpe de pomme (3 %)"
+        },
+        {
+          "name": "Protéines de hareng",
+          "percentage": 2.0,
+          "labelWording": "protéines de hareng (hydrolysées, 2 %)"
+        },
+        {
+          "name": "Carottes",
+          "percentage": 1.0,
+          "labelWording": "carottes (1 %)"
+        },
+        {
+          "name": "Épinards",
+          "percentage": 1.0,
+          "labelWording": "épinard (1 %)"
+        },
+        {
+          "name": "Pois",
+          "percentage": 1.0,
+          "labelWording": "pois (1 %)"
+        },
+        {
+          "name": "Glucosamine",
+          "percentage": null,
+          "labelWording": "glucosamine (0,026 %)"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": null,
+          "labelWording": "sulfate de chondroïtine (0,018 %)"
+        },
+        {
+          "name": "Mannan-oligosaccharides",
+          "percentage": null,
+          "labelWording": "mannane-oligosaccharides (0,015 %)"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": 0.01,
+          "labelWording": "fructo-oligosaccharides (0,01 %)"
+        },
+        {
+          "name": "Poudre de yucca schidigera",
+          "percentage": 0.01,
+          "labelWording": "poudre de yucca schidigera (0,01 %)"
+        },
+        {
+          "name": "Poudre de moules aux orles verts",
+          "percentage": 0.01,
+          "labelWording": "poudre de moules aux orles verts (0,01 %)"
+        },
+        {
+          "name": "Canneberges",
+          "percentage": null,
+          "labelWording": "canneberges (0,005 %)"
+        },
+        {
+          "name": "Romarin",
+          "percentage": null,
+          "labelWording": "romarin (0,004 %)"
+        },
+        {
+          "name": "Enveloppes et graines de psyllium",
+          "percentage": null,
+          "labelWording": "enveloppes de psyllium et graines (0,002 %)"
+        },
+        {
+          "name": "Algues",
+          "percentage": null,
+          "labelWording": "algues (ascophyllum nodosum, 0,002 %)"
+        },
+        {
+          "name": "Thym",
+          "percentage": null,
+          "labelWording": "thym (0,001 %)"
+        },
+        {
+          "name": "Menthe poivrée",
+          "percentage": null,
+          "labelWording": "menthe poivrée (0,001 %)"
+        },
+        {
+          "name": "Pissenlit",
+          "percentage": null,
+          "labelWording": "pissenlit (0,001 %)"
+        },
+        {
+          "name": "Persil",
+          "percentage": null,
+          "labelWording": "persil (0,001 %)"
+        },
+        {
+          "name": "Extrait de thé vert",
+          "percentage": null,
+          "labelWording": "extrait de thé vert (décaféiné, 0,001 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 25
+        },
+        {
+          "code": "fat",
+          "amount": 11
+        },
+        {
+          "code": "ash",
+          "amount": 5.5
+        },
+        {
+          "code": "fibre",
+          "amount": 4
+        },
+        {
+          "code": "calcium",
+          "amount": 1
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.7
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 23000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1800,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 600,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B2",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 4.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": "3b106",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 85,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b406",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 18,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b201",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.78,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b504",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 42,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b810",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.3,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b606",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 1000,
+          "ean": null
+        },
+        {
+          "netWeightG": 4000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-senior-true-country-poulet-au-poisson-4-kg-1083997007/",
+          "consultedOn": "2026-11-25"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 1000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 11.79,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-senior-true-country-poulet-au-poisson-4-kg-1083997007/"
+        },
+        {
+          "netWeightG": 4000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 41.99,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-senior-true-country-poulet-au-poisson-4-kg-1083997007/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 79.99,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/real-nature-wilderness-senior-true-country-poulet-au-poisson-4-kg-1083997007/"
+        }
+      ]
+    }
+  ]
+}

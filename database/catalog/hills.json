@@ -1,0 +1,1553 @@
+{
+  "brand": {
+    "name": "Hill's",
+    "websiteUrl": "https://www.hillspet.fr"
+  },
+  "productLines": ["Science Plan"],
+  "products": [
+    {
+      "slug": "hill-s-small-mini-adult-poulet",
+      "productLine": "Science Plan",
+      "name": "Small & Mini Adult poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Protéines déshydratées de poulet et de dinde",
+          "percentage": null,
+          "labelWording": "Protéines déshydratées de poulet et de dinde (poulet 13%; total volaille 21%)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Froment",
+          "percentage": null,
+          "labelWording": "froment"
+        },
+        {
+          "name": "Brisures de riz",
+          "percentage": null,
+          "labelWording": "brisures de riz"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "graisses animales"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "hydrolysat"
+        },
+        {
+          "name": "Huile végétale",
+          "percentage": null,
+          "labelWording": "huile végétale"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": null,
+          "labelWording": "graines de lin"
+        },
+        {
+          "name": "Matières minérales",
+          "percentage": null,
+          "labelWording": "matières minérales"
+        },
+        {
+          "name": "Son d'avoine",
+          "percentage": null,
+          "labelWording": "son d'avoine"
+        },
+        {
+          "name": "Poudre d'épinards",
+          "percentage": null,
+          "labelWording": "poudre d'épinard"
+        },
+        {
+          "name": "Pulpe d'agrumes séchée",
+          "percentage": null,
+          "labelWording": "pulpe d'agrumes séchée"
+        },
+        {
+          "name": "Marc de tomate séché",
+          "percentage": null,
+          "labelWording": "marc de tomate séché"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": null,
+          "labelWording": "fructo-oligosaccharides"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 23.0
+        },
+        {
+          "code": "fat",
+          "amount": 14.3
+        },
+        {
+          "code": "fibre",
+          "amount": 1.3
+        },
+        {
+          "code": "ash",
+          "amount": 4.8
+        },
+        {
+          "code": "omega_6",
+          "amount": 3.3
+        },
+        {
+          "code": "calcium",
+          "amount": 0.77
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.66
+        },
+        {
+          "code": "moisture",
+          "amount": 8
+        },
+        {
+          "code": "energy",
+          "amount": 3721
+        }
+      ],
+      "additives": [
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 75.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.9,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b405",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.4,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b502",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b603",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 132,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b801",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxydant naturel",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 1500,
+          "ean": "052742282107"
+        },
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 6000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.hillspet.fr/dog-food/science-plan-adult-small-mini-chicken-dry",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 31.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-chien-petite-tres-petite-race-poulet-dinde-3kg-522555.html"
+        },
+        {
+          "netWeightG": 3000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 28.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/hills_science_plan_croquettes_chien/hills_science_plan_adulte_croquettes_chien/583173"
+        },
+        {
+          "netWeightG": 6000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 42.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/hills_science_plan_croquettes_chien/hills_science_plan_adulte_croquettes_chien/583173"
+        }
+      ]
+    },
+    {
+      "slug": "hill-s-adult-medium-poulet",
+      "productLine": "Science Plan",
+      "name": "Adult Medium poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "verified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Froment",
+          "percentage": null,
+          "labelWording": "Froment"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Protéines déshydratées de poulet et de dinde",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de poulet et de dinde (poulet 9%; total volaille 14%)"
+        },
+        {
+          "name": "Brisures de riz",
+          "percentage": null,
+          "labelWording": "brisures de riz"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "graisses animales"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "hydrolysat"
+        },
+        {
+          "name": "Protéines déshydratées de maïs",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de maïs"
+        },
+        {
+          "name": "Huile végétale",
+          "percentage": null,
+          "labelWording": "huile végétale"
+        },
+        {
+          "name": "Matières minérales",
+          "percentage": null,
+          "labelWording": "matières minérales"
+        },
+        {
+          "name": "Pulpe de betterave séchée",
+          "percentage": null,
+          "labelWording": "pulpe de betterave séchée"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": null,
+          "labelWording": "graines de lin"
+        },
+        {
+          "name": "Son d'avoine",
+          "percentage": null,
+          "labelWording": "son d'avoine"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": null,
+          "labelWording": "fructo-oligosaccharides"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 21.5
+        },
+        {
+          "code": "fat",
+          "amount": 14.9
+        },
+        {
+          "code": "fibre",
+          "amount": 1.5
+        },
+        {
+          "code": "ash",
+          "amount": 4.6
+        },
+        {
+          "code": "omega_6",
+          "amount": 3.4
+        },
+        {
+          "code": "calcium",
+          "amount": 0.69
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.61
+        },
+        {
+          "code": "moisture",
+          "amount": 8
+        },
+        {
+          "code": "energy",
+          "amount": 3724
+        }
+      ],
+      "additives": [
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 84.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b405",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 9.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b502",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8.7,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b603",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b801",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxydant naturel",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2500,
+          "ean": "052742326603"
+        },
+        {
+          "netWeightG": 6000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        },
+        {
+          "netWeightG": 14000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.hillspet.fr/dog-food/science-plan-adult-medium-chicken-dry",
+          "consultedOn": "2026-10-27"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 12000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 69.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-chien-medium-advanced-fitness-poulet-12-kg-525471.html"
+        }
+      ]
+    },
+    {
+      "slug": "hill-s-adult-large-breed-agneau-riz",
+      "productLine": "Science Plan",
+      "name": "Adult Large Breed agneau + riz",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Grand"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Brisures de riz",
+          "percentage": 20.0,
+          "labelWording": "Brisures de riz (20%)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Froment",
+          "percentage": null,
+          "labelWording": "froment"
+        },
+        {
+          "name": "Farine de soja",
+          "percentage": null,
+          "labelWording": "farine de soja"
+        },
+        {
+          "name": "Protéines d'agneau déshydratées",
+          "percentage": 9.0,
+          "labelWording": "protéines d'agneau déshydratées (9%)"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "graisses animales"
+        },
+        {
+          "name": "Protéines déshydratées de maïs",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de maïs"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "hydrolysat"
+        },
+        {
+          "name": "Huile végétale",
+          "percentage": null,
+          "labelWording": "huile végétale"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": null,
+          "labelWording": "graines de lin"
+        },
+        {
+          "name": "Minéraux",
+          "percentage": null,
+          "labelWording": "minéraux"
+        },
+        {
+          "name": "Son d'avoine",
+          "percentage": null,
+          "labelWording": "son d'avoine"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": null,
+          "labelWording": "fructo-oligosaccharides"
+        },
+        {
+          "name": "Cartilage de porc",
+          "percentage": null,
+          "labelWording": "cartilage de porc (source de sulfate de chondroïtine)"
+        },
+        {
+          "name": "Hydrolysat de coquille de crustacé",
+          "percentage": null,
+          "labelWording": "hydrolysat de coquille de crustacé (source de glucosamine)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 21.3
+        },
+        {
+          "code": "fat",
+          "amount": 14.6
+        },
+        {
+          "code": "fibre",
+          "amount": 1.3
+        },
+        {
+          "code": "ash",
+          "amount": 4.9
+        },
+        {
+          "code": "omega_6",
+          "amount": 3.4
+        },
+        {
+          "code": "calcium",
+          "amount": 0.74
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.64
+        },
+        {
+          "code": "moisture",
+          "amount": 8
+        },
+        {
+          "code": "energy",
+          "amount": 3701
+        }
+      ],
+      "additives": [
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 86.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b405",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b502",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8.9,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b603",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 151,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b801",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxydant naturel",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 12000,
+          "ean": "052742927107"
+        },
+        {
+          "netWeightG": 14000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.hillspet.fr/dog-food/science-plan-adult-large-breed-lamb-rice-dry",
+          "consultedOn": "2026-10-14"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 12000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 72.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-chien-large-breed-advanced-fitness-agneau-riz-12-kg-368869.html"
+        }
+      ]
+    },
+    {
+      "slug": "hill-s-puppy-medium-poulet",
+      "productLine": "Science Plan",
+      "name": "Puppy Medium poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Protéines déshydratées de poulet et de dinde",
+          "percentage": null,
+          "labelWording": "Protéines déshydratées de poulet et de dinde (poulet 19%; total volaille 29%)"
+        },
+        {
+          "name": "Brisures de riz",
+          "percentage": null,
+          "labelWording": "brisures de riz"
+        },
+        {
+          "name": "Riz complet",
+          "percentage": null,
+          "labelWording": "riz complet"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "graisses animales"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "hydrolysat"
+        },
+        {
+          "name": "Orge",
+          "percentage": null,
+          "labelWording": "orge"
+        },
+        {
+          "name": "Avoine",
+          "percentage": null,
+          "labelWording": "avoine"
+        },
+        {
+          "name": "Pulpe de betterave séchée",
+          "percentage": null,
+          "labelWording": "pulpe de betterave séchée"
+        },
+        {
+          "name": "Matières minérales",
+          "percentage": null,
+          "labelWording": "matières minérales"
+        },
+        {
+          "name": "Protéines déshydratées de maïs",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de maïs"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": null,
+          "labelWording": "graines de lin"
+        },
+        {
+          "name": "Huile végétale",
+          "percentage": null,
+          "labelWording": "huile végétale"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": 0.5,
+          "labelWording": "huile de poisson (0,5%)"
+        },
+        {
+          "name": "Son d'avoine",
+          "percentage": null,
+          "labelWording": "son d'avoine"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": null,
+          "labelWording": "fructo-oligosaccharides"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 27.4
+        },
+        {
+          "code": "fat",
+          "amount": 17.9
+        },
+        {
+          "code": "fibre",
+          "amount": 1.7
+        },
+        {
+          "code": "ash",
+          "amount": 7.7
+        },
+        {
+          "code": "calcium",
+          "amount": 1.4
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.1
+        },
+        {
+          "code": "moisture",
+          "amount": 8
+        },
+        {
+          "code": "energy",
+          "amount": 3749
+        }
+      ],
+      "additives": [
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 84.8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b405",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 9.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b502",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8.8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b603",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 141,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b801",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxydant naturel",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2500,
+          "ean": "052742024974"
+        },
+        {
+          "netWeightG": 6000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        },
+        {
+          "netWeightG": 14000,
+          "ean": null
+        },
+        {
+          "netWeightG": 18000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.hillspet.fr/dog-food/science-plan-puppy-medium-chicken-dry",
+          "consultedOn": "2026-10-21"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 12000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 68.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-chiot-medium-healthy-development-au-poulet-12-kg-368800.html"
+        },
+        {
+          "netWeightG": 18000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 80.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/hills_science_plan_croquettes_chien/lots_economiques_croquettes_chien_hills/283618"
+        }
+      ]
+    },
+    {
+      "slug": "hill-s-senior-vitality-mature-7-small-mini-poulet-riz",
+      "productLine": "Science Plan",
+      "name": "Senior Vitality Mature 7+ Small & Mini poulet + riz",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Senior"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "Maïs"
+        },
+        {
+          "name": "Brisures de riz",
+          "percentage": 24.0,
+          "labelWording": "brisures de riz (24 %)"
+        },
+        {
+          "name": "Protéines déshydratées de poulet et de dinde",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de poulet et de dinde (poulet 8 % ; total volaille 13 %)"
+        },
+        {
+          "name": "Orge",
+          "percentage": null,
+          "labelWording": "orge"
+        },
+        {
+          "name": "Avoine",
+          "percentage": null,
+          "labelWording": "avoine"
+        },
+        {
+          "name": "Œufs en poudre",
+          "percentage": null,
+          "labelWording": "œufs en poudre"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "hydrolysat"
+        },
+        {
+          "name": "Huile végétale",
+          "percentage": null,
+          "labelWording": "huile végétale"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "graisses animales"
+        },
+        {
+          "name": "Pulpe de betterave séchée",
+          "percentage": null,
+          "labelWording": "pulpe de betterave séchée"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": null,
+          "labelWording": "graines de lin"
+        },
+        {
+          "name": "Matières minérales",
+          "percentage": null,
+          "labelWording": "matières minérales"
+        },
+        {
+          "name": "Carottes séchées",
+          "percentage": null,
+          "labelWording": "carottes séchées"
+        },
+        {
+          "name": "Marc de tomate séché",
+          "percentage": null,
+          "labelWording": "marc de tomate séché"
+        },
+        {
+          "name": "Pulpe d'agrumes séchée",
+          "percentage": null,
+          "labelWording": "pulpe d'agrumes séchée"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": null,
+          "labelWording": "huile de poisson"
+        },
+        {
+          "name": "Poudre d'épinards",
+          "percentage": null,
+          "labelWording": "poudre d'épinards"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 19.9
+        },
+        {
+          "code": "fat",
+          "amount": 12.4
+        },
+        {
+          "code": "fibre",
+          "amount": 1.7
+        },
+        {
+          "code": "ash",
+          "amount": 4.9
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.8
+        },
+        {
+          "code": "omega_6",
+          "amount": 3.5
+        },
+        {
+          "code": "calcium",
+          "amount": 0.82
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.58
+        },
+        {
+          "code": "moisture",
+          "amount": 8
+        },
+        {
+          "code": "energy",
+          "amount": 3604
+        }
+      ],
+      "additives": [
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 84.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b405",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8.3,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b502",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8.7,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b603",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 147,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b801",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxydant naturel",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 1500,
+          "ean": "052742024868"
+        },
+        {
+          "netWeightG": 6000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.hillspet.fr/dog-food/science-plan-adult-7-senior-vitality-mini-chicken-dry",
+          "consultedOn": "2026-10-15"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 1500,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 22.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-petit-chien-age-au-poulet-science-plan-adult-7-1-5kg-824339.html"
+        }
+      ]
+    },
+    {
+      "slug": "hill-s-perfect-weight-adult-large-breed-poulet",
+      "productLine": "Science Plan",
+      "name": "Perfect Weight Adult Large Breed poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Grand", "Géant"],
+      "specificNeeds": ["Contrôle du poids"],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Protéines déshydratées de poulet et de dinde",
+          "percentage": null,
+          "labelWording": "Protéines déshydratées de poulet et de dinde (poulet 10 % ; total volaille 15 %)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Protéines déshydratées de maïs",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de maïs"
+        },
+        {
+          "name": "Farine de son de pois",
+          "percentage": null,
+          "labelWording": "farine de son de pois"
+        },
+        {
+          "name": "Froment",
+          "percentage": null,
+          "labelWording": "froment"
+        },
+        {
+          "name": "Brisures de riz",
+          "percentage": null,
+          "labelWording": "brisures de riz"
+        },
+        {
+          "name": "Cellulose",
+          "percentage": null,
+          "labelWording": "cellulose"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "hydrolysat"
+        },
+        {
+          "name": "Marc de tomate séché",
+          "percentage": null,
+          "labelWording": "marc de tomate séché"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": null,
+          "labelWording": "graines de lin"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "graisses animales"
+        },
+        {
+          "name": "Pulpe de betterave séchée",
+          "percentage": null,
+          "labelWording": "pulpe de betterave séchée"
+        },
+        {
+          "name": "Huile de coco",
+          "percentage": 2.2,
+          "labelWording": "huile de coco (2,2 %)"
+        },
+        {
+          "name": "Matières minérales",
+          "percentage": null,
+          "labelWording": "matières minérales"
+        },
+        {
+          "name": "Carottes séchées",
+          "percentage": null,
+          "labelWording": "carottes séchées"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 25.1
+        },
+        {
+          "code": "fat",
+          "amount": 11.0
+        },
+        {
+          "code": "fibre",
+          "amount": 11.9
+        },
+        {
+          "code": "ash",
+          "amount": 5.5
+        },
+        {
+          "code": "calcium",
+          "amount": 0.9
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.68
+        },
+        {
+          "code": "moisture",
+          "amount": 8
+        },
+        {
+          "code": "energy",
+          "amount": 3166
+        }
+      ],
+      "additives": [
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 74.8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b405",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.4,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b502",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 7.7,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b603",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 131,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b801",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxydant naturel",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 12000,
+          "ean": "052742366906"
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.hillspet.fr/dog-food/science-plan-adult-perfect-weight-large-breed-chicken-dry",
+          "consultedOn": "2026-10-14"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 12000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 79.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-chien-grande-race-perfect-weight-poulet-12kg-537797.html"
+        }
+      ]
+    },
+    {
+      "slug": "hill-s-perfect-digestion-adult-medium-poulet-riz-complet",
+      "productLine": "Science Plan",
+      "name": "Perfect Digestion Adult Medium poulet + riz complet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": ["Digestion sensible"],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Froment",
+          "percentage": null,
+          "labelWording": "Froment"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Protéines déshydratées de poulet et de dinde",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de poulet et de dinde (poulet 6%; total volaille 10%)"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "graisses animales"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "hydrolysat"
+        },
+        {
+          "name": "Brisures de riz",
+          "percentage": null,
+          "labelWording": "brisures de riz"
+        },
+        {
+          "name": "Farine de protéines de maïs",
+          "percentage": null,
+          "labelWording": "farine de protéines de maïs"
+        },
+        {
+          "name": "Riz complet",
+          "percentage": 4.0,
+          "labelWording": "riz complet (4%)"
+        },
+        {
+          "name": "Orge",
+          "percentage": 3.2,
+          "labelWording": "orge (3,2%)"
+        },
+        {
+          "name": "Avoine",
+          "percentage": 3.2,
+          "labelWording": "avoine (3,2%)"
+        },
+        {
+          "name": "Coques de noix de pécan moulues",
+          "percentage": null,
+          "labelWording": "coques de noix de pécan moulues"
+        },
+        {
+          "name": "Matières minérales",
+          "percentage": null,
+          "labelWording": "matières minérales"
+        },
+        {
+          "name": "Pulpe de betterave séchée",
+          "percentage": null,
+          "labelWording": "pulpe de betterave séchée"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": null,
+          "labelWording": "graines de lin"
+        },
+        {
+          "name": "Pulpe d'agrumes deshydratée",
+          "percentage": null,
+          "labelWording": "pulpe d'agrumes deshydratée"
+        },
+        {
+          "name": "Canneberges séchées",
+          "percentage": null,
+          "labelWording": "canneberges séchées"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 18.4
+        },
+        {
+          "code": "fat",
+          "amount": 11.7
+        },
+        {
+          "code": "fibre",
+          "amount": 2.6
+        },
+        {
+          "code": "ash",
+          "amount": 4.8
+        },
+        {
+          "code": "calcium",
+          "amount": 0.78
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.6
+        },
+        {
+          "code": "moisture",
+          "amount": 8
+        },
+        {
+          "code": "energy",
+          "amount": 3524
+        }
+      ],
+      "additives": [
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 83.7,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b405",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8.3,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b502",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8.7,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b603",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 147,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b801",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxydant naturel",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2500,
+          "ean": "052742044132"
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        },
+        {
+          "netWeightG": 14000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.hillspet.fr/dog-food/science-plan-adult-perfect-digestion-medium-dry",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 12000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 82.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-chien-race-moyenne-perfect-digestion-poulet-12kg-955026.html"
+        },
+        {
+          "netWeightG": 14000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 81.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/hills_science_plan_croquettes_chien/hills_science_plan_soin_special_croquettes_chien/1099037"
+        }
+      ]
+    }
+  ]
+}

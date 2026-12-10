@@ -1,0 +1,729 @@
+{
+  "brand": {
+    "name": "Nature's Variety",
+    "websiteUrl": "https://www.naturesvariety.com/fr"
+  },
+  "productLines": ["No Grain"],
+  "products": [
+    {
+      "slug": "nature-s-variety-no-grain-mini-adulte-poulet",
+      "productLine": "No Grain",
+      "name": "No Grain Mini Adulte Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande de poulet élevé en plein air désossée",
+          "percentage": 20.0,
+          "labelWording": "Viande de poulet élevé en plein air désossée* (20 %)"
+        },
+        {
+          "name": "Protéine déshydratée de poulet",
+          "percentage": 19.0,
+          "labelWording": "protéine déshydratée de poulet (19 %)"
+        },
+        {
+          "name": "Pois déshydratés",
+          "percentage": 17.0,
+          "labelWording": "pois déshydratés* (17 %)"
+        },
+        {
+          "name": "Pomme de terre déshydratée",
+          "percentage": 13.0,
+          "labelWording": "pomme de terre déshydratée* (13 %)"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": 7.0,
+          "labelWording": "graisse de volaille* (7 %)"
+        },
+        {
+          "name": "Protéines animales hydrolysées",
+          "percentage": 4.0,
+          "labelWording": "protéines animales hydrolysées (volaille, porc, poisson) (4 %)"
+        },
+        {
+          "name": "Patate douce",
+          "percentage": 4.0,
+          "labelWording": "patate douce* (4 %)"
+        },
+        {
+          "name": "Protéine déshydratée de dinde",
+          "percentage": 3.0,
+          "labelWording": "protéine déshydratée de dinde (3 %)"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave*"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "amidon de pois*"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales"
+        },
+        {
+          "name": "Carotte déshydratée",
+          "percentage": 0.5,
+          "labelWording": "carotte déshydratée* (0,5 %, équivalent à 4 % de carotte fraîche)"
+        },
+        {
+          "name": "Pomme déshydratée",
+          "percentage": 0.3,
+          "labelWording": "pomme déshydratée* (0,3 %, équivalent à 2 % de pomme fraîche)"
+        },
+        {
+          "name": "Algues marines déshydratées",
+          "percentage": 0.01,
+          "labelWording": "algues marines déshydratées (varech)* (0,01 %)"
+        },
+        {
+          "name": "Romarin déshydraté",
+          "percentage": 0.01,
+          "labelWording": "romarin déshydraté* (0,01 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 29
+        },
+        {
+          "code": "fat",
+          "amount": 17
+        },
+        {
+          "code": "fibre",
+          "amount": 3
+        },
+        {
+          "code": "ash",
+          "amount": 8
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.2
+        },
+        {
+          "code": "omega_6",
+          "amount": 3
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 27000.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1200.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 650.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 300.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer(II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 260.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodure de potassium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.9,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre(II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 33.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de manganèse monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 123.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 370.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.24,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 1500,
+          "ean": null
+        },
+        {
+          "netWeightG": 7000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.naturesvariety.com/fr/chien/croquettes-chien/selected-no-grain-mini-poulet-plein-air-1000197.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 1500,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 16.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/natures-variety-no-grain-mini-adulte-poulet-15-kg-1356577/"
+        },
+        {
+          "netWeightG": 7000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 55.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/natures-variety-no-grain-mini-adulte-poulet-15-kg-1356577/"
+        }
+      ]
+    },
+    {
+      "slug": "nature-s-variety-no-grain-adulte-medium-maxi-poulet",
+      "productLine": "No Grain",
+      "name": "No Grain Adulte Medium/Maxi Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen", "Grand"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande de poulet désossée",
+          "percentage": 16.0,
+          "labelWording": "Viande de poulet désossée* (16 %)"
+        },
+        {
+          "name": "Protéine déshydratée de poulet",
+          "percentage": 15.0,
+          "labelWording": "protéine déshydratée de poulet (15 %)"
+        },
+        {
+          "name": "Pois déshydratés",
+          "percentage": 15.0,
+          "labelWording": "pois déshydratés* (15 %)"
+        },
+        {
+          "name": "Protéine déshydratée de dinde",
+          "percentage": 13.0,
+          "labelWording": "protéine déshydratée de dinde (13 %)"
+        },
+        {
+          "name": "Pomme de terre déshydratée",
+          "percentage": 11.0,
+          "labelWording": "pomme de terre déshydratée* (11 %)"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": 7.0,
+          "labelWording": "graisse de volaille* (7 %)"
+        },
+        {
+          "name": "Protéines animales hydrolysées",
+          "percentage": 4.0,
+          "labelWording": "protéines animales hydrolysées (volaille, porc, poisson) (4 %)"
+        },
+        {
+          "name": "Patate douce",
+          "percentage": 4.0,
+          "labelWording": "patate douce* (4 %)"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "amidon de pois*"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave*"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales"
+        },
+        {
+          "name": "Carotte déshydratée",
+          "percentage": 0.5,
+          "labelWording": "carotte déshydratée* (0,5 %, équivalent à 4 % de carotte fraîche)"
+        },
+        {
+          "name": "Pomme déshydratée",
+          "percentage": 0.3,
+          "labelWording": "pomme déshydratée* (0,3 %, équivalent à 2 % de pomme fraîche)"
+        },
+        {
+          "name": "Algues marines déshydratées",
+          "percentage": 0.01,
+          "labelWording": "algues marines déshydratées (varech)* (0,01 %)"
+        },
+        {
+          "name": "Romarin déshydraté",
+          "percentage": 0.01,
+          "labelWording": "romarin déshydraté* (0,01 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 30
+        },
+        {
+          "code": "fat",
+          "amount": 17
+        },
+        {
+          "code": "fibre",
+          "amount": 4
+        },
+        {
+          "code": "ash",
+          "amount": 8
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.2
+        },
+        {
+          "code": "omega_6",
+          "amount": 3
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 27000.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1200.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 650.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 300.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer(II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 260.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodure de potassium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.9,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre(II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 33.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de manganèse monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 123.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 356.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.24,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 10000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.naturesvariety.com/fr/chien/croquettes-chien/selected-no-grain-medium-maxi-poulet-plein-air-1000199.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 29.99,
+          "recordedOn": "2026-11-26",
+          "url": "https://www.maxizoo.fr/p/natures-variety-no-grain-adulte-medmax-poulet-3-kg-2035040/"
+        },
+        {
+          "netWeightG": 3000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 23.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/natures_variety/selected/1077709"
+        },
+        {
+          "netWeightG": 10000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 69.99,
+          "recordedOn": "2026-11-26",
+          "url": "https://www.maxizoo.fr/p/natures-variety-no-grain-adulte-medmax-poulet-3-kg-2035040/"
+        }
+      ]
+    },
+    {
+      "slug": "nature-s-variety-no-grain-puppy-medium-maxi-saumon",
+      "productLine": "No Grain",
+      "name": "No Grain Puppy Medium/Maxi Saumon",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Moyen", "Grand"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "verified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande de saumon norvégien sans arêtes",
+          "percentage": 20.0,
+          "labelWording": "Viande de saumon norvégien sans arêtes* (20 %)"
+        },
+        {
+          "name": "Protéine déshydratée de thon",
+          "percentage": 18.0,
+          "labelWording": "protéine déshydratée de thon (18 %)"
+        },
+        {
+          "name": "Pois déshydratés",
+          "percentage": 15.0,
+          "labelWording": "pois déshydratés* (15 %)"
+        },
+        {
+          "name": "Pomme de terre déshydratée",
+          "percentage": 8.0,
+          "labelWording": "pomme de terre déshydratée* (8 %)"
+        },
+        {
+          "name": "Protéine de pomme de terre",
+          "percentage": null,
+          "labelWording": "protéine de pomme de terre"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": 7.0,
+          "labelWording": "graisse de volaille* (7 %)"
+        },
+        {
+          "name": "Patate douce",
+          "percentage": 4.0,
+          "labelWording": "patate douce* (4 %)"
+        },
+        {
+          "name": "Protéines animales hydrolysées",
+          "percentage": 4.0,
+          "labelWording": "protéines animales hydrolysées (volaille, porc, poisson) (4 %)"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "amidon de pois*"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave*"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales"
+        },
+        {
+          "name": "Protéine de pois",
+          "percentage": null,
+          "labelWording": "protéine de pois*"
+        },
+        {
+          "name": "Carotte déshydratée",
+          "percentage": 0.5,
+          "labelWording": "carotte déshydratée* (0,5 %, équivalent à 4 % de carotte fraîche)"
+        },
+        {
+          "name": "Pomme déshydratée",
+          "percentage": 0.3,
+          "labelWording": "pomme déshydratée* (0,3 %, équivalent à 2 % de pomme fraîche)"
+        },
+        {
+          "name": "Algues marines déshydratées",
+          "percentage": 0.01,
+          "labelWording": "algues marines déshydratées (varech)* (0,01 %)"
+        },
+        {
+          "name": "Romarin déshydraté",
+          "percentage": 0.01,
+          "labelWording": "romarin déshydraté* (0,01 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 32
+        },
+        {
+          "code": "fat",
+          "amount": 19
+        },
+        {
+          "code": "fibre",
+          "amount": 3
+        },
+        {
+          "code": "ash",
+          "amount": 7
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.9
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.7
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 27000.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 650.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 300.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer(II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 260.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodure de potassium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.9,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre(II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 33.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de manganèse monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 123.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 315.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.24,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 10000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.naturesvariety.com/fr/no-grain-puppy-med%2Fmaxi-saumon-norvegien-1000268.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 29.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/natures-variety-no-grain-puppy-medmax-saumon-10-kg-2035045/"
+        },
+        {
+          "netWeightG": 10000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 69.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/natures-variety-no-grain-puppy-medmax-saumon-10-kg-2035045/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 68.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/natures_variety/original_no_grain/1077716"
+        }
+      ]
+    }
+  ]
+}

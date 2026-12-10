@@ -1,0 +1,1755 @@
+{
+  "brand": {
+    "name": "Purina",
+    "websiteUrl": "https://www.purina.fr"
+  },
+  "productLines": ["Pro Plan"],
+  "products": [
+    {
+      "slug": "purina-small-mini-adult-everyday-nutrition",
+      "productLine": "Pro Plan",
+      "name": "Small & Mini Adult Everyday Nutrition",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet de haute qualité",
+          "percentage": 20.0,
+          "labelWording": "Poulet de haute qualité (20%) (dont dos et coffre)"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "Blé"
+        },
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": null,
+          "labelWording": "Protéines de volaille déshydratées"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "Maïs"
+        },
+        {
+          "name": "Riz",
+          "percentage": 7.0,
+          "labelWording": "Riz (7%)"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "Graisses animales"
+        },
+        {
+          "name": "Farine de soja",
+          "percentage": null,
+          "labelWording": "Farine de soja"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": null,
+          "labelWording": "Pulpe de betterave déshydratée"
+        },
+        {
+          "name": "Farine de protéines de maïs",
+          "percentage": null,
+          "labelWording": "Farine de protéines de maïs"
+        },
+        {
+          "name": "Gluten de blé",
+          "percentage": null,
+          "labelWording": "Gluten de blé"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "Substances minérales"
+        },
+        {
+          "name": "Œufs déshydratés",
+          "percentage": null,
+          "labelWording": "Œufs déshydratés"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": null,
+          "labelWording": "Huile de poisson"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "Hydrolysat"
+        },
+        {
+          "name": "Levures",
+          "percentage": null,
+          "labelWording": "Levures"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 28.0
+        },
+        {
+          "code": "fat",
+          "amount": 17.0
+        },
+        {
+          "code": "ash",
+          "amount": 7.5
+        },
+        {
+          "code": "fibre",
+          "amount": 2.0
+        },
+        {
+          "code": "energy",
+          "amount": 3950
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 34000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1100,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 550,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer (II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 130,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodate de calcium anhydre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre (II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 14,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate manganeux monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.14,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 7000,
+          "ean": null
+        },
+        {
+          "netWeightG": 14000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.purina.fr/chien/alimentation/proplan-croquettes-adulte-mini-poulet",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 7000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 53.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/pro-plan-adult-small--mini-everyday-nutrition-7-kg-1208633/"
+        },
+        {
+          "netWeightG": 14000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 79.99,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/pro-plan-small--mini-adult-everyday-nutrition-14-kg-1209739/"
+        }
+      ]
+    },
+    {
+      "slug": "purina-medium-adult-everyday-nutrition",
+      "productLine": "Pro Plan",
+      "name": "Medium Adult Everyday Nutrition",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet de haute qualité",
+          "percentage": 20.0,
+          "labelWording": "Poulet de haute qualité (20%) (dont dos et coffre)"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "Blé"
+        },
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": null,
+          "labelWording": "Protéines de volaille déshydratées"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "Maïs"
+        },
+        {
+          "name": "Riz",
+          "percentage": 9.0,
+          "labelWording": "Riz (9%)"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "Graisses animales"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": null,
+          "labelWording": "Pulpe de betterave déshydratée"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "Hydrolysat"
+        },
+        {
+          "name": "Farine de soja",
+          "percentage": null,
+          "labelWording": "Farine de soja"
+        },
+        {
+          "name": "Farine de protéines de maïs",
+          "percentage": null,
+          "labelWording": "Farine de protéines de maïs"
+        },
+        {
+          "name": "Gluten de blé",
+          "percentage": null,
+          "labelWording": "Gluten de blé"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "Substances minérales"
+        },
+        {
+          "name": "Œufs déshydratés",
+          "percentage": null,
+          "labelWording": "Œufs déshydratés"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": null,
+          "labelWording": "Huile de poisson"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 26.0
+        },
+        {
+          "code": "fat",
+          "amount": 16.0
+        },
+        {
+          "code": "ash",
+          "amount": 7.5
+        },
+        {
+          "code": "fibre",
+          "amount": 2.0
+        },
+        {
+          "code": "energy",
+          "amount": 3890
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 28000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 910,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 550,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer (II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 150,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodate de calcium anhydre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.3,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre (II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 16,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate manganeux monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 56,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.16,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": "7613035114807"
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.purina.fr/chien/alimentation/proplan-croquettes-adulte-medium-poulet",
+          "consultedOn": "2026-12-03"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 18.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/purina_pro_plan_croquettes_chien/adult_optibalance/15539"
+        }
+      ]
+    },
+    {
+      "slug": "purina-large-athletic-adult-everyday-nutrition",
+      "productLine": "Pro Plan",
+      "name": "Large Athletic Adult Everyday Nutrition",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Grand"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet de haute qualité",
+          "percentage": 19.0,
+          "labelWording": "Poulet de haute qualité (19%) (dont dos et coffre)"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "Blé"
+        },
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": null,
+          "labelWording": "Protéines de volaille déshydratées"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "Maïs"
+        },
+        {
+          "name": "Riz",
+          "percentage": 8.0,
+          "labelWording": "Riz (8%)"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "Graisses animales"
+        },
+        {
+          "name": "Farine de soja",
+          "percentage": null,
+          "labelWording": "Farine de soja"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": null,
+          "labelWording": "Pulpe de betterave déshydratée"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "Hydrolysat"
+        },
+        {
+          "name": "Farine de protéines de maïs",
+          "percentage": null,
+          "labelWording": "Farine de protéines de maïs"
+        },
+        {
+          "name": "Gruau de maïs",
+          "percentage": null,
+          "labelWording": "Gruau de maïs"
+        },
+        {
+          "name": "Gluten de blé",
+          "percentage": null,
+          "labelWording": "Gluten de blé"
+        },
+        {
+          "name": "Protéines de saumon déshydratées",
+          "percentage": null,
+          "labelWording": "Protéines de saumon déshydratées"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "Substances minérales"
+        },
+        {
+          "name": "Œufs déshydratés",
+          "percentage": null,
+          "labelWording": "Œufs déshydratés"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": null,
+          "labelWording": "Huile de poisson"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 28.0
+        },
+        {
+          "code": "fat",
+          "amount": 18.0
+        },
+        {
+          "code": "ash",
+          "amount": 7.5
+        },
+        {
+          "code": "fibre",
+          "amount": 2.0
+        },
+        {
+          "code": "energy",
+          "amount": 4000
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 29000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 950,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 550,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer (II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 150,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodate de calcium anhydre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.4,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre (II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 16,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate manganeux monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 56,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.16,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 14000,
+          "ean": "7613035120440"
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.purina.fr/chien/alimentation/proplan-adulte-large-athletic",
+          "consultedOn": "2026-11-25"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 14000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 57.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-pour-chien-adulte-athletique-14-kg-569194.html"
+        }
+      ]
+    },
+    {
+      "slug": "purina-medium-puppy-healthy-start",
+      "productLine": "Pro Plan",
+      "name": "Medium Puppy Healthy Start",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet de haute qualité",
+          "percentage": 20.0,
+          "labelWording": "Poulet de haute qualité (20%) (dont dos et coffre)"
+        },
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": null,
+          "labelWording": "Protéines de volaille déshydratées"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "Blé"
+        },
+        {
+          "name": "Farine de soja",
+          "percentage": null,
+          "labelWording": "Farine de soja"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "Graisses animales"
+        },
+        {
+          "name": "Riz",
+          "percentage": 8.0,
+          "labelWording": "Riz (8%)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "Maïs"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "Hydrolysat"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": null,
+          "labelWording": "Pulpe de betterave déshydratée"
+        },
+        {
+          "name": "Farine de protéines de maïs",
+          "percentage": null,
+          "labelWording": "Farine de protéines de maïs"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "Substances minérales"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": null,
+          "labelWording": "Huile de poisson"
+        },
+        {
+          "name": "Œufs déshydratés",
+          "percentage": null,
+          "labelWording": "Œufs déshydratés"
+        },
+        {
+          "name": "Colostrum déshydraté",
+          "percentage": 0.1,
+          "labelWording": "Colostrum déshydraté (0,1%)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 30.0
+        },
+        {
+          "code": "fat",
+          "amount": 19.0
+        },
+        {
+          "code": "ash",
+          "amount": 7.5
+        },
+        {
+          "code": "fibre",
+          "amount": 2.0
+        },
+        {
+          "code": "energy",
+          "amount": 4050
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 29000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 940,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 200,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer (II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodate de calcium anhydre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.9,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre (II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 13,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate manganeux monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 46,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 110,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.13,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.purina.fr/chien/alimentation/proplan-croquettes-chiot-medium",
+          "consultedOn": "2026-11-28"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 23.99,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/pro-plan-puppy-medium-healthy-start-poulet-3-kg-1206411/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 55.99,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/pro-plan-puppy-medium-healthy-start-poulet-3-kg-1206411/"
+        }
+      ]
+    },
+    {
+      "slug": "purina-medium-large-adult-7-age-defence",
+      "productLine": "Pro Plan",
+      "name": "Medium & Large Adult 7+ Age Defence",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Senior"],
+      "bodySizes": ["Moyen", "Grand"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet de haute qualité",
+          "percentage": 16.0,
+          "labelWording": "Poulet de haute qualité (16%) (dont dos et coffre)"
+        },
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": null,
+          "labelWording": "Protéines de volaille déshydratées"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "Blé"
+        },
+        {
+          "name": "Riz",
+          "percentage": 12.0,
+          "labelWording": "Riz (12%)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "Maïs"
+        },
+        {
+          "name": "Farine de protéines de maïs",
+          "percentage": null,
+          "labelWording": "Farine de protéines de maïs"
+        },
+        {
+          "name": "Fractions d'huile végétale",
+          "percentage": 5.5,
+          "labelWording": "Fractions d'huile végétale (5,5%)"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": null,
+          "labelWording": "Pulpe de betterave déshydratée"
+        },
+        {
+          "name": "Farine de soja",
+          "percentage": null,
+          "labelWording": "Farine de soja"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "Substances minérales"
+        },
+        {
+          "name": "Gluten de blé",
+          "percentage": null,
+          "labelWording": "Gluten de blé"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "Graisses animales"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "Hydrolysat"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": null,
+          "labelWording": "Huile de poisson"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 29.0
+        },
+        {
+          "code": "fat",
+          "amount": 15.0
+        },
+        {
+          "code": "ash",
+          "amount": 7.5
+        },
+        {
+          "code": "fibre",
+          "amount": 2.0
+        },
+        {
+          "code": "energy",
+          "amount": 3860
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 38000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1200,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 650,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 165,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer (II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodate de calcium anhydre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.3,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre (II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate manganeux monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 54,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 130,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.16,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 14000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.purina.fr/chien/alimentation/proplan-croquettes-senior-medium-large",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 14000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 71.39,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/pro-plan-adult-7-medium--large-age-defence-poulet-14-kg-1206432/"
+        }
+      ]
+    },
+    {
+      "slug": "purina-all-sizes-adult-light-sterilised-poisson-blanc",
+      "productLine": "Pro Plan",
+      "name": "All Sizes Adult Light / Sterilised poisson blanc",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": ["Stérilisé", "Contrôle du poids"],
+      "grainFree": false,
+      "verificationStatus": "verified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poisson blanc de haute qualité",
+          "percentage": 17.5,
+          "labelWording": "Poisson blanc de haute qualité (de la tête à la queue) (17,5 %)"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "Blé"
+        },
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": null,
+          "labelWording": "Protéines de volaille déshydratées"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "Maïs"
+        },
+        {
+          "name": "Riz",
+          "percentage": 9.0,
+          "labelWording": "Riz (9 %)"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": null,
+          "labelWording": "Pulpe de betterave déshydratée"
+        },
+        {
+          "name": "Farine de soja",
+          "percentage": null,
+          "labelWording": "Farine de soja"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "Hydrolysat"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "Graisses animales"
+        },
+        {
+          "name": "Gluten de blé",
+          "percentage": null,
+          "labelWording": "Gluten de blé"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "Substances minérales"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": null,
+          "labelWording": "Huile de poisson"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 27.0
+        },
+        {
+          "code": "fat",
+          "amount": 9.0
+        },
+        {
+          "code": "ash",
+          "amount": 8.0
+        },
+        {
+          "code": "fibre",
+          "amount": 3.5
+        },
+        {
+          "code": "energy",
+          "amount": 3450
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 30000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 970,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 550,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer (II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodate de calcium anhydre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre (II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate manganeux monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 53,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 130,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 14000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.purina.fr/chien/alimentation/proplan-croquette-adulte-sterilise-poisson",
+          "consultedOn": "2026-11-21"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 14000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 72.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-all-sizes-light-sterilised-au-poisson-blanc-pour-chien-14kg-1079063.html"
+        }
+      ]
+    },
+    {
+      "slug": "purina-medium-large-adult-sensitive-digestion-grain-free-dinde",
+      "productLine": "Pro Plan",
+      "name": "Medium & Large Adult Sensitive Digestion Grain Free dinde",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen", "Grand"],
+      "specificNeeds": ["Digestion sensible"],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Dinde",
+          "percentage": 16.0,
+          "labelWording": "Dinde (16%)"
+        },
+        {
+          "name": "Protéines de poulet déshydratées",
+          "percentage": null,
+          "labelWording": "Protéines de poulet déshydratées"
+        },
+        {
+          "name": "Manioc séché",
+          "percentage": 12.0,
+          "labelWording": "Manioc séché (12%)"
+        },
+        {
+          "name": "Amidon de pois",
+          "percentage": null,
+          "labelWording": "Amidon de pois"
+        },
+        {
+          "name": "Farine de soja",
+          "percentage": null,
+          "labelWording": "Farine de soja"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "Graisses animales"
+        },
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": null,
+          "labelWording": "Protéines de volaille déshydratées"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": null,
+          "labelWording": "Pulpe de betterave déshydratée"
+        },
+        {
+          "name": "Pois déshydratés",
+          "percentage": null,
+          "labelWording": "Pois déshydratés"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "Hydrolysat"
+        },
+        {
+          "name": "Poudre de protéines de soja",
+          "percentage": null,
+          "labelWording": "Poudre de protéines de soja"
+        },
+        {
+          "name": "Œufs déshydratés",
+          "percentage": null,
+          "labelWording": "Œufs déshydratés"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "Substances minérales"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": null,
+          "labelWording": "Huile de poisson"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 28.0
+        },
+        {
+          "code": "fat",
+          "amount": 16.0
+        },
+        {
+          "code": "ash",
+          "amount": 8.0
+        },
+        {
+          "code": "fibre",
+          "amount": 3.0
+        },
+        {
+          "code": "energy",
+          "amount": 3810
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 30000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 975,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 450,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer (II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodate de calcium anhydre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.3,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre (II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate manganeux monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 54,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 130,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.16,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Taurine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2000,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2500,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.purina.fr/chien/alimentation/proplan-adulte-medium-digestion-dinde",
+          "consultedOn": "2026-11-25"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 12000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 85.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-chien-pro-plan-m-adulte-digestion-dinde-12kg-786639.html"
+        }
+      ]
+    },
+    {
+      "slug": "purina-small-mini-puppy-healthy-start",
+      "productLine": "Pro Plan",
+      "name": "Small & Mini Puppy Healthy Start",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet de haute qualité",
+          "percentage": 20.0,
+          "labelWording": "Poulet de haute qualité (20%) (dont dos et coffre)"
+        },
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": null,
+          "labelWording": "Protéines de volaille déshydratées"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "Blé"
+        },
+        {
+          "name": "Graisses animales",
+          "percentage": null,
+          "labelWording": "Graisses animales"
+        },
+        {
+          "name": "Farine de soja",
+          "percentage": null,
+          "labelWording": "Farine de soja"
+        },
+        {
+          "name": "Riz",
+          "percentage": 7.0,
+          "labelWording": "Riz (7%)"
+        },
+        {
+          "name": "Farine de protéines de maïs",
+          "percentage": null,
+          "labelWording": "Farine de protéines de maïs"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": null,
+          "labelWording": "Pulpe de betterave déshydratée"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "Maïs"
+        },
+        {
+          "name": "Gluten de blé",
+          "percentage": null,
+          "labelWording": "Gluten de blé"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "Substances minérales"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": null,
+          "labelWording": "Huile de poisson"
+        },
+        {
+          "name": "Œufs déshydratés",
+          "percentage": null,
+          "labelWording": "Œufs déshydratés"
+        },
+        {
+          "name": "Hydrolysat",
+          "percentage": null,
+          "labelWording": "Hydrolysat"
+        },
+        {
+          "name": "Colostrum déshydraté",
+          "percentage": 0.1,
+          "labelWording": "Colostrum déshydraté (0,1%)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 32.0
+        },
+        {
+          "code": "fat",
+          "amount": 21.0
+        },
+        {
+          "code": "ash",
+          "amount": 8.0
+        },
+        {
+          "code": "fibre",
+          "amount": 2.0
+        },
+        {
+          "code": "energy",
+          "amount": 4130
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 34000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1100,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 200,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer (II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 130,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodate de calcium anhydre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre (II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 14,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate manganeux monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 48,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.14,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.purina.fr/chien/alimentation/proplan-croquettes-chiot-mini-poulet",
+          "consultedOn": "2026-10-15"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 29.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/pro-plan-chien-small--mini-puppy-riche-en-poulet-3-kg-1206419/"
+        }
+      ]
+    }
+  ]
+}

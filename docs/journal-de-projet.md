@@ -1336,6 +1336,45 @@
   historique, relevés à actualiser, suppression refusée, enseignes), 3 tests côté web ; parcours vérifié dans un
   navigateur.
 
+### Issue #96 — Fichier de données des 61 produits (09/12/2026)
+- Format : un fichier JSON par marque dans `database/catalog/`, avec les champs d'un produit de l'API (US-17) et ses
+  relevés de prix (US-19), les références étant données par leur nom (les identifiants n'existent qu'en base). Le
+  schéma de validation (`api/src/validation/catalog.js`) réutilise les schémas de l'API ; il servira aussi au script
+  d'import (#97). Un test unitaire vérifie à chaque PR les 61 produits, les références (noms présents dans
+  `02-reference-data.sql`), les noms d'URL uniques, les formats des relevés et les adresses sans paramètres de suivi.
+- Collecte (option A) : lecture automatique des fiches officielles de Royal Canin, Purina, Hill's, Josera et Eukanuba,
+  et des fiches Maxi Zoo de Real Nature et Select Gold (44 produits) ; les fiches d'Acana, Ultima, Edgard & Cooper et
+  Nature's Variety, chargées par un script, ont été enregistrées en PDF par Adrian puis relevées (17 produits). Chaque
+  produit garde l'adresse de sa fiche et la date de la version lue (RG-08).
+- Prix : 150 relevés, tous datés. Les pages lisibles (Maxi Zoo, Zooplus, boutique Josera, prix affichés sur les fiches
+  Edgard & Cooper et Royal Canin) ont été lues automatiquement quand la version lue avait moins de 15 jours ; les autres
+  (Truffaut, Animalis, prix du sac sur le site Royal Canin, pages trop anciennes) ont été relevées par Adrian le
+  09/12/2026 dans un tableau pré-rempli, selon les règles de la section 7 de `selection-produits.md`.
+- Normalisation : le nom d'un ingrédient est son libellé sans pourcentage ni précision entre parenthèses ; les variantes
+  d'orthographe sont regroupées (« huile de poissons » → « Huile de poisson »), les termes différents ne le sont pas.
+  Le libellé exact de l'étiquette est conservé pour chaque ingrédient. Les gabarits sont déduits des poids annoncés par
+  la marque (Très petit jusqu'à 4 kg, Petit de 5 à 10 kg, Moyen de 11 à 25 kg, Grand de 26 à 44 kg, Géant au-delà).
+  Les règles sont décrites dans `database/catalog/README.md`.
+- Aucune donnée inventée : une valeur non déclarée reste vide ; un pourcentage qui porte sur une partie de l'ingrédient
+  (« poulet 13 % ; total volaille 21 % ») reste dans le libellé ; une valeur affichée sans unité n'est pas reprise.
+- Écarts constatés :
+  - Royal Canin Medium Ageing 10+ : composition, additifs et constituants publiés en anglais sur la fiche française
+    (confirmé par le PDF). Produit conservé : libellé anglais d'origine, ingrédients rattachés aux noms français
+    employés sur les autres fiches Royal Canin.
+  - Acana : phosphore ou oméga-3 affichés « 1 » sans unité sur 5 fiches, vitamine D3 « 750 » sans unité sur Adult
+    Large Breed ; composition d'Acana Senior avec un ingrédient incomplet (« entière fraîche »), conservé tel quel.
+  - Ultima Petit Adulte : composition officielle (blé complet 17 %, maïs complet 12 %) différente de celle de la fiche
+    Maxi Zoo, constituants identiques ; Ultima Medium-Maxi : composition rédigée par catégories, reprise telle quelle.
+  - Formats absents de la fiche officielle, prix non retenus : Royal Canin Medium Adult et Medium Puppy 12 kg chez
+    Truffaut (fiche : 4, 10 et 15 kg), Pro Plan Medium Adult 14 kg chez Truffaut (fiche : 3 kg, prix relevé chez
+    Zooplus à la place). Sac « 10 + 2 kg offerts » de Nature's Variety sur Zooplus non retenu.
+  - Pourcentages à 3 décimales (« glucosamine 0,026 % ») : la colonne n'en accepte que 2 ; la valeur reste dans le
+    libellé exact plutôt que d'être arrondie.
+- Contrôle d'échantillon (10/12/2026) : un produit par marque (11 produits), choisi parmi ceux qui présentaient un point
+  délicat, comparé ligne à ligne par Adrian avec la fiche officielle (composition, additifs, constituants, formats,
+  classement) : 466 lignes conformes, aucun écart. Ces 11 produits ont le statut « vérifié » ; les 50 autres restent
+  « non vérifié » jusqu'à leur contrôle dans le back-office.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
@@ -1370,6 +1409,18 @@
   il est utilisé sans vérification. En production, la variable `MYSQL_SSL_CA` permet de vérifier le certificat du serveur.
 - Enseignement : un test qui passe peut dépendre d'un état caché (ici le cache d'authentification) ; tester aussi
   après un redémarrage.
+
+### Difficulté : collecte automatique des fiches produits (09/12/2026)
+
+- Problème : une partie des pages ne pouvait pas être lue par l'outil de lecture automatique : sites qui refusent les
+  robots (Truffaut, Animalis), fiches dont la composition est chargée par un script (Acana, Ultima, Edgard & Cooper,
+  Nature's Variety), prix du sac affiché seulement après le choix d'un format (Royal Canin). L'outil n'ouvrait pas non
+  plus les adresses transmises dans une pièce jointe.
+- Solution : test d'une page par source avant la collecte, puis répartition du travail : lecture automatique quand
+  c'est possible, PDF des fiches (avec l'adresse et la date imprimées) et tableau pré-rempli pour le reste. Les pages
+  lues dans une version ancienne ont été relevées à nouveau pour les prix.
+- Enseignement : tester la faisabilité sur un échantillon avant de lancer une collecte de masse ; garder pour chaque
+  valeur sa source et sa date, quelle que soit la façon dont elle a été lue.
 
 ## 8. Veille technologique et sécurité
 

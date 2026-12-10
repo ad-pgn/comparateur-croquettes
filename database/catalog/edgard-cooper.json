@@ -1,0 +1,1012 @@
+{
+  "brand": {
+    "name": "Edgard & Cooper",
+    "websiteUrl": "https://www.edgardcooper.com/fr"
+  },
+  "productLines": ["Gamme principale"],
+  "products": [
+    {
+      "slug": "edgard-cooper-adulte-poulet-frais",
+      "productLine": "Gamme principale",
+      "name": "Adulte Poulet Frais",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "verified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 40.0,
+          "labelWording": "poulet frais* 40%"
+        },
+        {
+          "name": "Patate douce",
+          "percentage": 13.2,
+          "labelWording": "patate douce* (séchée) 13,2%"
+        },
+        {
+          "name": "Pommes de terre",
+          "percentage": null,
+          "labelWording": "pommes de terre* (séchées)"
+        },
+        {
+          "name": "Protéine de pois",
+          "percentage": null,
+          "labelWording": "protéine de pois*"
+        },
+        {
+          "name": "Pois",
+          "percentage": null,
+          "labelWording": "pois* (séchés)"
+        },
+        {
+          "name": "Graisse de poulet",
+          "percentage": null,
+          "labelWording": "graisse de poulet*"
+        },
+        {
+          "name": "Protéine de pomme de terre",
+          "percentage": null,
+          "labelWording": "protéine de pomme de terre"
+        },
+        {
+          "name": "Sauce au poulet",
+          "percentage": null,
+          "labelWording": "sauce au poulet"
+        },
+        {
+          "name": "Graine de lin",
+          "percentage": 2.0,
+          "labelWording": "graine de lin* 2%"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave* (séchée)"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales*"
+        },
+        {
+          "name": "Levures",
+          "percentage": 1.2,
+          "labelWording": "levures* (séchées) 1,2%"
+        },
+        {
+          "name": "Marc de tomate",
+          "percentage": null,
+          "labelWording": "marc de tomate*"
+        },
+        {
+          "name": "Chicorée",
+          "percentage": 0.5,
+          "labelWording": "chicorée* (séchée) 0,5%"
+        },
+        {
+          "name": "Huile de saumon",
+          "percentage": 0.4,
+          "labelWording": "huile de saumon* 0,4%"
+        },
+        {
+          "name": "Citrouille",
+          "percentage": 0.2,
+          "labelWording": "citrouille* (séchée) 0,2%"
+        },
+        {
+          "name": "Chou frisé",
+          "percentage": 0.2,
+          "labelWording": "chou frisé* (séché) 0,2%"
+        },
+        {
+          "name": "Myrtilles",
+          "percentage": 0.05,
+          "labelWording": "myrtilles* (séchées) 0,05%"
+        },
+        {
+          "name": "Pomme",
+          "percentage": 0.05,
+          "labelWording": "pomme* (séchée) 0,05%"
+        },
+        {
+          "name": "Persil",
+          "percentage": 0.02,
+          "labelWording": "persil* (séché) 0,02%"
+        },
+        {
+          "name": "Cynorhodon",
+          "percentage": 0.02,
+          "labelWording": "cynorhodon* (séché) 0,02%"
+        },
+        {
+          "name": "Glucosamine",
+          "percentage": 0.02,
+          "labelWording": "glucosamine 0,02%"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": 0.02,
+          "labelWording": "sulfate de chondroïtine* 0,02%"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 25.0
+        },
+        {
+          "code": "fat",
+          "amount": 15.0
+        },
+        {
+          "code": "fibre",
+          "amount": 3.5
+        },
+        {
+          "code": "ash",
+          "amount": 8.2
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.5
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.9
+        },
+        {
+          "code": "calcium",
+          "amount": 1.3
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.8
+        },
+        {
+          "code": "energy",
+          "amount": 3711
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 27000.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1700.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 600.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 175.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Taurine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1000.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (sulfate de cuivre(II) pentahydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (sulfate de zinc monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (sulfate manganeux monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium anhydre)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 3.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 75.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium (sélénite de sodium)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxygènes",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 700,
+          "ean": null
+        },
+        {
+          "netWeightG": 1000,
+          "ean": null
+        },
+        {
+          "netWeightG": 2500,
+          "ean": null
+        },
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 7000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 700,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 7.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken/"
+        },
+        {
+          "netWeightG": 1000,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 9.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken/"
+        },
+        {
+          "netWeightG": 2500,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 23.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken/"
+        },
+        {
+          "netWeightG": 3000,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 27.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken/"
+        },
+        {
+          "netWeightG": 7000,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 54.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken/"
+        },
+        {
+          "netWeightG": 7000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 61.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-canard-poulet-7kg-749235.html"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 83.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken/"
+        }
+      ]
+    },
+    {
+      "slug": "edgard-cooper-chiot-canard-et-poulet-frais",
+      "productLine": "Gamme principale",
+      "name": "Chiot Canard et Poulet frais",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 40.0,
+          "labelWording": "poulet frais* 40%"
+        },
+        {
+          "name": "Pommes de terre",
+          "percentage": null,
+          "labelWording": "pommes de terre* (séchées)"
+        },
+        {
+          "name": "Canard frais",
+          "percentage": 10.0,
+          "labelWording": "canard frais* 10%"
+        },
+        {
+          "name": "Pois",
+          "percentage": null,
+          "labelWording": "pois* (séchés)"
+        },
+        {
+          "name": "Protéine de pois",
+          "percentage": null,
+          "labelWording": "protéine de pois*"
+        },
+        {
+          "name": "Patate douce",
+          "percentage": 4.0,
+          "labelWording": "patate douce* (séchée) 4%"
+        },
+        {
+          "name": "Protéine de pomme de terre",
+          "percentage": null,
+          "labelWording": "protéine de pomme de terre"
+        },
+        {
+          "name": "Huile de saumon",
+          "percentage": 2.3,
+          "labelWording": "huile de saumon* 2,3%"
+        },
+        {
+          "name": "Sauce au poulet",
+          "percentage": null,
+          "labelWording": "sauce au poulet"
+        },
+        {
+          "name": "Levures",
+          "percentage": 1.7,
+          "labelWording": "levures* (séchées) 1,7%"
+        },
+        {
+          "name": "Graine de lin",
+          "percentage": 1.0,
+          "labelWording": "graine de lin* 1%"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave* (séchée)"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales*"
+        },
+        {
+          "name": "Chicorée",
+          "percentage": 0.5,
+          "labelWording": "chicorée* (séchée) 0,5%"
+        },
+        {
+          "name": "Carotte",
+          "percentage": 0.4,
+          "labelWording": "carotte* (séchée) 0,4%"
+        },
+        {
+          "name": "Poire",
+          "percentage": 0.1,
+          "labelWording": "poire* (séchée) 0,1%"
+        },
+        {
+          "name": "Curcuma",
+          "percentage": 0.02,
+          "labelWording": "curcuma* (séché) 0,02%"
+        },
+        {
+          "name": "Thym",
+          "percentage": 0.02,
+          "labelWording": "thym* (séché) 0,02%"
+        },
+        {
+          "name": "Glucosamine",
+          "percentage": 0.02,
+          "labelWording": "glucosamine 0,02%"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": 0.02,
+          "labelWording": "sulfate de chondroïtine* 0,02%"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 28.0
+        },
+        {
+          "code": "fat",
+          "amount": 16.0
+        },
+        {
+          "code": "fibre",
+          "amount": 3.0
+        },
+        {
+          "code": "ash",
+          "amount": 7.4
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.5
+        },
+        {
+          "code": "omega_3",
+          "amount": 1.0
+        },
+        {
+          "code": "calcium",
+          "amount": 1.1
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.95
+        },
+        {
+          "code": "energy",
+          "amount": 3832
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 27000.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1700.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 600.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 175.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Taurine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1000.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (sulfate de cuivre(II) pentahydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (sulfate de zinc monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (sulfate manganeux monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium anhydre)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 3.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 75.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium (sélénite de sodium)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxygènes",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 1000,
+          "ean": null
+        },
+        {
+          "netWeightG": 2500,
+          "ean": null
+        },
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 7000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-duck-chicken/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 1000,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 9.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-duck-chicken/"
+        },
+        {
+          "netWeightG": 2500,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 23.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-duck-chicken/"
+        },
+        {
+          "netWeightG": 3000,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 27.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-duck-chicken/"
+        },
+        {
+          "netWeightG": 7000,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 54.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-duck-chicken/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 83.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-duck-chicken/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 63.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/edgard_cooper/chiot/1613832"
+        }
+      ]
+    },
+    {
+      "slug": "edgard-cooper-senior-poulet-saumon-frais",
+      "productLine": "Gamme principale",
+      "name": "Senior Poulet & Saumon Frais",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Senior"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": true,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 35.0,
+          "labelWording": "poulet frais* 35%"
+        },
+        {
+          "name": "Patate douce",
+          "percentage": 16.2,
+          "labelWording": "patate douce* (séchée) 16,2%"
+        },
+        {
+          "name": "Pois",
+          "percentage": null,
+          "labelWording": "pois* (séchés)"
+        },
+        {
+          "name": "Pommes de terre",
+          "percentage": null,
+          "labelWording": "pommes de terre* (séchées)"
+        },
+        {
+          "name": "Saumon frais",
+          "percentage": 5.0,
+          "labelWording": "saumon frais* 5%"
+        },
+        {
+          "name": "Protéine de pois",
+          "percentage": null,
+          "labelWording": "protéine de pois*"
+        },
+        {
+          "name": "Protéine de pomme de terre",
+          "percentage": null,
+          "labelWording": "protéine de pomme de terre"
+        },
+        {
+          "name": "Sauce au poulet",
+          "percentage": null,
+          "labelWording": "sauce au poulet"
+        },
+        {
+          "name": "Levures",
+          "percentage": 2.0,
+          "labelWording": "levures* (séchées) 2%"
+        },
+        {
+          "name": "Marc de tomate",
+          "percentage": null,
+          "labelWording": "marc de tomate*"
+        },
+        {
+          "name": "Graine de lin",
+          "percentage": 2.0,
+          "labelWording": "graine de lin* 2%"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave* (séchée)"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales*"
+        },
+        {
+          "name": "Chicorée",
+          "percentage": 0.5,
+          "labelWording": "chicorée* (séchée) 0,5%"
+        },
+        {
+          "name": "Huile de saumon",
+          "percentage": 0.5,
+          "labelWording": "huile de saumon* 0,5%"
+        },
+        {
+          "name": "Graisse de poulet",
+          "percentage": null,
+          "labelWording": "graisse de poulet*"
+        },
+        {
+          "name": "Brocoli",
+          "percentage": 0.4,
+          "labelWording": "brocoli* (séché) 0,4%"
+        },
+        {
+          "name": "Myrtilles",
+          "percentage": 0.1,
+          "labelWording": "myrtilles* (séchées) 0,1%"
+        },
+        {
+          "name": "Glucosamine",
+          "percentage": 0.04,
+          "labelWording": "glucosamine 0,04%"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": 0.04,
+          "labelWording": "sulfate de chondroïtine* 0,04%"
+        },
+        {
+          "name": "Cynorhodon",
+          "percentage": 0.02,
+          "labelWording": "cynorhodon* (séché) 0,02%"
+        },
+        {
+          "name": "Curcuma",
+          "percentage": 0.02,
+          "labelWording": "curcuma* (séché) 0,02%"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 22.0
+        },
+        {
+          "code": "fat",
+          "amount": 12.0
+        },
+        {
+          "code": "fibre",
+          "amount": 5.0
+        },
+        {
+          "code": "ash",
+          "amount": 7.5
+        },
+        {
+          "code": "omega_6",
+          "amount": 3.0
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.8
+        },
+        {
+          "code": "calcium",
+          "amount": 0.9
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.6
+        },
+        {
+          "code": "energy",
+          "amount": 3486
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 27000.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1700.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 600.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 175.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Taurine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1000.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (sulfate de cuivre(II) pentahydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (sulfate de zinc monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (sulfate manganeux monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium anhydre)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 3.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 75.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium (sélénite de sodium)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxygènes",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2500,
+          "ean": null
+        },
+        {
+          "netWeightG": 7000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken-salmon/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 2500,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 23.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken-salmon/"
+        },
+        {
+          "netWeightG": 7000,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 54.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken-salmon/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Edgard & Cooper",
+          "priceType": "direct",
+          "price": 83.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.edgardcooper.com/fr/products/dog-dry-food-chicken-salmon/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 79.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/edgard_cooper/senior/1599918"
+        }
+      ]
+    }
+  ]
+}

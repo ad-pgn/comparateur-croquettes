@@ -1,0 +1,1296 @@
+{
+  "brand": {
+    "name": "Eukanuba",
+    "websiteUrl": "https://www.eukanuba.eu/fr-fr"
+  },
+  "productLines": ["Life Care"],
+  "products": [
+    {
+      "slug": "eukanuba-adulte-petites-races-poulet-frais",
+      "productLine": "Life Care",
+      "name": "Adulte petites races poulet frais",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "verified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet et dinde déshydratés",
+          "percentage": 30.0,
+          "labelWording": "poulet et dinde déshydratés (30% comprend poulet 21%, une source naturelle de glucosamine, de chondroïtine et de taurine)"
+        },
+        {
+          "name": "Poulet frais",
+          "percentage": 15.0,
+          "labelWording": "poulet frais (15%)"
+        },
+        {
+          "name": "Orge",
+          "percentage": null,
+          "labelWording": "orge"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "blé"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": null,
+          "labelWording": "graisse de volaille"
+        },
+        {
+          "name": "Sorgho",
+          "percentage": null,
+          "labelWording": "sorgho"
+        },
+        {
+          "name": "Avoine",
+          "percentage": null,
+          "labelWording": "avoine"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": 3.5,
+          "labelWording": "pulpe de betterave déshydratée (3.5%)"
+        },
+        {
+          "name": "Jus de poulet",
+          "percentage": null,
+          "labelWording": "jus de poulet"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales (comprend héxamétaphosphate de sodium 0.35%)"
+        },
+        {
+          "name": "Œuf entier en poudre",
+          "percentage": null,
+          "labelWording": "œuf entier en poudre"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": 0.38,
+          "labelWording": "fructo-oligosaccharides (0.38%, un prébiotique naturel)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 30
+        },
+        {
+          "code": "fat",
+          "amount": 18
+        },
+        {
+          "code": "omega_6",
+          "amount": 3.07
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.32
+        },
+        {
+          "code": "ash",
+          "amount": 6.7
+        },
+        {
+          "code": "fibre",
+          "amount": 2.2
+        },
+        {
+          "code": "calcium",
+          "amount": 1.5
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.2
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Bêta-carotène",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "L-carnitine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (sulfate de cuivre(II) pentahydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (sulfate de zinc monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 62.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (sulfate manganeux monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 10,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium (anhydre))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extraits de tocophérols issus d'huile végétale",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": 29,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": "substances aromatiques",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 7500,
+          "ean": null
+        },
+        {
+          "netWeightG": 15000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.eukanuba.eu/fr-fr/chien/croquettes/adulte-petites-races-poulet-frais",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 12.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/eukanuba-croquettes-riche-en-poulet-frais-pour-chien-adulte-s-PM800705_M.html"
+        },
+        {
+          "netWeightG": 15000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 41.59,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/eukanuba-croquettes-riche-en-poulet-frais-pour-chien-adulte-s-PM800705_M.html"
+        }
+      ]
+    },
+    {
+      "slug": "eukanuba-adulte-moyennes-races-poulet-frais",
+      "productLine": "Life Care",
+      "name": "Adulte moyennes races poulet frais",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet et dinde déshydratés",
+          "percentage": 25.0,
+          "labelWording": "poulet et dinde déshydratés (25% comprend poulet 18%, une source naturelle de glucosamine, de chondroïtine et de taurine)"
+        },
+        {
+          "name": "Poulet frais",
+          "percentage": 16.0,
+          "labelWording": "poulet frais (16%)"
+        },
+        {
+          "name": "Orge",
+          "percentage": null,
+          "labelWording": "orge"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "blé"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": null,
+          "labelWording": "graisse de volaille"
+        },
+        {
+          "name": "Sorgho",
+          "percentage": null,
+          "labelWording": "sorgho"
+        },
+        {
+          "name": "Avoine",
+          "percentage": null,
+          "labelWording": "avoine"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": 3.0,
+          "labelWording": "pulpe de betterave déshydratée (3%)"
+        },
+        {
+          "name": "Jus de poulet",
+          "percentage": null,
+          "labelWording": "jus de poulet"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales (comprend héxamétaphosphate de sodium 0.35% )"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": 0.25,
+          "labelWording": "fructo-oligosaccharides (0.25%, un prébiotique naturel)"
+        },
+        {
+          "name": "Œuf entier en poudre",
+          "percentage": null,
+          "labelWording": "œuf entier en poudre"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 27
+        },
+        {
+          "code": "fat",
+          "amount": 15
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.53
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.26
+        },
+        {
+          "code": "ash",
+          "amount": 6.5
+        },
+        {
+          "code": "fibre",
+          "amount": 2.4
+        },
+        {
+          "code": "calcium",
+          "amount": 1.3
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.1
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Bêta-carotène",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "L-carnitine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (sulfate de cuivre(II) pentahydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (sulfate de zinc monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 62.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (sulfate manganeux monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 10,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium (anhydre))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extraits de tocophérols issus d'huile végétale",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": 25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": "substances aromatiques",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 15000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.eukanuba.eu/fr-fr/chien/croquettes/adulte-moyennes-races-poulet-frais",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 12.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/eukanuba-croquettes-riche-en-poulet-frais-pour-chien-adulte-m-PM800706_M.html"
+        },
+        {
+          "netWeightG": 15000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 35.19,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/eukanuba-croquettes-riche-en-poulet-frais-pour-chien-adulte-m-PM800706_M.html"
+        },
+        {
+          "netWeightG": 15000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 57.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-au-poulet-pour-chien-adulte-taille-moyenne-15kg-1111874.html"
+        }
+      ]
+    },
+    {
+      "slug": "eukanuba-adulte-grandes-races-poulet-frais",
+      "productLine": "Life Care",
+      "name": "Adulte grandes races poulet frais",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet frais",
+          "percentage": 20.0,
+          "labelWording": "poulet frais (20%)"
+        },
+        {
+          "name": "Poulet et dinde déshydratés",
+          "percentage": 19.0,
+          "labelWording": "poulet et dinde déshydratés (19% comprend poulet 13%, une source naturelle de glucosamine, de chondroïtine et de taurine)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "blé"
+        },
+        {
+          "name": "Orge",
+          "percentage": null,
+          "labelWording": "orge"
+        },
+        {
+          "name": "Avoine",
+          "percentage": null,
+          "labelWording": "avoine"
+        },
+        {
+          "name": "Sorgho",
+          "percentage": null,
+          "labelWording": "sorgho"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": null,
+          "labelWording": "graisse de volaille"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": 2.5,
+          "labelWording": "pulpe de betterave déshydratée (2.5%)"
+        },
+        {
+          "name": "Jus de poulet",
+          "percentage": null,
+          "labelWording": "jus de poulet"
+        },
+        {
+          "name": "Gruau de maïs",
+          "percentage": null,
+          "labelWording": "gruau de maïs"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales (comprend héxamétaphosphate de sodium 0.34%)"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": 0.25,
+          "labelWording": "fructo-oligosaccharides (0.25%, un prébiotique naturel)"
+        },
+        {
+          "name": "Œuf entier en poudre",
+          "percentage": null,
+          "labelWording": "œuf entier en poudre"
+        },
+        {
+          "name": "Levure de bière déshydratée",
+          "percentage": null,
+          "labelWording": "levure de bière déshydratée (une source naturelle de vitamines B et de sélénium)"
+        },
+        {
+          "name": "Glucosamine",
+          "percentage": 0.04,
+          "labelWording": "glucosamine (de tissus d'origine animale) (0.04%)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 24
+        },
+        {
+          "code": "fat",
+          "amount": 13
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.11
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.29
+        },
+        {
+          "code": "ash",
+          "amount": 6.2
+        },
+        {
+          "code": "fibre",
+          "amount": 2.4
+        },
+        {
+          "code": "calcium",
+          "amount": 1.2
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Bêta-carotène",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "L-carnitine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (sulfate de cuivre(II) pentahydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (sulfate de zinc monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 62.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (sulfate manganeux monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 10,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium (anhydre))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extraits de tocophérols issus d'huile végétale",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": 13,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": "substances aromatiques",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 15000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.eukanuba.eu/fr-fr/chien/croquettes/adulte-grandes-races-poulet-frais",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 12.29,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/eukanuba-croquettes-riche-en-poulet-frais-pour-chien-adulte-l/xl-PM800707_M.html"
+        },
+        {
+          "netWeightG": 15000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 35.19,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/eukanuba-croquettes-riche-en-poulet-frais-pour-chien-adulte-l/xl-PM800707_M.html"
+        }
+      ]
+    },
+    {
+      "slug": "eukanuba-chiot-grandes-races-agneau-et-riz",
+      "productLine": "Life Care",
+      "name": "Chiot grandes races agneau et riz",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet et dinde déshydratés",
+          "percentage": null,
+          "labelWording": "poulet et dinde déshydratés (une source naturelle de glucosamine, de chondroïtine et de taurine)"
+        },
+        {
+          "name": "Agneau",
+          "percentage": 14.0,
+          "labelWording": "agneau (14%)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 14.0,
+          "labelWording": "riz (14%)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Sorgho",
+          "percentage": null,
+          "labelWording": "sorgho"
+        },
+        {
+          "name": "Gruau de maïs",
+          "percentage": null,
+          "labelWording": "gruau de maïs"
+        },
+        {
+          "name": "Œuf entier en poudre",
+          "percentage": null,
+          "labelWording": "œuf entier en poudre"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": 2.6,
+          "labelWording": "pulpe de betterave déshydratée (2.6%)"
+        },
+        {
+          "name": "Graisse de porc",
+          "percentage": null,
+          "labelWording": "graisse de porc"
+        },
+        {
+          "name": "Jus de poulet",
+          "percentage": null,
+          "labelWording": "jus de poulet"
+        },
+        {
+          "name": "Huile de poisson",
+          "percentage": null,
+          "labelWording": "huile de poisson (source naturelle de acides gras oméga-3)"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": 0.25,
+          "labelWording": "fructo-oligosaccharides (0.25%, un prébiotique naturel)"
+        },
+        {
+          "name": "Levure de bière déshydratée",
+          "percentage": null,
+          "labelWording": "levure de bière déshydratée (une source naturelle de vitamines B et de sélénium)"
+        },
+        {
+          "name": "Mannan-oligosaccharides",
+          "percentage": 0.13,
+          "labelWording": "mannan-oligosaccharides (0.13%, un prébiotique naturel)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 26
+        },
+        {
+          "code": "fat",
+          "amount": 14
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.12
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.39
+        },
+        {
+          "code": "ash",
+          "amount": 5.4
+        },
+        {
+          "code": "fibre",
+          "amount": 1.5
+        },
+        {
+          "code": "calcium",
+          "amount": 1.1
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.9
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Bêta-carotène",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (sulfate de cuivre(II) pentahydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (sulfate de zinc monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 62.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (sulfate manganeux monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 10,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium (anhydre))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium (sélénite de sodium)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.05,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extraits de tocophérols issus d'huile végétale",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": 7,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": "substances aromatiques",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.eukanuba.eu/fr-fr/chien/croquettes/chiot-grandes-races-agneau-et-riz",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 12000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 39.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/eukanuba-croquettes-riche-en-agneau-pour-chiot-l/xl-PM800704_M.html"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Truffaut",
+          "priceType": "retailer",
+          "price": 52.89,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.truffaut.com/croquettes-agneau-au-riz-pour-chiot-grande-taille-12kg-1111876.html"
+        }
+      ]
+    },
+    {
+      "slug": "eukanuba-senior-moyennes-races-poulet-frais",
+      "productLine": "Life Care",
+      "name": "Senior moyennes races poulet frais",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Senior"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet et dinde déshydratés",
+          "percentage": 26.0,
+          "labelWording": "poulet et dinde déshydratés (26% comprend poulet 18%, une source naturelle de glucosamine, de chondroïtine et de taurine)"
+        },
+        {
+          "name": "Poulet frais",
+          "percentage": 17.0,
+          "labelWording": "poulet frais (17%)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": null,
+          "labelWording": "maïs"
+        },
+        {
+          "name": "Blé",
+          "percentage": null,
+          "labelWording": "blé"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": null,
+          "labelWording": "graisse de volaille"
+        },
+        {
+          "name": "Avoine",
+          "percentage": null,
+          "labelWording": "avoine"
+        },
+        {
+          "name": "Riz",
+          "percentage": null,
+          "labelWording": "riz"
+        },
+        {
+          "name": "Orge",
+          "percentage": null,
+          "labelWording": "orge"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": 3.0,
+          "labelWording": "pulpe de betterave déshydratée (3%)"
+        },
+        {
+          "name": "Jus de poulet",
+          "percentage": null,
+          "labelWording": "jus de poulet"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales (comprend héxamétaphosphate de sodium 0.34%)"
+        },
+        {
+          "name": "Œuf entier en poudre",
+          "percentage": null,
+          "labelWording": "œuf entier en poudre"
+        },
+        {
+          "name": "Fructo-oligosaccharides",
+          "percentage": 0.37,
+          "labelWording": "fructo-oligosaccharides (0.37%, un prébiotique naturel)"
+        },
+        {
+          "name": "Mannan-oligosaccharides",
+          "percentage": 0.13,
+          "labelWording": "mannan-oligosaccharides (0.13%, un prébiotique naturel)"
+        },
+        {
+          "name": "Glucosamine",
+          "percentage": 0.04,
+          "labelWording": "glucosamine (de tissus d'origine animale) (0.04%)"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": null,
+          "labelWording": "sulfate de chondroïtine (0.004%)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 28
+        },
+        {
+          "code": "fat",
+          "amount": 15
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.51
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.28
+        },
+        {
+          "code": "ash",
+          "amount": 6.3
+        },
+        {
+          "code": "fibre",
+          "amount": 1.9
+        },
+        {
+          "code": "calcium",
+          "amount": 1.3
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.1
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Bêta-carotène",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "L-carnitine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (sulfate de cuivre(II) pentahydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 8,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (sulfate de zinc monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 62.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (sulfate manganeux monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 10,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium (anhydre))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extraits de tocophérols issus d'huile végétale",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": 18,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Extrait de romarin",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": "substances aromatiques",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 15000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.eukanuba.eu/fr-fr/chien/croquettes/senior-moyennes-races-poulet-frais",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 12.79,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/eukanuba-croquettes-riche-en-poulet-frais-pour-chien-senior-m-PM800711_M.html"
+        },
+        {
+          "netWeightG": 15000,
+          "seller": "Animalis",
+          "priceType": "retailer",
+          "price": 41.59,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.animalis.com/eukanuba-croquettes-riche-en-poulet-frais-pour-chien-senior-m-PM800711_M.html"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ See [docs/data-model/data-dictionary.md](../docs/data-model/data-dictionary.md) 
 | `init/01-schema.sql` | Physical schema: 26 tables of the logical data model + `session` (issue #58) |
 | `init/02-reference-data.sql` | Reference data: species, food type, life stages, sizes, specific needs, constituents, sellers |
 | `init/03-users.sh` | MySQL users (least privilege): application user (data only), administration user (project database only) |
+| `catalog/*.json` | Catalogue data: the 61 selected products, one file per brand, with sources and price records (issue #96, see [catalog/README.md](catalog/README.md)) |
 | `mongo-init/01-app-user.js` | MongoDB application user (least privilege): documents of `opff_imports` only (issue #61) |
 | `mongo-init/02-opff-imports.js` | Collection `opff_imports`: `$jsonSchema` validator and indexes |
 | `tests/schema-checks.sql` | Constraint checks (statements marked "must fail" are expected to raise an error) |
