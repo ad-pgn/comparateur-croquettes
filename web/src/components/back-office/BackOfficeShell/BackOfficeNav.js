@@ -8,7 +8,7 @@ import { GENERIC_ERROR_MESSAGE } from '@/lib/form-errors';
 import styles from './BackOfficeShell.module.scss';
 
 /**
- * Sections of the back office (screen E7). The imports are added with US-20.
+ * Sections of the back office (screen E7).
  */
 const SECTIONS = [
   { href: '/back-office/produits', label: 'Produits' },
@@ -16,6 +16,7 @@ const SECTIONS = [
   { href: '/back-office/referentiels', label: 'Référentiels' },
   { href: '/back-office/enseignes', label: 'Enseignes' },
   { href: '/back-office/releves', label: 'Relevés de prix' },
+  { href: '/back-office/imports', label: 'Imports' },
 ];
 
 /**

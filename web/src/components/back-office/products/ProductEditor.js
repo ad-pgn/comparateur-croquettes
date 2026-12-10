@@ -22,10 +22,12 @@ import {
   productToForm,
   validateProductForm,
 } from '@/lib/product-form';
+import { closedImportMessage, importNotes, importToForm } from '@/lib/imports';
 import { publicationGapLabel, statusLabel, verificationLabel } from '@/lib/products';
 import ProductForm from './ProductForm';
 import PriceRecordsPanel from './PriceRecordsPanel';
 import ProductStatusPanel from './ProductStatusPanel';
+import importStyles from '../imports/Imports.module.scss';
 import styles from './Products.module.scss';
 
 const FORM_ID = 'product-form';
@@ -33,9 +35,9 @@ const CONFLICT_MESSAGE =
   'Ce produit a été modifié par un autre administrateur depuis l’ouverture du formulaire (RG-18). Rechargez la fiche pour voir sa version actuelle : vos modifications non enregistrées seront perdues.';
 
 /** French message when the form cannot be loaded. */
-function loadErrorMessage(error) {
+function loadErrorMessage(error, importId) {
   if (error instanceof ApiError && (error.status === 404 || error.status === 400)) {
-    return 'Ce produit n’existe pas ou a été supprimé.';
+    return importId ? 'Cet import n’existe pas.' : 'Ce produit n’existe pas ou a été supprimé.';
   }
   return error instanceof TypeError ? NETWORK_ERROR_MESSAGE : GENERIC_ERROR_MESSAGE;
 }
@@ -45,13 +47,17 @@ function loadErrorMessage(error) {
  * checks the form, sends it in one request, and handles the answers of the API: invalid fields, values already used,
  * and a product modified by another administrator in the meantime (RG-18).
  *
+ * With an import of Open Pet Food Facts (US-20), the form of a new product is filled with its proposal; the product
+ * is created as an unverified draft and the import is linked to it (RG-19).
+ *
  * @param {object} props
  * @param {string} [props.productId] From the address; none for a new product.
+ * @param {string} [props.importId] Import whose proposal fills the form of a new product (screen E9).
  */
-export default function ProductEditor({ productId }) {
+export default function ProductEditor({ productId, importId }) {
   const router = useRouter();
   const { markSignedOut } = useAuth();
-  const [state, setState] = useState({ options: null, product: null, error: null });
+  const [state, setState] = useState({ options: null, product: null, imported: null, error: null });
   const [form, setForm] = useState(null);
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
@@ -85,11 +91,22 @@ export default function ProductEditor({ productId }) {
     Promise.all([
       apiRequest('/admin/products/form-options', { signal }),
       productId ? apiRequest(`/admin/products/${productId}`, { signal }) : null,
+      importId ? apiRequest(`/admin/imports/${importId}`, { signal }) : null,
     ])
-      .then(([{ data: options }, productBody]) => {
+      .then(([{ data: options }, productBody, importBody]) => {
         const product = productBody?.data ?? null;
-        setState({ options, product, error: null });
-        setForm(product ? productToForm(product) : emptyProductForm(options));
+        const imported = importBody?.data ?? null;
+        const closed = imported && closedImportMessage(imported);
+        if (closed) {
+          setState({ options: null, product: null, imported, error: closed });
+          return;
+        }
+        setState({ options, product, imported, error: null });
+        if (product) {
+          setForm(productToForm(product));
+        } else {
+          setForm(imported ? importToForm(imported, options) : emptyProductForm(options));
+        }
         setDirty(false);
         setErrors({});
         setFormError(null);
@@ -99,10 +116,10 @@ export default function ProductEditor({ productId }) {
         if (signal.aborted || handleSessionEnd(error)) {
           return;
         }
-        setState({ options: null, product: null, error: loadErrorMessage(error) });
+        setState({ options: null, product: null, imported: null, error: loadErrorMessage(error, importId) });
       });
     return () => controller.abort();
-  }, [productId, loadCount, handleSessionEnd]);
+  }, [productId, importId, loadCount, handleSessionEnd]);
 
   useEffect(() => {
     if (conflict) {
@@ -135,7 +152,7 @@ export default function ProductEditor({ productId }) {
 
     setSaving(true);
     try {
-      const body = formToPayload(form, state.options);
+      const body = { ...formToPayload(form, state.options), ...(importId ? { importId } : {}) };
       const { data } = await apiRequest(productId ? `/admin/products/${productId}` : '/admin/products', {
         method: productId ? 'PUT' : 'POST',
         body,
@@ -146,7 +163,11 @@ export default function ProductEditor({ productId }) {
         setDirty(false);
         setMessage(`Produit « ${data.name} » enregistré.`);
       } else {
-        setFlash(`Produit « ${data.name} » créé en brouillon.`);
+        setFlash(
+          importId
+            ? `Produit « ${data.name} » créé en brouillon, non vérifié, à partir d’Open Pet Food Facts.`
+            : `Produit « ${data.name} » créé en brouillon.`,
+        );
         router.push(`/back-office/produits/${data.id}`);
         return;
       }
@@ -156,6 +177,10 @@ export default function ProductEditor({ productId }) {
       }
       if (error instanceof ApiError && error.code === 'VERSION_CONFLICT') {
         setConflict(true);
+      } else if (error instanceof ApiError && error.code === 'IMPORT_NOT_PENDING') {
+        setFormError('Cet import a déjà été enregistré ou rejeté entre-temps : rien n’a été créé.');
+      } else if (error instanceof ApiError && error.errors.some((item) => item.field === 'importId')) {
+        setFormError('Cet import n’existe plus : relancez la recherche du code-barres. Rien n’a été créé.');
       } else if (error instanceof ApiError && error.code === 'PUBLICATION_REQUIREMENTS_NOT_MET') {
         // A published product must stay publishable (RG-10): nothing was saved.
         const gaps = error.errors.map((gap) => publicationGapLabel(gap, state.options).toLowerCase());
@@ -239,12 +264,14 @@ export default function ProductEditor({ productId }) {
   };
 
   const product = state.product;
-  const title = product ? product.name : 'Nouveau produit';
+  const newTitle = importId ? 'Créer le produit importé' : 'Nouveau produit';
+  const title = product ? product.name : newTitle;
+  const listHref = importId ? '/back-office/imports' : '/back-office/produits';
   const breadcrumb = (
     <Breadcrumb
       items={[
-        { href: '/back-office/produits', label: 'Produits' },
-        { label: product ? 'Modifier un produit' : 'Nouveau produit' },
+        { href: listHref, label: importId ? 'Imports' : 'Produits' },
+        { label: product ? 'Modifier un produit' : newTitle },
       ]}
     />
   );
@@ -253,10 +280,16 @@ export default function ProductEditor({ productId }) {
     return (
       <div className={styles.page}>
         {breadcrumb}
-        <h1>{productId ? 'Modifier un produit' : 'Nouveau produit'}</h1>
+        <h1>{productId ? 'Modifier un produit' : newTitle}</h1>
         <Alert variant="error">{state.error}</Alert>
         <p>
-          <Link href="/back-office/produits">Revenir à la liste des produits</Link>
+          {state.imported?.productId ? (
+            <Link href={`/back-office/produits/${state.imported.productId}`}>Ouvrir le produit créé</Link>
+          ) : (
+            <Link href={listHref}>
+              {importId ? 'Revenir à l’import par code-barres' : 'Revenir à la liste des produits'}
+            </Link>
+          )}
         </p>
       </div>
     );
@@ -272,7 +305,7 @@ export default function ProductEditor({ productId }) {
 
   const actions = (
     <div className={styles.headerActions}>
-      <Button href="/back-office/produits" variant="secondary">
+      <Button href={listHref} variant="secondary">
         Annuler
       </Button>
       <Button type="submit" form={FORM_ID} loading={saving} loadingLabel="Enregistrement…">
@@ -310,6 +343,20 @@ export default function ProductEditor({ productId }) {
       )}
       <ErrorSummary errors={summary} message={formError} submitCount={submitCount} />
 
+      {state.imported && (
+        <Alert variant="warning" live={false}>
+          <p>
+            Formulaire pré-rempli avec les données d’Open Pet Food Facts (code-barres {state.imported.barcode}, licence
+            ODbL).
+          </p>
+          <ul className={importStyles.notes}>
+            {importNotes(state.imported).map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </Alert>
+      )}
+
       {product && (
         <ProductStatusPanel
           product={product}
@@ -335,6 +382,7 @@ export default function ProductEditor({ productId }) {
         onFieldEdited={removeError}
         options={state.options}
         onSubmit={submit}
+        verificationLocked={Boolean(importId)}
       />
       <div className={styles.footerActions}>{actions}</div>
 

@@ -1,8 +1,8 @@
 # Data import from Open Pet Food Facts
 
 > Status: validated during the design phase (issue #7). Implemented: the `opff_imports` collection, its validator, its
-> indexes and the `ImportRepository` (issue #61, see `database/mongo-init/`); the import flow of the API (US-20, issue
-> #32: `OpenPetFoodFactsClient`, `mapImport()`, `ImportService`). The back-office page follows in a second pull request.
+> indexes and the `ImportRepository` (issue #61, see `database/mongo-init/`); the import flow (US-20, issue #32): API
+> (`OpenPetFoodFactsClient`, `mapImport()`, `ImportService`) and back-office pages (`/back-office/imports`, screen E9).
 
 ## 1. Purpose
 
@@ -108,6 +108,11 @@ sequenceDiagram
     API->>Mongo: Link import to product (status: mapped)
     API-->>BO: 201 Created
 ```
+
+In the back office, « Imports » opens screen E9 (`/back-office/imports`): the administrator types the barcode, reads the
+data received with their quality indicators and the ODbL attribution, then opens the product form filled with them
+(`/back-office/imports/{id}`). This address makes the proposal again from the stored response, so the form can be
+reloaded without calling the API. The checkbox « Données vérifiées » stays unchecked and disabled there (RG-19).
 
 The administrator can also discard the proposal: `PATCH /api/admin/imports/{id}` with `{ "status": "rejected" }`.
 `GET /api/admin/imports/{id}` makes the proposal again from the stored response, without calling the API.
