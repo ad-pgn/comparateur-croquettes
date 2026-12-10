@@ -34,7 +34,7 @@ or if MySQL or MongoDB cannot be reached.
 | `src/repositories/` | Data access (MySQL through the models, MongoDB through the official driver)                                                                                                                   |
 | `src/models/`       | Sequelize models: one per table of `database/init/01-schema.sql`, with their associations                                                                                                     |
 | `src/database/`     | Connections to MySQL (Sequelize) and MongoDB (official driver), health checks                                                                                                                 |
-| `src/validation/`   | Zod schemas of the requests: shared fields (`fields.js`), lists (`list.js`), password (RG-15), authentication, reference lists, brands, products                                              |
+| `src/validation/`   | Zod schemas of the requests: shared fields (`fields.js`), lists (`list.js`), password (RG-15), authentication, reference lists, brands, products, prices, catalogue files                     |
 | `src/auth/`         | Server-side sessions: MySQL session store, session middleware, opening and closing a session                                                                                                  |
 | `src/email/`        | Email sending: SMTP transport (Nodemailer), `EmailService`, French templates                                                                                                                  |
 | `src/cli/`          | Helpers of the command-line scripts (questions in the terminal, hidden password)                                                                                                              |

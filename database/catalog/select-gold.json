@@ -1,0 +1,1660 @@
+{
+  "brand": {
+    "name": "Select Gold",
+    "websiteUrl": null
+  },
+  "productLines": ["Complete", "Light", "Sensitive"],
+  "products": [
+    {
+      "slug": "select-gold-complete-mini-adulte-poulet",
+      "productLine": "Complete",
+      "name": "Complete Mini Adulte Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Petit"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande fraîche de poulet",
+          "percentage": 20.0,
+          "labelWording": "Viande fraîche de poulet (20 %)"
+        },
+        {
+          "name": "Protéines de poulet",
+          "percentage": 20.0,
+          "labelWording": "protéines de poulet (20 %)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": 18.0,
+          "labelWording": "maïs (18 %)"
+        },
+        {
+          "name": "Farine de maïs",
+          "percentage": 16.4,
+          "labelWording": "farine de maïs (16,4 %)"
+        },
+        {
+          "name": "Huiles et graisses",
+          "percentage": 5.5,
+          "labelWording": "huiles et graisses (5,5 %)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 4.0,
+          "labelWording": "riz (4 %)"
+        },
+        {
+          "name": "Sorgho",
+          "percentage": 4.0,
+          "labelWording": "sorgho (4 %)"
+        },
+        {
+          "name": "Protéines de poulet (hydrolysées)",
+          "percentage": 3.0,
+          "labelWording": "protéines de poulet (3 %, hydrolysées)"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": 3.0,
+          "labelWording": "pulpe de betterave déshydratée (3 %)"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": 2.0,
+          "labelWording": "graines de lin (2 %)"
+        },
+        {
+          "name": "Lignocellulose",
+          "percentage": 1.2,
+          "labelWording": "lignocellulose (1,2 %)"
+        },
+        {
+          "name": "Chlorure de sodium",
+          "percentage": 0.3,
+          "labelWording": "chlorure de sodium (0,3 %)"
+        },
+        {
+          "name": "Chlorure de potassium",
+          "percentage": 0.3,
+          "labelWording": "chlorure de potassium (0,3 %)"
+        },
+        {
+          "name": "Monophosphate de calcium",
+          "percentage": 0.25,
+          "labelWording": "monophosphate de calcium (0,25 %)"
+        },
+        {
+          "name": "Carbonate de calcium",
+          "percentage": 0.2,
+          "labelWording": "carbonate de calcium (0,2 %)"
+        },
+        {
+          "name": "Parois cellulaires de levure",
+          "percentage": 0.2,
+          "labelWording": "parois cellulaires de levure (0,2 %, déshydratées, correspondant à 0,038 % de MOS et 0,042 % de bêta-glucanes)"
+        },
+        {
+          "name": "Inuline de chicorée",
+          "percentage": 0.1,
+          "labelWording": "inuline de chicorée (0,1 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 25
+        },
+        {
+          "code": "fat",
+          "amount": 16
+        },
+        {
+          "code": "ash",
+          "amount": 7.2
+        },
+        {
+          "code": "fibre",
+          "amount": 3
+        },
+        {
+          "code": "calcium",
+          "amount": 1.25
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.95
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1500,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b405",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b503",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 35,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b801",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.35,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (3b605/3b607)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 1000,
+          "ean": null
+        },
+        {
+          "netWeightG": 4000,
+          "ean": null
+        },
+        {
+          "netWeightG": 10000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-croquettes-chien-adulte-mini-poulet-4-kg-1001478003/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 1000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 9.29,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-croquettes-chien-adulte-mini-poulet-4-kg-1001478003/"
+        },
+        {
+          "netWeightG": 4000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 27.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-croquettes-chien-adulte-mini-poulet-4-kg-1001478003/"
+        },
+        {
+          "netWeightG": 10000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 52.29,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-croquettes-chien-adulte-mini-poulet-4-kg-1001478003/"
+        }
+      ]
+    },
+    {
+      "slug": "select-gold-complete-medium-adulte-poulet",
+      "productLine": "Complete",
+      "name": "Complete Medium Adulte Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande fraîche de poulet",
+          "percentage": 20.0,
+          "labelWording": "Viande fraîche de poulet (20 %)"
+        },
+        {
+          "name": "Protéines de poulet",
+          "percentage": 20.0,
+          "labelWording": "protéines de poulet (20 %)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": 17.5,
+          "labelWording": "maïs (17,5 %)"
+        },
+        {
+          "name": "Farine de maïs",
+          "percentage": 17.5,
+          "labelWording": "farine de maïs (17,5 %)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 6.8,
+          "labelWording": "riz (6,8 %)"
+        },
+        {
+          "name": "Sorgho",
+          "percentage": 4.0,
+          "labelWording": "sorgho (4 %)"
+        },
+        {
+          "name": "Protéines de poulet (hydrolysées)",
+          "percentage": 3.0,
+          "labelWording": "protéines de poulet (3 %, hydrolysées)"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": 3.0,
+          "labelWording": "pulpe de betterave déshydratée (3 %)"
+        },
+        {
+          "name": "Huiles et graisses",
+          "percentage": 2.1,
+          "labelWording": "huiles et graisses (2,1 %)"
+        },
+        {
+          "name": "Lignocellulose",
+          "percentage": 1.8,
+          "labelWording": "lignocellulose (1,8 %)"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": 0.5,
+          "labelWording": "graines de lin (0,5 %)"
+        },
+        {
+          "name": "Chlorure de sodium",
+          "percentage": 0.4,
+          "labelWording": "chlorure de sodium (0,4 %)"
+        },
+        {
+          "name": "Parois cellulaires de levure",
+          "percentage": 0.4,
+          "labelWording": "parois cellulaires de levure (0,4 %, déshydratées, correspondant à 0,083 % de MOS et 0,076 % de bêta-glucanes)"
+        },
+        {
+          "name": "Carbonate de calcium",
+          "percentage": 0.35,
+          "labelWording": "carbonate de calcium (0,35 %)"
+        },
+        {
+          "name": "Chlorure de potassium",
+          "percentage": 0.3,
+          "labelWording": "chlorure de potassium (0,3 %)"
+        },
+        {
+          "name": "Inuline de chicorée",
+          "percentage": 0.2,
+          "labelWording": "inuline de chicorée (0,2 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 25
+        },
+        {
+          "code": "fat",
+          "amount": 12
+        },
+        {
+          "code": "ash",
+          "amount": 7.2
+        },
+        {
+          "code": "fibre",
+          "amount": 3.5
+        },
+        {
+          "code": "calcium",
+          "amount": 1.25
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.86
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1600,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 30,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.35,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 4000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-croquettes-chien-adulte-medium-poulet-4-kg-1001478007/",
+          "consultedOn": "2026-12-01"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 4000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 27.99,
+          "recordedOn": "2026-12-01",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-croquettes-chien-adulte-medium-poulet-4-kg-1001478007/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 48.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-croquettes-chien-adulte-medium-poulet-4-kg-1001478007/"
+        }
+      ]
+    },
+    {
+      "slug": "select-gold-complete-maxi-adulte-boeuf",
+      "productLine": "Complete",
+      "name": "Complete Maxi Adulte Bœuf",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande fraîche de bœuf",
+          "percentage": 20.0,
+          "labelWording": "Viande fraîche de bœuf (20 %)"
+        },
+        {
+          "name": "Protéines de volaille",
+          "percentage": 19.0,
+          "labelWording": "protéines de volaille (19 %)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": 19.0,
+          "labelWording": "maïs (19 %)"
+        },
+        {
+          "name": "Farine de maïs",
+          "percentage": 19.0,
+          "labelWording": "farine de maïs (19 %)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 4.0,
+          "labelWording": "riz (4 %)"
+        },
+        {
+          "name": "Sorgho",
+          "percentage": 4.0,
+          "labelWording": "sorgho (4 %)"
+        },
+        {
+          "name": "Huiles et graisses",
+          "percentage": 3.2,
+          "labelWording": "huiles et graisses (3,2 %)"
+        },
+        {
+          "name": "Pulpe de betterave séchée",
+          "percentage": 3.0,
+          "labelWording": "pulpe de betterave séchée (3 %)"
+        },
+        {
+          "name": "Protéines de volaille (hydrolysées)",
+          "percentage": 3.0,
+          "labelWording": "protéines de volaille (3 %, hydrolysées)"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": 2.5,
+          "labelWording": "graines de lin (2,5 %)"
+        },
+        {
+          "name": "Lignocellulose",
+          "percentage": 0.6,
+          "labelWording": "lignocellulose (0,6 %)"
+        },
+        {
+          "name": "Chlorure de sodium",
+          "percentage": 0.4,
+          "labelWording": "chlorure de sodium (0,4 %)"
+        },
+        {
+          "name": "Chlorure de potassium",
+          "percentage": 0.25,
+          "labelWording": "chlorure de potassium (0,25 %)"
+        },
+        {
+          "name": "Carbonate de calcium",
+          "percentage": 0.25,
+          "labelWording": "carbonate de calcium (0,25 %)"
+        },
+        {
+          "name": "Parois cellulaires de levure",
+          "percentage": 0.2,
+          "labelWording": "parois cellulaires de levures (0,2 %, séchées, correspondant à 0,038 % de MOS et 0,042 % de bêta-glucanes)"
+        },
+        {
+          "name": "Inuline de chicorée",
+          "percentage": 0.1,
+          "labelWording": "inuline de chicorée (0,1 %)"
+        },
+        {
+          "name": "Glucosamine issue de tissus animaux",
+          "percentage": 0.02,
+          "labelWording": "glucosamine issue de tissus animaux (0,02 %)"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": 0.01,
+          "labelWording": "sulfate de chondroïtine (0,01 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 25
+        },
+        {
+          "code": "fat",
+          "amount": 13
+        },
+        {
+          "code": "ash",
+          "amount": 6.9
+        },
+        {
+          "code": "fibre",
+          "amount": 2.5
+        },
+        {
+          "code": "calcium",
+          "amount": 1.2
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.88
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1600,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 30,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.35,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 4000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-croquettes-chien-adulte-maxi-buf-4-kg-1001478013/",
+          "consultedOn": "2026-10-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 4000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 27.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-croquettes-chien-adulte-maxi-buf-4-kg-1001478013/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 48.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-croquettes-chien-adulte-maxi-buf-4-kg-1001478013/"
+        }
+      ]
+    },
+    {
+      "slug": "select-gold-complete-maxi-junior-poulet",
+      "productLine": "Complete",
+      "name": "Complete Maxi Junior Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Protéines de poulet",
+          "percentage": 28.0,
+          "labelWording": "Protéines de poulet (28 %)"
+        },
+        {
+          "name": "Viande fraîche de poulet",
+          "percentage": 20.0,
+          "labelWording": "viande fraîche de poulet (20 %)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": 15.0,
+          "labelWording": "maïs (15 %)"
+        },
+        {
+          "name": "Farine de maïs",
+          "percentage": 13.0,
+          "labelWording": "farine de maïs (13 %)"
+        },
+        {
+          "name": "Huiles et graisses",
+          "percentage": 5.0,
+          "labelWording": "huiles et graisses (5 %)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 4.0,
+          "labelWording": "riz (4 %)"
+        },
+        {
+          "name": "Sorgho",
+          "percentage": 4.0,
+          "labelWording": "sorgho (4 %)"
+        },
+        {
+          "name": "Protéines de poulet (hydrolysées)",
+          "percentage": 3.0,
+          "labelWording": "protéines de poulet (3 %, hydrolysées)"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": 2.2,
+          "labelWording": "graines de lin (2,2 %)"
+        },
+        {
+          "name": "Pulpe de betterave séchée",
+          "percentage": 2.0,
+          "labelWording": "pulpe de betterave séchée (2 %)"
+        },
+        {
+          "name": "Lignocellulose",
+          "percentage": 1.5,
+          "labelWording": "lignocellulose (1,5 %)"
+        },
+        {
+          "name": "Chlorure de sodium",
+          "percentage": 0.3,
+          "labelWording": "chlorure de sodium (0,3 %)"
+        },
+        {
+          "name": "Chlorure de potassium",
+          "percentage": 0.25,
+          "labelWording": "chlorure de potassium (0,25 %)"
+        },
+        {
+          "name": "Parois cellulaires de levure",
+          "percentage": 0.2,
+          "labelWording": "parois cellulaires de levure (0,2 %, séchées, correspondant à 0,038 % de MOS et 0,042 % de bêta-glucanes)"
+        },
+        {
+          "name": "Inuline de chicorée",
+          "percentage": 0.1,
+          "labelWording": "inuline de chicorée (0,1 %)"
+        },
+        {
+          "name": "Glucosamine issue de tissus animaux",
+          "percentage": 0.02,
+          "labelWording": "glucosamine issue de tissus animaux (0,02 %)"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": 0.01,
+          "labelWording": "sulfate de chondroïtine (0,01 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 30
+        },
+        {
+          "code": "fat",
+          "amount": 16
+        },
+        {
+          "code": "ash",
+          "amount": 7.2
+        },
+        {
+          "code": "fibre",
+          "amount": 3
+        },
+        {
+          "code": "calcium",
+          "amount": 1.25
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.95
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1600,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 30,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.4,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-maxi-junior-poulet-12-kg-1001492001/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 52.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-complete-maxi-junior-poulet-12-kg-1001492001/"
+        }
+      ]
+    },
+    {
+      "slug": "select-gold-complete-medium-senior-poulet",
+      "productLine": "Complete",
+      "name": "Complete Medium Senior Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Senior"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande fraîche de poulet",
+          "percentage": 20.0,
+          "labelWording": "Viande fraîche de poulet (20 %)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 17.8,
+          "labelWording": "riz (17,8 %)"
+        },
+        {
+          "name": "Maïs",
+          "percentage": 15.0,
+          "labelWording": "maïs (15 %)"
+        },
+        {
+          "name": "Protéines de poulet",
+          "percentage": 12.7,
+          "labelWording": "protéines de poulet (12,7 %)"
+        },
+        {
+          "name": "Farine de maïs",
+          "percentage": 9.5,
+          "labelWording": "farine de maïs (9,5 %)"
+        },
+        {
+          "name": "Gluten de maïs",
+          "percentage": 5.9,
+          "labelWording": "gluten de maïs (5,9 %)"
+        },
+        {
+          "name": "Sorgho",
+          "percentage": 4.0,
+          "labelWording": "sorgho (4 %)"
+        },
+        {
+          "name": "Protéines de poulet hydrolysées",
+          "percentage": 3.0,
+          "labelWording": "protéines de poulet hydrolysées (3 %)"
+        },
+        {
+          "name": "Pulpe de betterave séchée",
+          "percentage": 3.0,
+          "labelWording": "pulpe de betterave séchée (3 %)"
+        },
+        {
+          "name": "Huiles et graisses",
+          "percentage": 2.1,
+          "labelWording": "huiles et graisses (2,1 %)"
+        },
+        {
+          "name": "Lignocellulose",
+          "percentage": 2.0,
+          "labelWording": "lignocellulose (2 %)"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": 1.0,
+          "labelWording": "graines de lin (1 %)"
+        },
+        {
+          "name": "Carbonate de calcium",
+          "percentage": 0.9,
+          "labelWording": "carbonate de calcium (0,9 %)"
+        },
+        {
+          "name": "Chlorure de potassium",
+          "percentage": 0.4,
+          "labelWording": "chlorure de potassium (0,4 %)"
+        },
+        {
+          "name": "Parois cellulaires de levure",
+          "percentage": 0.4,
+          "labelWording": "parois cellulaires de levure (0,4 %, séchées, correspondant à 0,083 % de MOS et 0,076 % de bêta-glucanes)"
+        },
+        {
+          "name": "Chlorure de sodium",
+          "percentage": 0.25,
+          "labelWording": "chlorure de sodium (0,25 %)"
+        },
+        {
+          "name": "Inuline de chicorée",
+          "percentage": 0.1,
+          "labelWording": "inuline de chicorée (0,1 %)"
+        },
+        {
+          "name": "Glucosamine issue de tissus animaux",
+          "percentage": 0.02,
+          "labelWording": "glucosamine issue de tissus animaux (0,02 %)"
+        },
+        {
+          "name": "Sulfate de chondroïtine",
+          "percentage": 0.01,
+          "labelWording": "sulfate de chondroïtine (0,01 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 23
+        },
+        {
+          "code": "fat",
+          "amount": 12
+        },
+        {
+          "code": "ash",
+          "amount": 6.7
+        },
+        {
+          "code": "fibre",
+          "amount": 3.5
+        },
+        {
+          "code": "calcium",
+          "amount": 1.1
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.65
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1600,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 35,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.4,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 4000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/select-gold-croquettes-pour-chien-complete-medium-senior-au-poulet-4-kg-1001478010/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 4000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 29.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-croquettes-pour-chien-complete-medium-senior-au-poulet-4-kg-1001478010/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 59.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-croquettes-pour-chien-complete-medium-senior-au-poulet-4-kg-1001478010/"
+        }
+      ]
+    },
+    {
+      "slug": "select-gold-light-medium-adulte-poulet",
+      "productLine": "Light",
+      "name": "Light Medium Adulte Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": ["Contrôle du poids"],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Viande de poulet fraîche",
+          "percentage": 24.0,
+          "labelWording": "Viande de poulet fraîche (24%)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 24.0,
+          "labelWording": "riz (24%)"
+        },
+        {
+          "name": "Protéines de poulet déshydratées",
+          "percentage": 22.0,
+          "labelWording": "protéines de poulet déshydratées (22%)"
+        },
+        {
+          "name": "Farine de riz",
+          "percentage": 13.0,
+          "labelWording": "farine de riz (13%)"
+        },
+        {
+          "name": "Lignocellulose",
+          "percentage": 5.0,
+          "labelWording": "lignocellulose (5%)"
+        },
+        {
+          "name": "Protéines de poulet hydrolysées",
+          "percentage": 4.0,
+          "labelWording": "protéines de poulet hydrolysées (4%)"
+        },
+        {
+          "name": "Graisse de poulet",
+          "percentage": 1.5,
+          "labelWording": "graisse de poulet (1,5%)"
+        },
+        {
+          "name": "Pulpe de betterave déshydratée",
+          "percentage": 1.0,
+          "labelWording": "pulpe de betterave déshydratée (1%)"
+        },
+        {
+          "name": "Levure de bière séchée",
+          "percentage": 1.0,
+          "labelWording": "levure de bière séchée (1%)"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": 1.0,
+          "labelWording": "graines de lin (1%)"
+        },
+        {
+          "name": "Huile de tournesol",
+          "percentage": 1.0,
+          "labelWording": "huile de tournesol (1%)"
+        },
+        {
+          "name": "Huile de saumon",
+          "percentage": 1.0,
+          "labelWording": "huile de saumon (1%)"
+        },
+        {
+          "name": "Minéraux",
+          "percentage": null,
+          "labelWording": "minéraux"
+        },
+        {
+          "name": "Chlorure de potassium",
+          "percentage": null,
+          "labelWording": "chlorure de potassium"
+        },
+        {
+          "name": "Œufs en poudre",
+          "percentage": null,
+          "labelWording": "œufs en poudre"
+        },
+        {
+          "name": "Racines de chicorée séchées",
+          "percentage": null,
+          "labelWording": "racines de chicorée séchées (source naturelle d'inuline et de FOS)"
+        },
+        {
+          "name": "Mannan-oligosaccharides",
+          "percentage": null,
+          "labelWording": "mannan-oligosaccharides"
+        },
+        {
+          "name": "Yucca schidigera",
+          "percentage": null,
+          "labelWording": "Yucca schidigera"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 30
+        },
+        {
+          "code": "fat",
+          "amount": 10
+        },
+        {
+          "code": "ash",
+          "amount": 5.5
+        },
+        {
+          "code": "fibre",
+          "amount": 10
+        },
+        {
+          "code": "calcium",
+          "amount": 1.1
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.8
+        },
+        {
+          "code": "omega_3",
+          "amount": 0.5
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.5
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1200,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 870,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 10,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b801",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b603",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b502",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "DL-méthionine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1300,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "L-lysine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 60,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 4000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/select-gold-croquettes-chien-light-medium-adulte-poulet-4-kg-1001478009/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 4000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 29.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-croquettes-chien-light-medium-adulte-poulet-4-kg-1001478009/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 53.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-croquettes-chien-light-medium-adulte-poulet-4-kg-1001478009/"
+        }
+      ]
+    },
+    {
+      "slug": "select-gold-sensitive-medium-adulte-cheval-au-tapioca",
+      "productLine": "Sensitive",
+      "name": "Sensitive Medium Adulte Cheval au tapioca",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen"],
+      "specificNeeds": ["Digestion sensible"],
+      "grainFree": false,
+      "verificationStatus": "verified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Farine de tapioca",
+          "percentage": 34.0,
+          "labelWording": "Farine de tapioca (34 %)"
+        },
+        {
+          "name": "Flocons de pois",
+          "percentage": 16.5,
+          "labelWording": "flocons de pois (16,5 %)"
+        },
+        {
+          "name": "Protéines de pois",
+          "percentage": 16.5,
+          "labelWording": "protéines de pois (16,5 %)"
+        },
+        {
+          "name": "Protéines de cheval",
+          "percentage": 14.0,
+          "labelWording": "protéines de cheval (14 %)"
+        },
+        {
+          "name": "Huiles et graisses",
+          "percentage": null,
+          "labelWording": "huiles et graisses"
+        },
+        {
+          "name": "Pulpe de betterave sucrière",
+          "percentage": 2.5,
+          "labelWording": "pulpe de betterave sucrière (démélassée, 2,5 %)"
+        },
+        {
+          "name": "Protéines animales hydrolysées",
+          "percentage": null,
+          "labelWording": "protéines animales hydrolysées (dont volailles)"
+        },
+        {
+          "name": "Graines de lin",
+          "percentage": 1.5,
+          "labelWording": "graines de lin (1,5 %)"
+        },
+        {
+          "name": "Marc de pomme, carottes",
+          "percentage": 0.5,
+          "labelWording": "marc de pomme, carottes (0,5 %)"
+        },
+        {
+          "name": "Chlorure de sodium",
+          "percentage": null,
+          "labelWording": "chlorure de sodium"
+        },
+        {
+          "name": "Levures",
+          "percentage": 0.2,
+          "labelWording": "levures (extraites, 0,2 % = 0,05 % bêta-glucanes et 0,036 % mannan-oligosaccharides)"
+        },
+        {
+          "name": "Poudre de chicorée",
+          "percentage": 0.15,
+          "labelWording": "poudre de chicorée (0,15 % = 0,1 % inuline)"
+        },
+        {
+          "name": "Algues marines",
+          "percentage": 0.05,
+          "labelWording": "algues marines (0,05 %)"
+        },
+        {
+          "name": "Yucca schidigera",
+          "percentage": 0.05,
+          "labelWording": "Yucca schidigera (0,05 %)"
+        },
+        {
+          "name": "Anis",
+          "percentage": 0.02,
+          "labelWording": "anis (0,02 %)"
+        },
+        {
+          "name": "Cumin",
+          "percentage": 0.02,
+          "labelWording": "cumin (0,02 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 22
+        },
+        {
+          "code": "fat",
+          "amount": 13
+        },
+        {
+          "code": "ash",
+          "amount": 9.5
+        },
+        {
+          "code": "fibre",
+          "amount": 4
+        },
+        {
+          "code": "calcium",
+          "amount": 1.7
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.9
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 900,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Taurine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 500,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre",
+          "euCode": "3b405",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 13,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer",
+          "euCode": "3b103",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 65,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode",
+          "euCode": "3b202",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.6,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse",
+          "euCode": "3b502",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 16,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium",
+          "euCode": "3b801",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.25,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc",
+          "euCode": "3b603",
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 85,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 1000,
+          "ean": null
+        },
+        {
+          "netWeightG": 4000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.maxizoo.fr/p/select-gold-sensitive--croquettes-pour-chiens-adultes-de-taille-moyenne-cheval-au-tapioca-1-kg-1001743015/",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 1000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 5.0,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-sensitive--croquettes-pour-chiens-adultes-de-taille-moyenne-cheval-au-tapioca-1-kg-1001743015/"
+        },
+        {
+          "netWeightG": 4000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 28.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-sensitive--croquettes-pour-chiens-adultes-de-taille-moyenne-cheval-au-tapioca-1-kg-1001743015/"
+        },
+        {
+          "netWeightG": 12000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 59.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/select-gold-sensitive--croquettes-pour-chiens-adultes-de-taille-moyenne-cheval-au-tapioca-1-kg-1001743015/"
+        }
+      ]
+    }
+  ]
+}

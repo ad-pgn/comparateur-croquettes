@@ -1,7 +1,7 @@
 # Sélection des produits
 
 > Issue #12. Sélection figée le 26 novembre 2026 : elle sert de référence pour la saisie du catalogue.
-> Version 1.0 — 26 novembre 2026 (filtrage final : 61 produits, 11 marques). Versions de travail 0.1 à 0.15 du 14 au 26 novembre 2026. Version 0.3 du 23 novembre 2026 (Royal Canin, règle du prix relevé, collecte large puis filtrage). Version 0.1 du 14 novembre 2026.
+> Version 1.1 — 9 décembre 2026 (relevés officiels du catalogue : `database/catalog/`, issue #96 ; formats absents des fiches officielles). Version 1.0 — 26 novembre 2026 (filtrage final : 61 produits, 11 marques). Versions de travail 0.1 à 0.15 du 14 au 26 novembre 2026. Version 0.3 du 23 novembre 2026 (Royal Canin, règle du prix relevé, collecte large puis filtrage). Version 0.1 du 14 novembre 2026.
 
 ## 1. Objectif
 
@@ -330,4 +330,9 @@ Les prix sont seulement constatés à ce stade ; les relevés officiels (RG-03) 
   différentes selon les pays ou les circuits.
 - **Deux sources de prix (25/11/2026)** : quand la marque ne vend pas en direct, on cherche deux sources de prix par produit
   lorsque c'est possible.
+- **Formats absents de la fiche officielle (09/12/2026)** : lors de la collecte du catalogue (#96), un prix n'est retenu que
+  pour un format listé sur la fiche officielle de la marque, même quand l'enseigne est la seule source du produit.
+  Prix non retenus : Royal Canin Medium Adult et Medium Puppy 12 kg chez Truffaut (fiche : 4, 10 et 15 kg), Pro Plan
+  Medium Adult 14 kg chez Truffaut (fiche : 3 kg ; prix du 3 kg relevé chez Zooplus, valable car le produit est aussi
+  vendu chez Truffaut).
 - (à compléter : marques écartées et raison, arbitrages entre produits)

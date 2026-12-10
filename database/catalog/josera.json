@@ -1,0 +1,1525 @@
+{
+  "brand": {
+    "name": "Josera",
+    "websiteUrl": "https://www.josera.fr"
+  },
+  "productLines": ["Gamme principale"],
+  "products": [
+    {
+      "slug": "josera-mini-chicken-rice",
+      "productLine": "Gamme principale",
+      "name": "Mini Chicken & Rice",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Petit"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": 31.0,
+          "labelWording": "protéines de volaille déshydratées 31,0 % (dont de poulet 40,0 %)"
+        },
+        {
+          "name": "Grains de maïs entier",
+          "percentage": null,
+          "labelWording": "grains de maïs entier"
+        },
+        {
+          "name": "Riz",
+          "percentage": 15.0,
+          "labelWording": "riz (15%)"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": null,
+          "labelWording": "graisse de volailles"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave"
+        },
+        {
+          "name": "Protéines de volaille hydrolysées",
+          "percentage": null,
+          "labelWording": "protéines de volaille hydrolysées"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales (tripolyphosphate de sodium 0,35 %)"
+        },
+        {
+          "name": "Protéines animales hydrolysées",
+          "percentage": null,
+          "labelWording": "protéines animales hydrolysées"
+        },
+        {
+          "name": "Levures",
+          "percentage": null,
+          "labelWording": "levure"
+        },
+        {
+          "name": "Poudre de chicorée",
+          "percentage": null,
+          "labelWording": "poudre de chicorée"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 27.0
+        },
+        {
+          "code": "fat",
+          "amount": 16.0
+        },
+        {
+          "code": "fibre",
+          "amount": 2.0
+        },
+        {
+          "code": "ash",
+          "amount": 7.2
+        },
+        {
+          "code": "calcium",
+          "amount": 1.5
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.15
+        },
+        {
+          "code": "energy",
+          "amount": 3872
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 24000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1800,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 220,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B2",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B12",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "µg/kg"
+        },
+        {
+          "name": "D-pantothénate de calcium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Niacinamide",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 90,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide folique",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Biotine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1000,
+          "unit": "µg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 110,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (chélate de zinc et de glycine hydraté (solide))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 130,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (oxyde de manganèse (II))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 9.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (chélate de cuivre(II) et de glycine hydraté (sous forme solide))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium anhydre)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.4,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium (sélénite de sodium)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.1,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 900,
+          "ean": null
+        },
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 10000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.josera.fr/josera-miniwell.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 900,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 7.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-miniwell.html"
+        },
+        {
+          "netWeightG": 900,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 4.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/josera_croquettes_chien/chien_adulte/2406319"
+        },
+        {
+          "netWeightG": 3000,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 21.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-miniwell.html"
+        },
+        {
+          "netWeightG": 10000,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 48.29,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-miniwell.html"
+        },
+        {
+          "netWeightG": 10000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 47.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/josera_croquettes_chien/chien_adulte/2406319"
+        }
+      ]
+    },
+    {
+      "slug": "josera-medi-maxi-chicken-rice",
+      "productLine": "Gamme principale",
+      "name": "Medi/Maxi Chicken & Rice",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen", "Grand"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": 29.0,
+          "labelWording": "protéines de volaille déshydratées 29,0 % (dont de poulet 40,0 %)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 24.0,
+          "labelWording": "riz (24%)"
+        },
+        {
+          "name": "Grains de maïs entier",
+          "percentage": null,
+          "labelWording": "grains de maïs entier"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": null,
+          "labelWording": "graisse de volailles"
+        },
+        {
+          "name": "Lignocellulose",
+          "percentage": null,
+          "labelWording": "lignocellulose"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave"
+        },
+        {
+          "name": "Protéines de volaille hydrolysées",
+          "percentage": null,
+          "labelWording": "protéines de volaille hydrolysées"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales"
+        },
+        {
+          "name": "Huile de saumon",
+          "percentage": 0.5,
+          "labelWording": "huile de saumon (0,5%)"
+        },
+        {
+          "name": "Levures",
+          "percentage": null,
+          "labelWording": "levure"
+        },
+        {
+          "name": "Poudre de chicorée",
+          "percentage": null,
+          "labelWording": "poudre de chicorée"
+        },
+        {
+          "name": "Chair séchée de moules aux orles verts néo-zélandaise",
+          "percentage": null,
+          "labelWording": "chair séchée de moules aux orles verts néo-zélandaise (Perna canaliculus)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 26.0
+        },
+        {
+          "code": "fat",
+          "amount": 14.0
+        },
+        {
+          "code": "fibre",
+          "amount": 3.8
+        },
+        {
+          "code": "ash",
+          "amount": 6.7
+        },
+        {
+          "code": "calcium",
+          "amount": 1.4
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.95
+        },
+        {
+          "code": "energy",
+          "amount": 3663
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 22600,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1700,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 200,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B2",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B12",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "µg/kg"
+        },
+        {
+          "name": "D-pantothénate de calcium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Niacinamide",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 85,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide folique",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Biotine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 950,
+          "unit": "µg/kg"
+        },
+        {
+          "name": "L-carnitine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 300,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (chélate de zinc et de glycine hydraté (solide))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (oxyde de manganèse (II))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 9.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (chélate de cuivre(II) et de glycine hydraté (sous forme solide))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 11.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium anhydre)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.3,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium (sélénite de sodium)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.1,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12500,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.josera.fr/josera-large-breed.html",
+          "consultedOn": "2026-10-23"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 3000,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 18.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-large-breed.html"
+        },
+        {
+          "netWeightG": 3000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 15.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/josera_croquettes_chien/chien_adulte/2414646"
+        },
+        {
+          "netWeightG": 12500,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 54.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-large-breed.html"
+        },
+        {
+          "netWeightG": 12500,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 51.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/josera_croquettes_chien/chien_adulte/2414646"
+        }
+      ]
+    },
+    {
+      "slug": "josera-kids",
+      "productLine": "Gamme principale",
+      "name": "Kids",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Chiot"],
+      "bodySizes": ["Moyen", "Grand"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": 27.5,
+          "labelWording": "protéines de volaille déshydratées 27,5 % (dont de poulet 40,0 %)"
+        },
+        {
+          "name": "Grains de maïs entier",
+          "percentage": null,
+          "labelWording": "grains de maïs entier"
+        },
+        {
+          "name": "Riz",
+          "percentage": 25.0,
+          "labelWording": "riz (25%)"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": null,
+          "labelWording": "graisse de volailles"
+        },
+        {
+          "name": "Protéines de volaille hydrolysées",
+          "percentage": null,
+          "labelWording": "protéines de volaille hydrolysées"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales"
+        },
+        {
+          "name": "Huile de saumon",
+          "percentage": 0.8,
+          "labelWording": "huile de saumon (0,8%)"
+        },
+        {
+          "name": "Levures",
+          "percentage": null,
+          "labelWording": "levure"
+        },
+        {
+          "name": "Poudre de chicorée",
+          "percentage": null,
+          "labelWording": "poudre de chicorée"
+        },
+        {
+          "name": "Chair séchée de moules aux orles verts néo-zélandaise",
+          "percentage": null,
+          "labelWording": "chair séchée de moules aux orles verts néo-zélandaise (Perna canaliculus)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 25.0
+        },
+        {
+          "code": "fat",
+          "amount": 12.0
+        },
+        {
+          "code": "fibre",
+          "amount": 2.3
+        },
+        {
+          "code": "ash",
+          "amount": 6.7
+        },
+        {
+          "code": "calcium",
+          "amount": 1.3
+        },
+        {
+          "code": "phosphorus",
+          "amount": 1.0
+        },
+        {
+          "code": "energy",
+          "amount": 3675
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 24000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1800,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 220,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 200,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B2",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B12",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "µg/kg"
+        },
+        {
+          "name": "D-pantothénate de calcium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Niacinamide",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 90,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide folique",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Biotine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1000,
+          "unit": "µg/kg"
+        },
+        {
+          "name": "L-carnitine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (chélate de zinc et de glycine hydraté (solide))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (oxyde de manganèse (II))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 10.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (chélate de cuivre(II) et de glycine hydraté (sous forme solide))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 14.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium anhydre)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.6,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium (sélénite de sodium)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.1,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 900,
+          "ean": null
+        },
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12500,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.josera.fr/josera-kids.html",
+          "consultedOn": "2026-10-19"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 900,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 6.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-kids.html"
+        },
+        {
+          "netWeightG": 3000,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 19.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-kids.html"
+        },
+        {
+          "netWeightG": 12500,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 54.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-kids.html"
+        },
+        {
+          "netWeightG": 12500,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 53.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/josera_croquettes_chien/chien_junior_chiot/2413774"
+        }
+      ]
+    },
+    {
+      "slug": "josera-balance",
+      "productLine": "Gamme principale",
+      "name": "Balance",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Senior"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Grains de maïs entier",
+          "percentage": null,
+          "labelWording": "grains de maïs entier"
+        },
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": 18.5,
+          "labelWording": "protéines de volaille déshydratées 18,5 % (dont de poulet 40,0 %)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 17.5,
+          "labelWording": "riz (17,5%)"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave"
+        },
+        {
+          "name": "Protéines de volaille hydrolysées",
+          "percentage": null,
+          "labelWording": "protéines de volaille hydrolysées"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": null,
+          "labelWording": "graisse de volailles"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales"
+        },
+        {
+          "name": "Poudre de chicorée",
+          "percentage": null,
+          "labelWording": "poudre de chicorée"
+        },
+        {
+          "name": "Chair séchée de moules aux orles verts néo-zélandaise",
+          "percentage": null,
+          "labelWording": "chair séchée de moules aux orles verts néo-zélandaise (Perna canaliculus)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 20.0
+        },
+        {
+          "code": "fat",
+          "amount": 8.0
+        },
+        {
+          "code": "fibre",
+          "amount": 2.7
+        },
+        {
+          "code": "ash",
+          "amount": 5.8
+        },
+        {
+          "code": "calcium",
+          "amount": 0.95
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.7
+        },
+        {
+          "code": "energy",
+          "amount": 3477
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 24000,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1800,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 400,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 200,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B2",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B12",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "µg/kg"
+        },
+        {
+          "name": "D-pantothénate de calcium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Niacinamide",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 90,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide folique",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Biotine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1000,
+          "unit": "µg/kg"
+        },
+        {
+          "name": "L-carnitine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 300,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 120,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (chélate de zinc et de glycine hydraté (solide))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 140,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (oxyde de manganèse (II))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 10.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (chélate de cuivre(II) et de glycine hydraté (sous forme solide))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 13.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium anhydre)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium (sélénite de sodium)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.1,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 900,
+          "ean": null
+        },
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12500,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.josera.fr/josera-balance.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 900,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 6.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-balance.html"
+        },
+        {
+          "netWeightG": 900,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 4.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/josera_croquettes_chien/chien_age_senior/2397023"
+        },
+        {
+          "netWeightG": 3000,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 19.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-balance.html"
+        },
+        {
+          "netWeightG": 3000,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 19.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/josera_croquettes_chien/chien_age_senior/2397023"
+        },
+        {
+          "netWeightG": 12500,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 54.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-balance.html"
+        },
+        {
+          "netWeightG": 12500,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 51.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/josera_croquettes_chien/chien_age_senior/2397023"
+        }
+      ]
+    },
+    {
+      "slug": "josera-sensiplus",
+      "productLine": "Gamme principale",
+      "name": "SensiPlus",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit", "Moyen", "Grand", "Géant"],
+      "specificNeeds": ["Digestion sensible"],
+      "grainFree": false,
+      "verificationStatus": "verified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Protéines de volaille déshydratées",
+          "percentage": null,
+          "labelWording": "protéines de volaille déshydratées (volaille 24,0 %, canard 4,0 %)"
+        },
+        {
+          "name": "Grains de maïs entier",
+          "percentage": null,
+          "labelWording": "grains de maïs entier"
+        },
+        {
+          "name": "Riz",
+          "percentage": null,
+          "labelWording": "riz"
+        },
+        {
+          "name": "Graisse de volaille",
+          "percentage": null,
+          "labelWording": "graisse de volailles"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave"
+        },
+        {
+          "name": "Protéines de volaille hydrolysées",
+          "percentage": null,
+          "labelWording": "protéines de volaille hydrolysées"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales"
+        },
+        {
+          "name": "Poudre de chicorée",
+          "percentage": null,
+          "labelWording": "poudre de chicorée"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 24.0
+        },
+        {
+          "code": "fat",
+          "amount": 12.0
+        },
+        {
+          "code": "fibre",
+          "amount": 2.3
+        },
+        {
+          "code": "ash",
+          "amount": 6.5
+        },
+        {
+          "code": "calcium",
+          "amount": 1.4
+        },
+        {
+          "code": "phosphorus",
+          "amount": 0.9
+        },
+        {
+          "code": "energy",
+          "amount": 3678
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 22600,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1700,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 200,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B1",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 15,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B2",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B6",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 20,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine B12",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 100,
+          "unit": "µg/kg"
+        },
+        {
+          "name": "D-pantothénate de calcium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 50,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Niacinamide",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 85,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Acide folique",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 5,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Biotine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 950,
+          "unit": "µg/kg"
+        },
+        {
+          "name": "Fer (sulfate de fer (II) monohydraté)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 110,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Zinc (chélate de zinc et de glycine hydraté (solide))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 130,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Manganèse (oxyde de manganèse (II))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 9.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Cuivre (chélate de cuivre(II) et de glycine hydraté (sous forme solide))",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 12.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iode (iodate de calcium anhydre)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.4,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénium (sélénite de sodium)",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.1,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 900,
+          "ean": null
+        },
+        {
+          "netWeightG": 3000,
+          "ean": null
+        },
+        {
+          "netWeightG": 12500,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.josera.fr/josera-sensiplus.html",
+          "consultedOn": "2026-09-28"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 900,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 6.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-sensiplus.html"
+        },
+        {
+          "netWeightG": 900,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 4.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/josera_croquettes_chien/chien_adulte/2397069"
+        },
+        {
+          "netWeightG": 3000,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 19.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-sensiplus.html"
+        },
+        {
+          "netWeightG": 12500,
+          "seller": "Josera",
+          "priceType": "direct",
+          "price": 58.39,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.josera.fr/josera-sensiplus.html"
+        },
+        {
+          "netWeightG": 12500,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 55.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/josera_croquettes_chien/chien_adulte/2397069"
+        }
+      ]
+    }
+  ]
+}

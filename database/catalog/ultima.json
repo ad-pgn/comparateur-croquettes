@@ -1,0 +1,873 @@
+{
+  "brand": {
+    "name": "Ultima",
+    "websiteUrl": "https://www.ultima-affinity.com/fr/fr"
+  },
+  "productLines": ["Gamme principale"],
+  "products": [
+    {
+      "slug": "ultima-petit-adulte-avec-du-poulet",
+      "productLine": "Gamme principale",
+      "name": "Petit Adulte avec du Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet",
+          "percentage": 17.0,
+          "labelWording": "Poulet (17 %) (dont os, viande, peau)"
+        },
+        {
+          "name": "Blé complet",
+          "percentage": 17.0,
+          "labelWording": "blé complet (17 %)"
+        },
+        {
+          "name": "Maïs complet",
+          "percentage": 12.0,
+          "labelWording": "maïs complet (12 %)"
+        },
+        {
+          "name": "Protéines déshydratées de porc",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de porc"
+        },
+        {
+          "name": "Pois déshydratés",
+          "percentage": 9.0,
+          "labelWording": "pois déshydratés (9 %)"
+        },
+        {
+          "name": "Graisse animale",
+          "percentage": null,
+          "labelWording": "graisse animale (volaille, porc)"
+        },
+        {
+          "name": "Protéines animales hydrolysées",
+          "percentage": null,
+          "labelWording": "protéines animales hydrolysées (volaille, porc, poisson)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 4.0,
+          "labelWording": "riz (4 %)"
+        },
+        {
+          "name": "Protéines déshydratées de volaille",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de volaille"
+        },
+        {
+          "name": "Protéine de maïs",
+          "percentage": null,
+          "labelWording": "protéine de maïs"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": null,
+          "labelWording": "pulpe de betterave"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales (hexamétaphosphate de sodium 0,6 %)"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 27
+        },
+        {
+          "code": "fat",
+          "amount": 16
+        },
+        {
+          "code": "fibre",
+          "amount": 2.5
+        },
+        {
+          "code": "ash",
+          "amount": 7
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.7
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 24300.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1080.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 650.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Biotine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer(II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 260.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodure de potassium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.9,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre(II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 33.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de manganèse monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 123.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 369.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.2,
+          "unit": "mg/kg"
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 1350,
+          "ean": null
+        },
+        {
+          "netWeightG": 2750,
+          "ean": null
+        },
+        {
+          "netWeightG": 7000,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.ultima-affinity.com/fr/fr/chien/nourriture-chien/seche-petit-adulte-poulet-1000312.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 1350,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 7.49,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/ultima-croquettes-petit-chien-adulte-poulet-135-kg-1384050/"
+        },
+        {
+          "netWeightG": 7000,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 33.29,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/ultima-croquettes-petit-chien-adulte-poulet-135-kg-1384050/"
+        }
+      ]
+    },
+    {
+      "slug": "ultima-medium-maxi-adulte-avec-du-poulet",
+      "productLine": "Gamme principale",
+      "name": "Medium-Maxi Adulte avec du Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Moyen", "Grand"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "verified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Céréales",
+          "percentage": 10.0,
+          "labelWording": "Céréales (10 % de blé complet, 4 % de maïs complet, 6 % de riz dans les croquettes aux céréales complètes)"
+        },
+        {
+          "name": "Viandes et sous-produits animaux",
+          "percentage": 4.0,
+          "labelWording": "viandes et sous-produits animaux (4 % de protéines déshydratées de poulet dans les croquettes au poulet)"
+        },
+        {
+          "name": "Sous-produits d'origine végétale",
+          "percentage": null,
+          "labelWording": "sous-produits d'origine végétale (pulpe de betterave 2 %)"
+        },
+        {
+          "name": "Huiles et graisses",
+          "percentage": null,
+          "labelWording": "huiles et graisses"
+        },
+        {
+          "name": "Extraits de protéines végétales",
+          "percentage": null,
+          "labelWording": "extraits de protéines végétales"
+        },
+        {
+          "name": "Légumes",
+          "percentage": 0.5,
+          "labelWording": "légumes (0,5 % de carotte déshydratée équivalent à 4 % de carotte fraîche dans les croquettes aux carottes, 1 % de pois déshydratés équivalent à 4 % de pois frais dans les croquettes aux pois)"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 24
+        },
+        {
+          "code": "fat",
+          "amount": 12
+        },
+        {
+          "code": "fibre",
+          "amount": 3
+        },
+        {
+          "code": "ash",
+          "amount": 7
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.75
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 25000.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1800.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 230.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Biotine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.1,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer(II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 237.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodure de potassium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.7,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre(II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 30.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de manganèse monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 112.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 359.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxygènes",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        },
+        {
+          "name": "Colorants",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": null,
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2000,
+          "ean": null
+        },
+        {
+          "netWeightG": 7500,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.ultima-affinity.com/fr/fr/chien/nourriture-chien/seche-medium-maxi-adult-poulet-repas-1000295.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 7500,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 28.99,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/ultima-medium-maxi-adulte-avec-du-poulet-75-kg-1164912/"
+        }
+      ]
+    },
+    {
+      "slug": "ultima-medium-maxi-senior-avec-du-poulet",
+      "productLine": "Gamme principale",
+      "name": "Medium-Maxi Senior avec du Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Senior"],
+      "bodySizes": ["Moyen", "Grand"],
+      "specificNeeds": [],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Céréales",
+          "percentage": 10.0,
+          "labelWording": "Céréales (10 % de blé complet, 4 % de maïs complet, 6 % de riz dans les croquettes aux céréales complètes)"
+        },
+        {
+          "name": "Sous-produits d'origine végétale",
+          "percentage": null,
+          "labelWording": "sous-produits d'origine végétale (pulpe de betterave 2 %)"
+        },
+        {
+          "name": "Viandes et sous-produits animaux",
+          "percentage": 4.0,
+          "labelWording": "viandes et sous-produits animaux (4 % de protéines déshydratées de poulet dans les croquettes au poulet)"
+        },
+        {
+          "name": "Extraits de protéines végétales",
+          "percentage": null,
+          "labelWording": "extraits de protéines végétales"
+        },
+        {
+          "name": "Huiles et graisses",
+          "percentage": 0.3,
+          "labelWording": "huiles et graisses (0,3 % d'huile de poisson)"
+        },
+        {
+          "name": "Légumes",
+          "percentage": 0.5,
+          "labelWording": "légumes (0,5 % de carotte déshydratée équivalent à 4 % de carotte fraîche dans les croquettes aux carottes, 1 % de pois déshydratés équivalent à 4 % de pois frais dans les croquettes aux pois)"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 25
+        },
+        {
+          "code": "fat",
+          "amount": 12
+        },
+        {
+          "code": "fibre",
+          "amount": 3.5
+        },
+        {
+          "code": "ash",
+          "amount": 6.5
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.75
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 25000.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1800.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 230.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "L-carnitine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer(II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 237.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodure de potassium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.7,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre(II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 30.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de manganèse monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 112.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 359.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxygènes",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        },
+        {
+          "name": "Colorants",
+          "euCode": null,
+          "category": "sensory",
+          "functionalGroup": null,
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 2000,
+          "ean": null
+        },
+        {
+          "netWeightG": 7500,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.ultima-affinity.com/fr/fr/chien/nourriture-chien/seche-medium-maxi-senior-poulet-repas-1000301.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 7500,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 28.99,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.maxizoo.fr/p/ultima-medium-maxi-senior-avec-du-poulet-75-kg-1164914/"
+        }
+      ]
+    },
+    {
+      "slug": "ultima-petit-sterilise-avec-du-poulet",
+      "productLine": "Gamme principale",
+      "name": "Petit Stérilisé avec du Poulet",
+      "species": "Chien",
+      "foodType": "Croquettes",
+      "lifeStages": ["Adulte"],
+      "bodySizes": ["Très petit", "Petit"],
+      "specificNeeds": ["Stérilisé"],
+      "grainFree": false,
+      "verificationStatus": "unverified",
+      "labelComposition": null,
+      "ingredients": [
+        {
+          "name": "Poulet",
+          "percentage": 16.0,
+          "labelWording": "Poulet (16 %) (dont os, viande, peau)"
+        },
+        {
+          "name": "Protéines déshydratées de volaille",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de volaille"
+        },
+        {
+          "name": "Blé complet",
+          "percentage": 13.0,
+          "labelWording": "blé complet (13 %)"
+        },
+        {
+          "name": "Orge complète",
+          "percentage": 9.0,
+          "labelWording": "orge complète (9 %)"
+        },
+        {
+          "name": "Pois déshydratés",
+          "percentage": 8.0,
+          "labelWording": "pois déshydratés (8 %)"
+        },
+        {
+          "name": "Protéines animales hydrolysées",
+          "percentage": null,
+          "labelWording": "protéines animales hydrolysées (volaille, porc, poisson)"
+        },
+        {
+          "name": "Maïs complet",
+          "percentage": 5.0,
+          "labelWording": "maïs complet (5 %)"
+        },
+        {
+          "name": "Protéine de maïs",
+          "percentage": null,
+          "labelWording": "protéine de maïs"
+        },
+        {
+          "name": "Fibre de pois",
+          "percentage": 5.0,
+          "labelWording": "fibre de pois (5 %)"
+        },
+        {
+          "name": "Graisse animale",
+          "percentage": null,
+          "labelWording": "graisse animale (volaille, porc)"
+        },
+        {
+          "name": "Riz",
+          "percentage": 4.0,
+          "labelWording": "riz (4 %)"
+        },
+        {
+          "name": "Pulpe de betterave",
+          "percentage": 2.6,
+          "labelWording": "pulpe de betterave (2,6 %)"
+        },
+        {
+          "name": "Substances minérales",
+          "percentage": null,
+          "labelWording": "substances minérales (hexamétaphosphate de sodium 0,6 %)"
+        },
+        {
+          "name": "Protéines déshydratées de porc",
+          "percentage": null,
+          "labelWording": "protéines déshydratées de porc"
+        }
+      ],
+      "constituents": [
+        {
+          "code": "protein",
+          "amount": 29
+        },
+        {
+          "code": "fat",
+          "amount": 13
+        },
+        {
+          "code": "fibre",
+          "amount": 5
+        },
+        {
+          "code": "ash",
+          "amount": 7.4
+        },
+        {
+          "code": "omega_6",
+          "amount": 2.5
+        }
+      ],
+      "additives": [
+        {
+          "name": "Vitamine A",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 24300.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine D3",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1080.0,
+          "unit": "UI/kg"
+        },
+        {
+          "name": "Vitamine E",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 650.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Vitamine C",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "L-carnitine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 250.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Biotine",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de fer(II) monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 260.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Iodure de potassium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 1.9,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de cuivre(II) pentahydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 33.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de manganèse monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 123.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sulfate de zinc monohydraté",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 356.0,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Sélénite de sodium",
+          "euCode": null,
+          "category": "nutritional",
+          "functionalGroup": null,
+          "quantity": 0.2,
+          "unit": "mg/kg"
+        },
+        {
+          "name": "Antioxydants",
+          "euCode": null,
+          "category": "technological",
+          "functionalGroup": "antioxygènes",
+          "quantity": null,
+          "unit": null
+        }
+      ],
+      "packagings": [
+        {
+          "netWeightG": 1350,
+          "ean": null
+        }
+      ],
+      "sources": [
+        {
+          "sourceType": "manufacturer_website",
+          "url": "https://www.ultima-affinity.com/fr/fr/chien/nourriture-chien/seche-petit-sterilise-poulet-1000322.html",
+          "consultedOn": "2026-12-09"
+        }
+      ],
+      "priceRecords": [
+        {
+          "netWeightG": 1350,
+          "seller": "Maxi Zoo",
+          "priceType": "retailer",
+          "price": 7.49,
+          "recordedOn": "2026-11-25",
+          "url": "https://www.maxizoo.fr/p/ultima-petit-strilis-avec-du-poulet-135-kg-1384104/"
+        },
+        {
+          "netWeightG": 1350,
+          "seller": "Zooplus",
+          "priceType": "retailer",
+          "price": 7.49,
+          "recordedOn": "2026-12-09",
+          "url": "https://www.zooplus.fr/shop/chiens/croquettes_chien/ultima_croquettes_chien/2301653"
+        }
+      ]
+    }
+  ]
+}
