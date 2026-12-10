@@ -1400,6 +1400,33 @@
 - Tests : 5 tests d'intégration sur un petit fichier d'exemple (essai à blanc sans écriture, création, produit invalide
   refusé sans données partielles, second import sans doublon, nouveau relevé et publication selon la RG-10).
 
+### Issue #32 — US-20 Importer un produit depuis Open Pet Food Facts, partie API (10/12/2026)
+- Routes du back-office : `POST /api/admin/imports` (code-barres → proposition pré-remplie), `GET /api/admin/imports/{id}`
+  (proposition refaite depuis la réponse stockée, sans rappeler l'API), `PATCH /api/admin/imports/{id}` (abandon), et
+  `POST /api/admin/products` avec `importId` pour enregistrer le produit complété.
+- Déroulement : contrôle du code-barres (chiffres et clé de contrôle) → refus s'il est déjà utilisé par un format, y
+  compris écrit avec ou sans zéros en tête (`052742282107` = `0052742282107`) → appel de l'API → réponse brute stockée
+  dans MongoDB (`pending`) → conversion en proposition pour le formulaire produit.
+- Décision : version de l'API fixée à v3.5 et appel **sans** `product_type`. Essais faits depuis le poste : sans ce
+  paramètre, un code inconnu et un produit d'une autre base (pâte à tartiner) répondent tous deux 404, mais avec un
+  `result.id` différent ; avec `product_type=all`, le second cas répond par une redirection 302 vers Open Food Facts.
+  → aucune redirection n'est suivie, le serveur n'appelle que le site prévu, et chaque cas a son message.
+- Erreurs explicites, rien n'est enregistré : code inconnu (404), pas un aliment pour animaux (422), service
+  indisponible (502), trop de requêtes (503), pas de réponse dans les 10 secondes (504). L'API s'impose aussi une
+  limite de 10 appels par minute, sous les 15 autorisés par Open Pet Food Facts, pour ne jamais risquer un blocage.
+- `User-Agent` identifié avec l'adresse du dépôt GitHub comme contact, plutôt qu'une adresse e-mail personnelle.
+- Décision : ne pas importer les constituants analytiques ni les additifs. Sur les produits récupérés, les valeurs
+  étaient fausses (2,7 % de protéines pour des croquettes, texte lu automatiquement sur une photo) → la proposition
+  ne contient que l'identification (nom, marque reconnue par son slug, poids, code-barres) et la composition, à
+  vérifier sur l'étiquette. Un poids absent reste vide : aucune donnée n'est devinée.
+- RG-19 : le produit est toujours créé en brouillon « non vérifié », quoi que le formulaire envoie, avec Open Pet Food
+  Facts comme source (code-barres, adresse de la fiche, date de consultation) ; l'import passe ensuite à `mapped`.
+  MySQL et MongoDB n'ont pas de transaction commune : si le lien échoue, le produit est gardé et l'erreur journalisée.
+- Tests : les tests n'appellent jamais l'API ; six réponses réelles enregistrées le 10/12/2026 servent de jeux
+  d'essai (produit riche, produit pauvre, aliment humide, code inconnu, autre type de produit). 22 tests unitaires
+  (conversion, erreurs, limite d'appels, service, configuration) et 9 tests d'intégration (MySQL et MongoDB réels).
+- La page du back-office suit dans une seconde pull request.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

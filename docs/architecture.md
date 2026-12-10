@@ -130,6 +130,8 @@ flowchart LR
     svc --> repo["Repositories<br/>data access"]
     repo --> mysql[("MySQL")]
     repo --> mongo[("MongoDB")]
+    svc --> client["Clients<br/>external APIs"]
+    client --> opff(["Open Pet Food Facts"])
 ```
 
 | Layer | Responsibility | Example |
@@ -140,6 +142,8 @@ flowchart LR
 | Services | Business rules and transactions | `ProductService.publish()` checks the publication rules |
 | Calculators | Pure business calculations, without dependencies | `PriceCalculator`, `NutritionCalculator` |
 | Repositories | Data access only | `ProductRepository` (MySQL), `ImportRepository` (MongoDB) |
+| Clients | Calls to an external API, errors turned into typed errors | `OpenPetFoodFactsClient` |
+| Mappers | Pure conversion of external data into a proposal | `mapImport()` (Open Pet Food Facts) |
 
 Design principles:
 
@@ -153,6 +157,7 @@ Design principles:
 - **Complete product** (US-17): the product and all its parts are written in one transaction (`sequelize.transaction`); a refused part rolls everything back. Concurrent modifications (RG-18) use optimistic locking: the version is checked and increased by the `UPDATE` itself, so the check and the write cannot be separated by another save. Package sizes are matched by id, so that their price records are kept.
 - **Brands and product lines** (US-16): a brand without products is deleted with its product lines in one transaction; if a foreign key refuses one line, nothing is deleted. The slug is made by the service from the name (`src/utils/slug.js`).
 - **Catalogue import** (issue #97): `npm run catalog:import` (`scripts/import-catalog.js`) is another entry point of the same layers: `CatalogImportService` validates each value with the schema of the back-office form, then calls the same services. Each product is imported in one transaction with the items it creates, its parts and its price records. The repositories accept the transaction of the caller (`{ transaction }`): their own `sequelize.transaction()` then becomes a savepoint inside it, so a product in error saves nothing. A dry run rolls the transaction back after doing everything.
+- **Import from Open Pet Food Facts** (US-20, [data-import.md](data-import.md)): `ImportService` checks that the barcode is not used yet, calls `OpenPetFoodFactsClient` (pinned API version, `User-Agent`, timeout, at most 10 calls per minute), stores the raw response with `ImportRepository` (MongoDB), then `mapImport()` turns it into a proposal for the product form. Saving the completed product goes through `ProductService` (MySQL transaction), then the import is linked to the product. MySQL and MongoDB share no transaction: if the link fails, the product is kept and the error is logged.
 - **Reference lists** (US-18): one repository configured per table (model, unique constraints, link table to products) serves the six lists, so the four routes of each list share the same code. The number of products using each item is read in the same query (subquery); the foreign keys `ON DELETE RESTRICT` refuse the deletion of an item in use even if a product uses it between the check and the deletion.
 - **Lists written once** (issue #94): `listQuerySchema()` validates `page`, `pageSize`, `sort` and the filters of a list; `findPage()` reads one page and the total in two queries. The sort value is looked up in the columns declared by the repository (allow list), so a request never chooses what is written in the SQL query.
 

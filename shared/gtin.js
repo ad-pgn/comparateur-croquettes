@@ -23,3 +23,19 @@ export function isValidGtin(code) {
   const sum = digits.reverse().reduce((total, digit, index) => total + digit * (index % 2 === 0 ? 3 : 1), 0);
   return (10 - (sum % 10)) % 10 === checkDigit;
 }
+
+/**
+ * Writings of the same barcode with more or fewer leading zeros: a UPC-A printed with 12 digits is the same product as
+ * the EAN-13 starting with 0 (`052742282107` and `0052742282107`). Used to find a barcode already saved in another
+ * writing.
+ *
+ * @param {string} code Barcode with a valid check digit.
+ * @returns {string[]} The code itself, then its writings with 8, 12, 13 or 14 digits.
+ */
+export function equivalentGtins(code) {
+  const significant = code.replace(/^0+/, '');
+  const writings = LENGTHS.filter((length) => length >= significant.length).map((length) =>
+    significant.padStart(length, '0'),
+  );
+  return [...new Set([code, ...writings])];
+}

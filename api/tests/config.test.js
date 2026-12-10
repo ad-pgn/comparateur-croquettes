@@ -36,7 +36,21 @@ describe('loadConfig', () => {
         user: 'app_user',
         password: 'mongo-secret',
       },
+      opff: {
+        baseUrl: 'https://world.openpetfoodfacts.org',
+        timeoutMs: 10000,
+      },
     });
+  });
+
+  it('only accepts an https origin for Open Pet Food Facts', () => {
+    expect(loadConfig({ ...validEnv, OPFF_BASE_URL: 'https://world.openpetfoodfacts.org/' }).opff.baseUrl).toBe(
+      'https://world.openpetfoodfacts.org',
+    );
+    expect(() => loadConfig({ ...validEnv, OPFF_BASE_URL: 'http://world.openpetfoodfacts.org' })).toThrow(
+      /OPFF_BASE_URL/,
+    );
+    expect(() => loadConfig({ ...validEnv, OPFF_TIMEOUT_MS: '100' })).toThrow(/OPFF_TIMEOUT_MS/);
   });
 
   it('reads and converts the environment variables', () => {

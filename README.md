@@ -145,7 +145,10 @@ L'application est disponible sur http://localhost:3000. Autres commandes : `npm 
 
 Le catalogue (61 produits de 11 marques) vient des fiches officielles des marques et des pages produits des enseignes
 autorisées, avec la source et la date de chaque valeur : [database/catalog/README.md](database/catalog/README.md).
-L'import depuis Open Pet Food Facts (licence ODbL) est prévu avec la US-20 ; son attribution sera détaillée à ce moment.
+Un produit peut aussi être pré-rempli depuis Open Pet Food Facts à partir de son code-barres (US-20) : il est créé en
+brouillon « non vérifié », avec Open Pet Food Facts comme source, et reste à vérifier sur l'étiquette officielle avant
+publication. Les données d'Open Pet Food Facts sont sous licence ODbL ; leur attribution sur le site public sera
+affichée avec la US-22. Conception : [docs/data-import.md](docs/data-import.md).
 
 ## Licence
 

@@ -79,6 +79,40 @@ export class ImportRepository {
     const document = await this.#collection.findOne({ barcode }, { sort: { fetchedAt: -1 } });
     return document ? toRecord(document) : null;
   }
+
+  /**
+   * Links a pending import to the product created from it.
+   *
+   * @param {string} id
+   * @param {number} productId
+   * @param {Date} [mappedAt]
+   * @returns {Promise<boolean>} `false` if the import is unknown or no longer pending.
+   */
+  async markMapped(id, productId, mappedAt = new Date()) {
+    return this.#changePendingStatus(id, { status: 'mapped', productId, mappedAt });
+  }
+
+  /**
+   * Discards a pending import: the administrator did not create a product from it.
+   *
+   * @param {string} id
+   * @returns {Promise<boolean>} `false` if the import is unknown or no longer pending.
+   */
+  async markRejected(id) {
+    return this.#changePendingStatus(id, { status: 'rejected' });
+  }
+
+  /** Only a pending import changes: the condition and the change are one atomic operation. */
+  async #changePendingStatus(id, fields) {
+    if (!ObjectId.isValid(id)) {
+      return false;
+    }
+    const { modifiedCount } = await this.#collection.updateOne(
+      { _id: new ObjectId(id), status: 'pending' },
+      { $set: fields },
+    );
+    return modifiedCount === 1;
+  }
 }
 
 /**

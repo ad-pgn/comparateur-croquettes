@@ -10,13 +10,14 @@ import {
   productLineUpdateSchema,
 } from '../validation/brands.js';
 import { idParams } from '../validation/fields.js';
-import { priceRecordCreateSchema, priceRecordListSchema } from '../validation/prices.js';
 import {
-  productCreateSchema,
-  productListSchema,
-  productStatusSchema,
-  productUpdateSchema,
-} from '../validation/products.js';
+  importCreateSchema,
+  importIdParams,
+  importUpdateSchema,
+  productCreateRequestSchema,
+} from '../validation/imports.js';
+import { priceRecordCreateSchema, priceRecordListSchema } from '../validation/prices.js';
+import { productListSchema, productStatusSchema, productUpdateSchema } from '../validation/products.js';
 import { REFERENCE_NAMES, REFERENCE_SCHEMAS, referenceIdParams } from '../validation/references.js';
 
 /**
@@ -31,9 +32,16 @@ import { REFERENCE_NAMES, REFERENCE_SCHEMAS, referenceIdParams } from '../valida
  * @param {import('../controllers/BrandController.js').BrandController} controllers.brandController
  * @param {import('../controllers/ProductController.js').ProductController} controllers.productController
  * @param {import('../controllers/PriceRecordController.js').PriceRecordController} controllers.priceRecordController
+ * @param {import('../controllers/ImportController.js').ImportController} controllers.importController
  * @returns {import('express').Router}
  */
-export function createAdminRouter({ referenceController, brandController, productController, priceRecordController }) {
+export function createAdminRouter({
+  referenceController,
+  brandController,
+  productController,
+  priceRecordController,
+  importController,
+}) {
   const router = Router();
 
   router.use(requireRole('admin'));
@@ -71,7 +79,8 @@ export function createAdminRouter({ referenceController, brandController, produc
   router.get('/products', validate({ query: productListSchema }), productController.list);
   router.get('/products/form-options', productController.formOptions);
   router.get('/products/:id', validate({ params: idParams }), productController.get);
-  router.post('/products', validate({ body: productCreateSchema }), productController.create);
+  // With an `importId`, the product is completed from an import of Open Pet Food Facts (US-20).
+  router.post('/products', validate({ body: productCreateRequestSchema }), productController.create);
   router.put('/products/:id', validate({ params: idParams, body: productUpdateSchema }), productController.replace);
   // Status and deletion (US-21).
   router.patch(
@@ -86,7 +95,10 @@ export function createAdminRouter({ referenceController, brandController, produc
   router.post('/price-records', validate({ body: priceRecordCreateSchema }), priceRecordController.create);
   router.delete('/price-records/:id', validate({ params: idParams }), priceRecordController.remove);
 
-  // The routes of the imports are added here with US-20.
+  // Imports from Open Pet Food Facts (US-20).
+  router.post('/imports', validate({ body: importCreateSchema }), importController.create);
+  router.get('/imports/:id', validate({ params: importIdParams }), importController.get);
+  router.patch('/imports/:id', validate({ params: importIdParams, body: importUpdateSchema }), importController.reject);
 
   return router;
 }
