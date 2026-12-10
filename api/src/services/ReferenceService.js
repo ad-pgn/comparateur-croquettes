@@ -34,9 +34,10 @@ export class ReferenceService {
   /**
    * @param {string} reference
    * @param {object} values
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    */
-  create(reference, values) {
-    return this.#references.create(reference, values);
+  create(reference, values, options) {
+    return this.#references.create(reference, values, options);
   }
 
   /**

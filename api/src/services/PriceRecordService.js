@@ -33,12 +33,13 @@ export class PriceRecordService {
 
   /**
    * @param {object} values Validated record.
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @throws {ValidationError} Unknown package size or seller.
    */
-  async create(values) {
+  async create(values, options) {
     const [packaging, seller] = await Promise.all([
-      this.#records.packagingExists(values.packagingId),
-      this.#records.sellerExists(values.sellerId),
+      this.#records.packagingExists(values.packagingId, options),
+      this.#records.sellerExists(values.sellerId, options),
     ]);
     const errors = [
       ...(packaging ? [] : [{ field: 'packagingId', message: 'Unknown package size.' }]),
@@ -47,7 +48,7 @@ export class PriceRecordService {
     if (errors.length > 0) {
       throw new ValidationError('Some fields are invalid.', errors);
     }
-    return this.#toJson(await this.#records.create(values), this.#today());
+    return this.#toJson(await this.#records.create(values, options), this.#today());
   }
 
   /**

@@ -99,39 +99,44 @@ export class PriceRecordRepository {
 
   /**
    * @param {number} id
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<object | null>}
    */
-  async findById(id) {
+  async findById(id, { transaction } = {}) {
     const row = await this.#models.PriceRecord.findByPk(id, {
       attributes: this.#attributes(),
       include: this.#include(),
+      transaction,
     });
     return row ? row.get({ plain: true }) : null;
   }
 
   /**
    * @param {number} packagingId
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<boolean>}
    */
-  async packagingExists(packagingId) {
-    return (await this.#models.Packaging.count({ where: { id: packagingId } })) > 0;
+  async packagingExists(packagingId, { transaction } = {}) {
+    return (await this.#models.Packaging.count({ where: { id: packagingId }, transaction })) > 0;
   }
 
   /**
    * @param {number} sellerId
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<boolean>}
    */
-  async sellerExists(sellerId) {
-    return (await this.#models.Seller.count({ where: { id: sellerId } })) > 0;
+  async sellerExists(sellerId, { transaction } = {}) {
+    return (await this.#models.Seller.count({ where: { id: sellerId }, transaction })) > 0;
   }
 
   /**
    * @param {object} values Validated record.
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<object>} The record, with its package size, product and seller.
    */
-  async create(values) {
-    const row = await this.#models.PriceRecord.create(values);
-    return this.findById(row.id);
+  async create(values, { transaction } = {}) {
+    const row = await this.#models.PriceRecord.create(values, { transaction });
+    return this.findById(row.id, { transaction });
   }
 
   /**

@@ -121,6 +121,10 @@ npm run dev
 
 3. Vérifier : http://localhost:3001/api/health doit répondre `200` avec `mysql` et `mongodb` à `up`.
 4. Créer un compte administrateur (accès au back-office) : `npm run admin:create`, puis répondre aux questions.
+5. Charger le catalogue (61 produits de `database/catalog/`) : `npm run catalog:import -- --dry-run` pour vérifier sans
+   rien enregistrer, puis `npm run catalog:import`. Ajouter `-- --publish` pour publier les produits qui remplissent
+   les conditions de la RG-10. La commande peut être relancée : elle met à jour sans créer de doublon.
+   Détails : [api/README.md](api/README.md#catalogue-import).
 
 Tests : `npm test` (tests unitaires, sans base) et `npm run test:integration` (avec les bases Docker).
 
@@ -139,8 +143,9 @@ L'application est disponible sur http://localhost:3000. Autres commandes : `npm 
 
 ## Données
 
-Il est prévu d'utiliser l'étiquetage officiel des fabricants et Open Pet Food Facts (licence ODbL).
-Les sources et l'attribution seront détaillées lors de l'intégration des données.
+Le catalogue (61 produits de 11 marques) vient des fiches officielles des marques et des pages produits des enseignes
+autorisées, avec la source et la date de chaque valeur : [database/catalog/README.md](database/catalog/README.md).
+L'import depuis Open Pet Food Facts (licence ODbL) est prévu avec la US-20 ; son attribution sera détaillée à ce moment.
 
 ## Licence
 

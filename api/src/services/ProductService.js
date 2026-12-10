@@ -32,10 +32,11 @@ export class ProductService {
 
   /**
    * @param {number} id
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @throws {NotFoundError}
    */
-  async get(id) {
-    const product = await this.#products.findById(id);
+  async get(id, options) {
+    const product = await this.#products.findById(id, options);
     if (!product) {
       throw new NotFoundError();
     }
@@ -44,20 +45,22 @@ export class ProductService {
 
   /**
    * @param {object} values Validated product.
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @throws {ValidationError} An item it refers to does not exist.
    */
-  async create(values) {
-    return this.#products.create(await this.#prepare(values));
+  async create(values, options) {
+    return this.#products.create(await this.#prepare(values, options), options);
   }
 
   /**
    * @param {number} id
    * @param {object} values Validated product, with the `version` read (RG-18).
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @throws {NotFoundError}
    * @throws {import('../errors/AppError.js').ConflictError} Saved by someone else in the meantime.
    */
-  async replace(id, values) {
-    return this.#products.replace(id, await this.#prepare(values));
+  async replace(id, values, options) {
+    return this.#products.replace(id, await this.#prepare(values, options), options);
   }
 
   /**
@@ -65,11 +68,12 @@ export class ProductService {
    *
    * @param {number} id
    * @param {'draft' | 'published' | 'archived'} status
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @throws {NotFoundError}
    * @throws {import('../errors/AppError.js').BusinessRuleError} Conditions of publication not met (422).
    */
-  changeStatus(id, status) {
-    return this.#products.changeStatus(id, status);
+  changeStatus(id, status, options) {
+    return this.#products.changeStatus(id, status, options);
   }
 
   /**
@@ -82,15 +86,15 @@ export class ProductService {
   }
 
   /** Checks the items the product refers to, then completes the slug. */
-  async #prepare(values) {
-    const missing = await this.#products.findMissingReferences(values);
+  async #prepare(values, options) {
+    const missing = await this.#products.findMissingReferences(values, options);
     if (missing.length > 0) {
       throw new ValidationError('Some fields are invalid.', missing);
     }
     if (values.slug) {
       return values;
     }
-    const line = await this.#products.findProductLine(values.productLineId);
+    const line = await this.#products.findProductLine(values.productLineId, options);
     const slug = slugify(`${line.brand.name} ${values.name}`, 220);
     if (!slug) {
       throw new ValidationError('Some fields are invalid.', [
