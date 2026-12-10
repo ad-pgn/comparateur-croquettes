@@ -39,8 +39,18 @@ const choices = (items) => items.map((item) => ({ value: String(item.id), label:
  * @param {(path: string) => void} props.onFieldEdited Removes the message of a field once it is changed.
  * @param {object} props.options Choices of the form.
  * @param {(event: import('react').FormEvent) => void} props.onSubmit
+ * @param {boolean} [props.verificationLocked] Product created from an import: it is saved unverified (RG-19).
  */
-export default function ProductForm({ id, form, onChange, errors, onFieldEdited, options, onSubmit }) {
+export default function ProductForm({
+  id,
+  form,
+  onChange,
+  errors,
+  onFieldEdited,
+  options,
+  onSubmit,
+  verificationLocked = false,
+}) {
   const pendingFocus = useRef(null);
   const announcer = useRef(null);
 
@@ -474,8 +484,16 @@ export default function ProductForm({ id, form, onChange, errors, onFieldEdited,
           id={fieldId('verified')}
           label="Données vérifiées sur la source officielle"
           checked={form.verified}
+          disabled={verificationLocked}
+          aria-describedby={verificationLocked ? 'product-verified-note' : undefined}
           onChange={(event) => setField('verified', event.target.checked)}
         />
+        {verificationLocked && (
+          <p id="product-verified-note" className={styles.note}>
+            Un produit importé est créé non vérifié (RG-19) : cochez cette case sur sa fiche, une fois les données
+            vérifiées sur l’étiquette.
+          </p>
+        )}
       </section>
     </form>
   );

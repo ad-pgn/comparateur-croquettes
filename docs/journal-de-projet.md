@@ -1425,7 +1425,28 @@
 - Tests : les tests n'appellent jamais l'API ; six réponses réelles enregistrées le 10/12/2026 servent de jeux
   d'essai (produit riche, produit pauvre, aliment humide, code inconnu, autre type de produit). 22 tests unitaires
   (conversion, erreurs, limite d'appels, service, configuration) et 9 tests d'intégration (MySQL et MongoDB réels).
-- La page du back-office suit dans une seconde pull request.
+- La page du back-office suit dans une seconde pull request (entrée suivante).
+
+### Issue #32 — US-20 Importer un produit depuis Open Pet Food Facts, partie interface (10/12/2026)
+- Écran E9 (`/back-office/imports`, entrée « Imports » de la barre latérale et bouton « Importer par code-barres » de la
+  liste des produits) : saisie du code-barres, contrôle de la clé avant tout appel, puis bloc « Produit trouvé » comme
+  sur la maquette (indicateurs de qualité, nom, marque reconnue ou non, poids, catégorie, pays, composition,
+  constituants non importés, attribution ODbL avec lien vers la fiche).
+- Chaque erreur de l'API a son message en français, sous le champ quand elle concerne le code-barres (déjà utilisé,
+  inconnu, pas un aliment pour animaux), en haut de page quand le service est en cause (indisponible, trop de
+  recherches, délai dépassé).
+- « Créer le produit à partir de ces données » ouvre le formulaire E8 à l'adresse `/back-office/imports/{id}` : il est
+  rempli avec la proposition (marque, espèce, type, nom, slug proposé, composition, format avec le code-barres, source
+  Open Pet Food Facts). Un encadré liste ce qui reste à vérifier ou à compléter (marque non trouvée, type non reconnu,
+  poids inconnu) ; la case « Données vérifiées » est désactivée (RG-19).
+- Décision : l'adresse contient l'identifiant de l'import → la page peut être rechargée, la proposition étant refaite
+  depuis la réponse stockée dans MongoDB, sans nouvel appel à l'API ; un import déjà utilisé ou rejeté affiche un
+  message et, s'il a servi, un lien vers le produit créé.
+- Simplification : pas de liste des imports ; l'entrée « Imports » ouvre directement l'écran E9.
+- Vérification visuelle avec un faux service Open Pet Food Facts local (réponses enregistrées) : recherche, erreurs,
+  formulaire pré-rempli, enregistrement (produit en brouillon non vérifié), import déjà utilisé.
+- Tests : 8 tests unitaires (contrôle du code-barres, messages d'erreur, indicateurs de qualité, formulaire pré-rempli
+  puis complété, notes).
 
 ## 6. Tests
 

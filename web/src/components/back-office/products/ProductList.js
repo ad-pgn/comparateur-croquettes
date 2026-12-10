@@ -129,7 +129,17 @@ export default function ProductList() {
 
   return (
     <div className={styles.page}>
-      <PageHeader title="Produits" actions={<Button href="/back-office/produits/nouveau">Nouveau produit</Button>} />
+      <PageHeader
+        title="Produits"
+        actions={
+          <>
+            <Button href="/back-office/imports" variant="secondary">
+              Importer par code-barres
+            </Button>
+            <Button href="/back-office/produits/nouveau">Nouveau produit</Button>
+          </>
+        }
+      />
       <StatusMessage>{message}</StatusMessage>
 
       <form role="search" aria-label="Filtrer les produits" className={styles.filters} onSubmit={filter}>
