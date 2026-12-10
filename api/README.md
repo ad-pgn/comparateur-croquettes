@@ -15,6 +15,7 @@ npm test                  # unit tests (Vitest, Supertest): no database needed
 npm run test:integration  # integration tests against the Docker databases and Mailpit (credentials from .env)
 npm run mail:test -- a@b.fr # send an example email (visible in Mailpit, http://localhost:8025)
 npm run admin:create      # create an administrator account (questions in the terminal)
+npm run catalog:import    # load the catalogue data files of database/catalog/ into MySQL (see below)
 npm run lint              # ESLint (must report nothing, see CONTRIBUTING.md)
 npm run format            # format the code with Prettier
 ```
@@ -55,6 +56,33 @@ rules as a registration: valid and unused address, password meeting RG-15, Argon
 
 Every route under `/api/admin` (back office, US-15) is reserved for administrators: `src/routes/admin.js` checks the
 role once, before all its routes (401 without session, 403 for a member), so a route added later cannot forget it.
+
+## Catalogue import
+
+`npm run catalog:import` loads the data files of `database/catalog/` (61 products, see
+[database/catalog/README.md](../database/catalog/README.md)) into MySQL. The containers must be started.
+
+```powershell
+npm run catalog:import -- --dry-run   # check everything and show the result, save nothing
+npm run catalog:import                # import every file (products saved as drafts)
+npm run catalog:import -- --publish   # also publish the products that meet the conditions of RG-10
+npm run catalog:import -- ../database/catalog/acana.json   # import some files only
+```
+
+- Same rules as the back office: every write goes through the services (`BrandService`, `ReferenceService`,
+  `ProductService`, `PriceRecordService`) after the validation of their form (`src/services/CatalogImportService.js`).
+  The files are first checked with `catalogFileSchema`.
+- Missing brands, product lines, ingredients, additives and sellers are created from their unique name. The fixed
+  reference lists (species, food types, life stages, sizes, needs, constituents) must already contain the names used.
+- One transaction per product, with what it needs, its parts and its price records: a product in error saves
+  nothing and does not stop the others. Repositories accept the transaction of the caller; their own transaction
+  then becomes a savepoint inside it.
+- Can be run again: a product with the same slug is updated (its package sizes are matched by weight and keep their
+  price records), and a price already recorded (same package size, seller and date) is not recorded twice. The file
+  is the reference: an update made in the back office on an imported product is replaced by the content of the file.
+- A dry run does everything, then rolls each transaction back.
+- Summary at the end: products created, updated, in error (with the reason), published; exit code 1 if a file or a
+  product is in error.
 
 ## Database access
 

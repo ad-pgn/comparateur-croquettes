@@ -155,15 +155,16 @@ export class ReferenceRepository {
   /**
    * @param {string} reference
    * @param {object} values Validated fields.
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<object>} The created item.
    * @throws {ConflictError} A unique value is already used (409 `ALREADY_EXISTS`).
    */
-  async create(reference, values) {
+  async create(reference, values, { transaction } = {}) {
     const table = REFERENCE_TABLES[reference];
-    const data = table.dogSpecies ? { ...values, speciesId: await this.#dogSpeciesId() } : values;
+    const data = table.dogSpecies ? { ...values, speciesId: await this.#dogSpeciesId(transaction) } : values;
     try {
-      const row = await this.#model(table).create(data);
-      return this.findById(reference, row.id);
+      const row = await this.#model(table).create(data, { transaction });
+      return this.findById(reference, row.id, { transaction });
     } catch (error) {
       throw translateUniqueError(error, table.unique);
     }
@@ -236,8 +237,8 @@ export class ReferenceRepository {
     return [...table.fields, [count, table.usage.field ?? 'productCount']];
   }
 
-  async #dogSpeciesId() {
-    const species = await this.#models.Species.findOne({ where: { name: DOG_SPECIES_NAME } });
+  async #dogSpeciesId(transaction) {
+    const species = await this.#models.Species.findOne({ where: { name: DOG_SPECIES_NAME }, transaction });
     if (!species) {
       throw new Error(`The species "${DOG_SPECIES_NAME}" is missing from the reference data.`);
     }

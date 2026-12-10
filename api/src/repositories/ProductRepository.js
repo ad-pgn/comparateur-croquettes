@@ -129,13 +129,15 @@ export class ProductRepository {
    * Product line and its brand, to make the slug of a product.
    *
    * @param {number} id
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<{ id: number, name: string, brand: { id: number, name: string } } | null>}
    */
-  async findProductLine(id) {
+  async findProductLine(id, { transaction } = {}) {
     const { ProductLine, Brand } = this.#models;
     const line = await ProductLine.findByPk(id, {
       attributes: ['id', 'name'],
       include: [{ model: Brand, as: 'brand', attributes: ['id', 'name'] }],
+      transaction,
     });
     return line ? line.get({ plain: true }) : null;
   }
@@ -144,9 +146,10 @@ export class ProductRepository {
    * Checks that every item the product refers to exists: product line, species, food type and reference items.
    *
    * @param {object} values Validated product.
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<{ field: string, message: string }[]>} One error per missing item, with its path.
    */
-  async findMissingReferences(values) {
+  async findMissingReferences(values, { transaction } = {}) {
     const { ProductLine, Species, FoodType, LifeStage, BodySize, SpecificNeed } = this.#models;
     const { Ingredient, Constituent, Additive } = this.#models;
     const checks = [
@@ -173,7 +176,8 @@ export class ProductRepository {
           return [];
         }
         const ids = entries.map(([, id]) => id);
-        const found = new Set((await model.findAll({ attributes: ['id'], where: { id: ids } })).map((row) => row.id));
+        const rows = await model.findAll({ attributes: ['id'], where: { id: ids }, transaction });
+        const found = new Set(rows.map((row) => row.id));
         return entries.filter(([, id]) => !found.has(id)).map(([field]) => ({ field, message }));
       }),
     );
@@ -333,13 +337,15 @@ export class ProductRepository {
    *
    * @param {number} id
    * @param {'draft' | 'published' | 'archived'} status
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<object>} The complete product.
    * @throws {NotFoundError}
    * @throws {BusinessRuleError} Conditions of publication not met (422, with the missing items).
    */
-  async changeStatus(id, status) {
+  async changeStatus(id, status, { transaction: parent } = {}) {
     const { Product } = this.#models;
-    await this.#sequelize.transaction(async (transaction) => {
+    // With the transaction of a caller, the work is a savepoint inside it: cancelled alone if it fails.
+    await this.#sequelize.transaction({ transaction: parent }, async (transaction) => {
       const product = await Product.findByPk(id, { attributes: ['id', 'status'], transaction, lock: true });
       if (!product) {
         throw new NotFoundError();
@@ -352,7 +358,7 @@ export class ProductRepository {
       }
       await Product.update({ status, version: this.#sequelize.literal('version + 1') }, { where: { id }, transaction });
     });
-    return this.findById(id);
+    return this.findById(id, { transaction: parent });
   }
 
   /**
@@ -404,10 +410,11 @@ export class ProductRepository {
    * Creates a product, always as a draft, with all its parts, in one transaction.
    *
    * @param {object} values Validated product, with its slug.
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<object>} The complete product.
    */
-  async create(values) {
-    return this.#write(values, async (transaction) => {
+  async create(values, { transaction: parent } = {}) {
+    return this.#write(values, parent, async (transaction) => {
       const product = await this.#models.Product.create(
         { ...pick(values, PRODUCT_COLUMNS), status: 'draft', version: 0 },
         { transaction },
@@ -426,14 +433,15 @@ export class ProductRepository {
    *
    * @param {number} id
    * @param {object} values Validated product, with its slug and the `version` read.
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<object>} The complete product, with its new version.
    * @throws {NotFoundError}
    * @throws {ConflictError} Saved by someone else in the meantime (409 `VERSION_CONFLICT`).
    * @throws {BusinessRuleError} The product is published and would no longer meet RG-10 (422).
    */
-  async replace(id, values) {
+  async replace(id, values, { transaction: parent } = {}) {
     const { Product, Packaging } = this.#models;
-    return this.#write(values, async (transaction) => {
+    return this.#write(values, parent, async (transaction) => {
       const [updated] = await Product.update(
         { ...pick(values, PRODUCT_COLUMNS), version: this.#sequelize.literal('version + 1') },
         { where: { id, version: values.version }, transaction },
@@ -460,12 +468,13 @@ export class ProductRepository {
 
   /**
    * Runs `work` in a transaction, then reads the saved product. The errors of MySQL are turned into answers of
-   * the API: a slug or a barcode already used (409), an item deleted in the meantime (400).
+   * the API: a slug or a barcode already used (409), an item deleted in the meantime (400). With the transaction
+   * of a caller (`parent`), the work is a savepoint inside it: cancelled alone if it fails.
    */
-  async #write(values, work) {
+  async #write(values, parent, work) {
     try {
-      const id = await this.#sequelize.transaction(work);
-      return this.findById(id);
+      const id = await this.#sequelize.transaction({ transaction: parent }, work);
+      return this.findById(id, { transaction: parent });
     } catch (error) {
       if (MISSING_PARENT_CODES.includes(error?.parent?.code)) {
         throw new ValidationError('An item used by this product no longer exists. Reload the form.');

@@ -1375,6 +1375,31 @@
   classement) : 466 lignes conformes, aucun écart. Ces 11 produits ont le statut « vérifié » ; les 50 autres restent
   « non vérifié » jusqu'à leur contrôle dans le back-office.
 
+### Issue #97 — Script d'import du catalogue (10/12/2026)
+- Commande `npm run catalog:import` (dossier `api`) : lit les fichiers de `database/catalog/`, les vérifie avec le schéma
+  du catalogue, puis enregistre chaque produit. Options : `--dry-run` (tout est fait et vérifié, rien n'est enregistré),
+  `--publish` (publie les produits qui remplissent la RG-10) ; on peut aussi donner des fichiers précis.
+- Décision : passer par les services du back-office → un produit importé respecte exactement les règles d'un produit
+  saisi (validation des formulaires, références existantes, RG-10, RG-18) → alternative écartée : insérer directement
+  en SQL, plus rapide mais avec des règles écrites une seconde fois → conséquence : les dépôts acceptent la transaction
+  de l'appelant.
+- Une transaction par produit, avec les éléments qu'il crée (marque, gamme, ingrédients, additifs, enseignes), ses
+  parties et ses relevés de prix. Les dépôts ouvraient leur propre transaction ; avec celle de l'import, Sequelize en
+  fait un point de sauvegarde (`SAVEPOINT`) à l'intérieur : un produit en erreur n'enregistre rien, pas même
+  l'ingrédient créé pour lui, et n'empêche pas les autres.
+- Essai à blanc : le même code que l'import réel, la transaction de chaque produit étant annulée à la fin ; le résultat
+  affiché est donc celui qu'aurait l'import.
+- Rejouable : un produit de même slug est mis à jour (ses formats sont retrouvés par leur poids et gardent leurs
+  relevés) ; un relevé de même format, même enseigne et même date n'est pas recréé. Le fichier fait foi : une
+  modification faite dans le back-office sur un produit importé est remplacée au prochain import.
+- Bilan affiché à la fin (produits créés, mis à jour, en erreur avec la raison, publiés, relevés ajoutés, références
+  créées) ; code de sortie 1 en cas d'erreur.
+- Résultat sur la base locale : 61 produits créés, 150 relevés, 351 références créées en 8 secondes ; second import :
+  61 produits mis à jour, aucun relevé ni aucune référence en plus ; `--publish` publie les 11 produits vérifiés, les
+  50 autres restent en brouillon (« The data must be verified. »).
+- Tests : 5 tests d'intégration sur un petit fichier d'exemple (essai à blanc sans écriture, création, produit invalide
+  refusé sans données partielles, second import sans doublon, nouveau relevé et publication selon la RG-10).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

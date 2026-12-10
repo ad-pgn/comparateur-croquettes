@@ -19,7 +19,8 @@
     "format": "prettier --write . ../shared --ignore-path ../.gitignore --ignore-path ../.prettierignore",
     "format:check": "prettier --check . ../shared --ignore-path ../.gitignore --ignore-path ../.prettierignore",
     "mail:test": "node --env-file-if-exists=.env scripts/send-test-email.js",
-    "admin:create": "node --env-file-if-exists=.env scripts/create-admin.js"
+    "admin:create": "node --env-file-if-exists=.env scripts/create-admin.js",
+    "catalog:import": "node --env-file-if-exists=.env scripts/import-catalog.js"
   },
   "license": "UNLICENSED",
   "dependencies": {

@@ -40,9 +40,12 @@ export class BrandService {
     return brand;
   }
 
-  /** @param {{ name: string, websiteUrl?: string | null }} values */
-  createBrand(values) {
-    return this.#brands.createBrand({ ...values, slug: slugify(values.name) });
+  /**
+   * @param {{ name: string, websiteUrl?: string | null }} values
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
+   */
+  createBrand(values, options) {
+    return this.#brands.createBrand({ ...values, slug: slugify(values.name) }, options);
   }
 
   /**
@@ -78,13 +81,14 @@ export class BrandService {
 
   /**
    * @param {{ name: string, brandId: number }} values
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @throws {ValidationError} The brand does not exist.
    */
-  async createProductLine(values) {
-    if (!(await this.#brands.findBrand(values.brandId))) {
+  async createProductLine(values, options) {
+    if (!(await this.#brands.findBrand(values.brandId, options))) {
       throw new ValidationError('Some fields are invalid.', [{ field: 'brandId', message: 'Unknown brand.' }]);
     }
-    return this.#brands.createProductLine({ ...values, slug: slugify(values.name) });
+    return this.#brands.createProductLine({ ...values, slug: slugify(values.name) }, options);
   }
 
   /**

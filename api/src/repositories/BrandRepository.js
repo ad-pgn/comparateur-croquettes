@@ -82,21 +82,23 @@ export class BrandRepository {
 
   /**
    * @param {number} id
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<object | null>}
    */
-  async findBrand(id) {
-    const row = await this.#Brand.findByPk(id, { attributes: this.#brandAttributes() });
+  async findBrand(id, { transaction } = {}) {
+    const row = await this.#Brand.findByPk(id, { attributes: this.#brandAttributes(), transaction });
     return row ? row.get({ plain: true }) : null;
   }
 
   /**
    * @param {{ name: string, slug: string, websiteUrl?: string | null }} values
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @throws {ConflictError} Name already used (409 `ALREADY_EXISTS`).
    */
-  async createBrand(values) {
+  async createBrand(values, { transaction } = {}) {
     try {
-      const row = await this.#Brand.create(values);
-      return this.findBrand(row.id);
+      const row = await this.#Brand.create(values, { transaction });
+      return this.findBrand(row.id, { transaction });
     } catch (error) {
       throw translateUniqueError(error, BRAND_UNIQUE);
     }
@@ -158,21 +160,23 @@ export class BrandRepository {
 
   /**
    * @param {number} id
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<object | null>}
    */
-  async findProductLine(id) {
-    const row = await this.#ProductLine.findByPk(id, { attributes: this.#lineAttributes() });
+  async findProductLine(id, { transaction } = {}) {
+    const row = await this.#ProductLine.findByPk(id, { attributes: this.#lineAttributes(), transaction });
     return row ? row.get({ plain: true }) : null;
   }
 
   /**
    * @param {{ name: string, slug: string, brandId: number }} values
+   * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @throws {ConflictError} Name already used in this brand (409 `ALREADY_EXISTS`).
    */
-  async createProductLine(values) {
+  async createProductLine(values, { transaction } = {}) {
     try {
-      const row = await this.#ProductLine.create(values);
-      return this.findProductLine(row.id);
+      const row = await this.#ProductLine.create(values, { transaction });
+      return this.findProductLine(row.id, { transaction });
     } catch (error) {
       throw translateUniqueError(error, LINE_UNIQUE);
     }

@@ -71,7 +71,7 @@ describe('BrandService', () => {
     await service.updateBrand(1, { name: 'Nature Santé Plus' });
     await service.updateBrand(1, { websiteUrl: null });
 
-    expect(repository.createBrand).toHaveBeenCalledWith({ name: 'Nature & Santé', slug: 'nature-sante' });
+    expect(repository.createBrand).toHaveBeenCalledWith({ name: 'Nature & Santé', slug: 'nature-sante' }, undefined);
     expect(repository.updateBrand).toHaveBeenNthCalledWith(1, 1, {
       name: 'Nature Santé Plus',
       slug: 'nature-sante-plus',
