@@ -1,5 +1,6 @@
 import { createApp } from './app.js';
 import { SessionStore } from './auth/SessionStore.js';
+import { OpenPetFoodFactsClient } from './clients/OpenPetFoodFactsClient.js';
 import { loadConfig } from './config/index.js';
 import { createMongoCheck, createMongoClient } from './database/mongodb.js';
 import { createMysqlCheck, createSequelize } from './database/mysql.js';
@@ -7,6 +8,7 @@ import { EmailService } from './email/EmailService.js';
 import { createMailTransport } from './email/transport.js';
 import { initModels } from './models/index.js';
 import { BrandRepository } from './repositories/BrandRepository.js';
+import { ImportRepository } from './repositories/ImportRepository.js';
 import { PriceRecordRepository } from './repositories/PriceRecordRepository.js';
 import { ProductRepository } from './repositories/ProductRepository.js';
 import { PasswordResetTokenRepository } from './repositories/PasswordResetTokenRepository.js';
@@ -15,6 +17,7 @@ import { UserRepository } from './repositories/UserRepository.js';
 import { AuthService } from './services/AuthService.js';
 import { BrandService } from './services/BrandService.js';
 import { HealthService } from './services/HealthService.js';
+import { ImportService } from './services/ImportService.js';
 import { PasswordResetService } from './services/PasswordResetService.js';
 import { PasswordService } from './services/PasswordService.js';
 import { PriceRecordService } from './services/PriceRecordService.js';
@@ -87,7 +90,14 @@ async function main() {
 
   const referenceService = new ReferenceService({ referenceRepository: new ReferenceRepository({ models }) });
   const brandService = new BrandService({ brandRepository: new BrandRepository({ models }) });
-  const productService = new ProductService({ productRepository: new ProductRepository({ models }) });
+  const productRepository = new ProductRepository({ models });
+  const productService = new ProductService({ productRepository });
+  const importService = new ImportService({
+    importRepository: new ImportRepository({ db: mongoDb }),
+    openPetFoodFactsClient: new OpenPetFoodFactsClient(config.opff),
+    productRepository,
+    productService,
+  });
   const priceRecordService = new PriceRecordService({ priceRecordRepository: new PriceRecordRepository({ models }) });
 
   const app = createApp({
@@ -99,6 +109,7 @@ async function main() {
     brandService,
     productService,
     priceRecordService,
+    importService,
     sessionStore,
   });
   const server = app.listen(config.port, () => {

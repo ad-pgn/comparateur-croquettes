@@ -33,9 +33,11 @@ or if MySQL or MongoDB cannot be reached.
 | `src/services/`     | Business rules and transactions                                                                                                                                                               |
 | `src/calculators/`  | Pure business calculations (price per kg, dry matter)                                                                                                                                         |
 | `src/repositories/` | Data access (MySQL through the models, MongoDB through the official driver)                                                                                                                   |
+| `src/clients/`      | Calls to external APIs: `OpenPetFoodFactsClient` (US-20)                                                                                                                                      |
+| `src/mappers/`      | Pure conversion of external data: an Open Pet Food Facts response into a product proposal (US-20)                                                                                             |
 | `src/models/`       | Sequelize models: one per table of `database/init/01-schema.sql`, with their associations                                                                                                     |
 | `src/database/`     | Connections to MySQL (Sequelize) and MongoDB (official driver), health checks                                                                                                                 |
-| `src/validation/`   | Zod schemas of the requests: shared fields (`fields.js`), lists (`list.js`), password (RG-15), authentication, reference lists, brands, products, prices, catalogue files                     |
+| `src/validation/`   | Zod schemas of the requests: shared fields (`fields.js`), lists (`list.js`), password (RG-15), authentication, reference lists, brands, products, prices, catalogue files, imports            |
 | `src/auth/`         | Server-side sessions: MySQL session store, session middleware, opening and closing a session                                                                                                  |
 | `src/email/`        | Email sending: SMTP transport (Nodemailer), `EmailService`, French templates                                                                                                                  |
 | `src/cli/`          | Helpers of the command-line scripts (questions in the terminal, hidden password)                                                                                                              |
@@ -83,6 +85,20 @@ npm run catalog:import -- ../database/catalog/acana.json   # import some files o
 - A dry run does everything, then rolls each transaction back.
 - Summary at the end: products created, updated, in error (with the reason), published; exit code 1 if a file or a
   product is in error.
+
+## Import from Open Pet Food Facts
+
+The back office pre-fills a product from its barcode (US-20, design: [docs/data-import.md](../docs/data-import.md)).
+
+- `POST /api/admin/imports` checks the barcode, refuses it if a package size already uses it (409), calls
+  `GET {OPFF_BASE_URL}/api/v3.5/product/{barcode}`, stores the raw response in MongoDB (`opff_imports`, status
+  `pending`) and returns the proposal for the product form, with data quality indicators.
+- `POST /api/admin/products` with the `importId` creates the completed product as an unverified draft with its
+  Open Pet Food Facts source (RG-19), then marks the import `mapped`; `PATCH /api/admin/imports/{id}` with
+  `{ "status": "rejected" }` discards it.
+- Settings (optional): `OPFF_BASE_URL` (`https://world.openpetfoodfacts.org` by default) and `OPFF_TIMEOUT_MS`
+  (10,000 by default). The API sends at most 10 calls per minute (the limit of Open Pet Food Facts is 15).
+- The tests never call Open Pet Food Facts: they read recorded responses (`tests/fixtures/opff/`).
 
 ## Database access
 

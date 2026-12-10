@@ -69,9 +69,12 @@ export class ForbiddenError extends AppError {
 
 /** The resource or the route does not exist (404). */
 export class NotFoundError extends AppError {
-  /** @param {string} [detail] */
-  constructor(detail = 'The requested resource does not exist.') {
-    super({ status: 404, code: 'NOT_FOUND', title: 'Not found', detail });
+  /**
+   * @param {string} [detail]
+   * @param {string} [code] More specific code, e.g. `UNKNOWN_BARCODE`.
+   */
+  constructor(detail = 'The requested resource does not exist.', code = 'NOT_FOUND') {
+    super({ status: 404, code, title: 'Not found', detail });
   }
 }
 
@@ -116,6 +119,23 @@ export class TooManyRequestsError extends AppError {
   /** @param {string} [detail] */
   constructor(detail = 'Too many attempts. Try again later.') {
     super({ status: 429, code: 'TOO_MANY_REQUESTS', title: 'Too many requests', detail });
+  }
+}
+
+/**
+ * An external service (Open Pet Food Facts) gave no usable answer (502), no more requests can be sent to it for now
+ * (503), or it did not answer in time (504). Nothing was saved.
+ */
+export class ExternalServiceError extends AppError {
+  /**
+   * @param {string} detail
+   * @param {object} [params]
+   * @param {502 | 503 | 504} [params.status]
+   * @param {string} [params.code]
+   */
+  constructor(detail, { status = 502, code = 'EXTERNAL_SERVICE_UNAVAILABLE' } = {}) {
+    const titles = { 502: 'Bad gateway', 503: 'Service unavailable', 504: 'Gateway timeout' };
+    super({ status, code, title: titles[status], detail });
   }
 }
 

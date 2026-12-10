@@ -1,4 +1,5 @@
 import { Op } from 'sequelize';
+import { equivalentGtins } from '../../../shared/gtin.js';
 import { BusinessRuleError, ConflictError, NotFoundError, ValidationError } from '../errors/AppError.js';
 import { findPage } from './pagination.js';
 import { escapeLike, isReferencedRowError, translateUniqueError } from './sql.js';
@@ -140,6 +141,22 @@ export class ProductRepository {
       transaction,
     });
     return line ? line.get({ plain: true }) : null;
+  }
+
+  /**
+   * Package size that already uses a barcode, written with or without leading zeros (import, US-20).
+   *
+   * @param {string} barcode Barcode with a valid check digit.
+   * @returns {Promise<{ id: number, ean: string, product: { id: number, name: string } } | null>}
+   */
+  async findPackagingByBarcode(barcode) {
+    const { Packaging, Product } = this.#models;
+    const packaging = await Packaging.findOne({
+      attributes: ['id', 'ean'],
+      where: { ean: { [Op.in]: equivalentGtins(barcode) } },
+      include: [{ model: Product, as: 'product', attributes: ['id', 'name'] }],
+    });
+    return packaging ? packaging.get({ plain: true }) : null;
   }
 
   /**

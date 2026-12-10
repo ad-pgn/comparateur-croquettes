@@ -45,6 +45,14 @@ const configSchema = z.object({
   MONGO_DATABASE: z.string().min(1).default('comparateur_croquettes'),
   MONGO_APP_USER: required,
   MONGO_APP_PASSWORD: required,
+
+  // Open Pet Food Facts (US-20): base address of the API, and time after which a call is given up.
+  OPFF_BASE_URL: z
+    .url({ protocol: /^https$/, error: 'Must be an https origin' })
+    .refine((value) => new URL(value).origin === value.replace(/\/$/, ''), 'Must be an origin, without path')
+    .transform((value) => new URL(value).origin)
+    .default('https://world.openpetfoodfacts.org'),
+  OPFF_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(10000),
 });
 
 /**
@@ -84,6 +92,13 @@ const configSchema = z.object({
  * @property {Readonly<MailConfig>} mail
  * @property {Readonly<DatabaseConfig>} mysql
  * @property {Readonly<DatabaseConfig>} mongo
+ * @property {Readonly<OpenPetFoodFactsConfig>} opff
+ */
+
+/**
+ * @typedef {object} OpenPetFoodFactsConfig
+ * @property {string} baseUrl Origin of the API, e.g. `https://world.openpetfoodfacts.org`.
+ * @property {number} timeoutMs Time after which a call is given up, in milliseconds.
  */
 
 /**
@@ -136,6 +151,10 @@ export function loadConfig(env = process.env) {
       database: values.MONGO_DATABASE,
       user: values.MONGO_APP_USER,
       password: values.MONGO_APP_PASSWORD,
+    }),
+    opff: Object.freeze({
+      baseUrl: values.OPFF_BASE_URL,
+      timeoutMs: values.OPFF_TIMEOUT_MS,
     }),
   });
 }

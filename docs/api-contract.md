@@ -212,9 +212,9 @@ The role is checked before the route is looked up: an unknown address under `/ap
 | GET | `/api/admin/price-records?product=12` | Price records of a product (history) | 200, 400 | US-19 |
 | GET | `/api/admin/price-records?outdated=true` | Price records to update (older than 90 days) | 200, 400 | US-19 |
 | DELETE | `/api/admin/price-records/{id}` | Delete a record typed by mistake | 204, 404, 422 | US-19 |
-| POST | `/api/admin/imports` | Import a barcode from Open Pet Food Facts; returns the pre-filled proposal | 201, 400, 404, 409, 502, 503, 504 | US-20 |
-| GET | `/api/admin/imports/{id}` | Import and its proposal | 200, 404 | US-20 |
-| PATCH | `/api/admin/imports/{id}` | Reject an import (`status: rejected`) | 200, 400, 404 | US-20 |
+| POST | `/api/admin/imports` | Import a barcode from Open Pet Food Facts; returns the pre-filled proposal | 201, 400, 404, 409, 422, 502, 503, 504 | US-20 |
+| GET | `/api/admin/imports/{id}` | Import and its proposal | 200, 400, 404 | US-20 |
+| PATCH | `/api/admin/imports/{id}` | Reject an import (`status: rejected`) | 200, 400, 404, 409 | US-20 |
 
 `{reference}` is one of: `ingredients`, `additives`, `constituents`, `specific-needs`, `life-stages`, `body-sizes`.
 
@@ -259,6 +259,14 @@ The role is checked before the route is looked up: an unknown address under `/ap
 - The product is saved with all its parts in one transaction: if one part is refused, nothing is saved.
 - `PUT` replaces the product. Package sizes are matched by `id`: a kept package size keeps its price records; a package size missing from the body is deleted with its price records; an `id` that is not a package size of this product returns 400.
 - The response is the complete product: the body fields plus `id`, `status`, `version`, `createdAt`, `updatedAt`, `brand`, `productLine`, and the names of the ingredients, constituents (in their display order) and additives.
+
+**Import from Open Pet Food Facts (US-20)**, design in [data-import.md](data-import.md):
+
+- Body of `POST /api/admin/imports`: `{ "barcode": "3700260215691" }` (8, 12, 13 or 14 digits with a valid check digit, otherwise 400 before any call).
+- Errors, nothing being stored: barcode already used by a package size, in any writing with leading zeros: 409 `BARCODE_ALREADY_USED`; unknown to Open Pet Food Facts: 404 `UNKNOWN_BARCODE`; product of another type (food, cosmetics…): 422 `NOT_PET_FOOD`; network error, server error or unexpected answer: 502 `OPFF_UNAVAILABLE`; too many calls (more than 10 per minute from the API, or 429/503 from Open Pet Food Facts): 503 `OPFF_RATE_LIMITED`; no answer in time: 504 `OPFF_TIMEOUT`.
+- Response (201, and `GET`): `id`, `barcode`, `apiVersion`, `fetchedAt`, `status` (`pending`, `mapped`, `rejected`), `productId`, `proposal` (fields of the product form: `brandId` found by slug or `null`, `productLineId` always `null`, `speciesId`, `foodTypeId`, `name`, `labelComposition`, `verificationStatus: unverified`, `packagings` with the barcode and the weight in grams if known, `sources` with the Open Pet Food Facts source) and `opff` (indicators shown to the administrator: `url`, `brands`, `quantity`, `categories`, `countries`, `completeness` in %, `ingredientsCompleted`, `nutritionFactsCompleted`, `lastModifiedOn`). The analytical constituents and the additives are never proposed.
+- `POST /api/admin/products` with `importId`: the import must be pending (unknown: 400 on `importId`; already saved or discarded: 409 `IMPORT_NOT_PENDING`). The product is created `unverified` whatever the body says, and the Open Pet Food Facts source is added if the body has none (RG-19); then the import becomes `mapped`.
+- `PATCH /api/admin/imports/{id}` with `{ "status": "rejected" }`: only a pending import can be discarded (otherwise 409 `IMPORT_NOT_PENDING`).
 
 **Concurrent modification (RG-18)**: `PUT /api/admin/products/{id}` compares the `version` sent with the stored one. If they differ, the update is refused with 409 and the code `VERSION_CONFLICT`; the administrator reloads the product. The version is checked and increased by the same SQL statement (`UPDATE … SET version = version + 1 WHERE product_id = ? AND version = ?`), so that of two simultaneous saves of the same version, only one passes.
 

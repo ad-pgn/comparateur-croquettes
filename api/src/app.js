@@ -4,6 +4,7 @@ import { createSessionMiddleware } from './auth/sessions.js';
 import { AuthController } from './controllers/AuthController.js';
 import { BrandController } from './controllers/BrandController.js';
 import { HealthController } from './controllers/HealthController.js';
+import { ImportController } from './controllers/ImportController.js';
 import { PriceRecordController } from './controllers/PriceRecordController.js';
 import { ProductController } from './controllers/ProductController.js';
 import { ReferenceController } from './controllers/ReferenceController.js';
@@ -25,6 +26,7 @@ import { HealthService } from './services/HealthService.js';
  * @param {import('./services/BrandService.js').BrandService} [params.brandService]
  * @param {import('./services/ProductService.js').ProductService} [params.productService]
  * @param {import('./services/PriceRecordService.js').PriceRecordService} [params.priceRecordService]
+ * @param {import('./services/ImportService.js').ImportService} [params.importService]
  * @param {ReturnType<import('./middlewares/rateLimit.js').createRateLimits>} [params.rateLimits] Limits of the
  *   sensitive routes (tests may use lower ones).
  * @param {import('express-session').Store} [params.sessionStore] MySQL store in production; in-memory when omitted (tests).
@@ -40,6 +42,7 @@ export function createApp({
   brandService,
   productService,
   priceRecordService,
+  importService,
   rateLimits,
   sessionStore,
   logger = console,
@@ -65,8 +68,9 @@ export function createApp({
   const authController = new AuthController({ authService, passwordResetService });
   const referenceController = new ReferenceController({ referenceService });
   const brandController = new BrandController({ brandService });
-  const productController = new ProductController({ productService });
+  const productController = new ProductController({ productService, importService });
   const priceRecordController = new PriceRecordController({ priceRecordService });
+  const importController = new ImportController({ importService });
   app.use(
     '/api',
     createApiRouter(
@@ -77,6 +81,7 @@ export function createApp({
         brandController,
         productController,
         priceRecordController,
+        importController,
       },
       rateLimits,
     ),

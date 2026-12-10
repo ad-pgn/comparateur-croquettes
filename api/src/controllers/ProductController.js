@@ -5,12 +5,18 @@ export class ProductController {
   /** @type {import('../services/ProductService.js').ProductService} */
   #productService;
 
+  /** @type {import('../services/ImportService.js').ImportService | undefined} */
+  #importService;
+
   /**
    * @param {object} deps
    * @param {import('../services/ProductService.js').ProductService} deps.productService
+   * @param {import('../services/ImportService.js').ImportService} [deps.importService] Product completed from an
+   *   import (US-20).
    */
-  constructor({ productService }) {
+  constructor({ productService, importService }) {
     this.#productService = productService;
+    this.#importService = importService;
   }
 
   /** `GET /api/admin/products`: one page of the products, whatever their status. */
@@ -29,9 +35,15 @@ export class ProductController {
     res.json({ data: await this.#productService.get(req.validated.params.id) });
   };
 
-  /** `POST /api/admin/products`: 201 with the complete product, created as a draft. */
+  /**
+   * `POST /api/admin/products`: 201 with the complete product, created as a draft. With an `importId`, the product
+   * comes from Open Pet Food Facts: it is created unverified and the import is linked to it (RG-19).
+   */
   create = async (req, res) => {
-    const product = await this.#productService.create(req.validated.body);
+    const { importId, ...values } = req.validated.body;
+    const product = importId
+      ? await this.#importService.createProduct({ importId, ...values })
+      : await this.#productService.create(values);
     res.status(201).location(`/api/admin/products/${product.id}`).json({ data: product });
   };
 

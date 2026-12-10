@@ -4,3 +4,6 @@ node_modules/
 out/
 coverage/
 package-lock.json
+
+# Raw responses of Open Pet Food Facts, kept exactly as received (test fixtures)
+api/tests/fixtures/opff/

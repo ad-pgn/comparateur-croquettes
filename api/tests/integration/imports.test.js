@@ -46,6 +46,21 @@ describe('ImportRepository (MongoDB, application user)', () => {
     expect(await repository.findById('not-an-id')).toBeNull();
   });
 
+  it('links a pending import to its product, or discards it, only once', async () => {
+    const mapped = await repository.create(newImport());
+    const mappedAt = new Date('2026-12-10T15:00:00Z');
+
+    expect(await repository.markMapped(mapped.id, 42, mappedAt)).toBe(true);
+    expect(await repository.findById(mapped.id)).toMatchObject({ status: 'mapped', productId: 42, mappedAt });
+    expect(await repository.markMapped(mapped.id, 43)).toBe(false);
+    expect(await repository.markRejected(mapped.id)).toBe(false);
+
+    const rejected = await repository.create(newImport());
+    expect(await repository.markRejected(rejected.id)).toBe(true);
+    expect(await repository.findById(rejected.id)).toMatchObject({ status: 'rejected', productId: null });
+    expect(await repository.markRejected('not-an-id')).toBe(false);
+  });
+
   it('is protected by the collection validator', async () => {
     await expect(repository.create(newImport({ barcode: '12AB' }))).rejects.toMatchObject({ code: 121 });
   });

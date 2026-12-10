@@ -1,8 +1,8 @@
 # Data import from Open Pet Food Facts
 
-> Status: validated during the design phase (issue #7). Implemented so far: the `opff_imports` collection, its validator,
-> its indexes and the `ImportRepository` (issue #61, see `database/mongo-init/`). The import flow itself is implemented
-> with user story US-20 (milestone M4).
+> Status: validated during the design phase (issue #7). Implemented: the `opff_imports` collection, its validator, its
+> indexes and the `ImportRepository` (issue #61, see `database/mongo-init/`); the import flow of the API (US-20, issue
+> #32: `OpenPetFoodFactsClient`, `mapImport()`, `ImportService`). The back-office page follows in a second pull request.
 
 ## 1. Purpose
 
@@ -39,9 +39,10 @@ Data access uses the **official MongoDB Node.js driver**, wrapped in an `ImportR
 | Topic | Rule |
 |---|---|
 | Base URL | `https://world.openpetfoodfacts.org` (same API as Open Food Facts) |
-| Version | API v3 (v2 is deprecated). The sub-version is **pinned in the URL** because the product schema changes frequently (for example, a new nutrition facts structure in v3.5) |
-| Endpoint | `GET /api/v3.x/product/{barcode}` |
-| Identification | A custom `User-Agent` is mandatory: `comparateur-croquettes/<version> (<contact email>)`; read operations need no other authentication |
+| Version | API v3 (v2 is deprecated). The sub-version is **pinned in the URL** because the product schema changes frequently (for example, a new nutrition facts structure in v3.5). Pinned version: **v3.5** |
+| Endpoint | `GET /api/v3.5/product/{barcode}` |
+| Identification | A custom `User-Agent` is mandatory, with a contact: `comparateur-croquettes/0.1.0 (https://github.com/ad-pgn/comparateur-croquettes)` (the repository, rather than a personal email address); read operations need no other authentication |
+| Product type | Without `product_type`, a barcode unknown to Open Pet Food Facts and a product of another Open Food Facts database (food, cosmetics…) both answer 404, with a different `result.id`: `product_not_found` or `product_found_with_a_different_product_type`. With `product_type=all`, the second case answers a 302 redirection to the other database. Decision: no `product_type`, and no redirection followed (checked on 10 December 2026) |
 | Rate limits | 15 product reads per minute per IP address; 10 searches per minute; exceeding them may lead to an IP ban. Bulk needs (more than a few hundred products) must use the data exports instead |
 | Data quality | No guarantee of accuracy or completeness; the user assumes the risk |
 | Licences | Database: ODbL. Individual contents: Database Contents License. Images: CC BY-SA (may contain copyrighted elements) |
@@ -58,6 +59,16 @@ A real response (barcode `3182550846127`, a Royal Canin dry food sold in France,
 - last modification in October 2022.
 
 On product web pages, the percentages shown next to analytical constituents are often **category averages** ("compared to: dog food"), not the values of the product itself.
+
+Three dog foods retrieved in December 2026 with API v3.5 confirm it (recorded in `api/tests/fixtures/opff/`):
+
+- Ultima Spécial Mini Senior (dry food, completeness 57.5 %): the ingredient list was read automatically from a photo
+  and contains errors (« RÉ LES ALIMENT COMPLET », « huile de pisson »), with the English text of the bag appended; no
+  quantity; the nutrition facts give 2.7 % protein and 103 kJ per 100 g, impossible for a dry food.
+- Real Nature True Country (wet food, 800 g, completeness 78.8 %): a clean ingredient list, but 1.25 % protein for
+  74 % moisture, far below the usual values of a wet food; the crude fibre and ash are kept with the unit `%`.
+- The analytical constituents of pet food have no stable structure: some are known nutrients (`proteins`, `fat`,
+  `crude-fibre`), others stay unknown (`unknown_nutrients_tags`: `cendres-brutes`, `eau`).
 
 Consequences:
 
@@ -97,6 +108,13 @@ sequenceDiagram
     API->>Mongo: Link import to product (status: mapped)
     API-->>BO: 201 Created
 ```
+
+The administrator can also discard the proposal: `PATCH /api/admin/imports/{id}` with `{ "status": "rejected" }`.
+`GET /api/admin/imports/{id}` makes the proposal again from the stored response, without calling the API.
+
+MySQL and MongoDB share no transaction. The product is created first; if the import cannot be linked afterwards
+(MongoDB unavailable), the product is kept and the error is logged on the server. The import then stays `pending`,
+and its barcode, saved on the package size, prevents a second import of the same product.
 
 The product cannot be created automatically: `product.product_line_id`, `species_id` and `food_type_id` are mandatory, and Open Pet Food Facts does not know the product lines of the catalogue. An administrator must at least choose the product line before saving.
 
@@ -144,36 +162,40 @@ Indexes:
 
 ## 7. Field mapping
 
-Verified on a real API v3 response. Nutrition and additive fields will be confirmed during the implementation of US-20, with the pinned API version and a product that has nutrition data.
+Verified on real API v3.5 responses (US-20). The mapping is a pure function, `mapImport()` (`api/src/mappers/openPetFoodFacts.js`): it can be run again on stored responses.
 
 | Open Pet Food Facts field | Target | Rule |
 |---|---|---|
 | `code` | `packaging.ean`, `data_source.external_id` | Barcode as text |
 | `product_type` | — | Must be `petfood`, otherwise the import is refused |
 | `product_name_fr`, then `product_name` | `product.name` | French field first, generic field as fallback |
-| `brands` | `product_line.brand_id` (proposal) | Matched with existing brands by slug; never created automatically |
-| `product_quantity` + `product_quantity_unit` | `packaging.net_weight_g` | Converted to grams (`kg` × 1000) |
-| `ingredients_text_fr`, then `ingredients_text` | `product.label_composition` | To be checked against the label |
-| `categories_tags` | `species_id`, `food_type_id` (proposals) | e.g. `en:dog-food` suggests the dog species; final choice by the administrator |
+| `brands` | Brand proposed in the form (`brandId`) | Each brand of the comma-separated list is compared with the existing brands by slug (`última` = Ultima); never created automatically. The product line is always chosen by the administrator |
+| `product_quantity` + `product_quantity_unit` | `packaging.net_weight_g` | Converted to grams (`kg` × 1000); empty if missing or not a weight, never guessed |
+| `ingredients_text_fr`, then `ingredients_text` | `product.label_composition` | To be checked against the label (text often read from a photo) |
+| `categories_tags` | `species_id`, `food_type_id` (proposals) | `en:dog-food` or `en:dry-dog-food` → Chien; `en:dry-dog-food` or `en:dry-pet-food` → Croquettes; otherwise empty. Final choice by the administrator |
 | `countries_tags` | — | Shown as an indication for RG-01 (not a proof) |
-| `completeness`, `states_tags` | — | Shown to the administrator as data quality indicators |
+| `completeness`, `states_tags` | — | Shown to the administrator: completeness in %, ingredients and nutrition facts completed or not |
 | `last_modified_t` | — | Shown to the administrator (Unix timestamp converted to a date) |
-| Nutrition facts | `product_constituent` | To be confirmed (structure depends on the API sub-version) |
-| Additives | `product_additive` | To be confirmed |
+| Nutrition facts (`nutrition.aggregated_set`) | — | **Not imported** (decision of US-20): the values observed were wrong (section 4); the analytical constituents are typed from the official label |
+| Additives (`additives_tags`) | — | **Not imported**: E numbers only, without the quantities of the label |
 | Images | — | Not imported |
 
 On save, a `data_source` row is created: `source_type = open_pet_food_facts`, `external_id` = barcode, `consulted_on` = import date, `url` = product page.
 
 ## 8. Error handling
 
-| Situation | Response to the administrator |
-|---|---|
-| Invalid format or check digit | Validation error, no API call |
-| Barcode already used by a package size | Conflict, no API call |
-| Product not found | "Unknown barcode", nothing created |
-| `product_type` other than `petfood` | "Not a pet food product", nothing created |
-| Timeout, network error, server error | "Service unavailable, try again later", nothing created |
-| Rate limit reached (HTTP 429 or 503) | "Too many requests, try again later", nothing created |
+| Situation | Response of the API | Response to the administrator |
+|---|---|---|
+| Invalid format or check digit | 400 `VALIDATION_ERROR` | Validation error, no API call |
+| Barcode already used by a package size (also written with or without leading zeros) | 409 `BARCODE_ALREADY_USED` | Conflict, no API call |
+| Product not found (404 `product_not_found`) | 404 `UNKNOWN_BARCODE` | "Unknown barcode", nothing created |
+| Product of another database (404 `product_found_with_a_different_product_type`), or `product_type` other than `petfood` | 422 `NOT_PET_FOOD` | "Not a pet food product", nothing created |
+| No answer within `OPFF_TIMEOUT_MS` (10 s) | 504 `OPFF_TIMEOUT` | "Service unavailable, try again later", nothing created |
+| Network error, server error, redirection, body that is not JSON | 502 `OPFF_UNAVAILABLE` | "Service unavailable, try again later", nothing created |
+| Rate limit reached (HTTP 429 or 503), or more than 10 calls in the last minute from the API | 503 `OPFF_RATE_LIMITED` | "Too many requests, try again later", nothing created |
+
+The API keeps its own limit of 10 calls per minute (in memory, for the single instance of the API), below the 15 reads
+per minute allowed by Open Pet Food Facts: a call beyond it is refused without sending any request.
 
 ## 9. Licence obligations
 
@@ -184,6 +206,10 @@ On save, a `data_source` row is created: `source_type = open_pet_food_facts`, `e
 
 ## 10. Testing
 
-- The API is never called by automated tests: recorded responses (fixtures) are used instead.
-- Unit tests: barcode check digit, quantity conversion, field mapping, error mapping.
-- Integration tests: repository against a test MongoDB database.
+- The API is never called by automated tests: recorded responses (fixtures) are used instead, in
+  `api/tests/fixtures/opff/` (six real responses retrieved on 10 December 2026, see their README).
+- Unit tests (`api/tests/imports.test.js`): barcode check digit and writings, quantity conversion, field mapping, error
+  mapping (unknown, other type, rate limit, server error, timeout), limit of 10 calls per minute, `ImportService` with
+  test doubles.
+- Integration tests: `ImportRepository` against the MongoDB database (`imports.test.js`), and the whole flow with MySQL
+  and MongoDB, Open Pet Food Facts being replaced by the recorded responses (`opff-import.test.js`).
