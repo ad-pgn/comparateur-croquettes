@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { PublicProductService } from '../src/services/PublicProductService.js';
+import { productSearchSchema } from '../src/validation/public.js';
 
 /** Published product as the repository returns it (prices apart). */
 const PRODUCT = {
@@ -66,5 +67,80 @@ describe('PublicProductService (US-05)', () => {
       await expect(publicProductService.get(slug)).rejects.toMatchObject({ status: 404 });
     }
     expect(publicProductRepository.findPublishedBySlug).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Search of the published products (US-01, US-04)', () => {
+  it('accepts a search of at least 2 characters, an empty one, and the sorts of US-04', () => {
+    expect(productSearchSchema.parse({})).toEqual({ page: 1, pageSize: 20, sort: 'name' });
+    expect(productSearchSchema.parse({ q: '  ', sort: '-pricePerKg' })).toEqual({
+      page: 1,
+      pageSize: 20,
+      sort: '-pricePerKg',
+    });
+    expect(productSearchSchema.parse({ q: ' maxi ', sort: '-protein' }).q).toBe('maxi');
+    for (const query of [{ q: 'a' }, { q: ['maxi', 'adult'] }, { q: 'x'.repeat(101) }, { sort: 'price' }]) {
+      expect(productSearchSchema.safeParse(query).success).toBe(false);
+    }
+  });
+
+  it('searches with the words of the text, and gives each card its cheapest current price per kg', async () => {
+    const card = (id) => ({ id, slug: `produit-${id}`, name: `Produit ${id}` });
+    const publicProductRepository = {
+      searchPublished: vi.fn(async () => ({
+        ids: [7, 8],
+        meta: { page: 1, pageSize: 20, totalItems: 2, totalPages: 1 },
+      })),
+      findCards: vi.fn(async (ids) => ids.map(card)),
+    };
+    const record = (productId, sellerName, price, netWeightG, recordedOn) => ({
+      productId,
+      seller: { name: sellerName, websiteUrl: null },
+      price,
+      netWeightG,
+      recordedOn,
+    });
+    const priceRecordRepository = {
+      findLatestOfProducts: vi.fn(async () => [
+        record(7, 'Zooplus', 68.99, 15000, '2026-08-01'),
+        record(7, 'Animalis', 28.49, 4000, '2026-12-01'),
+        record(7, 'Maxi Zoo', 69, 15000, '2026-12-05'),
+      ]),
+    };
+    const publicProductService = new PublicProductService({
+      publicProductRepository,
+      priceRecordRepository,
+      now: () => new Date('2026-12-10T10:00:00Z'),
+    });
+
+    const { items, meta } = await publicProductService.search({
+      q: 'royal   canin maxi',
+      sort: 'pricePerKg',
+      page: 1,
+      pageSize: 20,
+    });
+
+    expect(publicProductRepository.searchPublished).toHaveBeenCalledWith({
+      words: ['royal', 'canin', 'maxi'],
+      sort: 'pricePerKg',
+      page: 1,
+      pageSize: 20,
+    });
+    expect(meta.totalItems).toBe(2);
+    expect(items).toEqual([
+      {
+        ...card(7),
+        // 68.99 € for 15 kg and 69 € for 15 kg both give 4.60 €/kg: the most recent record is shown.
+        bestPrice: {
+          pricePerKg: 4.6,
+          price: 69,
+          netWeightG: 15000,
+          seller: { name: 'Maxi Zoo' },
+          recordedOn: '2026-12-05',
+          isOutdated: false,
+        },
+      },
+      { ...card(8), bestPrice: null },
+    ]);
   });
 });

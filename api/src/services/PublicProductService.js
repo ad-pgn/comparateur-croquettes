@@ -1,6 +1,9 @@
 import { isOutdated, pricePerKg, todayInFrance } from '../calculators/prices.js';
 import { NotFoundError } from '../errors/AppError.js';
 
+/** Words of a search: at most 10, so a long text cannot make a heavy query. */
+const MAX_WORDS = 10;
+
 /** Slug of a product: lower-case letters and digits separated by hyphens (see the product schemas). */
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -9,10 +12,10 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
  * current ones, with their calculated values (RG-05, RG-06).
  */
 export class PublicProductService {
-  /** @type {Pick<import('../repositories/PublicProductRepository.js').PublicProductRepository, 'findPublishedBySlug'>} */
+  /** @type {import('../repositories/PublicProductRepository.js').PublicProductRepository} */
   #products;
 
-  /** @type {Pick<import('../repositories/PriceRecordRepository.js').PriceRecordRepository, 'findLatestOfProduct'>} */
+  /** @type {Pick<import('../repositories/PriceRecordRepository.js').PriceRecordRepository, 'findLatestOfProduct' | 'findLatestOfProducts'>} */
   #prices;
 
   /** @type {() => Date} */
@@ -20,14 +23,49 @@ export class PublicProductService {
 
   /**
    * @param {object} deps
-   * @param {Pick<import('../repositories/PublicProductRepository.js').PublicProductRepository, 'findPublishedBySlug'>} deps.publicProductRepository
-   * @param {Pick<import('../repositories/PriceRecordRepository.js').PriceRecordRepository, 'findLatestOfProduct'>} deps.priceRecordRepository
+   * @param {import('../repositories/PublicProductRepository.js').PublicProductRepository} deps.publicProductRepository
+   * @param {Pick<import('../repositories/PriceRecordRepository.js').PriceRecordRepository, 'findLatestOfProduct' | 'findLatestOfProducts'>} deps.priceRecordRepository
    * @param {() => Date} [deps.now] Current time (tests).
    */
   constructor({ publicProductRepository, priceRecordRepository, now = () => new Date() }) {
     this.#products = publicProductRepository;
     this.#prices = priceRecordRepository;
     this.#now = now;
+  }
+
+  /**
+   * Search of the published products (US-01), sorted (US-04) and paginated. Each card gives the lowest current price
+   * per kg of the product, with the seller and the date of that price (RG-05, RG-06).
+   *
+   * @param {object} query Validated query (`productSearchSchema`).
+   * @param {string} [query.q]
+   * @param {string} query.sort
+   * @param {number} query.page
+   * @param {number} query.pageSize
+   * @returns {Promise<import('../repositories/pagination.js').Page<object>>}
+   */
+  async search({ q, sort, page, pageSize }) {
+    const words = (q ?? '').split(/\s+/).filter(Boolean).slice(0, MAX_WORDS);
+    const { ids, meta } = await this.#products.searchPublished({ words, sort, page, pageSize });
+    const [cards, records] = await Promise.all([this.#products.findCards(ids), this.#prices.findLatestOfProducts(ids)]);
+
+    const today = todayInFrance(this.#now());
+    const items = cards.map((card) => {
+      const prices = records
+        .filter((record) => record.productId === card.id)
+        .map(({ seller, price, recordedOn, netWeightG }) => ({
+          pricePerKg: pricePerKg(price, netWeightG),
+          price,
+          netWeightG,
+          seller: { name: seller.name },
+          recordedOn,
+          isOutdated: isOutdated(recordedOn, today),
+        }))
+        // The cheapest per kg; for the same price per kg, the most recent record.
+        .sort((a, b) => a.pricePerKg - b.pricePerKg || b.recordedOn.localeCompare(a.recordedOn));
+      return { ...card, bestPrice: prices[0] ?? null };
+    });
+    return { items, meta };
   }
 
   /**

@@ -1,0 +1,139 @@
+@use 'breakpoints' as bp;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-5) var(--space-7);
+}
+
+// Search (E1, E2): the field and its button on one line from the medium breakpoint.
+.search {
+  display: grid;
+  gap: var(--space-3);
+  align-items: start;
+
+  @include bp.from('md') {
+    grid-template-columns: minmax(0, 40rem) auto;
+  }
+}
+
+// Aligns the button with the field, below its label.
+.searchButton {
+  @include bp.from('md') {
+    margin-top: calc(var(--space-1) + 1.5em);
+  }
+}
+
+// Number of results and sort (E2): on one line from the medium breakpoint.
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: end;
+  justify-content: space-between;
+}
+
+.count {
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.from('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include bp.from('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  > li {
+    display: flex;
+  }
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.cardTitle {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-xl);
+
+  // Dark title as on E2; underlined on hover and focus, so the link stays recognisable.
+  a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-1) 0;
+  padding: 0;
+  list-style: none;
+}
+
+// The price is at the bottom of the card, whatever the length of the name.
+.price {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.pricePerKg {
+  font-weight: var(--font-weight-semibold);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.outdated {
+  color: var(--color-warning);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: var(--space-1);
+  vertical-align: -0.125em;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}

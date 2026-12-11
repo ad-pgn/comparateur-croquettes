@@ -1,8 +1,10 @@
 import Container from '@/components/layout/Container/Container';
+import SearchForm from '@/components/search/SearchForm';
 import styles from './page.module.scss';
 
 /**
- * Home page (screen E1). Search and quick access are added with the search user stories (milestone M3).
+ * Home page (screen E1): the search leads to the results (E2) with the text typed (annotation 1). The quick access
+ * by life stage and size is added with the filters (US-02).
  */
 export default function HomePage() {
   return (
@@ -13,6 +15,7 @@ export default function HomePage() {
           Composition, constituants analytiques et prix au kilo : mettez jusqu’à quatre croquettes côte à côte, avec la
           source et la date de chaque information.
         </p>
+        <SearchForm />
       </section>
     </Container>
   );

@@ -1472,6 +1472,30 @@
 - Tests : 2 tests unitaires et 3 tests d'intégration côté API, 6 tests unitaires côté site ; vérification visuelle sur
   ordinateur et sur mobile avec les fiches publiées du catalogue.
 
+### Issues #13 et #16 — US-01 Rechercher un produit, US-04 Trier les résultats (11/12/2026)
+- Route publique `GET /api/products` : produits publiés uniquement, recherche `q`, tri, pagination (20 par page,
+  50 au plus). Chaque mot doit se trouver dans le nom du produit, de sa gamme ou de sa marque (« royal puppy » trouve
+  « Royal Canin Medium Puppy ») ; la collation de la base ignore casse et accents. `%` et `_` sont échappés : un
+  utilisateur ne peut pas en faire des jokers de `LIKE`. Moins de 2 caractères → 400 ; vide → tous les produits.
+- Tri (US-04) par nom, prix au kilo croissant ou décroissant, taux de protéines : les produits sans valeur restent
+  en fin de liste dans les deux sens, puis nom et identifiant gardent un ordre stable d'une page à l'autre.
+- Décision : requête SQL écrite à la main pour la recherche (CTE et fonction de fenêtre `ROW_NUMBER`), car le plus
+  bas prix au kilo actuel d'un produit (dernier relevé de chaque format chez chaque enseigne, arrondi au centime comme
+  la RG-05) doit servir au tri. Le tri ne vient jamais de la requête : c'est une clé d'une liste fermée. Les cartes
+  sont ensuite lues avec Sequelize pour les seuls produits de la page.
+- Page `/croquettes` (écran E2) rendue côté serveur à partir de son adresse en français (`?q=royal&tri=prix&page=2`) :
+  une recherche se partage et fonctionne sans JavaScript ; le formulaire `GET` (`next/form`) change de page sans la
+  recharger quand JavaScript est là. Le tri change la page dès qu'on le choisit. La recherche est aussi sur l'accueil
+  (E1) et le fil d'Ariane de la fiche renvoie maintenant vers les résultats.
+- Cartes comme sur la maquette : nom (lien vers la fiche), marque et gamme, cibles (« Toutes tailles » pour un produit
+  adapté aux cinq gabarits), plus bas prix au kilo avec l'enseigne, la date et « À actualiser » au-delà de 90 jours.
+  Nombre de résultats dans une zone `role="status"`, annoncé aux lecteurs d'écran ; message et lien vers toutes les
+  croquettes quand rien ne correspond (US-01).
+- Les filtres (US-02, US-03), la comparaison (US-06) et les favoris (US-11) viendront compléter cette page.
+- Tests : 2 tests unitaires et 5 tests d'intégration côté API (mots, casse et accents, `%` littéral, brouillon
+  exclu, tris dans les deux sens, pagination, erreurs 400), 7 tests unitaires côté site ; vérification visuelle sur
+  ordinateur et sur mobile.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

@@ -92,13 +92,13 @@ Page numbers fit the user interface (numbered pages) and give shareable URLs; cu
 |---|---|
 | `name` (default) | Product name |
 | `pricePerKg`, `-pricePerKg` | Lowest recorded price per kg; products without price come last (US-04) |
-| `<constituent code>`, `-<constituent code>` | Value of an analytical constituent, e.g. `-protein` |
+| `<constituent code>`, `-<constituent code>` | Value of an analytical constituent, e.g. `-protein`; products without this value come last. Implemented: `protein` (US-04) |
 
 ### Product filters (`GET /api/products`)
 
 | Parameter | Example | Meaning |
 |---|---|---|
-| `q` | `q=adult` | Name or brand contains the text (at least 2 characters) |
+| `q` | `q=royal adult` | Every word is found in the name of the product, of its product line or of its brand, ignoring case and accents (at least 2 characters, at most 100; empty = no search) |
 | `brand` | `brand=3,7` | Brand ids (any of) |
 | `productLine` | `productLine=12` | Product line ids (any of) |
 | `lifeStage` | `lifeStage=2` | Life stage ids (any of) |
@@ -250,6 +250,11 @@ The role is checked before the route is looked up: an unknown address under `/ap
 - `PATCH` changes the fields sent; an empty body returns 400.
 - `DELETE` of an item used by a product returns 409 `REFERENCE_IN_USE`.
 - The constituents `protein`, `fat`, `fibre`, `ash` (mandatory on every label, used by RG-10) and `moisture` (RG-07) cannot be deleted, and their `isMandatory` cannot change: 409 `REFERENCE_PROTECTED`.
+
+**Search (US-01, US-04)**, `GET /api/products`:
+
+- Only published products are listed. Parameters: `q`, `sort` (`name` by default, `pricePerKg`, `protein`, each with `-` for the descending order), `page`, `pageSize`; the filters of US-02 and US-03 are added with their user stories.
+- Each item is a result card: `id`, `slug`, `name`, `grainFree`, `brand` and `productLine` (`name`, `slug`), `lifeStages` and `bodySizes` (names), and `bestPrice`: the lowest current price per kg (`pricePerKg`, `price`, `netWeightG`, `seller.name`, `recordedOn`, `isOutdated`), or `null` without any price.
 
 **Product page (US-05)**, `GET /api/products/{slug}`:
 

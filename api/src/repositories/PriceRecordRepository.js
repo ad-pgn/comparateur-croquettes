@@ -104,21 +104,35 @@ export class PriceRecordRepository {
    * @returns {Promise<object[]>} Records with their `packagingId`, `netWeightG` and seller.
    */
   async findLatestOfProduct(productId) {
+    return this.findLatestOfProducts([productId]);
+  }
+
+  /**
+   * Current prices of several products (product page US-05, results US-01): the latest record of each package size
+   * at each seller.
+   *
+   * @param {number[]} productIds
+   * @returns {Promise<object[]>} Records with their `productId`, `packagingId`, `netWeightG` and seller.
+   */
+  async findLatestOfProducts(productIds) {
+    if (productIds.length === 0) {
+      return [];
+    }
     const { PriceRecord, Packaging, Seller } = this.#models;
     const rows = await PriceRecord.findAll({
       attributes: ['id', 'price', 'priceType', 'recordedOn', 'url'],
       where: {
-        '$packaging.product_id$': productId,
+        '$packaging.product_id$': { [Op.in]: productIds },
         [Op.and]: [this.#sequelize.literal(`PriceRecord.price_record_id = ${LATEST_RECORD_ID}`)],
       },
       include: [
         { model: Seller, as: 'seller', attributes: ['name', 'websiteUrl'] },
-        { model: Packaging, as: 'packaging', attributes: ['id', 'netWeightG'] },
+        { model: Packaging, as: 'packaging', attributes: ['id', 'productId', 'netWeightG'] },
       ],
     });
     return rows.map((row) => {
       const { packaging, ...record } = row.get({ plain: true });
-      return { ...record, packagingId: packaging.id, netWeightG: packaging.netWeightG };
+      return { ...record, productId: packaging.productId, packagingId: packaging.id, netWeightG: packaging.netWeightG };
     });
   }
 
