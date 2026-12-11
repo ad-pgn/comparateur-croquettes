@@ -45,7 +45,7 @@ export default function ProductSheet({ product }) {
       <Breadcrumb
         items={[
           { href: '/', label: 'Accueil' },
-          { label: product.foodType },
+          { href: '/croquettes', label: product.foodType },
           { label: product.brand.name },
           { label: product.name },
         ]}

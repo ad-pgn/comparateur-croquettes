@@ -19,3 +19,13 @@ export const getPublishedProduct = cache(async (slug) => {
     throw error;
   }
 });
+
+/**
+ * One page of the published products matching a search (US-01, US-04), on the Next.js server.
+ *
+ * @param {Record<string, string>} apiQuery Parameters of `GET /api/products` (see `readSearchParams`).
+ * @returns {Promise<{ data: object[], meta: { page: number, pageSize: number, totalItems: number, totalPages: number } }>}
+ */
+export async function searchPublishedProducts(apiQuery) {
+  return apiRequest(`/products?${new URLSearchParams(apiQuery)}`);
+}

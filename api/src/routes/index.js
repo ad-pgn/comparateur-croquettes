@@ -9,6 +9,7 @@ import {
   passwordResetVerifySchema,
   registerSchema,
 } from '../validation/auth.js';
+import { productSearchSchema } from '../validation/public.js';
 import { createAdminRouter } from './admin.js';
 
 /**
@@ -45,6 +46,7 @@ export function createApiRouter(
 
   // Public pages: published products only (milestone M5). The slug is checked by the service: a malformed slug is
   // answered like an unknown one (404).
+  router.get('/products', validate({ query: productSearchSchema }), publicProductController.search);
   router.get('/products/:slug', publicProductController.get);
 
   // The limit is checked before validation: invalid requests count too.
