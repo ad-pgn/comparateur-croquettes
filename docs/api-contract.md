@@ -251,6 +251,12 @@ The role is checked before the route is looked up: an unknown address under `/ap
 - `DELETE` of an item used by a product returns 409 `REFERENCE_IN_USE`.
 - The constituents `protein`, `fat`, `fibre`, `ash` (mandatory on every label, used by RG-10) and `moisture` (RG-07) cannot be deleted, and their `isMandatory` cannot change: 409 `REFERENCE_PROTECTED`.
 
+**Product page (US-05)**, `GET /api/products/{slug}`:
+
+- Only a published product is returned; a draft, an archived product, an unknown or a malformed slug all answer 404 (`NOT_FOUND`), so a product being prepared cannot be detected.
+- Response: `id`, `slug`, `name`, `labelComposition`, `grainFree`, `verificationStatus`, `updatedAt`, `brand` (`name`, `slug`, `websiteUrl`), `productLine` (`name`, `slug`), `species` and `foodType` (names), `lifeStages`, `bodySizes`, `specificNeeds` (names, in the order of the reference lists), `ingredients` (in the order of the label: `name`, `percentage`, `labelWording`), `constituents` (in their display order: `code`, `name`, `unit`, `amount`), `additives` (`name`, `euCode`, `category`, `functionalGroup`, `quantity`, `unit`), `packagings` and `sources` (`sourceType`, `url`, `consultedOn`, `externalId`). The status and the version are not returned.
+- `packagings`: from the lightest; each one with its `netWeightG`, its `ean` and its current `prices`: the latest record at each seller (`seller` with `name` and `websiteUrl`, `price`, `priceType`, `recordedOn`, `url`), with `pricePerKg` (RG-05) and `isOutdated` (more than 90 days, RG-06), the lowest price per kg first. The history of the prices (US-C3) and the values on dry matter (US-08) are added with their user stories.
+
 **Complete product (US-17)**:
 
 - Body of `POST` and `PUT`: `productLineId`, `speciesId`, `foodTypeId`, `name` (max 200) are required, which is enough for a draft; `slug` (lowercase words separated by hyphens, max 220, unique) is optional: the API makes it from the brand and the name. Optional: `labelComposition` (max 10,000), `grainFree`, `verificationStatus` (`unverified` by default, or `verified`), `lifeStageIds`, `bodySizeIds`, `specificNeedIds`, `ingredients` (in the order of the label: `ingredientId`, `percentage` with 2 decimals at most, `labelWording`), `constituents` (`constituentId`, `amount` with 3 decimals at most), `additives` (`additiveId`, `quantity`, `unit`), `packagings` (`id` of an existing package size or none for a new one, `netWeightG`, `ean` with a valid GS1 check digit), `sources` (`sourceType`, `url`, `consultedOn` not in the future, `externalId`).

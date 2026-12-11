@@ -11,6 +11,8 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata = {
+  // Absolute addresses of the canonical links and of the social networks previews.
+  metadataBase: new URL(process.env.SITE_URL ?? 'http://localhost:3000'),
   title: {
     default: 'comparateur-croquettes',
     template: '%s · comparateur-croquettes',

@@ -11,6 +11,7 @@ import { BrandRepository } from './repositories/BrandRepository.js';
 import { ImportRepository } from './repositories/ImportRepository.js';
 import { PriceRecordRepository } from './repositories/PriceRecordRepository.js';
 import { ProductRepository } from './repositories/ProductRepository.js';
+import { PublicProductRepository } from './repositories/PublicProductRepository.js';
 import { PasswordResetTokenRepository } from './repositories/PasswordResetTokenRepository.js';
 import { ReferenceRepository } from './repositories/ReferenceRepository.js';
 import { UserRepository } from './repositories/UserRepository.js';
@@ -22,6 +23,7 @@ import { PasswordResetService } from './services/PasswordResetService.js';
 import { PasswordService } from './services/PasswordService.js';
 import { PriceRecordService } from './services/PriceRecordService.js';
 import { ProductService } from './services/ProductService.js';
+import { PublicProductService } from './services/PublicProductService.js';
 import { ReferenceService } from './services/ReferenceService.js';
 
 /**
@@ -98,7 +100,12 @@ async function main() {
     productRepository,
     productService,
   });
-  const priceRecordService = new PriceRecordService({ priceRecordRepository: new PriceRecordRepository({ models }) });
+  const priceRecordRepository = new PriceRecordRepository({ models });
+  const priceRecordService = new PriceRecordService({ priceRecordRepository });
+  const publicProductService = new PublicProductService({
+    publicProductRepository: new PublicProductRepository({ models }),
+    priceRecordRepository,
+  });
 
   const app = createApp({
     config,
@@ -110,6 +117,7 @@ async function main() {
     productService,
     priceRecordService,
     importService,
+    publicProductService,
     sessionStore,
   });
   const server = app.listen(config.port, () => {

@@ -1448,6 +1448,30 @@
 - Tests : 8 tests unitaires (contrôle du code-barres, messages d'erreur, indicateurs de qualité, formulaire pré-rempli
   puis complété, notes).
 
+### Issue #17 — US-05 Consulter une fiche produit (10/12/2026)
+- Route publique `GET /api/products/{slug}` : seul un produit publié est renvoyé ; un brouillon, un produit archivé,
+  un slug inconnu ou mal formé répondent tous 404, pour qu'un produit en préparation ne puisse pas être deviné.
+  Le statut et la version ne sont pas renvoyés.
+- Prix : pour chaque format, le dernier relevé de chaque enseigne, avec le prix au kilo (RG-05) et le signalement
+  « à actualiser » au-delà de 90 jours (RG-06), le moins cher au kilo d'abord. L'historique (US-C3) et la matière
+  sèche (US-08) viendront avec leurs user stories.
+- Page `/croquettes/{slug}` (écran E3) rendue côté serveur : toute la fiche est dans le HTML envoyé (référencement,
+  affichage sans JavaScript). Balises : titre, description, lien canonique (`SITE_URL`), Open Graph et données
+  structurées schema.org `Product`, sans note ni avis (RG-12). Une seule requête à l'API sert aux métadonnées et à la
+  page (`cache` de React).
+- Comme sur les maquettes : prix en cartes sur mobile et en tableau sur ordinateur, constituants avant la composition
+  dans le code, humidité toujours affichée (« Non déclarée » si absente, utile pour la RG-07), additifs regroupés par
+  catégorie, sources avec leur date, statut de vérification et attribution Open Pet Food Facts (ODbL) quand une
+  source en vient (RG-08). L'avertissement vétérinaire (RG-20) figure dans le pied de page de toutes les pages.
+- La composition est reconstituée à partir des ingrédients, dans l'ordre de l'étiquette (libellé de l'étiquette),
+  quand le texte de composition n'est pas saisi, ce qui est le cas des fichiers du catalogue.
+- Fil d'Ariane : « Croquettes » et la marque restent du texte tant que la page de résultats (US-01) n'existe pas ;
+  les boutons « Comparer » et « Favori » viendront avec les US-06 et US-11.
+- Difficulté : Sequelize écrit dans l'objet `through` qu'il reçoit ; partagé entre trois inclusions, il produisait
+  une requête SQL fausse → un objet neuf par inclusion.
+- Tests : 2 tests unitaires et 3 tests d'intégration côté API, 6 tests unitaires côté site ; vérification visuelle sur
+  ordinateur et sur mobile avec les fiches publiées du catalogue.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

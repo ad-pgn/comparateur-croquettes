@@ -1,0 +1,21 @@
+import { cache } from 'react';
+import { ApiError, apiRequest } from './api-client';
+
+/**
+ * Reads a published product for its page (US-05), on the Next.js server. `cache` shares one request between the
+ * metadata of the page and the page itself.
+ *
+ * @param {string} slug
+ * @returns {Promise<object | null>} `null` when the product does not exist or is not published (404).
+ */
+export const getPublishedProduct = cache(async (slug) => {
+  try {
+    const { data } = await apiRequest(`/products/${encodeURIComponent(slug)}`);
+    return data;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      return null;
+    }
+    throw error;
+  }
+});

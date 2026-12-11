@@ -166,6 +166,7 @@ Design principles:
 - **Routes**: Next.js file-based routing. Two frames: the group `(site)` (header and footer) for the public site and the member area, and `back-office` (side navigation, screen E7). The parentheses keep the group name out of the addresses.
 - **UI components**: a small internal component library (button, form field, card, table, dialog) styled with Sass and CSS Modules, based on design tokens (CSS custom properties) from the visual identity.
 - **Feature components**: search, filters, comparator, member area, back office.
+- **Product page** (US-05): `/croquettes/{slug}` is rendered on the server (Server Component): the whole page is in the HTML sent, with its title, description, canonical link and structured data (schema.org `Product`, without any rating, RG-12). The same request to the API serves the metadata and the page (`cache` of React); a product that is not published answers 404. The canonical links use `SITE_URL`.
 - **API client**: a single module wrapping `fetch` calls to the API.
 - **No business logic**: calculations and rules live in the API only.
 

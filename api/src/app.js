@@ -7,6 +7,7 @@ import { HealthController } from './controllers/HealthController.js';
 import { ImportController } from './controllers/ImportController.js';
 import { PriceRecordController } from './controllers/PriceRecordController.js';
 import { ProductController } from './controllers/ProductController.js';
+import { PublicProductController } from './controllers/PublicProductController.js';
 import { ReferenceController } from './controllers/ReferenceController.js';
 import { createErrorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import { requireSameOrigin } from './middlewares/requireSameOrigin.js';
@@ -27,6 +28,7 @@ import { HealthService } from './services/HealthService.js';
  * @param {import('./services/ProductService.js').ProductService} [params.productService]
  * @param {import('./services/PriceRecordService.js').PriceRecordService} [params.priceRecordService]
  * @param {import('./services/ImportService.js').ImportService} [params.importService]
+ * @param {import('./services/PublicProductService.js').PublicProductService} [params.publicProductService]
  * @param {ReturnType<import('./middlewares/rateLimit.js').createRateLimits>} [params.rateLimits] Limits of the
  *   sensitive routes (tests may use lower ones).
  * @param {import('express-session').Store} [params.sessionStore] MySQL store in production; in-memory when omitted (tests).
@@ -43,6 +45,7 @@ export function createApp({
   productService,
   priceRecordService,
   importService,
+  publicProductService,
   rateLimits,
   sessionStore,
   logger = console,
@@ -71,6 +74,7 @@ export function createApp({
   const productController = new ProductController({ productService, importService });
   const priceRecordController = new PriceRecordController({ priceRecordService });
   const importController = new ImportController({ importService });
+  const publicProductController = new PublicProductController({ publicProductService });
   app.use(
     '/api',
     createApiRouter(
@@ -82,6 +86,7 @@ export function createApp({
         productController,
         priceRecordController,
         importController,
+        publicProductController,
       },
       rateLimits,
     ),
