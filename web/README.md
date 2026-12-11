@@ -19,6 +19,8 @@ npm run format  # format the code with Prettier
 
 Configuration (optional in development): copy `.env.example` to `.env.local`.
 `API_INTERNAL_URL` is the address of the API seen from the Next.js server (default `http://localhost:3001`).
+`SITE_URL` is the public address of the site, used in the canonical links of the indexed pages (default
+`http://localhost:3000`).
 In development, `/api/*` requests are forwarded to the API, so the browser talks to a single origin, as in production.
 
 ## Structure
@@ -33,6 +35,7 @@ In development, `/api/*` requests are forwarded to the API, so the browser talks
 | `src/app/(site)/connexion/`              | Login page (screen E5a, US-10), back to the `?retour=` page after login                                                                                                                                      |
 | `src/app/(site)/mot-de-passe-oublie/`    | Password reset request (screen E5c, US-25): same message whether the address has an account or not                                                                                                           |
 | `src/app/(site)/nouveau-mot-de-passe/`   | New password (screen E5d), token read after `#jeton=` then removed from the address; not indexed, `Referrer-Policy: no-referrer`                                                                             |
+| `src/app/(site)/croquettes/[slug]/`      | Product page (E3, US-05), rendered on the server: metadata, canonical link, structured data; 404 page for a product that is not published                                                                    |
 | `src/app/back-office/`                   | Back office (screen E7, US-15), not indexed: administrators only, refusal page for a member, login page for a visitor; `/back-office` opens the products                                                     |
 | `src/app/back-office/produits/`          | Products (E7, US-17): list with filters; `nouveau` and `{id}`: complete product form (E8)                                                                                                                    |
 | `src/app/back-office/enseignes/`         | Sellers (US-19): allowed sources of prices, with their number of price records                                                                                                                               |
@@ -49,6 +52,7 @@ In development, `/api/*` requests are forwarded to the API, so the browser talks
 | `src/components/back-office/sellers/`    | `SellerManager`                                                                                                                                                                                              |
 | `src/components/layout/`                 | `SiteShell`, `Header`, `Footer`, `Brand`, `Container`, `Breadcrumb`                                                                                                                                          |
 | `src/components/back-office/`            | `AdminGate` (who sees the back office), `BackOfficeShell` (side navigation), `AccessDenied`, `PageHeader`                                                                                                    |
+| `src/components/product/`                | `ProductSheet`: the sections of the product page (prices as cards on a narrow screen and as a table on a wide one, constituents, composition, additives, sources)                                            |
 | `src/components/auth/`                   | `AuthProvider` and `useAuth`: state of the session shared by the header and the pages (the API remains the judge)                                                                                            |
 | `src/components/ui/`                     | Form components (`Button`, `TextField`, `PasswordField`, `Select`, `TextArea`, `Checkbox`, `Alert`, `ErrorSummary`) and list components (`DataTable`, `Pagination`, `Tag`, `ConfirmDialog`, `StatusMessage`) |
 | `src/styles/_tokens.scss`                | Design tokens as CSS custom properties (docs/visual-identity.md, section 8)                                                                                                                                  |
@@ -62,6 +66,8 @@ In development, `/api/*` requests are forwarded to the API, so the browser talks
 | `src/lib/product-form.js`                | State of the product form and its conversions (product read ↔ form ↔ request body), checks before sending, French messages of the API errors                                                                 |
 | `src/lib/products.js`                    | Labels of the products (statuses, verification, source types)                                                                                                                                                |
 | `src/lib/imports.js`                     | Import by barcode: check of the barcode, French messages of the API errors, quality indicators, form filled with the proposal                                                                                |
+| `src/lib/product-page.js`                | Product page: composition, constituents (moisture always shown), additives by category, price rows, sources, meta description and structured data                                                            |
+| `src/lib/public-products.js`             | Reads a published product on the Next.js server, one request for the metadata and the page                                                                                                                   |
 | `src/lib/prices.js`                      | Price records as the interface shows them: price types, French formats of prices, weights and dates, checks before sending                                                                                   |
 | `src/lib/catalogue-rules.js`             | Slug and barcode check digit, shared with the API (`shared/`)                                                                                                                                                |
 | `src/lib/flash.js`                       | Message kept for the next page (« Produit créé. »), in memory only                                                                                                                                           |

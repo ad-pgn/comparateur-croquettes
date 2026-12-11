@@ -98,6 +98,31 @@ export class PriceRecordRepository {
   }
 
   /**
+   * Current prices of a product (product page, US-05): the latest record of each package size at each seller.
+   *
+   * @param {number} productId
+   * @returns {Promise<object[]>} Records with their `packagingId`, `netWeightG` and seller.
+   */
+  async findLatestOfProduct(productId) {
+    const { PriceRecord, Packaging, Seller } = this.#models;
+    const rows = await PriceRecord.findAll({
+      attributes: ['id', 'price', 'priceType', 'recordedOn', 'url'],
+      where: {
+        '$packaging.product_id$': productId,
+        [Op.and]: [this.#sequelize.literal(`PriceRecord.price_record_id = ${LATEST_RECORD_ID}`)],
+      },
+      include: [
+        { model: Seller, as: 'seller', attributes: ['name', 'websiteUrl'] },
+        { model: Packaging, as: 'packaging', attributes: ['id', 'netWeightG'] },
+      ],
+    });
+    return rows.map((row) => {
+      const { packaging, ...record } = row.get({ plain: true });
+      return { ...record, packagingId: packaging.id, netWeightG: packaging.netWeightG };
+    });
+  }
+
+  /**
    * @param {number} id
    * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<object | null>}

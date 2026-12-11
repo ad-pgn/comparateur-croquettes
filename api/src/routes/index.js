@@ -22,6 +22,7 @@ import { createAdminRouter } from './admin.js';
  * @param {import('../controllers/ProductController.js').ProductController} controllers.productController
  * @param {import('../controllers/PriceRecordController.js').PriceRecordController} controllers.priceRecordController
  * @param {import('../controllers/ImportController.js').ImportController} controllers.importController
+ * @param {import('../controllers/PublicProductController.js').PublicProductController} controllers.publicProductController
  * @param {ReturnType<typeof createRateLimits>} [rateLimits] Limits of the sensitive routes (new counters by default).
  * @returns {import('express').Router}
  */
@@ -34,12 +35,17 @@ export function createApiRouter(
     productController,
     priceRecordController,
     importController,
+    publicProductController,
   },
   rateLimits = createRateLimits(),
 ) {
   const router = Router();
 
   router.get('/health', healthController.getHealth);
+
+  // Public pages: published products only (milestone M5). The slug is checked by the service: a malformed slug is
+  // answered like an unknown one (404).
+  router.get('/products/:slug', publicProductController.get);
 
   // The limit is checked before validation: invalid requests count too.
   router.post('/auth/register', rateLimits.register, validate({ body: registerSchema }), authController.register);
