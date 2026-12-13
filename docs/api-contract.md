@@ -133,7 +133,7 @@ Checks: `mysql` (a query with the application user) and `mongodb` (a ping). A ch
 |---|---|---|---|---|---|
 | GET | `/api/products` | Public | Published products: search, filters, sorting, pagination | 200, 400 | US-01 to US-04 |
 | GET | `/api/products/{slug}` | Public | Published product detail, with prices, price history, sources and dry matter values | 200, 404 | US-05, US-C3, US-08 |
-| GET | `/api/products/compare?ids=12,15,21` | Public | 2 to 4 published products, aligned for comparison, with as-fed and dry matter values | 200, 400, 404 | US-07, US-08 |
+| GET | `/api/products/compare?ids=12,15,21` | Public | 2 to 4 published products, aligned for comparison, with as-fed and dry matter values | 200, 400 | US-07, US-08 |
 | GET | `/api/brands` | Public | Brands having published products | 200 | US-02 |
 | GET | `/api/product-lines?brand=3` | Public | Product lines (optionally of a brand) | 200 | US-02 |
 | GET | `/api/life-stages` | Public | Life stages | 200 | US-02 |
@@ -263,6 +263,15 @@ The role is checked before the route is looked up: an unknown address under `/ap
 - Only a published product is returned; a draft, an archived product, an unknown or a malformed slug all answer 404 (`NOT_FOUND`), so a product being prepared cannot be detected.
 - Response: `id`, `slug`, `name`, `labelComposition`, `grainFree`, `verificationStatus`, `updatedAt`, `brand` (`name`, `slug`, `websiteUrl`), `productLine` (`name`, `slug`), `species` and `foodType` (names), `lifeStages`, `bodySizes`, `specificNeeds` (names, in the order of the reference lists), `ingredients` (in the order of the label: `name`, `percentage`, `labelWording`), `constituents` (in their display order: `code`, `name`, `unit`, `amount`), `additives` (`name`, `euCode`, `category`, `functionalGroup`, `quantity`, `unit`), `packagings` and `sources` (`sourceType`, `url`, `consultedOn`, `externalId`). The status and the version are not returned.
 - `packagings`: from the lightest; each one with its `netWeightG`, its `ean` and its current `prices`: the latest record at each seller (`seller` with `name` and `websiteUrl`, `price`, `priceType`, `recordedOn`, `url`), with `pricePerKg` (RG-05) and `isOutdated` (more than 90 days, RG-06), the lowest price per kg first; and its `history` (US-C3): every record of the package size, oldest first (`recordedOn`, `seller` with `id` and `name`, `price`, `priceType`, `pricePerKg`). The values on dry matter (US-08) are added with their user story.
+
+**Comparison (US-07)**, `GET /api/products/compare?ids=12,15,21`:
+
+- `ids`: 2 to 4 different ids (RG-13), in the order of the comparison; otherwise 400 on `ids`.
+- A product that is not, or no longer, published is not an error (no 404): its id is returned in `unavailableIds`, so that a selection kept in the browser with a product archived since then still shows the others.
+- `products`, in the order of `ids`: `id`, `slug`, `name`, `brand` and `productLine` (`name`, `slug`), `lifeStages`, `bodySizes`, `specificNeeds`, `grainFree`, `hasColorants` and `hasPreservatives` (an additive of the functional group `colorants` or `conservateurs` is declared), `firstIngredients` (the first 3 of the label, with the wording of the label), `constituents` (an object by code: `amount` and `mark`), `bestPrice` (the lowest current price per kg: `pricePerKg`, `price`, `netWeightG`, `seller.name`, `recordedOn`, `isOutdated`, `mark`; `null` without price), `verificationStatus` and `consultedOn` (latest consultation of a source).
+- `constituents`: the rows, i.e. the constituents declared by at least one product, in their display order (`code`, `name`, `unit`).
+- `mark` (RG-12): `highest` or `lowest` value of the row among the products that have one; `null` when fewer than 2 values are known or when they are all equal. No judgement: the highest is not the best.
+- The values are as fed; the values on dry matter (US-08) are added with their user story.
 
 **Complete product (US-17)**:
 

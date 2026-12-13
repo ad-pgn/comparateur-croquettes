@@ -19,6 +19,11 @@ export class PublicProductController {
     res.json({ data: items, meta });
   };
 
+  /** `GET /api/products/compare?ids=12,15`: 2 to 4 published products side by side, with their marks (US-07). */
+  compare = async (req, res) => {
+    res.json({ data: await this.#publicProductService.compare(req.validated.query.ids) });
+  };
+
   /** `GET /api/products/{slug}`: a published product, with its current prices (US-05). */
   get = async (req, res) => {
     res.json({ data: await this.#publicProductService.get(req.params.slug) });

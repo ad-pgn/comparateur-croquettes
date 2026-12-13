@@ -1,12 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
+import { extremes } from '../src/calculators/comparison.js';
 import { PublicProductService } from '../src/services/PublicProductService.js';
-import { productSearchSchema } from '../src/validation/public.js';
+import { compareQuerySchema, productSearchSchema } from '../src/validation/public.js';
 
 /** Published product as the repository returns it (prices apart). */
 const PRODUCT = {
   id: 12,
   slug: 'marque-a-maxi-adult',
   name: 'Maxi Adult',
+  constituents: [{ code: 'protein', name: 'Protéines brutes', unit: '%', displayOrder: 1, amount: 26 }],
   packagings: [
     { id: 1, netWeightG: 4000, ean: null },
     { id: 2, netWeightG: 15000, ean: '3182550846127' },
@@ -75,8 +77,9 @@ describe('PublicProductService (US-05)', () => {
         history: expect.any(Array),
       },
     ]);
-    // The ids of the package sizes stay inside the API.
+    // The ids of the package sizes and the display order of the constituents stay inside the API.
     expect(product.packagings[0]).not.toHaveProperty('id');
+    expect(product.constituents).toEqual([{ code: 'protein', name: 'Protéines brutes', unit: '%', amount: 26 }]);
   });
 
   it('gives each package size its price history, oldest first, with the price per kg (US-C3)', async () => {
@@ -243,5 +246,105 @@ describe('Search of the published products (US-01, US-04)', () => {
       },
       { ...card(8), bestPrice: null },
     ]);
+  });
+});
+
+describe('Comparison of products (US-07, RG-12, RG-13)', () => {
+  it('accepts 2 to 4 different products', () => {
+    expect(compareQuerySchema.parse({ ids: '12,15,21' })).toEqual({ ids: [12, 15, 21] });
+    for (const ids of ['12', '12,15,21,30,31', '12,12', '12,a', '0,3']) {
+      expect(compareQuerySchema.safeParse({ ids }).success).toBe(false);
+    }
+    expect(compareQuerySchema.safeParse({ ids: '12,15', sort: 'name' }).success).toBe(false);
+  });
+
+  it('marks the highest and the lowest value of a row, without the products that have none', () => {
+    expect(extremes([26, 30, null, 21.5])).toEqual([null, 'highest', null, 'lowest']);
+    expect(extremes([30, 30, 25])).toEqual(['highest', 'highest', 'lowest']);
+    // Fewer than 2 values, or all equal: nothing to point out.
+    expect(extremes([12, undefined])).toEqual([null, null]);
+    expect(extremes([8, 8])).toEqual([null, null]);
+  });
+
+  it('puts the products side by side, with their lowest price per kg and the marks of each row', async () => {
+    const product = (id, name, constituents, extra = {}) => ({
+      id,
+      slug: `marque-a-${id}`,
+      name,
+      brand: { name: 'Marque A', slug: 'marque-a', websiteUrl: null },
+      productLine: { name: 'Essentielle', slug: 'essentielle' },
+      lifeStages: ['Adulte'],
+      bodySizes: [],
+      specificNeeds: [],
+      grainFree: false,
+      verificationStatus: 'verified',
+      ingredients: [
+        { name: 'Poulet', labelWording: 'poulet (26 %)' },
+        { name: 'Riz', labelWording: null },
+        { name: 'Maïs', labelWording: 'maïs' },
+        { name: 'Pois', labelWording: 'pois' },
+      ],
+      constituents,
+      additives: [],
+      sources: [{ consultedOn: '2026-10-17' }, { consultedOn: '2026-11-02' }],
+      ...extra,
+    });
+    const protein = (amount) => ({ code: 'protein', name: 'Protéines brutes', unit: '%', displayOrder: 1, amount });
+    const energy = { code: 'energy', name: 'Énergie métabolisable', unit: 'kcal/kg', displayOrder: 10, amount: 3800 };
+    const publicProductRepository = {
+      findPublishedByIds: vi.fn(async () => [
+        product(15, 'Maxi Adult', [protein(26), energy], {
+          additives: [{ functionalGroup: 'conservateurs' }, { functionalGroup: null }],
+        }),
+        product(12, 'Mini Adult', [protein(30)], { sources: [] }),
+      ]),
+    };
+    const latest = (productId, price, netWeightG, recordedOn) => ({
+      productId,
+      price,
+      netWeightG,
+      recordedOn,
+      seller: { name: 'Zooplus', websiteUrl: null },
+    });
+    const priceRecordRepository = {
+      findLatestOfProducts: vi.fn(async () => [
+        latest(15, 68.99, 15000, '2026-08-01'),
+        latest(15, 28.49, 4000, '2026-12-01'),
+        latest(12, 21.99, 3000, '2026-12-01'),
+      ]),
+    };
+    const publicProductService = new PublicProductService({
+      publicProductRepository,
+      priceRecordRepository,
+      now: () => new Date('2026-12-10T10:00:00Z'),
+    });
+
+    const comparison = await publicProductService.compare([15, 99, 12]);
+
+    expect(publicProductRepository.findPublishedByIds).toHaveBeenCalledWith([15, 99, 12]);
+    expect(comparison.unavailableIds).toEqual([99]);
+    expect(comparison.constituents).toEqual([
+      { code: 'protein', name: 'Protéines brutes', unit: '%' },
+      { code: 'energy', name: 'Énergie métabolisable', unit: 'kcal/kg' },
+    ]);
+    const [maxi, mini] = comparison.products;
+    expect(maxi).toMatchObject({
+      id: 15,
+      brand: { name: 'Marque A', slug: 'marque-a' },
+      hasColorants: false,
+      hasPreservatives: true,
+      // The wording of the label, the name otherwise; 3 at most.
+      firstIngredients: ['poulet (26 %)', 'Riz', 'maïs'],
+      constituents: { protein: { amount: 26, mark: 'lowest' }, energy: { amount: 3800, mark: null } },
+      // 4,60 €/kg for 15 kg, older than 90 days, against 7,12 €/kg for 4 kg.
+      bestPrice: { pricePerKg: 4.6, netWeightG: 15000, isOutdated: true, mark: 'lowest' },
+      consultedOn: '2026-11-02',
+    });
+    expect(mini).toMatchObject({
+      constituents: { protein: { amount: 30, mark: 'highest' } },
+      bestPrice: { pricePerKg: 7.33, mark: 'highest' },
+      consultedOn: null,
+    });
+    expect(maxi.brand).not.toHaveProperty('websiteUrl');
   });
 });

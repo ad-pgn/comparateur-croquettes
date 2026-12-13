@@ -136,5 +136,20 @@ export const exclusionChoiceSchema = z
     path: ['q'],
   });
 
+/**
+ * `GET /api/products/compare` (US-07): 2 to 4 different products (RG-13), `ids=12,15,21`.
+ */
+export const compareQuerySchema = z.strictObject({
+  ids: single(
+    z
+      .string()
+      .regex(/^\d+(,\d+)*$/, 'Must be ids separated by commas, e.g. 12,15.')
+      .transform((value) => value.split(',').map(Number))
+      .refine((ids) => ids.every((id) => id >= 1), 'Each id must be at least 1.')
+      .refine((ids) => new Set(ids).size === ids.length, 'The same product cannot be given twice.')
+      .refine((ids) => ids.length >= 2 && ids.length <= 4, 'A comparison has 2 to 4 products (RG-13).'),
+  ),
+});
+
 /** Lists without any parameter: an unknown parameter is refused (400), like everywhere in the API. */
 export const noQuerySchema = z.strictObject({});

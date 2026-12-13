@@ -10,6 +10,7 @@ import {
   registerSchema,
 } from '../validation/auth.js';
 import {
+  compareQuerySchema,
   exclusionChoiceSchema,
   noQuerySchema,
   productLineListSchema,
@@ -54,6 +55,8 @@ export function createApiRouter(
   // Public pages: published products only (milestone M5). The slug is checked by the service: a malformed slug is
   // answered like an unknown one (404).
   router.get('/products', validate({ query: productSearchSchema }), publicProductController.search);
+  // Before `/products/:slug`, which would take « compare » for a slug.
+  router.get('/products/compare', validate({ query: compareQuerySchema }), publicProductController.compare);
   router.get('/products/:slug', publicProductController.get);
 
   // Choices of the filters of the public site (US-02).

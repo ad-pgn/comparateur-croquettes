@@ -1607,6 +1607,29 @@
 - Tests : 4 tests unitaires (ajout, retrait, refus du cinquième, lecture du stockage, adresse) ; vérification dans un
   navigateur sur ordinateur et sur mobile, y compris la mise à jour d'un autre onglet.
 
+### Issue #19 — US-07 Comparer des produits (13/12/2026)
+- API : `GET /api/products/compare?ids=12,15,21`, 2 à 4 produits différents (RG-13). Lecture groupée des fiches
+  (`findPublishedByIds`, une requête par partie pour tous les produits, partagée avec la fiche produit), prix au kilo
+  le plus bas de chaque produit, et repères ▲ ▼ calculés par l'API (valeur la plus haute, la plus basse de chaque
+  ligne, parmi les produits qui la déclarent ; aucun repère si moins de 2 valeurs ou si elles sont égales).
+- Choix : un produit qui n'est plus publié ne provoque pas d'erreur 404 mais figure dans `unavailableIds`. Une sélection
+  gardée dans le navigateur peut contenir un produit archivé depuis ; les autres restent comparables et la page
+  explique ce qui a été retiré. Contrat d'API mis à jour.
+- Site : page `/comparer?produits=12,15,21` rendue par le serveur à partir de l'adresse (lien partageable). L'adresse
+  décide de ce qui est comparé : ses produits deviennent la sélection du navigateur ; avec moins de 2 produits dans
+  l'adresse, la page ouvre la sélection gardée.
+- Tableau (E4) : vrai tableau HTML avec en-têtes de lignes et de colonnes, groupes Prix, Constituants analytiques, Pour
+  quels chiens, Composition, Sources. Repères en gras, sans couleur, avec une légende et un texte lu par les lecteurs
+  d'écran (« valeur la plus haute ») ; aucune note ni classement (RG-12). Valeur non déclarée : « Non déclaré », jamais
+  inventée.
+- Mobile : la colonne des critères reste en place et les produits défilent dans un cadre accessible au clavier ;
+  ordinateur : la ligne des noms reste en haut de l'écran pendant le défilement (`position: sticky`, possible parce que
+  le cadre ne défile plus sur grand écran).
+- « Retirer » met à jour l'adresse sans recharger la page ; le focus revient sur le titre. « Ajouter un produit »
+  sous 4 produits ; sous 2, la liste de la sélection invite à en ajouter.
+- Tests : 2 tests unitaires et 2 tests d'intégration côté API (repères, produit non publié, refus de 1 ou 5
+  produits) ; 5 tests unitaires côté site ; vérification dans un navigateur sur ordinateur et sur mobile.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
