@@ -9,7 +9,12 @@ import {
   passwordResetVerifySchema,
   registerSchema,
 } from '../validation/auth.js';
-import { noQuerySchema, productLineListSchema, productSearchSchema } from '../validation/public.js';
+import {
+  exclusionChoiceSchema,
+  noQuerySchema,
+  productLineListSchema,
+  productSearchSchema,
+} from '../validation/public.js';
 import { createAdminRouter } from './admin.js';
 
 /**
@@ -59,6 +64,9 @@ export function createApiRouter(
   router.get('/body-sizes', noQuery, publicReferenceController.bodySizes);
   router.get('/specific-needs', noQuery, publicReferenceController.specificNeeds);
   router.get('/constituents', noQuery, publicReferenceController.constituents);
+  // Choices of the exclusions (US-03).
+  router.get('/ingredients', validate({ query: exclusionChoiceSchema }), publicReferenceController.ingredients);
+  router.get('/additives', validate({ query: exclusionChoiceSchema }), publicReferenceController.additives);
 
   // The limit is checked before validation: invalid requests count too.
   router.post('/auth/register', rateLimits.register, validate({ body: registerSchema }), authController.register);

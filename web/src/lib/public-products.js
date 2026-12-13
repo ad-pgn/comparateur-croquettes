@@ -43,3 +43,18 @@ export const getFilterOptions = cache(async () => {
   );
   return { lifeStage, bodySize, need, brand, productLine };
 });
+
+/**
+ * Names of the ingredients and additives excluded in the address (US-03), on the Next.js server.
+ *
+ * @param {{ excludeIngredient: number[], excludeAdditive: number[] }} filters
+ * @returns {Promise<{ excludeIngredient: object[], excludeAdditive: object[] }>}
+ */
+export async function getExcludedItems(filters) {
+  const read = async (path, ids) => (ids.length > 0 ? (await apiRequest(`${path}?ids=${ids.join(',')}`)).data : []);
+  const [excludeIngredient, excludeAdditive] = await Promise.all([
+    read('/ingredients', filters.excludeIngredient),
+    read('/additives', filters.excludeAdditive),
+  ]);
+  return { excludeIngredient, excludeAdditive };
+}

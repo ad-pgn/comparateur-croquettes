@@ -9,8 +9,9 @@ import ActiveFilters from '@/components/search/filters/ActiveFilters';
 import MobileFilters from '@/components/search/filters/MobileFilters';
 import SidebarFilters from '@/components/search/filters/SidebarFilters';
 import Pagination from '@/components/ui/Pagination/Pagination';
-import { emptyFilters } from '@/lib/filters';
-import { getFilterOptions, searchPublishedProducts } from '@/lib/public-products';
+import Alert from '@/components/ui/Alert/Alert';
+import { EXCLUSION_WARNING, emptyFilters, exclusionCount } from '@/lib/filters';
+import { getExcludedItems, getFilterOptions, searchPublishedProducts } from '@/lib/public-products';
 import { RESULTS_PATH, hasFilters, readSearchParams, resultsLabel, searchHref } from '@/lib/search';
 
 export const metadata = {
@@ -21,7 +22,7 @@ export const metadata = {
 };
 
 /**
- * Results page (screen E2, US-01, US-02 and US-04): `/croquettes?q=maxi&stade=2&tri=prix&page=2`. Rendered on the
+ * Results page (screen E2, US-01 to US-04): `/croquettes?q=maxi&stade=2&tri=prix&page=2`. Rendered on the
  * server from the address, so that a search can be shared and works without JavaScript. Only published products
  * are listed; filters in a column on a wide screen, in a panel on a narrow one (E2b).
  */
@@ -29,10 +30,12 @@ export default async function ResultsPage({ searchParams }) {
   const params = readSearchParams(await searchParams);
   const { q, tri, page, filters, error, apiQuery } = params;
   const current = { q, tri, filters };
-  const [result, options] = await Promise.all([
+  const [result, choices, excludedItems] = await Promise.all([
     apiQuery ? searchPublishedProducts(apiQuery) : null,
     getFilterOptions(),
+    getExcludedItems(filters),
   ]);
+  const options = { ...choices, ...excludedItems };
   const filtered = hasFilters(filters);
 
   return (
@@ -57,6 +60,12 @@ export default async function ResultsPage({ searchParams }) {
                 {result.meta.totalItems > 1 && <SortSelect current={current} />}
               </div>
               <ActiveFilters current={current} options={options} />
+              {/* RG-14: shown as long as an exclusion is active, whatever the open sections. */}
+              {exclusionCount(filters) > 0 && (
+                <Alert variant="warning" live={false}>
+                  {EXCLUSION_WARNING}
+                </Alert>
+              )}
               {/* Announced by screen readers at each change of search or filter (E2, annotation 4). */}
               <p role="status" className={styles.count}>
                 {resultsLabel(result.meta.totalItems)}

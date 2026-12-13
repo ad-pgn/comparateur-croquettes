@@ -108,10 +108,10 @@ Page numbers fit the user interface (numbered pages) and give shareable URLs; cu
 | `range` | `range=protein:25:30&range=fat::15` | Constituent value range `<code>:<min>:<max>` (empty bound = unbounded, bounds included), repeatable once per constituent; codes `protein`, `fat`, `fibre`, `ash`, `moisture` |
 | `excludeIngredients` | `excludeIngredients=8,41` | Products containing none of these ingredients (RG-14) |
 | `excludeAdditives` | `excludeAdditives=3` | Products containing none of these additives |
-| `excludeFunctionalGroups` | `excludeFunctionalGroups=colourants` | Products containing no additive of these groups |
+| `excludeFunctionalGroups` | `excludeFunctionalGroups=colorants,conservateurs` | Products containing no additive of these groups (names of the groups in the reference list of additives, at most 10) |
 | `maxPricePerKg` | `maxPricePerKg=8.5` | Lowest current price per kg at most this value; products without price are left out |
 
-All filters are combined with AND (a brand and a product line chosen together keep the products of that product line). Ids are separated by commas; a repeated parameter (`?brand=1&brand=2`), an unknown or invalid parameter returns 400. Implemented with US-02; the exclusions follow with US-03.
+All filters are combined with AND (a brand and a product line chosen together keep the products of that product line). Ids are separated by commas; a repeated parameter (`?brand=1&brand=2`), an unknown or invalid parameter returns 400. Filters implemented with US-02, exclusions with US-03: they rely on the normalised lists of the products, not on the text of the label (RG-14).
 
 ## 4. Endpoints
 
@@ -140,8 +140,8 @@ Checks: `mysql` (a query with the application user) and `mongodb` (a ping). A ch
 | GET | `/api/body-sizes` | Public | Sizes | 200 | US-02 |
 | GET | `/api/specific-needs` | Public | Specific needs | 200 | US-02 |
 | GET | `/api/constituents` | Public | Constituents (code, name, unit, display order) | 200 | US-02, US-07 |
-| GET | `/api/ingredients?q=chick` | Public | Ingredient search for the exclusion filter | 200, 400 | US-03 |
-| GET | `/api/additives?q=E1` | Public | Additive search for the exclusion filter | 200, 400 | US-03 |
+| GET | `/api/ingredients?q=poul` | Public | Ingredients of published products for the exclusion filter: search (`q`, at least 2 characters, names starting with the text first) or names of ids (`ids=8,41`), 20 at most | 200, 400 | US-03 |
+| GET | `/api/additives?q=E1` | Public | Additives of published products for the exclusion filter, by name or EU code (`q`), or by `ids`; `id`, `name`, `euCode`, 20 at most | 200, 400 | US-03 |
 
 Calculated values (price per kg, dry matter values, outdated price flag) are computed by the API; the web application contains no business logic.
 

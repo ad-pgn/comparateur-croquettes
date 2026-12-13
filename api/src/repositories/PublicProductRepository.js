@@ -40,6 +40,9 @@ const SEARCH_ORDER = {
  * @property {number[]} [need] Meets all of these specific needs.
  * @property {boolean} [grainFree] Grain-free claim.
  * @property {{ code: string, min: number | null, max: number | null }[]} [range] Values of constituents.
+ * @property {number[]} [excludeIngredients] Containing none of these ingredients (normalised list, RG-14).
+ * @property {number[]} [excludeAdditives] Containing none of these additives.
+ * @property {string[]} [excludeFunctionalGroups] Containing no additive of these functional groups.
  * @property {number} [maxPricePerKg] Lowest current price per kg at most this value (a product without price is left
  *   out).
  */
@@ -109,6 +112,28 @@ function searchConditions(words, filters) {
     );
     replacements[`rangeCode${index}`] = code;
   });
+  // Exclusions (US-03): on the normalised lists of the product, not on the text of the label (RG-14).
+  if (filters.excludeIngredients) {
+    conditions.push(
+      'NOT EXISTS (SELECT 1 FROM product_ingredient AS link WHERE link.product_id = p.product_id ' +
+        'AND link.ingredient_id IN (:excludeIngredients))',
+    );
+    replacements.excludeIngredients = filters.excludeIngredients;
+  }
+  if (filters.excludeAdditives) {
+    conditions.push(
+      'NOT EXISTS (SELECT 1 FROM product_additive AS link WHERE link.product_id = p.product_id ' +
+        'AND link.additive_id IN (:excludeAdditives))',
+    );
+    replacements.excludeAdditives = filters.excludeAdditives;
+  }
+  if (filters.excludeFunctionalGroups) {
+    conditions.push(
+      'NOT EXISTS (SELECT 1 FROM product_additive AS link JOIN additive ON additive.additive_id = link.additive_id ' +
+        'WHERE link.product_id = p.product_id AND additive.functional_group IN (:excludeFunctionalGroups))',
+    );
+    replacements.excludeFunctionalGroups = filters.excludeFunctionalGroups;
+  }
   if (filters.maxPricePerKg !== undefined) {
     conditions.push('best_price.price_per_kg <= :maxPricePerKg');
     replacements.maxPricePerKg = filters.maxPricePerKg;

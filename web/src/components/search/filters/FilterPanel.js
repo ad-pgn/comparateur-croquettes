@@ -1,9 +1,24 @@
 'use client';
 
+import { X } from 'lucide-react';
 import { useState } from 'react';
+import Alert from '@/components/ui/Alert/Alert';
 import Checkbox from '@/components/ui/Checkbox/Checkbox';
 import TextField from '@/components/ui/TextField/TextField';
-import { LIST_FILTERS, RANGE_FILTERS, availableProductLines, parseDecimal, toggleChoice } from '@/lib/filters';
+import {
+  EXCLUSION_FILTERS,
+  EXCLUSION_WARNING,
+  FUNCTIONAL_GROUPS,
+  LIST_FILTERS,
+  RANGE_FILTERS,
+  availableProductLines,
+  exclusionCount,
+  exclusionName,
+  parseDecimal,
+  toggleChoice,
+  toggleExclusion,
+} from '@/lib/filters';
+import ExclusionSearch from './ExclusionSearch';
 import styles from './Filters.module.scss';
 
 /**
@@ -74,6 +89,16 @@ function readNumbers(filters, texts) {
 export default function FilterPanel({ idPrefix, filters, options, onChange }) {
   const [texts, setTexts] = useState(() => fieldTexts(filters));
   const [errors, setErrors] = useState({});
+  // Names of the excluded items: those of the address (read by the page), then those chosen here.
+  const [names, setNames] = useState(() => {
+    const known = {};
+    for (const { key } of EXCLUSION_FILTERS) {
+      for (const item of options[key] ?? []) {
+        known[`${key}-${item.id}`] = exclusionName(item);
+      }
+    }
+    return known;
+  });
   const productLines = availableProductLines(options.productLine, filters.brand);
 
   /** Applies the number fields, when they are all valid (when a field is left, or with the Enter key). */
@@ -149,6 +174,10 @@ export default function FilterPanel({ idPrefix, filters, options, onChange }) {
     );
   };
 
+  const excluded = EXCLUSION_FILTERS.flatMap(({ key, type }) =>
+    filters[key].map((id) => ({ key, id, type, label: names[`${key}-${id}`] ?? `élément n° ${id}` })),
+  );
+
   const rangeCount = RANGE_FILTERS.filter(({ code }) => {
     const { min, max } = filters.ranges[code];
     return min !== null || max !== null;
@@ -160,15 +189,69 @@ export default function FilterPanel({ idPrefix, filters, options, onChange }) {
       {section(
         'composition',
         'Composition',
-        filters.grainFree ? 1 : 0,
-        <Checkbox
-          id={`${idPrefix}-sans-cereales`}
-          label="Sans céréales"
-          name="sans-cereales"
-          value="1"
-          checked={filters.grainFree}
-          onChange={(event) => onChange({ ...filters, grainFree: event.target.checked })}
-        />,
+        (filters.grainFree ? 1 : 0) + exclusionCount(filters),
+        <>
+          <ul className={styles.choices}>
+            <li>
+              <Checkbox
+                id={`${idPrefix}-sans-cereales`}
+                label="Sans céréales"
+                name="sans-cereales"
+                value="1"
+                checked={filters.grainFree}
+                onChange={(event) => onChange({ ...filters, grainFree: event.target.checked })}
+              />
+            </li>
+            {FUNCTIONAL_GROUPS.map((group) => (
+              <li key={group.value}>
+                <Checkbox
+                  id={`${idPrefix}-sans-groupe-${group.value}`}
+                  label={group.label}
+                  name="sans-groupe"
+                  value={group.value}
+                  checked={filters.excludeGroup.includes(group.value)}
+                  onChange={(event) =>
+                    onChange(toggleExclusion(filters, 'excludeGroup', group.value, event.target.checked))
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+          <ExclusionSearch
+            idPrefix={idPrefix}
+            excludedKeys={excluded.map((item) => `${item.type}-${item.id}`)}
+            onSelect={({ key, id, label }) => {
+              setNames((current) => ({ ...current, [`${key}-${id}`]: label }));
+              onChange(toggleExclusion(filters, key, id, true));
+            }}
+          />
+          {excluded.length > 0 && (
+            <ul className={styles.excluded} aria-label="Ingrédients et additifs exclus">
+              {excluded.map((item) => (
+                <li key={`${item.key}-${item.id}`}>
+                  {/* Kept in the form without JavaScript, like the checkboxes. */}
+                  <input
+                    type="hidden"
+                    name={EXCLUSION_FILTERS.find(({ key }) => key === item.key).param}
+                    value={item.id}
+                  />
+                  <button
+                    type="button"
+                    className={styles.excludedTag}
+                    aria-label={`Ne plus exclure ${item.label}`}
+                    onClick={() => onChange(toggleExclusion(filters, item.key, item.id, false))}
+                  >
+                    {item.label}
+                    <X aria-hidden="true" className={styles.excludedIcon} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Alert variant="warning" live={false}>
+            {EXCLUSION_WARNING}
+          </Alert>
+        </>,
       )}
       {section(
         'constituents',

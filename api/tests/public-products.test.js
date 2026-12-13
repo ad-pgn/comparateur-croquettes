@@ -92,6 +92,8 @@ describe('Search of the published products (US-01, US-04)', () => {
         grainFree: 'true',
         range: ['protein:25:30', 'fat::15.5'],
         maxPricePerKg: '8.5',
+        excludeIngredients: '8,41',
+        excludeFunctionalGroups: 'colorants, conservateurs',
       }),
     ).toEqual({
       page: 1,
@@ -105,6 +107,8 @@ describe('Search of the published products (US-01, US-04)', () => {
         { code: 'fat', min: null, max: 15.5 },
       ],
       maxPricePerKg: 8.5,
+      excludeIngredients: [8, 41],
+      excludeFunctionalGroups: ['colorants', 'conservateurs'],
     });
     expect(productSearchSchema.parse({ range: 'ash:5:' }).range).toEqual([{ code: 'ash', min: 5, max: null }]);
     for (const query of [
