@@ -58,3 +58,14 @@ export async function getExcludedItems(filters) {
   ]);
   return { excludeIngredient, excludeAdditive };
 }
+
+/**
+ * Comparison of 2 to 4 published products (US-07), on the Next.js server. Products that are not, or no longer,
+ * published are returned in `unavailableIds`.
+ *
+ * @param {number[]} ids 2 to 4 different ids.
+ * @returns {Promise<{ products: object[], constituents: object[], unavailableIds: number[] }>}
+ */
+export async function getComparison(ids) {
+  return (await apiRequest(`/products/compare?ids=${ids.join(',')}`)).data;
+}

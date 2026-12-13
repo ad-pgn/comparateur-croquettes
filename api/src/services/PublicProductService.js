@@ -1,3 +1,4 @@
+import { extremes } from '../calculators/comparison.js';
 import { isOutdated, pricePerKg, todayInFrance } from '../calculators/prices.js';
 import { NotFoundError } from '../errors/AppError.js';
 
@@ -111,6 +112,87 @@ export class PublicProductService {
           pricePerKg: pricePerKg(price, netWeightG),
         })),
     }));
-    return { ...product, packagings };
+    // The display order of the constituents is only used to sort them.
+    const constituents = product.constituents.map(({ displayOrder: _displayOrder, ...item }) => item);
+    return { ...product, constituents, packagings };
+  }
+
+  /**
+   * Comparison of 2 to 4 published products (US-07): the criteria of each product side by side, and the highest and
+   * lowest value of each row of numbers (RG-12). The values are those declared on the label (as fed).
+   *
+   * A product that is not, or no longer, published is not an error: its id is returned in `unavailableIds`, so that
+   * a selection kept in the browser still shows the other products.
+   *
+   * @param {number[]} ids Validated: 2 to 4 different ids, in the order of the comparison.
+   */
+  async compare(ids) {
+    const products = await this.#products.findPublishedByIds(ids);
+    const records = await this.#prices.findLatestOfProducts(products.map((product) => product.id));
+    const today = todayInFrance(this.#now());
+
+    const items = products.map((product) => {
+      const prices = records
+        .filter((record) => record.productId === product.id)
+        .map(({ seller, price, recordedOn, netWeightG }) => ({
+          pricePerKg: pricePerKg(price, netWeightG),
+          price,
+          netWeightG,
+          seller: { name: seller.name },
+          recordedOn,
+          isOutdated: isOutdated(recordedOn, today),
+        }))
+        .sort((a, b) => a.pricePerKg - b.pricePerKg || b.recordedOn.localeCompare(a.recordedOn));
+      const groups = new Set(product.additives.map((additive) => additive.functionalGroup));
+      const consulted = product.sources.map((source) => source.consultedOn).sort();
+      return {
+        id: product.id,
+        slug: product.slug,
+        name: product.name,
+        brand: { name: product.brand.name, slug: product.brand.slug },
+        productLine: product.productLine,
+        lifeStages: product.lifeStages,
+        bodySizes: product.bodySizes,
+        specificNeeds: product.specificNeeds,
+        grainFree: product.grainFree,
+        hasColorants: groups.has('colorants'),
+        hasPreservatives: groups.has('conservateurs'),
+        firstIngredients: product.ingredients.slice(0, 3).map((item) => item.labelWording || item.name),
+        constituents: Object.fromEntries(
+          product.constituents.map((item) => [item.code, { amount: item.amount, mark: null }]),
+        ),
+        bestPrice: prices[0] ? { ...prices[0], mark: null } : null,
+        verificationStatus: product.verificationStatus,
+        consultedOn: consulted.at(-1) ?? null,
+      };
+    });
+
+    // Rows of constituents: those declared by at least one product, in their display order.
+    const rows = new Map();
+    for (const item of products.flatMap((product) => product.constituents)) {
+      rows.set(item.code, { code: item.code, name: item.name, unit: item.unit, displayOrder: item.displayOrder });
+    }
+    const constituents = [...rows.values()].sort((a, b) => a.displayOrder - b.displayOrder);
+    for (const { code } of constituents) {
+      const marks = extremes(items.map((item) => item.constituents[code]?.amount));
+      items.forEach((item, index) => {
+        if (item.constituents[code]) {
+          item.constituents[code].mark = marks[index];
+        }
+      });
+    }
+    const priceMarks = extremes(items.map((item) => item.bestPrice?.pricePerKg));
+    items.forEach((item, index) => {
+      if (item.bestPrice) {
+        item.bestPrice.mark = priceMarks[index];
+      }
+    });
+
+    const found = new Set(items.map((item) => item.id));
+    return {
+      products: items,
+      constituents: constituents.map(({ displayOrder: _displayOrder, ...row }) => row),
+      unavailableIds: ids.filter((id) => !found.has(id)),
+    };
   }
 }

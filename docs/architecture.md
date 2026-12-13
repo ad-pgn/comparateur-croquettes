@@ -65,7 +65,7 @@ Search filters and the comparison selection are stored **in the URL** (for examp
 - the browser back button works as expected;
 - the server can render the right results directly.
 
-While the visitor browses, the products chosen for a comparison (US-06) are also kept in the `localStorage` of the browser, so that the selection stays from page to page and after a reload; the comparator address carries the same products. Only the products chosen are stored, nothing is sent to the server: storage strictly needed for the service asked for, without consent to collect.
+While the visitor browses, the products chosen for a comparison (US-06) are also kept in the `localStorage` of the browser, so that the selection stays from page to page and after a reload; the comparator address carries the same products. The address decides what is compared (US-07): opening a shared link makes its products the selection of the browser; the comparator with fewer than 2 products in its address opens the kept selection. Only the products chosen are stored, nothing is sent to the server: storage strictly needed for the service asked for, without consent to collect.
 
 ## 4. Authentication and session security
 

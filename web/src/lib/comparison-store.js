@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useSyncExternalStore } from 'react';
-import { addProduct, parseSelection, removeProduct } from './comparison';
+import { addProduct, parseSelection, removeProduct, sameSelection } from './comparison';
 
 /**
  * Selection of products to compare (US-06), kept in the `localStorage` of the browser: it stays while the visitor
@@ -80,13 +80,26 @@ function save(selection) {
 }
 
 /**
+ * Replaces the whole selection: the comparator makes the products of its address the selection (shared link,
+ * product no longer available).
+ *
+ * @param {import('./comparison').SelectedProduct[]} selection
+ */
+export function replaceSelection(selection) {
+  if (!sameSelection(getSnapshot(), selection)) {
+    save(selection);
+  }
+}
+
+/**
  * The selection and its actions.
  *
  * @returns {{
  *   selection: import('./comparison').SelectedProduct[],
  *   add: (product: import('./comparison').SelectedProduct) => boolean,
- *   remove: (id: number) => void,
- * }} `add` returns false when the addition is refused (4 products already, RG-13).
+ *   remove: (id: number) => import('./comparison').SelectedProduct[],
+ * }} `add` returns false when the addition is refused (4 products already, RG-13); `remove` returns the new
+ *   selection.
  */
 export function useComparison() {
   const selection = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
@@ -100,7 +113,11 @@ export function useComparison() {
     return !result.refused;
   }, []);
 
-  const remove = useCallback((id) => save(removeProduct(getSnapshot(), id)), []);
+  const remove = useCallback((id) => {
+    const next = removeProduct(getSnapshot(), id);
+    save(next);
+    return next;
+  }, []);
 
   return { selection, add, remove };
 }

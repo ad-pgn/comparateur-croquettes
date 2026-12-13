@@ -263,14 +263,40 @@ export class PublicProductRepository {
    * @returns {Promise<object | null>} `null` if no published product has this slug.
    */
   async findPublishedBySlug(slug) {
+    const [product] = await this.#findPublishedDetails({ slug });
+    return product ?? null;
+  }
+
+  /**
+   * Published products with everything their page shows, except the prices: the products of a comparison (US-07).
+   *
+   * @param {number[]} ids
+   * @returns {Promise<object[]>} Only the published ones, in the order of `ids`.
+   */
+  async findPublishedByIds(ids) {
+    if (ids.length === 0) {
+      return [];
+    }
+    const products = await this.#findPublishedDetails({ id: { [Op.in]: ids } });
+    const byId = new Map(products.map((product) => [product.id, product]));
+    return ids.filter((id) => byId.has(id)).map((id) => byId.get(id));
+  }
+
+  /**
+   * Published products matching `where`, each with its targets, composition, constituents, additives, package sizes
+   * and sources. The parts of all the products are read with one query each.
+   *
+   * @param {object} where Condition on the product (slug or ids).
+   */
+  async #findPublishedDetails(where) {
     const { Product, ProductLine, Brand, Species, FoodType, LifeStage, BodySize, SpecificNeed } = this.#models;
     const { ProductIngredient, Ingredient, ProductConstituent, Constituent, ProductAdditive, Additive } = this.#models;
     const { Packaging, DataSource } = this.#models;
     // A new object for each include: Sequelize writes into the `through` options it receives.
     const names = () => ({ attributes: ['id', 'name'], through: { attributes: [] } });
 
-    const product = await Product.findOne({
-      where: { slug, status: 'published' },
+    const products = await Product.findAll({
+      where: { ...where, status: 'published' },
       attributes: ['id', 'slug', 'name', 'labelComposition', 'grainFree', 'verificationStatus', 'updatedAt'],
       include: [
         {
@@ -286,84 +312,94 @@ export class PublicProductRepository {
         { model: SpecificNeed, as: 'specificNeeds', ...names() },
       ],
     });
-    if (!product) {
-      return null;
+    if (products.length === 0) {
+      return [];
     }
 
-    const byProduct = { where: { productId: product.id } };
+    const byProducts = { where: { productId: { [Op.in]: products.map((product) => product.id) } } };
     const [ingredients, constituents, additives, packagings, sources] = await Promise.all([
       ProductIngredient.findAll({
-        ...byProduct,
-        attributes: ['percentage', 'labelWording'],
+        ...byProducts,
+        attributes: ['productId', 'percentage', 'labelWording'],
         include: [{ model: Ingredient, as: 'ingredient', attributes: ['name'] }],
         order: [['labelOrder', 'ASC']],
       }),
       ProductConstituent.findAll({
-        ...byProduct,
-        attributes: ['amount'],
+        ...byProducts,
+        attributes: ['productId', 'amount'],
         include: [{ model: Constituent, as: 'constituent', attributes: ['code', 'name', 'unit', 'displayOrder'] }],
         order: [[{ model: Constituent, as: 'constituent' }, 'displayOrder', 'ASC']],
       }),
       ProductAdditive.findAll({
-        ...byProduct,
-        attributes: ['quantity', 'unit'],
+        ...byProducts,
+        attributes: ['productId', 'quantity', 'unit'],
         include: [
           { model: Additive, as: 'additive', attributes: ['id', 'name', 'euCode', 'category', 'functionalGroup'] },
         ],
         order: [[{ model: Additive, as: 'additive' }, 'id', 'ASC']],
       }),
       Packaging.findAll({
-        ...byProduct,
-        attributes: ['id', 'netWeightG', 'ean'],
+        ...byProducts,
+        attributes: ['id', 'productId', 'netWeightG', 'ean'],
         order: [
           ['netWeightG', 'ASC'],
           ['id', 'ASC'],
         ],
       }),
       DataSource.findAll({
-        ...byProduct,
-        attributes: ['sourceType', 'url', 'consultedOn', 'externalId'],
+        ...byProducts,
+        attributes: ['productId', 'sourceType', 'url', 'consultedOn', 'externalId'],
         order: [['id', 'ASC']],
       }),
     ]);
 
     const plain = (row) => row.get({ plain: true });
+    // Rows of one product, without the `productId` used to group them.
+    const of = (rows, id) =>
+      rows
+        .map(plain)
+        .filter((row) => row.productId === id)
+        .map(({ productId: _productId, ...row }) => row);
     const byId = (items) => [...items].sort((a, b) => a.id - b.id).map((item) => item.name);
-    const { productLine, species, foodType, lifeStages, bodySizes, specificNeeds, updatedAt, ...fields } =
-      plain(product);
-    return {
-      ...fields,
-      updatedAt: updatedAt.toISOString(),
-      brand: productLine.brand,
-      productLine: { name: productLine.name, slug: productLine.slug },
-      species: species.name,
-      foodType: foodType.name,
-      // Natural order of the reference lists (Chiot, Adulte, Senior; Très petit … Géant).
-      lifeStages: byId(lifeStages),
-      bodySizes: byId(bodySizes),
-      specificNeeds: specificNeeds.map((need) => need.name).sort((a, b) => a.localeCompare(b, 'fr')),
-      // In the order of the label; the wording of the label is shown, the name is used by the filters.
-      ingredients: ingredients.map(plain).map(({ percentage, labelWording, ingredient }) => ({
-        name: ingredient.name,
-        percentage,
-        labelWording,
-      })),
-      constituents: constituents.map(plain).map(({ amount, constituent }) => ({
-        code: constituent.code,
-        name: constituent.name,
-        unit: constituent.unit,
-        amount,
-      })),
-      additives: additives.map(plain).map(({ quantity, unit, additive }) => ({
-        name: additive.name,
-        euCode: additive.euCode,
-        category: additive.category,
-        functionalGroup: additive.functionalGroup,
-        quantity,
-        unit,
-      })),
-      packagings: packagings.map(plain),
-      sources: sources.map(plain),
-    };
+
+    return products.map((product) => {
+      const { productLine, species, foodType, lifeStages, bodySizes, specificNeeds, updatedAt, ...fields } =
+        plain(product);
+      return {
+        ...fields,
+        updatedAt: updatedAt.toISOString(),
+        brand: productLine.brand,
+        productLine: { name: productLine.name, slug: productLine.slug },
+        species: species.name,
+        foodType: foodType.name,
+        // Natural order of the reference lists (Chiot, Adulte, Senior; Très petit … Géant).
+        lifeStages: byId(lifeStages),
+        bodySizes: byId(bodySizes),
+        specificNeeds: specificNeeds.map((need) => need.name).sort((a, b) => a.localeCompare(b, 'fr')),
+        // In the order of the label; the wording of the label is shown, the name is used by the filters.
+        ingredients: of(ingredients, product.id).map(({ percentage, labelWording, ingredient }) => ({
+          name: ingredient.name,
+          percentage,
+          labelWording,
+        })),
+        constituents: of(constituents, product.id).map(({ amount, constituent }) => ({
+          code: constituent.code,
+          name: constituent.name,
+          unit: constituent.unit,
+          displayOrder: constituent.displayOrder,
+          amount,
+        })),
+        additives: of(additives, product.id).map(({ quantity, unit, additive }) => ({
+          name: additive.name,
+          euCode: additive.euCode,
+          category: additive.category,
+          functionalGroup: additive.functionalGroup,
+          quantity,
+          unit,
+        })),
+        packagings: of(packagings, product.id),
+        sources: of(sources, product.id),
+      };
+    });
   }
 }

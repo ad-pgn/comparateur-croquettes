@@ -89,3 +89,34 @@ export function selectionLabel(count) {
 
 /** Message of a refused addition (RG-13). */
 export const FULL_SELECTION_MESSAGE = `Vous comparez déjà ${MAX_SELECTION} produits, le maximum. Retirez-en un pour ajouter celui-ci.`;
+
+/**
+ * Products of the comparator address (`/comparer?produits=12,15,21`): different positive ids, 4 at most; an
+ * address changed by hand that is not a list of ids gives no product.
+ *
+ * @param {string | string[] | undefined} value Parameter `produits` of the address.
+ * @returns {number[]}
+ */
+export function readCompareIds(value) {
+  const text = Array.isArray(value) ? value[0] : value;
+  if (typeof text !== 'string' || !/^\d+(,\d+)*$/.test(text)) {
+    return [];
+  }
+  const ids = [...new Set(text.split(',').map(Number))].filter((id) => Number.isSafeInteger(id) && id > 0);
+  return ids.slice(0, MAX_SELECTION);
+}
+
+/** Selection made of the products shown by the comparator (what the browser keeps). */
+export function selectionOf(products) {
+  return products.map((product) => ({
+    id: product.id,
+    slug: product.slug,
+    name: product.name,
+    brand: product.brand.name,
+  }));
+}
+
+/** Same products in the same order? */
+export function sameSelection(a, b) {
+  return a.length === b.length && a.every((product, index) => product.id === b[index].id);
+}

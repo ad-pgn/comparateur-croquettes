@@ -91,3 +91,169 @@
     padding-block: var(--space-4);
   }
 }
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+// Comparator (E4).
+.comparison {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  color: var(--color-text-muted);
+}
+
+// Only useful when the table is wider than the screen.
+.scrollHint {
+  @include bp.from('lg') {
+    display: none;
+  }
+}
+
+.legend {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+// Narrow screen: the table scrolls horizontally inside its frame, which can be reached with the keyboard.
+.frame {
+  overflow-x: auto;
+
+  &:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--focus-ring);
+  }
+
+  // Wide screen: 4 products fit; without the scrolling frame, the header row can stick to the top of the screen.
+  @include bp.from('lg') {
+    overflow: visible;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+
+  // Wide screen: the products share the width equally.
+  @include bp.from('lg') {
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+
+  td {
+    min-width: 11rem;
+    background: var(--color-surface);
+  }
+
+  // Criteria: header cells of the rows, on a tinted column that stays in place while the products scroll.
+  tbody th[scope='row'],
+  .corner {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 9rem;
+    max-width: 11rem;
+    border-right: 1px solid var(--color-border-strong);
+    background: var(--color-surface-alt);
+    font-weight: var(--font-weight-semibold);
+
+    @include bp.from('md') {
+      min-width: 13rem;
+      max-width: none;
+    }
+  }
+
+  thead th {
+    border-bottom: 1px solid var(--color-border-strong);
+    background: var(--color-surface-alt);
+    vertical-align: bottom;
+
+    @include bp.from('lg') {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+  }
+
+  .corner {
+    z-index: 3;
+    vertical-align: middle;
+  }
+}
+
+.product {
+  min-width: 11rem;
+  font-weight: var(--font-weight-regular);
+}
+
+.productName {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+}
+
+.remove {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+// Group of rows: its title stays on the left while the products scroll.
+.group th {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+  font-weight: var(--font-weight-regular);
+
+  span {
+    position: sticky;
+    left: var(--space-4);
+  }
+}
+
+.marked {
+  font-weight: var(--font-weight-semibold);
+}
+
+.detail {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+.none {
+  color: var(--color-text-muted);
+}
+
+.outdated {
+  display: block;
+  color: var(--color-warning);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: var(--space-1);
+  vertical-align: -0.125em;
+}
