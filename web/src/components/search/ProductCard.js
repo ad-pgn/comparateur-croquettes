@@ -1,5 +1,6 @@
 import { TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
+import CompareButton from '@/components/comparison/CompareButton';
 import Tag from '@/components/ui/Tag/Tag';
 import { formatPricePerKg } from '@/lib/prices';
 import { bestPriceSource, cardTags } from '@/lib/search';
@@ -7,7 +8,7 @@ import styles from './Search.module.scss';
 
 /**
  * Result card (screen E2): name linking to the product page (annotation 5), brand and product line, targets, and
- * the lowest current price per kg with its seller and its date (RG-05, RG-06).
+ * the lowest current price per kg with its seller and its date (RG-05, RG-06), and the « Comparer » button (US-06).
  *
  * @param {object} props
  * @param {object} props.product Card read from `GET /api/products`.
@@ -49,6 +50,12 @@ export default function ProductCard({ product }) {
       ) : (
         <p className={`${styles.price} ${styles.muted}`}>Aucun prix relevé</p>
       )}
+      <div className={styles.actions}>
+        <CompareButton
+          product={{ id: product.id, slug: product.slug, name: product.name, brand: product.brand.name }}
+          className={styles.action}
+        />
+      </div>
     </article>
   );
 }

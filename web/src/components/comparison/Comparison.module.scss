@@ -1,0 +1,93 @@
+@use 'breakpoints' as bp;
+
+// Message of a refused addition (RG-13), under the « Comparer » button: on the whole width of the actions.
+.refused {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  color: var(--color-warning);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+// Comparison bar (E2, annotation 8): sticks to the bottom of the screen, then stops above the footer.
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  border-top: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  box-shadow: 0 -2px 8px rgb(31 42 46 / 8%);
+}
+
+.barInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.barCount {
+  font-weight: var(--font-weight-semibold);
+}
+
+.selection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 48rem;
+}
+
+.selectionTitle {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: var(--focus-ring);
+  }
+}
+
+.invitation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.selectedList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.selected {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.selectedName {
+  font-weight: var(--font-weight-semibold);
+}
+
+@include bp.from('md') {
+  .barInner {
+    padding-block: var(--space-4);
+  }
+}

@@ -12,6 +12,7 @@ import styles from './Button.module.scss';
  * @param {boolean} [props.loading] Disables the button while a request is in progress.
  * @param {string} [props.loadingLabel] Label shown while loading (e.g. « Création du compte… »).
  * @param {boolean} [props.fullWidth]
+ * @param {string} [props.className] Extra class (layout given by the parent).
  * @param {import('react').ReactNode} props.children
  */
 export default function Button({
@@ -21,10 +22,13 @@ export default function Button({
   loading = false,
   loadingLabel,
   fullWidth = false,
+  className: extraClassName,
   children,
   ...rest
 }) {
-  const className = [styles.button, styles[variant], fullWidth ? styles.fullWidth : ''].filter(Boolean).join(' ');
+  const className = [styles.button, styles[variant], fullWidth ? styles.fullWidth : '', extraClassName]
+    .filter(Boolean)
+    .join(' ');
 
   if (href) {
     return (

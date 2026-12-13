@@ -1,0 +1,91 @@
+/**
+ * Selection of products to compare (US-06, RG-13): what is kept in the browser and the texts of the interface.
+ * Only pure functions: they are unit tested. The selection is kept by `comparison-store.js`.
+ */
+
+/** A comparison has 2 to 4 products (RG-13). */
+export const MAX_SELECTION = 4;
+export const MIN_COMPARISON = 2;
+
+/**
+ * Product as kept in the selection: just what the interface shows without asking the API.
+ *
+ * @typedef {object} SelectedProduct
+ * @property {number} id
+ * @property {string} slug
+ * @property {string} name
+ * @property {string} brand Name of the brand.
+ */
+
+/**
+ * Selection read from the browser storage: anything that is not a valid product is dropped (the storage can be
+ * changed by hand, or come from an older version), and so are duplicates and products beyond 4.
+ *
+ * @param {string | null} raw Stored text.
+ * @returns {SelectedProduct[]}
+ */
+export function parseSelection(raw) {
+  let value;
+  try {
+    value = JSON.parse(raw ?? '[]');
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  const selection = [];
+  for (const item of value) {
+    const valid =
+      item &&
+      Number.isInteger(item.id) &&
+      item.id > 0 &&
+      [item.slug, item.name, item.brand].every((text) => typeof text === 'string' && text.length > 0) &&
+      !selection.some((product) => product.id === item.id);
+    if (valid && selection.length < MAX_SELECTION) {
+      selection.push({ id: item.id, slug: item.slug, name: item.name, brand: item.brand });
+    }
+  }
+  return selection;
+}
+
+/** Is the product in the selection? */
+export function isSelected(selection, id) {
+  return selection.some((product) => product.id === id);
+}
+
+/**
+ * Adds a product at the end of the selection. Refused when 4 products are already selected (RG-13).
+ *
+ * @param {SelectedProduct[]} selection
+ * @param {SelectedProduct} product
+ * @returns {{ selection: SelectedProduct[], refused: boolean }} The same selection when already there or refused.
+ */
+export function addProduct(selection, product) {
+  if (isSelected(selection, product.id)) {
+    return { selection, refused: false };
+  }
+  if (selection.length >= MAX_SELECTION) {
+    return { selection, refused: true };
+  }
+  const { id, slug, name, brand } = product;
+  return { selection: [...selection, { id, slug, name, brand }], refused: false };
+}
+
+/** Selection without this product. */
+export function removeProduct(selection, id) {
+  return selection.filter((product) => product.id !== id);
+}
+
+/** Address of the comparator, with the products in the address (shareable link): `/comparer?produits=12,15`. */
+export function compareHref(selection) {
+  return selection.length === 0 ? '/comparer' : `/comparer?produits=${selection.map((item) => item.id).join(',')}`;
+}
+
+/** « 1 produit sélectionné », « 3 produits sélectionnés ». */
+export function selectionLabel(count) {
+  return count === 1 ? '1 produit sélectionné' : `${count} produits sélectionnés`;
+}
+
+/** Message of a refused addition (RG-13). */
+export const FULL_SELECTION_MESSAGE = `Vous comparez déjà ${MAX_SELECTION} produits, le maximum. Retirez-en un pour ajouter celui-ci.`;
