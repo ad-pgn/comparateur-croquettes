@@ -43,6 +43,24 @@ export class PublicReferenceService {
     return this.#references.specificNeeds();
   }
 
+  /**
+   * Ingredients of published products, for the exclusion filter (US-03).
+   *
+   * @param {{ q?: string, ids?: number[] }} query
+   */
+  ingredients(query) {
+    return this.#references.ingredients(query);
+  }
+
+  /**
+   * Additives of published products, for the exclusion filter (US-03).
+   *
+   * @param {{ q?: string, ids?: number[] }} query
+   */
+  additives(query) {
+    return this.#references.additives(query);
+  }
+
   /** Analytical constituents, in their display order. */
   constituents() {
     return this.#references.constituents();

@@ -25,6 +25,20 @@ const idList = single(
     .refine((ids) => ids.length <= IDS_MAX, `At most ${IDS_MAX} ids.`),
 );
 
+/**
+ * Functional groups of additives separated by commas: `excludeFunctionalGroups=colorants,conservateurs`. The names
+ * are those of the reference list of additives (texts of the back office).
+ */
+const textList = single(
+  z
+    .string()
+    .trim()
+    .min(1, 'Must not be empty.')
+    .transform((value) => [...new Set(value.split(',').map((item) => item.trim()))])
+    .refine((items) => items.every((item) => item.length >= 1 && item.length <= 100), 'Each name: 1 to 100 characters.')
+    .refine((items) => items.length <= 10, 'At most 10 names.'),
+);
+
 /** Number of the query string, with a dot for the decimals (`8.5`). */
 const DECIMAL = /^\d{1,4}(\.\d{1,3})?$/;
 
@@ -61,8 +75,9 @@ const ranges = z
   );
 
 /**
- * `GET /api/products`: search of the published products (US-01), filters (US-02), sorting (US-04) and pagination.
- * An empty search is the same as no search: every published product. Every filter given must be met (AND).
+ * `GET /api/products`: search of the published products (US-01), filters (US-02), exclusions (US-03), sorting
+ * (US-04) and pagination. An empty search is the same as no search: every published product. Every filter given must
+ * be met (AND).
  */
 export const productSearchSchema = listQuerySchema({
   sortFields: ['name', 'pricePerKg', 'protein'],
@@ -85,6 +100,9 @@ export const productSearchSchema = listQuerySchema({
       .transform(() => true)
       .optional(),
     range: ranges.optional(),
+    excludeIngredients: idList.optional(),
+    excludeAdditives: idList.optional(),
+    excludeFunctionalGroups: textList.optional(),
     maxPricePerKg: single(
       z
         .string()
@@ -97,6 +115,26 @@ export const productSearchSchema = listQuerySchema({
 
 /** `GET /api/product-lines`: product lines of some brands only (US-02, section « Gamme »). */
 export const productLineListSchema = z.strictObject({ brand: idList.optional() });
+
+/**
+ * `GET /api/ingredients` and `GET /api/additives` (US-03): a search of at least 2 characters while the visitor types,
+ * or the ids of the items already excluded (to show their names). One of the two, never both.
+ */
+export const exclusionChoiceSchema = z
+  .strictObject({
+    q: single(
+      z
+        .string()
+        .trim()
+        .min(2, 'Must have at least 2 characters.')
+        .max(SEARCH_MAX, `Must have at most ${SEARCH_MAX} characters.`),
+    ).optional(),
+    ids: idList.optional(),
+  })
+  .refine((query) => (query.q === undefined) !== (query.ids === undefined), {
+    message: 'Give either q or ids.',
+    path: ['q'],
+  });
 
 /** Lists without any parameter: an unknown parameter is refused (400), like everywhere in the API. */
 export const noQuerySchema = z.strictObject({});

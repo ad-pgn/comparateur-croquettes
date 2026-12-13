@@ -1,5 +1,10 @@
 import { QueryTypes } from 'sequelize';
 
+/** A text taken literally by `LIKE`: `%`, `_` and the backslash are escaped. */
+function escapeLike(text) {
+  return text.replace(/[\\%_]/g, (character) => `\\${character}`);
+}
+
 /** A published product of the product line `line` (alias of the outer query). */
 const HAS_PUBLISHED_PRODUCT =
   "EXISTS (SELECT 1 FROM product AS p WHERE p.product_line_id = line.product_line_id AND p.status = 'published')";
@@ -74,6 +79,63 @@ export class PublicReferenceRepository {
       order: [['displayOrder', 'ASC']],
     });
     return rows.map((row) => row.get({ plain: true }));
+  }
+
+  /**
+   * Ingredients of the published products, for the exclusion filter (US-03): those whose name contains the text,
+   * the names starting with it first; or those of the ids given.
+   *
+   * @param {{ q?: string, ids?: number[] }} query
+   * @returns {Promise<{ id: number, name: string }[]>} At most 20.
+   */
+  async ingredients(query) {
+    return this.#exclusionChoices(query, {
+      table: 'ingredient',
+      id: 'ingredient_id',
+      linkTable: 'product_ingredient',
+      columns: 'item.ingredient_id AS id, item.name',
+      searched: ['item.name'],
+    });
+  }
+
+  /**
+   * Additives of the published products, for the exclusion filter (US-03): those whose name or EU code contains the
+   * text; or those of the ids given.
+   *
+   * @param {{ q?: string, ids?: number[] }} query
+   * @returns {Promise<{ id: number, name: string, euCode: string | null }[]>} At most 20.
+   */
+  async additives(query) {
+    return this.#exclusionChoices(query, {
+      table: 'additive',
+      id: 'additive_id',
+      linkTable: 'product_additive',
+      columns: 'item.additive_id AS id, item.name, item.eu_code AS euCode',
+      searched: ['item.name', 'item.eu_code'],
+    });
+  }
+
+  /**
+   * Same query for both lists. The table and column names are fixed by the two methods above, never taken from the
+   * request; the values are replacements.
+   */
+  async #exclusionChoices({ q, ids }, { table, id, linkTable, columns, searched }) {
+    const usedByPublishedProduct = `EXISTS (
+      SELECT 1 FROM ${linkTable} AS link JOIN product AS p ON p.product_id = link.product_id
+      WHERE link.${id} = item.${id} AND p.status = 'published')`;
+    const match = ids
+      ? `item.${id} IN (:ids)`
+      : `(${searched.map((column) => `${column} LIKE :contains`).join(' OR ')}) AND ${usedByPublishedProduct}`;
+    // The names starting with the text come first: « pou » gives « Poulet » before « Graisse de poulet ».
+    const order = ids ? `item.name, item.${id}` : `${searched[0]} LIKE :startsWith DESC, item.name, item.${id}`;
+    return this.#sequelize.query(`SELECT ${columns} FROM ${table} AS item WHERE ${match} ORDER BY ${order} LIMIT 20`, {
+      replacements: {
+        ids: ids ?? [],
+        contains: q ? `%${escapeLike(q)}%` : '',
+        startsWith: q ? `${escapeLike(q)}%` : '',
+      },
+      type: QueryTypes.SELECT,
+    });
   }
 
   async #list(model, order) {

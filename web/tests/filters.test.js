@@ -4,11 +4,14 @@ import {
   activeFilterTags,
   availableProductLines,
   emptyFilters,
+  exclusionCount,
+  exclusionName,
   filterParams,
   filtersToApi,
   parseDecimal,
   readFilters,
   toggleChoice,
+  toggleExclusion,
 } from '../src/lib/filters.js';
 import { searchHref } from '../src/lib/search.js';
 
@@ -53,6 +56,9 @@ describe('Address of the filters (US-02)', () => {
       brand: [3],
       productLine: [12],
       grainFree: true,
+      excludeIngredient: [],
+      excludeAdditive: [],
+      excludeGroup: [],
       ranges: {
         protein: { min: 25, max: 30 },
         fat: { min: null, max: 15.5 },
@@ -148,5 +154,52 @@ describe('Choices of the filters (E2, E2b)', () => {
     expect(filterParams(tags[0].filters)).toContainEqual(['gabarit', '4']);
     // Removing a brand also removes its product line.
     expect(tags[2].filters).toMatchObject({ brand: [], productLine: [] });
+  });
+});
+
+describe('Exclusions (US-03)', () => {
+  const excludedOptions = {
+    ...options,
+    excludeIngredient: [{ id: 8, name: 'Poulet' }],
+    excludeAdditive: [{ id: 3, name: 'Fer', euCode: '3b103' }],
+  };
+
+  it('reads and writes the exclusions of the address, and gives them to the API', () => {
+    const filters = readFilters({
+      'sans-ingredient': ['8', '41'],
+      'sans-additif': '3',
+      'sans-groupe': ['colorants', 'sucres'],
+    });
+    expect(filters).toMatchObject({ excludeIngredient: [8, 41], excludeAdditive: [3], excludeGroup: ['colorants'] });
+    expect(filterParams(filters)).toEqual([
+      ['sans-groupe', 'colorants'],
+      ['sans-ingredient', '8'],
+      ['sans-ingredient', '41'],
+      ['sans-additif', '3'],
+    ]);
+    expect(filtersToApi(filters)).toEqual([
+      ['excludeIngredients', '8,41'],
+      ['excludeAdditives', '3'],
+      ['excludeFunctionalGroups', 'colorants'],
+    ]);
+    expect(exclusionCount(filters)).toBe(4);
+    expect(activeFilterCount(filters)).toBe(4);
+  });
+
+  it('adds and removes an exclusion, and names the excluded items', () => {
+    const filters = toggleExclusion(emptyFilters(), 'excludeIngredient', 8, true);
+    expect(filters.excludeIngredient).toEqual([8]);
+    expect(toggleExclusion(filters, 'excludeIngredient', 8, true).excludeIngredient).toEqual([8]);
+    expect(toggleExclusion(filters, 'excludeIngredient', 8, false).excludeIngredient).toEqual([]);
+    expect(exclusionName({ name: 'Fer', euCode: '3b103' })).toBe('Fer (3b103)');
+    expect(exclusionName({ name: 'Poulet' })).toBe('Poulet');
+  });
+
+  it('shows each exclusion as a removable tag', () => {
+    const filters = readFilters({ 'sans-ingredient': '8', 'sans-additif': '3', 'sans-groupe': 'conservateurs' });
+    const tags = activeFilterTags(filters, excludedOptions);
+    expect(tags.map((tag) => tag.label)).toEqual(['Sans conservateurs', 'Sans Poulet', 'Sans Fer (3b103)']);
+    expect(tags[1].filters.excludeIngredient).toEqual([]);
+    expect(tags[1].filters.excludeAdditive).toEqual([3]);
   });
 });

@@ -1538,6 +1538,31 @@
 - Tests : 7 tests unitaires des filtres (lecture et écriture de l'adresse, valeurs invalides, paramètres de l'API,
   gammes des marques cochées, étiquettes actives) ; vérification dans un navigateur sur ordinateur et sur mobile.
 
+### Issue #15 — US-03 Exclure des ingrédients ou des additifs (13/12/2026)
+- API : exclusions de `GET /api/products` sur les listes normalisées du produit (RG-14), pas sur le texte de
+  l'étiquette : `excludeIngredients`, `excludeAdditives` (identifiants) et `excludeFunctionalGroups` (groupes
+  fonctionnels d'additifs, par exemple `conservateurs`), chacune en `NOT EXISTS`, combinées en ET avec les filtres.
+- Routes de suggestions prévues au contrat : `GET /api/ingredients` et `GET /api/additives`, soit une recherche
+  (`q`, 2 caractères au moins, noms commençant par le texte en premier, code UE pour les additifs), soit les noms
+  d'identifiants (`ids`), pour afficher les éléments exclus d'une adresse partagée. Seuls les éléments présents dans
+  un produit publié sont proposés ; 20 au plus.
+- Site : section « Composition » avec « Sans céréales », « Sans colorants », « Sans conservateurs », le champ « Exclure
+  un ingrédient ou un additif » avec suggestions (modèle « combobox » de WAI-ARIA : flèches, Entrée, Échap qui ferme
+  la liste sans fermer le panneau mobile, nombre de suggestions annoncé), les éléments exclus retirables, et
+  l'avertissement de la RG-14. L'avertissement est aussi affiché au-dessus des résultats tant qu'une exclusion est
+  active, même section repliée.
+- Adresse : `?sans-ingredient=8&sans-additif=3&sans-groupe=conservateurs` ; la page lit les noms des éléments exclus
+  pour les étiquettes.
+- Limite constatée avec le catalogue : la liste normalisée distingue « Poulet frais », « Poulet déshydraté » et
+  « Graisse de poulet » ; exclure l'un n'exclut pas les autres, et un même additif peut exister avec et sans code UE.
+  Les suggestions les montrent tous, et l'avertissement rappelle les limites du filtre. Piste d'amélioration : des
+  familles d'ingrédients (« volaille ») dans le référentiel.
+- Difficulté : la règle `react-hooks/set-state-in-effect` refusait de vider la liste dans l'effet de recherche → la
+  liste est vidée dans le gestionnaire de saisie, et les éléments déjà exclus sont filtrés à l'affichage.
+- Tests : 1 test unitaire du schéma et 6 tests d'intégration côté API (ingrédient et « Graisse de poulet » distincts,
+  additif, groupe, erreurs, suggestions, noms par identifiants) ; 3 tests unitaires côté site ; vérification dans un
+  navigateur sur ordinateur et sur mobile.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

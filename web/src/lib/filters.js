@@ -1,5 +1,5 @@
 /**
- * Filters of the results page (US-02, screens E2 and E2b): the state of the filters, read from the address and
+ * Filters of the results page (US-02 and US-03, screens E2 and E2b): the state of the filters, read from the address and
  * written back into it, turned into the parameters of the API, and the active filters shown as removable tags.
  * Only pure functions: they are unit tested.
  *
@@ -24,7 +24,27 @@ export const RANGE_FILTERS = [
   { code: 'ash', param: 'cendres', label: 'Cendres' },
 ];
 
+/** Exclusions (US-03): ingredients and additives of the normalised lists, by id. */
+export const EXCLUSION_FILTERS = [
+  { key: 'excludeIngredient', param: 'sans-ingredient', apiParam: 'excludeIngredients', type: 'ingrédient' },
+  { key: 'excludeAdditive', param: 'sans-additif', apiParam: 'excludeAdditives', type: 'additif' },
+];
+
+/**
+ * Functional groups of additives that can be left out (US-03). The values are the names of the groups in the
+ * reference list of additives.
+ */
+export const FUNCTIONAL_GROUPS = [
+  { value: 'colorants', label: 'Sans colorants' },
+  { value: 'conservateurs', label: 'Sans conservateurs' },
+];
+
+/** Warning of the exclusions (RG-14), shown with them. */
+export const EXCLUSION_WARNING =
+  'Ce filtre ne tient pas compte des traces ni des contaminations croisées, et ne remplace pas l’avis d’un vétérinaire.';
+
 const GRAIN_FREE_PARAM = 'sans-cereales';
+const GROUP_PARAM = 'sans-groupe';
 const MAX_PRICE_PARAM = 'prix-max';
 
 /** A decimal number typed in French or in English (`8,5` or `8.5`), between 0 and 9 999. */
@@ -66,6 +86,9 @@ export function emptyFilters() {
     brand: [],
     productLine: [],
     grainFree: false,
+    excludeIngredient: [],
+    excludeAdditive: [],
+    excludeGroup: [],
     ranges: Object.fromEntries(RANGE_FILTERS.map(({ code }) => [code, { min: null, max: null }])),
     maxPricePerKg: null,
   };
@@ -79,7 +102,7 @@ export function emptyFilters() {
  */
 export function readFilters(searchParams) {
   const filters = emptyFilters();
-  for (const { key, param } of LIST_FILTERS) {
+  for (const { key, param } of [...LIST_FILTERS, ...EXCLUSION_FILTERS]) {
     const ids = all(searchParams[param])
       .flatMap((value) => value.split(','))
       .filter((value) => /^\d+$/.test(value) && Number(value) >= 1)
@@ -87,6 +110,8 @@ export function readFilters(searchParams) {
     filters[key] = [...new Set(ids)].slice(0, 50);
   }
   filters.grainFree = single(searchParams[GRAIN_FREE_PARAM]) === '1';
+  const groups = all(searchParams[GROUP_PARAM]);
+  filters.excludeGroup = FUNCTIONAL_GROUPS.map((group) => group.value).filter((value) => groups.includes(value));
   for (const { code, param } of RANGE_FILTERS) {
     const min = parseDecimal(single(searchParams[`${param}-min`]));
     const max = parseDecimal(single(searchParams[`${param}-max`]));
@@ -112,6 +137,14 @@ export function filterParams(filters) {
   }
   if (filters.grainFree) {
     params.push([GRAIN_FREE_PARAM, '1']);
+  }
+  for (const value of filters.excludeGroup) {
+    params.push([GROUP_PARAM, value]);
+  }
+  for (const { key, param } of EXCLUSION_FILTERS) {
+    for (const id of filters[key]) {
+      params.push([param, String(id)]);
+    }
   }
   for (const { code, param } of RANGE_FILTERS) {
     const { min, max } = filters.ranges[code];
@@ -144,6 +177,14 @@ export function filtersToApi(filters) {
   if (filters.grainFree) {
     params.push(['grainFree', 'true']);
   }
+  for (const { key, apiParam } of EXCLUSION_FILTERS) {
+    if (filters[key].length > 0) {
+      params.push([apiParam, filters[key].join(',')]);
+    }
+  }
+  if (filters.excludeGroup.length > 0) {
+    params.push(['excludeFunctionalGroups', filters.excludeGroup.join(',')]);
+  }
   for (const { code } of RANGE_FILTERS) {
     const { min, max } = filters.ranges[code];
     if (min !== null || max !== null) {
@@ -163,7 +204,36 @@ export function activeFilterCount(filters) {
     const { min, max } = filters.ranges[code];
     return min !== null || max !== null;
   }).length;
-  return lists + ranges + (filters.grainFree ? 1 : 0) + (filters.maxPricePerKg !== null ? 1 : 0);
+  return (
+    lists + ranges + exclusionCount(filters) + (filters.grainFree ? 1 : 0) + (filters.maxPricePerKg !== null ? 1 : 0)
+  );
+}
+
+/** Number of exclusions (US-03): the RG-14 warning is shown as soon as there is one. */
+export function exclusionCount(filters) {
+  return filters.excludeIngredient.length + filters.excludeAdditive.length + filters.excludeGroup.length;
+}
+
+/**
+ * Name of an excluded ingredient or additive: « Poulet », « Fer (3b103) ».
+ *
+ * @param {{ name: string, euCode?: string | null }} item
+ */
+export function exclusionName(item) {
+  return item.euCode ? `${item.name} (${item.euCode})` : item.name;
+}
+
+/**
+ * Adds or removes an exclusion.
+ *
+ * @param {ReturnType<typeof emptyFilters>} filters
+ * @param {'excludeIngredient' | 'excludeAdditive' | 'excludeGroup'} key
+ * @param {number | string} value Id, or name of a functional group.
+ * @param {boolean} excluded
+ */
+export function toggleExclusion(filters, key, value, excluded) {
+  const values = excluded ? [...new Set([...filters[key], value])] : filters[key].filter((item) => item !== value);
+  return { ...filters, [key]: values };
 }
 
 /**
@@ -210,7 +280,7 @@ function rangeText({ min, max }) {
  *
  * @param {ReturnType<typeof emptyFilters>} filters
  * @param {object} options Choices of the filters (`lifeStage`, `bodySize`, `need`, `brand`, `productLine`: lists of
- *   `{ id, name }`).
+ *   `{ id, name }`; `excludeIngredient`, `excludeAdditive`: the excluded items, with their names).
  * @returns {{ key: string, label: string, filters: ReturnType<typeof emptyFilters> }[]}
  */
 export function activeFilterTags(filters, options) {
@@ -229,6 +299,23 @@ export function activeFilterTags(filters, options) {
   }
   if (filters.grainFree) {
     tags.push({ key: 'grainFree', label: 'Sans céréales', filters: { ...filters, grainFree: false } });
+  }
+  for (const group of FUNCTIONAL_GROUPS.filter(({ value }) => filters.excludeGroup.includes(value))) {
+    tags.push({
+      key: `excludeGroup-${group.value}`,
+      label: group.label,
+      filters: toggleExclusion(filters, 'excludeGroup', group.value, false),
+    });
+  }
+  for (const { key } of EXCLUSION_FILTERS) {
+    for (const id of filters[key]) {
+      const item = (options[key] ?? []).find((choice) => choice.id === id);
+      tags.push({
+        key: `${key}-${id}`,
+        label: `Sans ${item ? exclusionName(item) : `élément n° ${id}`}`,
+        filters: toggleExclusion(filters, key, id, false),
+      });
+    }
   }
   for (const { code, label } of RANGE_FILTERS) {
     const range = filters.ranges[code];
