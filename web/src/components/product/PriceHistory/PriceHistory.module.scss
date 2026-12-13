@@ -1,0 +1,166 @@
+@use 'breakpoints' as bp;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.format {
+  max-width: 16rem;
+}
+
+.single {
+  font-weight: var(--font-weight-semibold);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.caption {
+  font-weight: var(--font-weight-semibold);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+
+  li {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+}
+
+// The chart takes the width of its frame (measured by the component); the bubble is placed over it.
+.chart {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  svg {
+    display: block;
+    overflow: visible;
+  }
+}
+
+.grid {
+  stroke: var(--color-border);
+  stroke-dasharray: 3 3;
+}
+
+.axis {
+  stroke: var(--color-border-strong);
+}
+
+.tick {
+  fill: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.point {
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.hit {
+  fill: transparent;
+}
+
+// Ring around the point being shown, and the focus of the keyboard (the outline of an SVG element is not reliable).
+.ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2;
+}
+
+.shown .ring {
+  stroke: var(--color-border-strong);
+}
+
+.point:focus-visible .ring {
+  stroke: var(--color-primary);
+  stroke-width: 3;
+}
+
+.bubble {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgb(31 42 46 / 15%);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.details {
+  summary {
+    width: fit-content;
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+  }
+
+  &[open] summary {
+    margin-bottom: var(--space-3);
+  }
+}
+
+.other {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+
+  h3 {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+  }
+}
+
+@include bp.from('md') {
+  .figure {
+    padding: var(--space-5);
+  }
+}

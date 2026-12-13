@@ -137,6 +137,32 @@ export class PriceRecordRepository {
   }
 
   /**
+   * Every price record of a product (price history, US-C3), oldest first: a record is never changed, so the list
+   * shows how the prices went.
+   *
+   * @param {number} productId
+   * @returns {Promise<object[]>} Records with their `packagingId` and seller.
+   */
+  async findAllOfProduct(productId) {
+    const { PriceRecord, Packaging, Seller } = this.#models;
+    const rows = await PriceRecord.findAll({
+      attributes: ['id', 'price', 'priceType', 'recordedOn'],
+      include: [
+        { model: Seller, as: 'seller', attributes: ['id', 'name'] },
+        { model: Packaging, as: 'packaging', attributes: ['id'], where: { productId } },
+      ],
+      order: [
+        ['recordedOn', 'ASC'],
+        ['id', 'ASC'],
+      ],
+    });
+    return rows.map((row) => {
+      const { packaging, ...record } = row.get({ plain: true });
+      return { ...record, packagingId: packaging.id };
+    });
+  }
+
+  /**
    * @param {number} id
    * @param {{ transaction?: import('sequelize').Transaction }} [options] Transaction of the caller (catalogue import).
    * @returns {Promise<object | null>}

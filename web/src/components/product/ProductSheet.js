@@ -12,13 +12,14 @@ import {
   priceRows,
   sourceText,
 } from '@/lib/product-page';
+import PriceHistory from './PriceHistory/PriceHistory';
 import styles from './ProductSheet.module.scss';
 
 const ODBL_URL = 'https://opendatacommons.org/licenses/odbl/1-0/';
 
 /**
- * Product page of the public site (screen E3, US-05): identification and targets, current prices, analytical
- * constituents, composition, additives and sources. Server component: the whole page is in the HTML sent, for
+ * Product page of the public site (screen E3, US-05): identification and targets, current prices and their history
+ * (US-C3), analytical constituents, composition, additives and sources. Server component: the whole page is in the HTML sent, for
  * search engines and without JavaScript.
  *
  * Wide screen: the constituents come before the composition in the code, so the reading order stays the one of the
@@ -145,6 +146,8 @@ export default function ProductSheet({ product }) {
           <p className={styles.note}>Aussi vendu en {withoutPrice.join(', ').toLowerCase()}, sans prix relevé.</p>
         )}
       </section>
+
+      <PriceHistory packagings={product.packagings} />
 
       <div className={styles.columns}>
         <section className={styles.section} aria-labelledby="section-constituants">

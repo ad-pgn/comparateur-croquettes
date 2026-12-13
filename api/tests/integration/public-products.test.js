@@ -117,7 +117,7 @@ afterAll(async () => {
   await databases.close();
 });
 
-describe('GET /api/products/{slug} with the MySQL database (US-05)', () => {
+describe('GET /api/products/{slug} with the MySQL database (US-05, US-C3)', () => {
   it('shows a published product with its targets, composition, constituents, additives and sources', async () => {
     const response = await request(app).get(`/api/products/zz-public-${suffix}-adulte`);
     const product = response.body.data;
@@ -166,6 +166,33 @@ describe('GET /api/products/{slug} with the MySQL database (US-05)', () => {
         ],
       ],
     ]);
+  });
+
+  it('gives each package size its whole price history, oldest first (US-C3)', async () => {
+    const response = await request(app).get(`/api/products/zz-public-${suffix}-adulte`);
+
+    const rows = response.body.data.packagings.map(({ netWeightG, history }) => [
+      netWeightG,
+      history.map((item) => [item.recordedOn, item.seller.name, item.price, item.pricePerKg]),
+    ]);
+    expect(rows).toEqual([
+      [4000, [[daysAgo(2), `${prefix} Enseigne`, 28.49, 7.12]]],
+      [
+        15000,
+        [
+          [daysAgo(200), `${prefix} Enseigne`, 64.99, 4.33],
+          [daysAgo(120), `${prefix} Enseigne`, 68.99, 4.6],
+          [daysAgo(1), `${prefix} Autre enseigne`, 66.99, 4.47],
+        ],
+      ],
+    ]);
+    expect(response.body.data.packagings[1].history[0]).toEqual({
+      recordedOn: daysAgo(200),
+      seller: { id: seller.id, name: `${prefix} Enseigne` },
+      price: 64.99,
+      priceType: 'retailer',
+      pricePerKg: 4.33,
+    });
   });
 
   it('answers 404 for a draft, an archived product, an unknown or a malformed slug', async () => {
