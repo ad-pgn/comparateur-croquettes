@@ -1,3 +1,12 @@
+@use 'breakpoints' as bp;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding-block: var(--space-6) var(--space-7);
+}
+
 .intro {
   display: flex;
   flex-direction: column;
@@ -8,4 +17,65 @@
   max-width: 34em;
   font-size: var(--font-size-md);
   line-height: var(--line-height-md);
+}
+
+// Quick access (E1): life stages and sizes, side by side on a wide screen.
+.quick {
+  display: grid;
+  gap: var(--space-5);
+
+  @include bp.from('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.quickTitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-xl);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Tags of at least 44 px high (E1, annotation 3).
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.from('md') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  h3 {
+    margin-bottom: var(--space-2);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+  }
 }

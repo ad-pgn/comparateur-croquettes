@@ -1513,6 +1513,31 @@
   sans relevé, erreurs, listes de choix).
 - Le panneau des filtres du site (E2, E2b) suit dans une seconde pull request.
 
+### Issue #14 — US-02 Filtrer les produits, partie interface (13/12/2026)
+- Ordinateur (E2) : colonne de filtres à gauche des résultats, en sections repliables (`<details>` natif) ; chaque
+  case cochée s'applique tout de suite, sans bouton (annotation 11) ; une fourchette ou un prix s'applique quand on
+  quitte le champ ou avec Entrée. Les cases restent cochées pendant le chargement des nouveaux résultats.
+- Mobile (E2b) : bouton « Filtres (n) » qui ouvre un panneau plein écran (`<dialog>` natif ouvert avec `showModal()` :
+  le reste de la page est inaccessible, Échap ferme, le focus revient sur le bouton). Les choix ne s'appliquent
+  qu'avec « Afficher n résultats », dont le nombre est recalculé à chaque changement (une requête à l'API, 300 ms
+  après le dernier clic, l'ancienne étant annulée) ; « Tout effacer » remet le panneau à zéro.
+- Filtres actifs en étiquettes au-dessus des résultats, chacune retirable (« Retirer le filtre Adulte »), plus
+  « Tout effacer » ; ce sont des liens, ils marchent sans JavaScript. Le message sans résultat propose alors de
+  retirer un filtre (annotation 7).
+- Décision : l'état des filtres est dans l'adresse, en français et comme la donne un formulaire `GET`
+  (`?stade=2&gabarit=4&proteines-min=25&prix-max=8,5`) → page partageable, bouton Précédent du navigateur, et
+  colonne utilisable sans JavaScript (bouton « Appliquer les filtres » dans `<noscript>`). Une valeur invalide dans
+  l'adresse est ignorée au lieu de provoquer une erreur ; les nombres acceptent la virgule.
+- « Gamme » n'apparaît qu'une fois une marque cochée, avec ses seules gammes ; décocher une marque retire aussi ses
+  gammes (E2b, annotation 1).
+- Accueil (E1) : accès rapide par stade de vie et par gabarit, valeurs lues dans les référentiels (annotation 2),
+  et bloc « Comment ça marche ? » de la maquette. L'accueil est désormais rendu à chaque visite ; sans l'API, il
+  reste utilisable sans l'accès rapide.
+- Limite : sur mobile sans JavaScript, le panneau des filtres ne s'ouvre pas (la recherche et le tri restent
+  utilisables).
+- Tests : 7 tests unitaires des filtres (lecture et écriture de l'adresse, valeurs invalides, paramètres de l'API,
+  gammes des marques cochées, étiquettes actives) ; vérification dans un navigateur sur ordinateur et sur mobile.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

@@ -25,7 +25,25 @@
   }
 }
 
-// Number of results and sort (E2): on one line from the medium breakpoint.
+// Wide screen: the filters in a column on the left, the results on the right (E2).
+.layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+
+  @include bp.from('lg') {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+// « Filtres (n) » (narrow screen) and the sort: on one line.
 .toolbar {
   display: flex;
   flex-wrap: wrap;
