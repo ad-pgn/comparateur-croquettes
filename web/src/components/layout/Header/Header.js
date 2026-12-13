@@ -1,18 +1,17 @@
 import { CircleUserRound } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import CompareLink from '@/components/comparison/CompareLink';
 import Brand from '../Brand/Brand';
 import Container from '../Container/Container';
 import AccountLink from './AccountLink';
 import styles from './Header.module.scss';
 
 /**
- * Header shared by the public pages (component `Header` of docs/visual-identity.md).
- *
- * @param {object} props
- * @param {number} [props.compareCount] Number of products selected for comparison.
+ * Header shared by the public pages (component `Header` of docs/visual-identity.md). « Comparer (n) » gives the
+ * number of products selected (US-06).
  */
-export default function Header({ compareCount = 0 }) {
+export default function Header() {
   return (
     <header className={styles.header}>
       <Container className={styles.inner}>
@@ -20,9 +19,7 @@ export default function Header({ compareCount = 0 }) {
         <nav aria-label="Navigation principale">
           <ul className={styles.actions}>
             <li>
-              <Link href="/comparer" className={styles.compare}>
-                Comparer ({compareCount})
-              </Link>
+              <CompareLink className={styles.compare} />
             </li>
             <li>
               {/* The account link reads the address of the page: rendered in the browser, with a plain

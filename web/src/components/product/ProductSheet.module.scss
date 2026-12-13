@@ -11,6 +11,37 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+
+  // Wide screen: the actions on the right of the title (E3).
+  @include bp.from('md') {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-6);
+
+    > :not(.actions) {
+      grid-column: 1;
+    }
+  }
+}
+
+// « Comparer » then « Favori » (M7): two equal columns.
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+
+  @include bp.from('md') {
+    grid-template-columns: repeat(2, 10rem);
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    align-self: start;
+    margin-top: 0;
+  }
+}
+
+.action {
+  width: 100%;
 }
 
 .subtitle {

@@ -1,4 +1,5 @@
 import { Check, TriangleAlert } from 'lucide-react';
+import CompareButton from '@/components/comparison/CompareButton';
 import Breadcrumb from '@/components/layout/Breadcrumb/Breadcrumb';
 import Container from '@/components/layout/Container/Container';
 import Tag from '@/components/ui/Tag/Tag';
@@ -66,6 +67,12 @@ export default function ProductSheet({ product }) {
             ))}
           </ul>
         )}
+        <div className={styles.actions}>
+          <CompareButton
+            product={{ id: product.id, slug: product.slug, name: product.name, brand: product.brand.name }}
+            className={styles.action}
+          />
+        </div>
       </header>
 
       <section className={styles.section} aria-labelledby="section-prix">

@@ -1586,6 +1586,27 @@
   depuis zéro, position des points, ordre du clavier, textes) ; vérification dans un navigateur sur ordinateur et
   sur mobile avec des relevés fictifs ajoutés puis supprimés de la base locale.
 
+### Issue #18 — US-06 Constituer une sélection (13/12/2026)
+- Sélection gardée dans le `localStorage` du navigateur (identifiant, adresse, nom et marque de chaque produit) : elle
+  reste d'une page à l'autre, après un rechargement et dans les autres onglets (événement `storage`). Aucun compte,
+  rien n'est envoyé au serveur ; stockage strictement nécessaire au service demandé, sans consentement à recueillir
+  (à mentionner dans la politique de confidentialité, US-22).
+- Lecture avec `useSyncExternalStore` : le serveur et le premier affichage voient une sélection vide, puis la sélection
+  enregistrée, sans erreur d'hydratation. Le contenu enregistré est vérifié à la lecture (produits invalides, doublons
+  et produits au-delà de 4 écartés).
+- Bouton « Comparer » sur chaque carte de résultat et sur la fiche produit, qui devient « Retirer » ; noms accessibles
+  complets (« Comparer SensiPlus », « Retirer SensiPlus de la comparaison »), ajout et retrait annoncés aux lecteurs
+  d'écran.
+- RG-13 : avec 4 produits, le bouton reste actif et l'ajout est refusé avec le message « Vous comparez déjà 4 produits,
+  le maximum. Retirez-en un pour ajouter celui-ci. », sous le bouton et relié à lui (`aria-describedby`).
+- « Comparer (n) » de l'en-tête et barre de comparaison en bas de l'écran (E2, annotation 8), qui mènent à
+  `/comparer?produits=12,15` ; la barre reste collée au bas de l'écran puis s'arrête au-dessus du pied de page.
+- Page `/comparer` dès cette issue, pour qu'aucun lien ne mène à une page vide : liste des produits sélectionnés avec
+  « Retirer » (le focus revient sur le titre de la liste), invitation à ajouter des produits sous 2 produits, « Ajouter
+  un produit » sous 4. Le tableau comparatif vient avec US-07.
+- Tests : 4 tests unitaires (ajout, retrait, refus du cinquième, lecture du stockage, adresse) ; vérification dans un
+  navigateur sur ordinateur et sur mobile, y compris la mise à jour d'un autre onglet.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
