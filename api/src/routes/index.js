@@ -9,7 +9,7 @@ import {
   passwordResetVerifySchema,
   registerSchema,
 } from '../validation/auth.js';
-import { productSearchSchema } from '../validation/public.js';
+import { noQuerySchema, productLineListSchema, productSearchSchema } from '../validation/public.js';
 import { createAdminRouter } from './admin.js';
 
 /**
@@ -24,6 +24,7 @@ import { createAdminRouter } from './admin.js';
  * @param {import('../controllers/PriceRecordController.js').PriceRecordController} controllers.priceRecordController
  * @param {import('../controllers/ImportController.js').ImportController} controllers.importController
  * @param {import('../controllers/PublicProductController.js').PublicProductController} controllers.publicProductController
+ * @param {import('../controllers/PublicReferenceController.js').PublicReferenceController} controllers.publicReferenceController
  * @param {ReturnType<typeof createRateLimits>} [rateLimits] Limits of the sensitive routes (new counters by default).
  * @returns {import('express').Router}
  */
@@ -37,6 +38,7 @@ export function createApiRouter(
     priceRecordController,
     importController,
     publicProductController,
+    publicReferenceController,
   },
   rateLimits = createRateLimits(),
 ) {
@@ -48,6 +50,15 @@ export function createApiRouter(
   // answered like an unknown one (404).
   router.get('/products', validate({ query: productSearchSchema }), publicProductController.search);
   router.get('/products/:slug', publicProductController.get);
+
+  // Choices of the filters of the public site (US-02).
+  const noQuery = validate({ query: noQuerySchema });
+  router.get('/brands', noQuery, publicReferenceController.brands);
+  router.get('/product-lines', validate({ query: productLineListSchema }), publicReferenceController.productLines);
+  router.get('/life-stages', noQuery, publicReferenceController.lifeStages);
+  router.get('/body-sizes', noQuery, publicReferenceController.bodySizes);
+  router.get('/specific-needs', noQuery, publicReferenceController.specificNeeds);
+  router.get('/constituents', noQuery, publicReferenceController.constituents);
 
   // The limit is checked before validation: invalid requests count too.
   router.post('/auth/register', rateLimits.register, validate({ body: registerSchema }), authController.register);

@@ -105,13 +105,13 @@ Page numbers fit the user interface (numbered pages) and give shareable URLs; cu
 | `bodySize` | `bodySize=4` | Size ids (any of) |
 | `need` | `need=1,5` | Specific need ids (all of) |
 | `grainFree` | `grainFree=true` | Grain-free claim |
-| `range` | `range=protein:25:30&range=fat::15` | Constituent value range `<code>:<min>:<max>` (empty bound = unbounded), repeatable |
+| `range` | `range=protein:25:30&range=fat::15` | Constituent value range `<code>:<min>:<max>` (empty bound = unbounded, bounds included), repeatable once per constituent; codes `protein`, `fat`, `fibre`, `ash`, `moisture` |
 | `excludeIngredients` | `excludeIngredients=8,41` | Products containing none of these ingredients (RG-14) |
 | `excludeAdditives` | `excludeAdditives=3` | Products containing none of these additives |
 | `excludeFunctionalGroups` | `excludeFunctionalGroups=colourants` | Products containing no additive of these groups |
-| `maxPricePerKg` | `maxPricePerKg=8.5` | Lowest recorded price per kg below this value |
+| `maxPricePerKg` | `maxPricePerKg=8.5` | Lowest current price per kg at most this value; products without price are left out |
 
-All filters are combined with AND. Unknown or invalid parameters return 400.
+All filters are combined with AND (a brand and a product line chosen together keep the products of that product line). Ids are separated by commas; a repeated parameter (`?brand=1&brand=2`), an unknown or invalid parameter returns 400. Implemented with US-02; the exclusions follow with US-03.
 
 ## 4. Endpoints
 
@@ -253,8 +253,10 @@ The role is checked before the route is looked up: an unknown address under `/ap
 
 **Search (US-01, US-04)**, `GET /api/products`:
 
-- Only published products are listed. Parameters: `q`, `sort` (`name` by default, `pricePerKg`, `protein`, each with `-` for the descending order), `page`, `pageSize`; the filters of US-02 and US-03 are added with their user stories.
+- Only published products are listed. Parameters: `q`, the filters of the table above, `sort` (`name` by default, `pricePerKg`, `protein`, each with `-` for the descending order), `page`, `pageSize`.
 - Each item is a result card: `id`, `slug`, `name`, `grainFree`, `brand` and `productLine` (`name`, `slug`), `lifeStages` and `bodySizes` (names), and `bestPrice`: the lowest current price per kg (`pricePerKg`, `price`, `netWeightG`, `seller.name`, `recordedOn`, `isOutdated`), or `null` without any price.
+
+**Choices of the filters (US-02)**: `GET /api/brands` and `GET /api/product-lines` list only the brands and product lines having published products (`id`, `name`, `slug`, and `brandId` for a product line), by name; `?brand=3,7` keeps the product lines of these brands. `GET /api/life-stages`, `/api/body-sizes` (natural order) and `/api/specific-needs` (by name) return `id` and `name`; `GET /api/constituents` returns `code`, `name`, `unit` and `displayOrder`. Whole lists, without pagination; any query parameter other than `brand` returns 400.
 
 **Product page (US-05)**, `GET /api/products/{slug}`:
 

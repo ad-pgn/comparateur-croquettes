@@ -31,6 +31,91 @@ const SEARCH_ORDER = {
   protein: (direction) => `protein.amount IS NULL, protein.amount ${direction}, p.name ASC, p.product_id ASC`,
 };
 
+/**
+ * @typedef {object} SearchFilters Filters of the search (US-02), already validated.
+ * @property {number[]} [brand] Any of these brands.
+ * @property {number[]} [productLine] Any of these product lines.
+ * @property {number[]} [lifeStage] Suited to any of these life stages.
+ * @property {number[]} [bodySize] Suited to any of these sizes.
+ * @property {number[]} [need] Meets all of these specific needs.
+ * @property {boolean} [grainFree] Grain-free claim.
+ * @property {{ code: string, min: number | null, max: number | null }[]} [range] Values of constituents.
+ * @property {number} [maxPricePerKg] Lowest current price per kg at most this value (a product without price is left
+ *   out).
+ */
+
+/** Link tables of the filters « any of »: the table and its column, never taken from the request. */
+const ANY_OF = {
+  lifeStage: ['product_life_stage', 'life_stage_id'],
+  bodySize: ['product_body_size', 'body_size_id'],
+};
+
+/**
+ * Conditions of the `WHERE` clause and their values. Every value is a replacement: no text of the request is written
+ * in the SQL query.
+ *
+ * @param {string[]} words
+ * @param {SearchFilters} filters
+ */
+function searchConditions(words, filters) {
+  const conditions = ["p.status = 'published'"];
+  const replacements = {};
+  words.forEach((word, index) => {
+    conditions.push(`(p.name LIKE :word${index} OR line.name LIKE :word${index} OR brand.name LIKE :word${index})`);
+    replacements[`word${index}`] = likePattern(word);
+  });
+  if (filters.brand) {
+    conditions.push('brand.brand_id IN (:brand)');
+    replacements.brand = filters.brand;
+  }
+  if (filters.productLine) {
+    conditions.push('line.product_line_id IN (:productLine)');
+    replacements.productLine = filters.productLine;
+  }
+  for (const [filter, [table, column]] of Object.entries(ANY_OF)) {
+    if (filters[filter]) {
+      conditions.push(
+        `EXISTS (SELECT 1 FROM ${table} AS link WHERE link.product_id = p.product_id AND link.${column} IN (:${filter}))`,
+      );
+      replacements[filter] = filters[filter];
+    }
+  }
+  if (filters.need) {
+    // All of the needs: the product has as many of them as were asked.
+    conditions.push(
+      '(SELECT COUNT(*) FROM product_specific_need AS link WHERE link.product_id = p.product_id ' +
+        'AND link.specific_need_id IN (:need)) = :needCount',
+    );
+    replacements.need = filters.need;
+    replacements.needCount = filters.need.length;
+  }
+  if (filters.grainFree) {
+    conditions.push('p.grain_free = TRUE');
+  }
+  (filters.range ?? []).forEach(({ code, min, max }, index) => {
+    const bounds = [];
+    if (min !== null) {
+      bounds.push(`value.amount >= :rangeMin${index}`);
+      replacements[`rangeMin${index}`] = min;
+    }
+    if (max !== null) {
+      bounds.push(`value.amount <= :rangeMax${index}`);
+      replacements[`rangeMax${index}`] = max;
+    }
+    conditions.push(
+      'EXISTS (SELECT 1 FROM product_constituent AS value ' +
+        'JOIN constituent ON constituent.constituent_id = value.constituent_id ' +
+        `WHERE value.product_id = p.product_id AND constituent.code = :rangeCode${index} AND ${bounds.join(' AND ')})`,
+    );
+    replacements[`rangeCode${index}`] = code;
+  });
+  if (filters.maxPricePerKg !== undefined) {
+    conditions.push('best_price.price_per_kg <= :maxPricePerKg');
+    replacements.maxPricePerKg = filters.maxPricePerKg;
+  }
+  return { conditions, replacements };
+}
+
 /** A word of the search, with `%`, `_` and `\` taken literally by `LIKE`. */
 function likePattern(word) {
   return `%${word.replace(/[\\%_]/g, (character) => `\\${character}`)}%`;
@@ -57,50 +142,46 @@ export class PublicProductRepository {
   }
 
   /**
-   * One page of the published products matching the search (US-01), in the order asked (US-04). Every word must be
-   * found in the name of the product, of its product line or of its brand; the collation of the database ignores
-   * case and accents (« ROYAL canin » finds « Royal Canin »).
+   * One page of the published products matching the search (US-01) and the filters (US-02), in the order asked
+   * (US-04). Every word must be found in the name of the product, of its product line or of its brand; the collation
+   * of the database ignores case and accents (« ROYAL canin » finds « Royal Canin »). Every filter given must be met.
    *
    * @param {object} query
    * @param {string[]} query.words Words of the search; none for every published product.
+   * @param {SearchFilters} [query.filters]
    * @param {string} query.sort `name`, `pricePerKg` or `protein`, with a leading `-` for the descending order.
    * @param {number} query.page
    * @param {number} query.pageSize
    * @returns {Promise<{ ids: number[], meta: import('./pagination.js').PageMeta }>} Ids of the page, in order.
    */
-  async searchPublished({ words, sort, page, pageSize }) {
+  async searchPublished({ words, filters = {}, sort, page, pageSize }) {
     const descending = sort.startsWith('-');
     const order = SEARCH_ORDER[descending ? sort.slice(1) : sort];
     if (!order) {
       throw new Error(`Unknown sort "${sort}".`);
     }
 
-    const conditions = ["p.status = 'published'"];
-    const replacements = { limit: pageSize, offset: (page - 1) * pageSize };
-    words.forEach((word, index) => {
-      conditions.push(`(p.name LIKE :word${index} OR line.name LIKE :word${index} OR brand.name LIKE :word${index})`);
-      replacements[`word${index}`] = likePattern(word);
-    });
+    const { conditions, replacements } = searchConditions(words, filters);
     const from = `
       FROM product AS p
       JOIN product_line AS line ON line.product_line_id = p.product_line_id
-      JOIN brand ON brand.brand_id = line.brand_id`;
+      JOIN brand ON brand.brand_id = line.brand_id
+      LEFT JOIN best_price ON best_price.product_id = p.product_id`;
     const where = `WHERE ${conditions.join(' AND ')}`;
 
-    const [{ total }] = await this.#sequelize.query(`SELECT COUNT(*) AS total ${from} ${where}`, {
-      replacements,
-      type: QueryTypes.SELECT,
-    });
+    const [{ total }] = await this.#sequelize.query(
+      `WITH ${BEST_PRICE_PER_KG} SELECT COUNT(*) AS total ${from} ${where}`,
+      { replacements, type: QueryTypes.SELECT },
+    );
     const rows = await this.#sequelize.query(
       `WITH ${BEST_PRICE_PER_KG}
       SELECT p.product_id AS id ${from}
-      LEFT JOIN best_price ON best_price.product_id = p.product_id
       LEFT JOIN product_constituent AS protein ON protein.product_id = p.product_id
         AND protein.constituent_id = (SELECT constituent_id FROM constituent WHERE code = 'protein')
       ${where}
       ORDER BY ${order(descending ? 'DESC' : 'ASC')}
       LIMIT :limit OFFSET :offset`,
-      { replacements, type: QueryTypes.SELECT },
+      { replacements: { ...replacements, limit: pageSize, offset: (page - 1) * pageSize }, type: QueryTypes.SELECT },
     );
     return { ids: rows.map((row) => row.id), meta: pageMeta({ page, pageSize }, Number(total)) };
   }

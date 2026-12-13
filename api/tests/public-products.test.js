@@ -84,6 +84,42 @@ describe('Search of the published products (US-01, US-04)', () => {
     }
   });
 
+  it('reads the filters of US-02 from the query string', () => {
+    expect(
+      productSearchSchema.parse({
+        brand: '3,7,3',
+        lifeStage: '2',
+        grainFree: 'true',
+        range: ['protein:25:30', 'fat::15.5'],
+        maxPricePerKg: '8.5',
+      }),
+    ).toEqual({
+      page: 1,
+      pageSize: 20,
+      sort: 'name',
+      brand: [3, 7],
+      lifeStage: [2],
+      grainFree: true,
+      range: [
+        { code: 'protein', min: 25, max: 30 },
+        { code: 'fat', min: null, max: 15.5 },
+      ],
+      maxPricePerKg: 8.5,
+    });
+    expect(productSearchSchema.parse({ range: 'ash:5:' }).range).toEqual([{ code: 'ash', min: 5, max: null }]);
+    for (const query of [
+      { brand: '0' },
+      { brand: '3,,7' },
+      { need: Array.from({ length: 51 }, (_, index) => index + 1).join(',') },
+      { range: 'energy:1:2' },
+      { range: 'protein:a:b' },
+      { range: 'protein:1:2:3' },
+      { maxPricePerKg: '-1' },
+    ]) {
+      expect(productSearchSchema.safeParse(query).success).toBe(false);
+    }
+  });
+
   it('searches with the words of the text, and gives each card its cheapest current price per kg', async () => {
     const card = (id) => ({ id, slug: `produit-${id}`, name: `Produit ${id}` });
     const publicProductRepository = {
@@ -115,6 +151,7 @@ describe('Search of the published products (US-01, US-04)', () => {
 
     const { items, meta } = await publicProductService.search({
       q: 'royal   canin maxi',
+      lifeStage: [2],
       sort: 'pricePerKg',
       page: 1,
       pageSize: 20,
@@ -122,6 +159,7 @@ describe('Search of the published products (US-01, US-04)', () => {
 
     expect(publicProductRepository.searchPublished).toHaveBeenCalledWith({
       words: ['royal', 'canin', 'maxi'],
+      filters: { lifeStage: [2] },
       sort: 'pricePerKg',
       page: 1,
       pageSize: 20,
