@@ -1,12 +1,12 @@
-import { listHref } from './list-params';
+import { activeFilterCount, emptyFilters, filterParams, filtersToApi, readFilters } from './filters';
 import { formatDay } from './prices';
 
 /**
- * Results page of the public site (screen E2, US-01 and US-04): address of the page, sorts, checks of the search
- * and what a result card shows. Only pure functions: they are unit tested.
+ * Results page of the public site (screen E2, US-01, US-02 and US-04): address of the page, sorts, checks of the
+ * search and what a result card shows. Only pure functions: they are unit tested.
  *
- * The address is in French and can be shared: `/croquettes?q=maxi&tri=prix&page=2`. The API parameters stay
- * inside the site.
+ * The address is in French and can be shared: `/croquettes?q=maxi&stade=2&tri=prix&page=2`. The API parameters
+ * stay inside the site; the filters are read and written by `filters.js`.
  */
 
 export const RESULTS_PATH = '/croquettes';
@@ -24,8 +24,6 @@ export const SORTS = [
   { value: 'proteines-croissant', apiSort: 'protein', label: 'Protéines : les plus faibles' },
 ];
 
-const DEFAULTS = { page: 1, tri: 'nom' };
-
 /** One value of the address: Next.js gives an array for a repeated parameter; the first one is kept. */
 function single(value) {
   return Array.isArray(value) ? value[0] : value;
@@ -36,33 +34,69 @@ function single(value) {
  * gives an error page.
  *
  * @param {Record<string, string | string[] | undefined>} searchParams
- * @returns {{ q: string, tri: string, page: number, error: string | null, apiQuery: Record<string, string> | null }}
- *   `apiQuery` is `null` when the search is too short: the API is not called.
+ * @returns {{ q: string, tri: string, page: number, filters: object, error: string | null,
+ *   apiQuery: [string, string][] | null }} `apiQuery` is `null` when the search is too short: the API is not called.
  */
 export function readSearchParams(searchParams) {
   const q = (single(searchParams.q) ?? '').trim().slice(0, SEARCH_MAX);
   const sort = SORTS.find((item) => item.value === single(searchParams.tri)) ?? SORTS[0];
   const pageNumber = Number(single(searchParams.page));
   const page = Number.isInteger(pageNumber) && pageNumber >= 1 ? pageNumber : 1;
+  const filters = readFilters(searchParams);
+  const state = { q, tri: sort.value, page, filters };
 
   if (q.length > 0 && q.length < SEARCH_MIN) {
-    return { q, tri: sort.value, page, error: `Saisissez au moins ${SEARCH_MIN} caractères.`, apiQuery: null };
+    return { ...state, error: `Saisissez au moins ${SEARCH_MIN} caractères.`, apiQuery: null };
   }
-  const apiQuery = { sort: sort.apiSort, page: String(page) };
-  if (q) {
-    apiQuery.q = q;
-  }
-  return { q, tri: sort.value, page, error: null, apiQuery };
+  return { ...state, error: null, apiQuery: apiQueryOf({ q, filters, apiSort: sort.apiSort, page }) };
 }
 
 /**
- * Address of the results page with some parameters changed; another search or sort goes back to page 1.
+ * Parameters of `GET /api/products`.
  *
- * @param {{ q?: string, tri?: string, page?: number }} current
- * @param {{ q?: string, tri?: string, page?: number }} changes
+ * @param {{ q: string, filters: object, apiSort?: string, page?: number, pageSize?: number }} query
+ * @returns {[string, string][]}
+ */
+export function apiQueryOf({ q, filters, apiSort = 'name', page = 1, pageSize }) {
+  return [
+    ...(q ? [['q', q]] : []),
+    ...filtersToApi(filters),
+    ['sort', apiSort],
+    ['page', String(page)],
+    ...(pageSize ? [['pageSize', String(pageSize)]] : []),
+  ];
+}
+
+/**
+ * Address of the results page with some parameters changed: another search, filter or sort goes back to page 1.
+ * The default values are not written: `/croquettes` rather than `/croquettes?tri=nom&page=1`.
+ *
+ * @param {{ q?: string, tri?: string, page?: number, filters?: object }} current
+ * @param {{ q?: string, tri?: string, page?: number, filters?: object }} changes
  */
 export function searchHref(current, changes) {
-  return listHref(RESULTS_PATH, current, changes, DEFAULTS);
+  const next = { ...current, ...changes };
+  const page = 'page' in changes ? next.page : 1;
+  const params = new URLSearchParams();
+  if (next.q) {
+    params.append('q', next.q);
+  }
+  for (const [key, value] of filterParams(next.filters ?? emptyFilters())) {
+    params.append(key, value);
+  }
+  if (next.tri && next.tri !== 'nom') {
+    params.append('tri', next.tri);
+  }
+  if (page > 1) {
+    params.append('page', String(page));
+  }
+  const query = params.toString();
+  return query ? `${RESULTS_PATH}?${query}` : RESULTS_PATH;
+}
+
+/** Whether at least one filter is active: the message without result suggests removing one (E2, annotation 7). */
+export function hasFilters(filters) {
+  return activeFilterCount(filters) > 0;
 }
 
 /**

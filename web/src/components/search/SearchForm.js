@@ -1,6 +1,7 @@
 import Form from 'next/form';
 import Button from '@/components/ui/Button/Button';
 import TextField from '@/components/ui/TextField/TextField';
+import { filterParams } from '@/lib/filters';
 import { RESULTS_PATH, SEARCH_MAX } from '@/lib/search';
 import styles from './Search.module.scss';
 
@@ -13,8 +14,9 @@ import styles from './Search.module.scss';
  * @param {string} [props.defaultValue] Current search.
  * @param {string} [props.error] Message under the field.
  * @param {string} [props.tri] Current sort, kept by a new search (not written when it is the default one).
+ * @param {object} [props.filters] Current filters, kept by a new search (US-02).
  */
-export default function SearchForm({ defaultValue = '', error, tri }) {
+export default function SearchForm({ defaultValue = '', error, tri, filters }) {
   return (
     <Form action={RESULTS_PATH} className={styles.search} role="search" aria-label="Recherche">
       <TextField
@@ -27,6 +29,10 @@ export default function SearchForm({ defaultValue = '', error, tri }) {
         autoComplete="off"
         error={error}
       />
+      {filters &&
+        filterParams(filters).map(([name, value]) => (
+          <input key={`${name}-${value}`} type="hidden" name={name} value={value} />
+        ))}
       {tri && tri !== 'nom' && <input type="hidden" name="tri" value={tri} />}
       <div className={styles.searchButton}>
         <Button type="submit">Rechercher</Button>

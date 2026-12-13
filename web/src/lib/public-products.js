@@ -23,9 +23,23 @@ export const getPublishedProduct = cache(async (slug) => {
 /**
  * One page of the published products matching a search (US-01, US-04), on the Next.js server.
  *
- * @param {Record<string, string>} apiQuery Parameters of `GET /api/products` (see `readSearchParams`).
+ * @param {[string, string][]} apiQuery Parameters of `GET /api/products` (see `readSearchParams`).
  * @returns {Promise<{ data: object[], meta: { page: number, pageSize: number, totalItems: number, totalPages: number } }>}
  */
 export async function searchPublishedProducts(apiQuery) {
   return apiRequest(`/products?${new URLSearchParams(apiQuery)}`);
 }
+
+/**
+ * Choices of the filters (US-02), on the Next.js server: life stages, sizes, needs, brands and product lines of
+ * published products. Keys are those of the filters (`filters.js`).
+ *
+ * @returns {Promise<Record<'lifeStage' | 'bodySize' | 'need' | 'brand' | 'productLine', object[]>>}
+ */
+export const getFilterOptions = cache(async () => {
+  const paths = ['/life-stages', '/body-sizes', '/specific-needs', '/brands', '/product-lines'];
+  const [lifeStage, bodySize, need, brand, productLine] = await Promise.all(
+    paths.map(async (path) => (await apiRequest(path)).data),
+  );
+  return { lifeStage, bodySize, need, brand, productLine };
+});

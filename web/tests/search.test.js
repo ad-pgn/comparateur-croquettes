@@ -3,36 +3,51 @@ import { bestPriceSource, cardTags, readSearchParams, resultsLabel, searchHref }
 
 describe('Address of the results page (US-01, US-04)', () => {
   it('turns the French address into the parameters of the API', () => {
-    expect(readSearchParams({ q: ' royal canin ', tri: 'prix', page: '2' })).toEqual({
+    expect(readSearchParams({ q: ' royal canin ', tri: 'prix', page: '2', stade: '2' })).toMatchObject({
       q: 'royal canin',
       tri: 'prix',
       page: 2,
+      filters: { lifeStage: [2] },
       error: null,
-      apiQuery: { q: 'royal canin', sort: 'pricePerKg', page: '2' },
+      apiQuery: [
+        ['q', 'royal canin'],
+        ['lifeStage', '2'],
+        ['sort', 'pricePerKg'],
+        ['page', '2'],
+      ],
     });
-    expect(readSearchParams({ tri: 'proteines' }).apiQuery).toEqual({ sort: '-protein', page: '1' });
-    expect(readSearchParams({ tri: 'prix-decroissant' }).apiQuery.sort).toBe('-pricePerKg');
+    expect(readSearchParams({ tri: 'proteines' }).apiQuery).toEqual([
+      ['sort', '-protein'],
+      ['page', '1'],
+    ]);
+    expect(readSearchParams({ tri: 'prix-decroissant' }).apiQuery).toContainEqual(['sort', '-pricePerKg']);
   });
 
   it('falls back to the defaults for unknown values, so a typed address never fails', () => {
     expect(readSearchParams({ tri: 'prix-au-hasard', page: '-3' })).toMatchObject({
       tri: 'nom',
       page: 1,
-      apiQuery: { sort: 'name', page: '1' },
+      apiQuery: [
+        ['sort', 'name'],
+        ['page', '1'],
+      ],
     });
     expect(readSearchParams({ page: '2.5', q: ['maxi', 'puppy'] })).toMatchObject({ q: 'maxi', page: 1 });
     expect(readSearchParams({ q: 'x'.repeat(150) }).q).toHaveLength(100);
   });
 
   it('does not call the API for a search of 1 character (US-01)', () => {
-    expect(readSearchParams({ q: 'a' })).toEqual({
+    expect(readSearchParams({ q: 'a' })).toMatchObject({
       q: 'a',
       tri: 'nom',
       page: 1,
       error: 'Saisissez au moins 2 caractères.',
       apiQuery: null,
     });
-    expect(readSearchParams({ q: '   ' }).apiQuery).toEqual({ sort: 'name', page: '1' });
+    expect(readSearchParams({ q: '   ' }).apiQuery).toEqual([
+      ['sort', 'name'],
+      ['page', '1'],
+    ]);
   });
 
   it('writes short addresses, and goes back to page 1 for another sort', () => {
