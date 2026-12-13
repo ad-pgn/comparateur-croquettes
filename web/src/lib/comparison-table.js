@@ -2,7 +2,7 @@ import { formatDay, formatPricePerKg } from './prices';
 import { constituentValue, packagingLabel } from './product-page';
 
 /**
- * Table of the comparator (US-07, screen E4): the rows, grouped as on the mockup, with one cell per product. Only
+ * Table of the comparator (US-07, US-08, screen E4): the rows, grouped as on the mockup, with one cell per product. Only
  * pure functions: they are unit tested. The values and the marks (highest, lowest) come from the API (RG-12): the
  * page only writes them.
  *
@@ -48,9 +48,11 @@ const list = (items) => (items.length > 0 ? { text: items.join(' / ') } : none);
  * Groups of rows of the table.
  *
  * @param {{ products: object[], constituents: object[] }} comparison Read from `GET /api/products/compare`.
+ * @param {'asFed' | 'dryMatter'} [basis] Constituents as on the label, or on dry matter (US-08): a product without
+ *   declared moisture shows « Non calculable ».
  * @returns {{ key: string, label: string, rows: { key: string, label: string, cells: Cell[] }[] }[]}
  */
-export function comparisonGroups({ products, constituents }) {
+export function comparisonGroups({ products, constituents }, basis = 'asFed') {
   const row = (key, label, cell) => ({ key, label, cells: products.map(cell) });
   return [
     {
@@ -80,6 +82,15 @@ export function comparisonGroups({ products, constituents }) {
           const value = product.constituents[constituent.code];
           if (!value) {
             return { text: 'Non déclaré', muted: true };
+          }
+          // On dry matter (RG-07), the moisture keeps its value as fed: it is the basis of the calculation.
+          if (basis === 'dryMatter' && constituent.code !== 'moisture') {
+            return value.dryMatter
+              ? {
+                  text: constituentValue({ amount: value.dryMatter.amount, unit: constituent.unit }),
+                  mark: value.dryMatter.mark,
+                }
+              : { text: 'Non calculable', muted: true };
           }
           return { text: constituentValue({ amount: value.amount, unit: constituent.unit }), mark: value.mark };
         }),

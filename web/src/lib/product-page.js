@@ -32,26 +32,53 @@ export function constituentValue({ amount, unit }) {
   return `${decimal.format(amount)} ${unit}`;
 }
 
+/** Values shown for the constituents (US-08): as on the label, or on dry matter (RG-07). */
+export const VALUE_BASES = [
+  { value: 'asFed', label: 'Valeurs brutes' },
+  { value: 'dryMatter', label: 'Matière sèche' },
+];
+
 /**
  * Rows of the table of the analytical constituents, in their display order. The moisture is always shown: when it
  * is not declared, the values on dry matter cannot be calculated (RG-07).
  *
- * @param {{ code: string, name: string, unit: string, amount: number }[]} constituents
- * @returns {{ code: string, name: string, value: string, declared: boolean }[]}
+ * On dry matter (US-08), each value is the one calculated by the API; without declared moisture, « Non calculable ».
+ * The moisture keeps its value as fed: it is the basis of the calculation.
+ *
+ * @param {{ code: string, name: string, unit: string, amount: number, dryMatterAmount?: number | null }[]} constituents
+ * @param {'asFed' | 'dryMatter'} [basis]
+ * @returns {{ code: string, name: string, value: string, declared: boolean }[]} `declared` false: value greyed.
  */
-export function constituentRows(constituents) {
-  const rows = constituents.map((item) => ({
-    code: item.code,
-    name: item.name,
-    value: constituentValue(item),
-    declared: true,
-  }));
+export function constituentRows(constituents, basis = 'asFed') {
+  const rows = constituents.map((item) => {
+    if (basis === 'dryMatter' && item.code !== 'moisture') {
+      const calculated = typeof item.dryMatterAmount === 'number';
+      return {
+        code: item.code,
+        name: item.name,
+        value: calculated ? constituentValue({ amount: item.dryMatterAmount, unit: item.unit }) : 'Non calculable',
+        declared: calculated,
+      };
+    }
+    return { code: item.code, name: item.name, value: constituentValue(item), declared: true };
+  });
   if (!constituents.some((item) => item.code === 'moisture')) {
     // After the four mandatory constituents, as in the display order of the reference list.
     const index = rows.filter((row) => ['protein', 'fat', 'fibre', 'ash'].includes(row.code)).length;
     rows.splice(index, 0, { code: 'moisture', name: 'Humidité', value: 'Non déclarée', declared: false });
   }
   return rows;
+}
+
+/**
+ * Explanation under the constituents shown on dry matter (RG-07).
+ *
+ * @param {{ code: string }[]} constituents
+ */
+export function dryMatterNote(constituents) {
+  return constituents.some((item) => item.code === 'moisture')
+    ? 'Valeur sur matière sèche = valeur brute × 100 ÷ (100 − humidité). L’humidité reste la valeur brute : elle sert au calcul.'
+    : 'Humidité non déclarée sur l’étiquette : les valeurs sur matière sèche ne peuvent pas être calculées.';
 }
 
 /** Categories of additives (Regulation (EC) No 1831/2003), in the order of the labels. */

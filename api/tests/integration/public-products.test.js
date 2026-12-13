@@ -140,10 +140,10 @@ describe('GET /api/products/{slug} with the MySQL database (US-05, US-C3)', () =
       additives: [{ name: `${prefix} Vitamine A`, category: 'nutritional', quantity: 15800, unit: 'UI/kg' }],
       sources: [{ sourceType: 'open_pet_food_facts', externalId: '3182550846127' }],
     });
-    // Constituents in their display order.
-    expect(product.constituents.map((item) => [item.code, item.amount])).toEqual([
-      ['protein', 26.5],
-      ['fat', 17],
+    // Constituents in their display order; no moisture declared, so no value on dry matter (RG-07).
+    expect(product.constituents.map((item) => [item.code, item.amount, item.dryMatterAmount])).toEqual([
+      ['protein', 26.5, null],
+      ['fat', 17, null],
     ]);
     expect(product).not.toHaveProperty('status');
     expect(product).not.toHaveProperty('version');

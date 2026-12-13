@@ -1630,6 +1630,23 @@
 - Tests : 2 tests unitaires et 2 tests d'intégration côté API (repères, produit non publié, refus de 1 ou 5
   produits) ; 5 tests unitaires côté site ; vérification dans un navigateur sur ordinateur et sur mobile.
 
+### Issue #20 — US-08 Afficher les valeurs sur matière sèche (13/12/2026)
+- Règle métier RG-07 dans l'API (`calculators/nutrition.js`) : valeur sur matière sèche = valeur brute × 100 ÷
+  (100 − humidité), arrondie à 2 décimales pour un % et à l'unité pour l'énergie. Aucune valeur sans humidité
+  déclarée (ni pour une humidité hors de 0 à 99,99 %), aucune pour l'humidité elle-même. Le site affiche les valeurs
+  calculées, il ne refait pas le calcul.
+- Fiche produit : `dryMatterAmount` pour chaque constituant ; comparateur : `dryMatter` (valeur et repère) pour chaque
+  constituant. Sur matière sèche, les repères ▲ ▼ sont recalculés parmi les produits dont l'humidité est déclarée :
+  le classement peut changer (un aliment plus humide peut avoir moins de protéines brutes mais plus sur matière
+  sèche).
+- Site : bascule « Valeurs brutes / Matière sèche » (deux boutons, `aria-pressed`) sur la fiche (E3, annotation 2) et
+  dans le comparateur ; « Non calculable » sans humidité déclarée (annotation 3) ; l'humidité garde sa valeur brute,
+  base du calcul ; formule rappelée sous le tableau.
+- Constat sur les données : une partie des fiches officielles ne déclarent pas l'humidité ; leurs valeurs sur matière
+  sèche restent « Non calculable » plutôt qu'une humidité supposée.
+- Tests : 3 tests unitaires côté API (calcul, cas sans humidité, repères sur matière sèche) et tests d'intégration
+  complétés ; 2 tests unitaires côté site ; vérification dans un navigateur.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

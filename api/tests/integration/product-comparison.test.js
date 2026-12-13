@@ -90,7 +90,7 @@ afterAll(async () => {
   await databases.close();
 });
 
-describe('GET /api/products/compare with the MySQL database (US-07)', () => {
+describe('GET /api/products/compare with the MySQL database (US-07, US-08)', () => {
   it('puts the published products side by side, in the order asked, with the marks of each row', async () => {
     const response = await request(app).get(`/api/products/compare?ids=${second.id},${draft.id},${first.id}`);
     const { products, constituents, unavailableIds } = response.body.data;
@@ -103,14 +103,18 @@ describe('GET /api/products/compare with the MySQL database (US-07)', () => {
     expect(products[0]).toMatchObject({
       hasPreservatives: true,
       firstIngredients: [],
-      constituents: { protein: { amount: 30, mark: 'highest' } },
+      // Moisture not declared: no value on dry matter (RG-07).
+      constituents: { protein: { amount: 30, mark: 'highest', dryMatter: null } },
       bestPrice: { pricePerKg: 7.33, netWeightG: 3000, mark: 'highest', seller: { name: `${prefix} Enseigne` } },
     });
     expect(products[1]).toMatchObject({
       hasPreservatives: false,
       firstIngredients: [`${prefix} Poulet`, `${prefix} Riz`, `${prefix} Maïs`],
       // Only one product declares the moisture: no mark.
-      constituents: { protein: { amount: 26, mark: 'lowest' }, moisture: { amount: 8, mark: null } },
+      constituents: {
+        protein: { amount: 26, mark: 'lowest', dryMatter: { amount: 28.26, mark: null } },
+        moisture: { amount: 8, mark: null, dryMatter: null },
+      },
       bestPrice: { pricePerKg: 4.6, mark: 'lowest' },
     });
   });
