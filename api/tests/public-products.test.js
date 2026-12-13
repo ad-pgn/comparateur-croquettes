@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { extremes } from '../src/calculators/comparison.js';
+import { dryMatterValue, dryMatterValues } from '../src/calculators/nutrition.js';
 import { PublicProductService } from '../src/services/PublicProductService.js';
 import { compareQuerySchema, productSearchSchema } from '../src/validation/public.js';
 
@@ -79,7 +80,10 @@ describe('PublicProductService (US-05)', () => {
     ]);
     // The ids of the package sizes and the display order of the constituents stay inside the API.
     expect(product.packagings[0]).not.toHaveProperty('id');
-    expect(product.constituents).toEqual([{ code: 'protein', name: 'Protéines brutes', unit: '%', amount: 26 }]);
+    expect(product.constituents).toEqual([
+      // No moisture declared: no value on dry matter (RG-07).
+      { code: 'protein', name: 'Protéines brutes', unit: '%', amount: 26, dryMatterAmount: null },
+    ]);
   });
 
   it('gives each package size its price history, oldest first, with the price per kg (US-C3)', async () => {
@@ -346,5 +350,70 @@ describe('Comparison of products (US-07, RG-12, RG-13)', () => {
       consultedOn: null,
     });
     expect(maxi.brand).not.toHaveProperty('websiteUrl');
+  });
+});
+
+describe('Values on dry matter (US-08, RG-07)', () => {
+  it('calculates value × 100 ÷ (100 − moisture), rounded to 2 decimals for a % and to the unit for the energy', () => {
+    expect(dryMatterValue(26, 8, '%')).toBe(28.26);
+    expect(dryMatterValue(3724, 8, 'kcal/kg')).toBe(4048);
+    expect(dryMatterValue(10, 0, '%')).toBe(10);
+    // Without a usable moisture, nothing is calculated.
+    for (const moisture of [null, undefined, -1, 100]) {
+      expect(dryMatterValue(26, moisture, '%')).toBeNull();
+    }
+  });
+
+  it('gives no value on dry matter to the moisture itself, nor to a product without declared moisture', () => {
+    const values = dryMatterValues([
+      { code: 'protein', unit: '%', amount: 26 },
+      { code: 'moisture', unit: '%', amount: 10 },
+      { code: 'energy', unit: 'kcal/kg', amount: 3600 },
+    ]);
+
+    expect(Object.fromEntries(values)).toEqual({ protein: 28.89, moisture: null, energy: 4000 });
+    expect(dryMatterValues([{ code: 'protein', unit: '%', amount: 26 }]).get('protein')).toBeNull();
+  });
+
+  it('marks the rows on dry matter apart, among the products whose moisture is declared', async () => {
+    const constituent = (code, amount, unit = '%') => ({ code, name: code, unit, displayOrder: 1, amount });
+    const product = (id, constituents) => ({
+      id,
+      slug: `p-${id}`,
+      name: `P${id}`,
+      brand: { name: 'Marque A', slug: 'marque-a' },
+      productLine: { name: 'Essentielle', slug: 'essentielle' },
+      lifeStages: [],
+      bodySizes: [],
+      specificNeeds: [],
+      grainFree: false,
+      verificationStatus: 'verified',
+      ingredients: [],
+      constituents,
+      additives: [],
+      sources: [],
+    });
+    const publicProductService = new PublicProductService({
+      publicProductRepository: {
+        findPublishedByIds: vi.fn(async () => [
+          // 26 % at 8 % of moisture: 28.26 % on dry matter.
+          product(1, [constituent('protein', 26), constituent('moisture', 8)]),
+          // 25 % at 20 % of moisture (a wetter food): 31.25 % on dry matter.
+          product(2, [constituent('protein', 25), constituent('moisture', 20)]),
+          // 30 % as fed, moisture not declared: highest as fed, left out on dry matter.
+          product(3, [constituent('protein', 30)]),
+        ]),
+      },
+      priceRecordRepository: { findLatestOfProducts: vi.fn(async () => []) },
+    });
+
+    const { products } = await publicProductService.compare([1, 2, 3]);
+
+    expect(products.map((item) => item.constituents.protein)).toEqual([
+      { amount: 26, mark: null, dryMatter: { amount: 28.26, mark: 'lowest' } },
+      { amount: 25, mark: 'lowest', dryMatter: { amount: 31.25, mark: 'highest' } },
+      { amount: 30, mark: 'highest', dryMatter: null },
+    ]);
+    expect(products[0].constituents.moisture).toEqual({ amount: 8, mark: 'lowest', dryMatter: null });
   });
 });

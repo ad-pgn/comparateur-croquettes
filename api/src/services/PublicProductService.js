@@ -1,4 +1,5 @@
 import { extremes } from '../calculators/comparison.js';
+import { dryMatterValues } from '../calculators/nutrition.js';
 import { isOutdated, pricePerKg, todayInFrance } from '../calculators/prices.js';
 import { NotFoundError } from '../errors/AppError.js';
 
@@ -70,8 +71,9 @@ export class PublicProductService {
   }
 
   /**
-   * Page of a published product (US-05): every package size with its current prices, cheapest per kg first, and its
-   * price history (US-C3): every record, oldest first.
+   * Page of a published product (US-05): the constituents with their values on dry matter (RG-07, US-08), every
+   * package size with its current prices, cheapest per kg first, and its price history (US-C3): every record,
+   * oldest first.
    *
    * @param {string} slug
    * @throws {NotFoundError} Unknown slug, or product not published: the same answer, so a draft cannot be detected.
@@ -112,14 +114,19 @@ export class PublicProductService {
           pricePerKg: pricePerKg(price, netWeightG),
         })),
     }));
-    // The display order of the constituents is only used to sort them.
-    const constituents = product.constituents.map(({ displayOrder: _displayOrder, ...item }) => item);
+    // The display order of the constituents is only used to sort them. Values on dry matter: RG-07 (US-08).
+    const dryMatter = dryMatterValues(product.constituents);
+    const constituents = product.constituents.map(({ displayOrder: _displayOrder, ...item }) => ({
+      ...item,
+      dryMatterAmount: dryMatter.get(item.code),
+    }));
     return { ...product, constituents, packagings };
   }
 
   /**
    * Comparison of 2 to 4 published products (US-07): the criteria of each product side by side, and the highest and
-   * lowest value of each row of numbers (RG-12). The values are those declared on the label (as fed).
+   * lowest value of each row of numbers (RG-12). The values are those declared on the label (as fed), and on dry
+   * matter when the moisture is declared (RG-07, US-08), each with its own marks.
    *
    * A product that is not, or no longer, published is not an error: its id is returned in `unavailableIds`, so that
    * a selection kept in the browser still shows the other products.
@@ -145,6 +152,7 @@ export class PublicProductService {
         .sort((a, b) => a.pricePerKg - b.pricePerKg || b.recordedOn.localeCompare(a.recordedOn));
       const groups = new Set(product.additives.map((additive) => additive.functionalGroup));
       const consulted = product.sources.map((source) => source.consultedOn).sort();
+      const dryMatterByCode = dryMatterValues(product.constituents);
       return {
         id: product.id,
         slug: product.slug,
@@ -159,7 +167,17 @@ export class PublicProductService {
         hasPreservatives: groups.has('conservateurs'),
         firstIngredients: product.ingredients.slice(0, 3).map((item) => item.labelWording || item.name),
         constituents: Object.fromEntries(
-          product.constituents.map((item) => [item.code, { amount: item.amount, mark: null }]),
+          product.constituents.map((item) => {
+            const dryMatter = dryMatterByCode.get(item.code);
+            return [
+              item.code,
+              {
+                amount: item.amount,
+                mark: null,
+                dryMatter: dryMatter === null ? null : { amount: dryMatter, mark: null },
+              },
+            ];
+          }),
         ),
         bestPrice: prices[0] ? { ...prices[0], mark: null } : null,
         verificationStatus: product.verificationStatus,
@@ -175,9 +193,15 @@ export class PublicProductService {
     const constituents = [...rows.values()].sort((a, b) => a.displayOrder - b.displayOrder);
     for (const { code } of constituents) {
       const marks = extremes(items.map((item) => item.constituents[code]?.amount));
+      // On dry matter, the products without a declared moisture are left out of the row (RG-07).
+      const dryMarks = extremes(items.map((item) => item.constituents[code]?.dryMatter?.amount));
       items.forEach((item, index) => {
-        if (item.constituents[code]) {
-          item.constituents[code].mark = marks[index];
+        const value = item.constituents[code];
+        if (value) {
+          value.mark = marks[index];
+          if (value.dryMatter) {
+            value.dryMatter.mark = dryMarks[index];
+          }
         }
       });
     }

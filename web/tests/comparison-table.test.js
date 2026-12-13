@@ -100,6 +100,39 @@ describe('Comparator (US-07, RG-12)', () => {
     expect(cells(groups, 'data')).toEqual(['Vérifiées · 02/11/2026', 'Non vérifiées']);
   });
 
+  it('switches the constituents to dry matter, with their own marks (US-08, RG-07)', () => {
+    const comparison = {
+      ...COMPARISON,
+      products: [
+        product(15, {
+          constituents: {
+            protein: { amount: 26, mark: 'lowest', dryMatter: { amount: 28.26, mark: 'highest' } },
+            moisture: { amount: 8, mark: null, dryMatter: null },
+          },
+        }),
+        product(12, {
+          constituents: {
+            protein: { amount: 25, mark: 'highest', dryMatter: { amount: 27.17, mark: 'lowest' } },
+            moisture: { amount: 8, mark: null, dryMatter: null },
+          },
+        }),
+        product(30, { constituents: { protein: { amount: 30, mark: null, dryMatter: null } } }),
+      ],
+      constituents: [
+        { code: 'protein', name: 'Protéines brutes', unit: '%' },
+        { code: 'moisture', name: 'Humidité', unit: '%' },
+      ],
+    };
+
+    const groups = comparisonGroups(comparison, 'dryMatter');
+
+    expect(cells(groups, 'protein')).toEqual(['28,26 % (highest)', '27,17 % (lowest)', 'Non calculable']);
+    // The moisture is the basis of the calculation: its value as fed.
+    expect(cells(groups, 'moisture')).toEqual(['8 %', '8 %', 'Non déclaré']);
+    // The price does not change.
+    expect(cells(groups, 'pricePerKg')).toEqual(cells(comparisonGroups(comparison), 'pricePerKg'));
+  });
+
   it('puts the moisture after the mandatory constituents when no product declares it', () => {
     const rows = constituentRowsOf([
       { code: 'protein', name: 'Protéines brutes', unit: '%' },

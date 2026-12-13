@@ -2,7 +2,8 @@
 
 import { TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
-import { useId } from 'react';
+import { useId, useState } from 'react';
+import ValueBasisToggle from '@/components/product/ValueBasisToggle';
 import Button from '@/components/ui/Button/Button';
 import { comparisonGroups, MARK_LABELS } from '@/lib/comparison-table';
 import styles from './Comparison.module.scss';
@@ -40,6 +41,7 @@ function Value({ cell }) {
  *   reached and scrolled with the keyboard (annotations 1 and 3).
  * - Wide screen: the row of the product names stays at the top of the screen while scrolling (annotation 2).
  * - Each « Retirer » button has a full name: « Retirer Maxi Adult de la comparaison » (annotation 4).
+ * - « Valeurs brutes / Matière sèche » switches the constituents (US-08); the marks follow the values shown.
  *
  * @param {object} props
  * @param {{ products: object[], constituents: object[] }} props.comparison
@@ -48,12 +50,14 @@ function Value({ cell }) {
 export default function ComparisonTable({ comparison, onRemove }) {
   const { products } = comparison;
   const captionId = useId();
-  const groups = comparisonGroups(comparison);
+  const [basis, setBasis] = useState('asFed');
+  const groups = comparisonGroups(comparison, basis);
 
   return (
     <div className={styles.comparison}>
+      <p className={styles.scrollHint}>Faites défiler le tableau horizontalement pour voir tous les produits.</p>
       <div className={styles.help}>
-        <p className={styles.scrollHint}>Faites défiler le tableau horizontalement pour voir tous les produits.</p>
+        <ValueBasisToggle value={basis} onChange={setBasis} />
         <p className={styles.legend}>
           <span aria-hidden="true">▲</span> valeur la plus haute · <span aria-hidden="true">▼</span> valeur la plus
           basse, sans jugement de valeur
@@ -63,7 +67,8 @@ export default function ComparisonTable({ comparison, onRemove }) {
       <div className={styles.frame} role="region" aria-labelledby={captionId} tabIndex={0}>
         <table className={styles.table}>
           <caption id={captionId} className="visually-hidden">
-            Comparaison de {products.length} produits, critère par critère
+            Comparaison de {products.length} produits, critère par critère,{' '}
+            {basis === 'dryMatter' ? 'constituants sur matière sèche' : 'valeurs brutes'}
           </caption>
           <thead>
             <tr>
@@ -106,6 +111,12 @@ export default function ComparisonTable({ comparison, onRemove }) {
           ))}
         </table>
       </div>
+      {basis === 'dryMatter' && (
+        <p className={styles.detail}>
+          Valeur sur matière sèche = valeur brute × 100 ÷ (100 − humidité). L’humidité reste la valeur brute : elle sert
+          au calcul. « Non calculable » : humidité non déclarée sur l’étiquette.
+        </p>
+      )}
     </div>
   );
 }

@@ -7,12 +7,12 @@ import { formatPrice, formatPricePerKg } from '@/lib/prices';
 import {
   additiveGroups,
   compositionText,
-  constituentRows,
   openPetFoodFactsSource,
   packagingsWithoutPrice,
   priceRows,
   sourceText,
 } from '@/lib/product-page';
+import ConstituentsSection from './ConstituentsSection';
 import PriceHistory from './PriceHistory/PriceHistory';
 import styles from './ProductSheet.module.scss';
 
@@ -157,26 +157,7 @@ export default function ProductSheet({ product }) {
       <PriceHistory packagings={product.packagings} />
 
       <div className={styles.columns}>
-        <section className={styles.section} aria-labelledby="section-constituants">
-          <h2 id="section-constituants">Constituants analytiques</h2>
-          <table className={`${styles.table} ${styles.constituents}`}>
-            <caption className="visually-hidden">Constituants analytiques déclarés sur l’étiquette</caption>
-            <thead>
-              <tr>
-                <th scope="col">Constituant</th>
-                <th scope="col">Valeur</th>
-              </tr>
-            </thead>
-            <tbody>
-              {constituentRows(product.constituents).map((row) => (
-                <tr key={row.code}>
-                  <th scope="row">{row.name}</th>
-                  <td className={row.declared ? undefined : styles.muted}>{row.value}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
+        <ConstituentsSection constituents={product.constituents} />
 
         <div className={styles.stack}>
           <section className={styles.section} aria-labelledby="section-composition">

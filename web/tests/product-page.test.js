@@ -4,6 +4,7 @@ import {
   additiveText,
   compositionText,
   constituentRows,
+  dryMatterNote,
   lowestPricePerKg,
   metaDescription,
   openPetFoodFactsSource,
@@ -96,6 +97,35 @@ describe('Product page (US-05)', () => {
     expect(constituentRows(declared).filter((row) => row.code === 'moisture')).toEqual([
       { code: 'moisture', name: 'Humidité', value: '8 %', declared: true },
     ]);
+  });
+
+  it('shows the values on dry matter given by the API, « Non calculable » without moisture (US-08, RG-07)', () => {
+    const withMoisture = [
+      { code: 'protein', name: 'Protéines brutes', unit: '%', amount: 26, dryMatterAmount: 28.26 },
+      { code: 'moisture', name: 'Humidité', unit: '%', amount: 8, dryMatterAmount: null },
+      { code: 'energy', name: 'Énergie métabolisable', unit: 'kcal/kg', amount: 3724, dryMatterAmount: 4048 },
+    ];
+    expect(constituentRows(withMoisture, 'dryMatter').map((row) => [row.name, row.value, row.declared])).toEqual([
+      ['Protéines brutes', '28,26 %', true],
+      // The basis of the calculation keeps its value as fed.
+      ['Humidité', '8 %', true],
+      ['Énergie métabolisable', '4\u202f048 kcal/kg', true],
+    ]);
+    expect(dryMatterNote(withMoisture)).toMatch(/^Valeur sur matière sèche = valeur brute × 100 ÷ \(100 − humidité\)/);
+
+    const withoutMoisture = product.constituents.map((item) => ({ ...item, dryMatterAmount: null }));
+    expect(
+      constituentRows(withoutMoisture, 'dryMatter')
+        .slice(0, 5)
+        .map((row) => [row.value, row.declared]),
+    ).toEqual([
+      ['Non calculable', false],
+      ['Non calculable', false],
+      ['Non calculable', false],
+      ['Non calculable', false],
+      ['Non déclarée', false],
+    ]);
+    expect(dryMatterNote(withoutMoisture)).toMatch(/^Humidité non déclarée/);
   });
 
   it('groups the additives by category, as on the labels', () => {
