@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { useId, useState } from 'react';
 import ValueBasisToggle from '@/components/product/ValueBasisToggle';
 import Button from '@/components/ui/Button/Button';
+import { basisLabel, printedLine, todayInFrance, VETERINARY_NOTICE } from '@/lib/comparison-export';
 import { comparisonGroups, MARK_LABELS } from '@/lib/comparison-table';
+import { useInBrowser } from '@/lib/use-in-browser';
+import ComparisonExport from './ComparisonExport';
 import styles from './Comparison.module.scss';
 
 const MARKS = { highest: '▲', lowest: '▼' };
@@ -42,6 +45,7 @@ function Value({ cell }) {
  * - Wide screen: the row of the product names stays at the top of the screen while scrolling (annotation 2).
  * - Each « Retirer » button has a full name: « Retirer Maxi Adult de la comparaison » (annotation 4).
  * - « Valeurs brutes / Matière sèche » switches the constituents (US-08); the marks follow the values shown.
+ * - Export (US-C4): the file and the printed version repeat the values shown.
  *
  * @param {object} props
  * @param {{ products: object[], constituents: object[] }} props.comparison
@@ -52,9 +56,13 @@ export default function ComparisonTable({ comparison, onRemove }) {
   const captionId = useId();
   const [basis, setBasis] = useState('asFed');
   const groups = comparisonGroups(comparison, basis);
+  const inBrowser = useInBrowser();
 
   return (
     <div className={styles.comparison}>
+      {/* Printed version only (US-C4): where and when the comparison comes from. */}
+      {inBrowser && <p className={styles.printOnly}>{printedLine(todayInFrance(), window.location.href)}</p>}
+      <p className={styles.printOnly}>Valeurs : {basisLabel(basis)}</p>
       <p className={styles.scrollHint}>Faites défiler le tableau horizontalement pour voir tous les produits.</p>
       <div className={styles.help}>
         <ValueBasisToggle value={basis} onChange={setBasis} />
@@ -117,6 +125,8 @@ export default function ComparisonTable({ comparison, onRemove }) {
           au calcul. « Non calculable » : humidité non déclarée sur l’étiquette.
         </p>
       )}
+      <p className={styles.printOnly}>{VETERINARY_NOTICE}</p>
+      <ComparisonExport comparison={comparison} basis={basis} />
     </div>
   );
 }

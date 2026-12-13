@@ -1,6 +1,6 @@
 # Expression des besoins — comparateur-croquettes
 
-> Version 1.7 — 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
+> Version 1.8 — 13 décembre 2026 (US-C4 : critères d'acceptation). Version 1.7 du 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
 > Les éléments marqués **(à valider)** restent à arrêter en conception.
 > Les éléments marqués **(hypothèse)** ne sont pas démontrés et ne doivent pas être présentés comme des faits.
 
@@ -424,11 +424,19 @@ En tant que visiteur, je veux voir l'évolution du prix d'un produit dans le tem
 - Un tableau des relevés (date, enseigne, type de prix, prix, prix au kilo) sert d'alternative textuelle au graphique ; il est lisible sans JavaScript.
 - Si un format n'a des relevés qu'à une seule date, le graphique est remplacé par le message « Un seul relevé pour ce format pour l'instant. » et le tableau reste affiché.
 
+**US-C4 — Exporter une comparaison** (complémentaire, critères ajoutés en version 1.8)
+En tant que visiteur, je veux exporter une comparaison afin de la conserver ou de la partager.
+- Le comparateur propose, dès 2 produits comparés, trois actions : « Télécharger (CSV) », « Imprimer ou enregistrer en PDF » et « Copier le lien ».
+- Le fichier CSV reprend le tableau affiché : une ligne par critère, une colonne par produit, avec les valeurs brutes ou sur matière sèche selon la bascule, et les repères écrits en toutes lettres (« valeur la plus haute », « valeur la plus basse »).
+- Le fichier s'ouvre correctement dans un tableur en français (UTF-8, séparateur point-virgule) ; il indique la date de l'export, l'adresse de la comparaison et l'avertissement vétérinaire ; son nom contient la date (`comparaison-croquettes-2026-12-13.csv`).
+- La version imprimée ne garde que le titre, le tableau complet (sans défilement ni boutons) et les mêmes mentions que le fichier.
+- « Copier le lien » copie l'adresse de la comparaison et confirme la copie à l'écran et aux lecteurs d'écran.
+- L'export se fait dans le navigateur : aucune donnée n'est envoyée au serveur.
+
 Sans critères détaillés à ce stade :
 
 - US-C1 — Sauvegarder une recherche (filtres).
 - US-C2 — Intégrée au MVP sous la référence US-25 (version 1.3).
-- US-C4 — Exporter une comparaison.
 - US-C5 — Exporter ses données personnelles.
 
 ---

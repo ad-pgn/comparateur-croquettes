@@ -260,3 +260,89 @@
   margin-right: var(--space-1);
   vertical-align: -0.125em;
 }
+
+// Export (US-C4).
+.export {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.exportTitle {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+}
+
+.exportActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.exportMessage {
+  min-height: var(--line-height-sm);
+  color: var(--color-text-muted);
+}
+
+// Shown on paper only: where and when the comparison comes from, and the veterinary notice.
+.printOnly {
+  display: none;
+}
+
+// Printed version (US-C4): the title and the whole table, without buttons, scrolling or sticky cells.
+@media print {
+  .printOnly {
+    display: block;
+    font-size: 9pt;
+  }
+
+  .bar,
+  .export,
+  .remove,
+  .scrollHint,
+  .noPrint {
+    display: none;
+  }
+
+  .frame {
+    overflow: visible;
+  }
+
+  .table {
+    table-layout: fixed;
+    font-size: 9pt;
+
+    th,
+    td {
+      padding: 4px 6px;
+    }
+
+    td,
+    .product,
+    tbody th[scope='row'],
+    .corner {
+      position: static;
+      min-width: 0;
+    }
+
+    thead th {
+      position: static;
+    }
+
+    tr {
+      break-inside: avoid;
+    }
+  }
+
+  .group th span {
+    position: static;
+  }
+
+  .productName {
+    color: inherit;
+    text-decoration: none;
+  }
+}

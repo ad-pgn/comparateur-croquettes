@@ -31,3 +31,10 @@
   font-size: var(--font-size-xs);
   line-height: var(--line-height-xs);
 }
+
+// Printed page: the content only (the printed comparison repeats the veterinary notice).
+@media print {
+  .footer {
+    display: none;
+  }
+}
