@@ -34,7 +34,7 @@ export class PublicProductService {
   }
 
   /**
-   * Search of the published products (US-01), sorted (US-04) and paginated. Each card gives the lowest current price
+   * Search of the published products (US-01), filtered (US-02), sorted (US-04) and paginated. Each card gives the lowest current price
    * per kg of the product, with the seller and the date of that price (RG-05, RG-06).
    *
    * @param {object} query Validated query (`productSearchSchema`).
@@ -44,9 +44,9 @@ export class PublicProductService {
    * @param {number} query.pageSize
    * @returns {Promise<import('../repositories/pagination.js').Page<object>>}
    */
-  async search({ q, sort, page, pageSize }) {
+  async search({ q, sort, page, pageSize, ...filters }) {
     const words = (q ?? '').split(/\s+/).filter(Boolean).slice(0, MAX_WORDS);
-    const { ids, meta } = await this.#products.searchPublished({ words, sort, page, pageSize });
+    const { ids, meta } = await this.#products.searchPublished({ words, filters, sort, page, pageSize });
     const [cards, records] = await Promise.all([this.#products.findCards(ids), this.#prices.findLatestOfProducts(ids)]);
 
     const today = todayInFrance(this.#now());

@@ -1496,6 +1496,23 @@
   exclu, tris dans les deux sens, pagination, erreurs 400), 7 tests unitaires côté site ; vérification visuelle sur
   ordinateur et sur mobile.
 
+### Issue #14 — US-02 Filtrer les produits, partie API (11/12/2026)
+- Filtres de `GET /api/products`, combinés en ET : marque, gamme, stade de vie et gabarit (l'un des choix), besoins
+  spécifiques (tous les choix), sans céréales, fourchettes de constituants (`range=protein:25:30&range=fat::15`,
+  bornes incluses) et prix au kilo maximum (le plus bas prix actuel ; un produit sans prix est écarté).
+- Sécurité : chaque valeur passe par les remplacements de Sequelize ; les tables et colonnes des filtres viennent d'une
+  liste fermée, jamais de la requête. Identifiants séparés par des virgules (50 au plus), paramètre répété refusé,
+  codes de constituants limités à protéines, matières grasses, cellulose, cendres et humidité.
+- Routes des choix des filtres prévues au contrat : marques et gammes des seuls produits publiés (un choix ne mène
+  jamais à zéro résultat à cause d'un brouillon), stades de vie, gabarits, besoins spécifiques, constituants.
+- Décision : une marque et une gamme cochées ensemble gardent les produits de la gamme (ET, comme tous les filtres) ;
+  la liste des gammes est limitée aux marques cochées côté site (E2b, annotation 1).
+- Difficulté : une union Zod (texte ou tableau) remplaçait le message précis d'une fourchette invalide par « Invalid
+  input » → `preprocess` transforme d'abord le texte en tableau, et le message d'origine est conservé.
+- Tests : 1 test unitaire du schéma des filtres et 8 tests d'intégration (chaque filtre, combinaisons, bornes, prix
+  sans relevé, erreurs, listes de choix).
+- Le panneau des filtres du site (E2, E2b) suit dans une seconde pull request.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
