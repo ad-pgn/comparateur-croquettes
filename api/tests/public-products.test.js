@@ -20,11 +20,29 @@ const RECORDS = [
   { packagingId: 2, seller: { name: 'Animalis' }, price: 66.99, priceType: 'retailer', recordedOn: '2026-12-01' },
 ].map((record) => ({ ...record, url: 'https://www.exemple.fr/produit' }));
 
+/** Every record, oldest first, as the repository returns them: the 15 kg bag was cheaper at Zooplus in the spring. */
+const ZOOPLUS = { id: 3, name: 'Zooplus' };
+const HISTORY = [
+  { packagingId: 2, seller: ZOOPLUS, price: 64.99, priceType: 'retailer', recordedOn: '2026-04-02' },
+  { packagingId: 2, seller: ZOOPLUS, price: 68.99, priceType: 'retailer', recordedOn: '2026-08-01' },
+  { packagingId: 1, seller: ZOOPLUS, price: 28.49, priceType: 'retailer', recordedOn: '2026-12-01' },
+  {
+    packagingId: 2,
+    seller: { id: 5, name: 'Animalis' },
+    price: 66.99,
+    priceType: 'retailer',
+    recordedOn: '2026-12-01',
+  },
+];
+
 function service({ product = PRODUCT } = {}) {
   const publicProductRepository = {
     findPublishedBySlug: vi.fn(async (slug) => (slug === product?.slug ? product : null)),
   };
-  const priceRecordRepository = { findLatestOfProduct: vi.fn(async () => RECORDS) };
+  const priceRecordRepository = {
+    findLatestOfProduct: vi.fn(async () => RECORDS),
+    findAllOfProduct: vi.fn(async () => HISTORY),
+  };
   const publicProductService = new PublicProductService({
     publicProductRepository,
     priceRecordRepository,
@@ -44,6 +62,7 @@ describe('PublicProductService (US-05)', () => {
         netWeightG: 4000,
         ean: null,
         prices: [expect.objectContaining({ seller: { name: 'Zooplus' }, pricePerKg: 7.12, isOutdated: false })],
+        history: expect.any(Array),
       },
       {
         netWeightG: 15000,
@@ -53,10 +72,50 @@ describe('PublicProductService (US-05)', () => {
           // 131 days old: to update.
           expect.objectContaining({ seller: { name: 'Zooplus' }, pricePerKg: 4.6, isOutdated: true }),
         ],
+        history: expect.any(Array),
       },
     ]);
     // The ids of the package sizes stay inside the API.
     expect(product.packagings[0]).not.toHaveProperty('id');
+  });
+
+  it('gives each package size its price history, oldest first, with the price per kg (US-C3)', async () => {
+    const { publicProductService } = service();
+
+    const { packagings } = await publicProductService.get('marque-a-maxi-adult');
+
+    expect(packagings[0].history).toEqual([
+      {
+        recordedOn: '2026-12-01',
+        seller: { id: 3, name: 'Zooplus' },
+        price: 28.49,
+        priceType: 'retailer',
+        pricePerKg: 7.12,
+      },
+    ]);
+    expect(packagings[1].history).toEqual([
+      {
+        recordedOn: '2026-04-02',
+        seller: { id: 3, name: 'Zooplus' },
+        price: 64.99,
+        priceType: 'retailer',
+        pricePerKg: 4.33,
+      },
+      {
+        recordedOn: '2026-08-01',
+        seller: { id: 3, name: 'Zooplus' },
+        price: 68.99,
+        priceType: 'retailer',
+        pricePerKg: 4.6,
+      },
+      {
+        recordedOn: '2026-12-01',
+        seller: { id: 5, name: 'Animalis' },
+        price: 66.99,
+        priceType: 'retailer',
+        pricePerKg: 4.47,
+      },
+    ]);
   });
 
   it('answers 404 for an unknown or unpublished slug, and does not even look up a malformed one', async () => {

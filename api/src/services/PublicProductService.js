@@ -15,7 +15,7 @@ export class PublicProductService {
   /** @type {import('../repositories/PublicProductRepository.js').PublicProductRepository} */
   #products;
 
-  /** @type {Pick<import('../repositories/PriceRecordRepository.js').PriceRecordRepository, 'findLatestOfProduct' | 'findLatestOfProducts'>} */
+  /** @type {Pick<import('../repositories/PriceRecordRepository.js').PriceRecordRepository, 'findLatestOfProduct' | 'findLatestOfProducts' | 'findAllOfProduct'>} */
   #prices;
 
   /** @type {() => Date} */
@@ -24,7 +24,7 @@ export class PublicProductService {
   /**
    * @param {object} deps
    * @param {import('../repositories/PublicProductRepository.js').PublicProductRepository} deps.publicProductRepository
-   * @param {Pick<import('../repositories/PriceRecordRepository.js').PriceRecordRepository, 'findLatestOfProduct' | 'findLatestOfProducts'>} deps.priceRecordRepository
+   * @param {Pick<import('../repositories/PriceRecordRepository.js').PriceRecordRepository, 'findLatestOfProduct' | 'findLatestOfProducts' | 'findAllOfProduct'>} deps.priceRecordRepository
    * @param {() => Date} [deps.now] Current time (tests).
    */
   constructor({ publicProductRepository, priceRecordRepository, now = () => new Date() }) {
@@ -69,7 +69,8 @@ export class PublicProductService {
   }
 
   /**
-   * Page of a published product (US-05): every package size with its current prices, cheapest per kg first.
+   * Page of a published product (US-05): every package size with its current prices, cheapest per kg first, and its
+   * price history (US-C3): every record, oldest first.
    *
    * @param {string} slug
    * @throws {NotFoundError} Unknown slug, or product not published: the same answer, so a draft cannot be detected.
@@ -81,7 +82,10 @@ export class PublicProductService {
     }
 
     const today = todayInFrance(this.#now());
-    const records = await this.#prices.findLatestOfProduct(product.id);
+    const [records, history] = await Promise.all([
+      this.#prices.findLatestOfProduct(product.id),
+      this.#prices.findAllOfProduct(product.id),
+    ]);
     const packagings = product.packagings.map(({ id, netWeightG, ean }) => ({
       netWeightG,
       ean,
@@ -97,6 +101,15 @@ export class PublicProductService {
           isOutdated: isOutdated(recordedOn, today),
         }))
         .sort((a, b) => a.pricePerKg - b.pricePerKg || a.seller.name.localeCompare(b.seller.name, 'fr')),
+      history: history
+        .filter((record) => record.packagingId === id)
+        .map(({ seller, price, priceType, recordedOn }) => ({
+          recordedOn,
+          seller: { id: seller.id, name: seller.name },
+          price,
+          priceType,
+          pricePerKg: pricePerKg(price, netWeightG),
+        })),
     }));
     return { ...product, packagings };
   }

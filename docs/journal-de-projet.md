@@ -1563,6 +1563,29 @@
   additif, groupe, erreurs, suggestions, noms par identifiants) ; 3 tests unitaires côté site ; vérification dans un
   navigateur sur ordinateur et sur mobile.
 
+### Issue #37 — US-C3 Consulter l'historique des prix d'un produit (13/12/2026)
+- Critères d'acceptation définis avant le développement (la user story complémentaire n'en avait pas) et reportés dans
+  l'issue et dans l'expression des besoins (version 1.7).
+- API : `GET /api/products/{slug}` donne pour chaque format son `history`, tous les relevés du plus ancien au plus
+  récent, avec le prix au kilo calculé (RG-05). Aucune nouvelle route : la fiche est déjà chargée par la page, et un
+  relevé n'est jamais modifié, l'historique existe donc depuis US-19.
+- Site : section « Historique des prix » sous les prix actuels : choix du format, graphique en courbes (une par
+  enseigne) et tableau des relevés.
+- Choix d'un graphique SVG écrit à la main plutôt qu'une bibliothèque : peu de points, rendu par le serveur, contrôle
+  complet de l'accessibilité. Le graphique est dessiné en pixels à la largeur mesurée (`ResizeObserver`) pour que le
+  texte garde sa taille sur un téléphone.
+- Neutralité (RG-12) : l'axe des prix part de zéro, pour ne pas grossir une petite variation ; aucun commentaire du type
+  « bonne affaire ».
+- Accessibilité : une seule étape de la touche Tab pour le graphique, flèches d'un relevé à l'autre (tabindex mobile),
+  Début et Fin, Échap pour masquer la bulle ; chaque point a un nom lu par les lecteurs d'écran ; la forme des points
+  distingue les enseignes sans la couleur ; le tableau des relevés est l'alternative textuelle. Sans JavaScript, les
+  tableaux des autres formats sont affichés dans un `<noscript>`.
+- Constat sur les données : chaque format n'a pour l'instant qu'un relevé par enseigne ; la fiche affiche alors
+  « Un seul relevé pour ce format pour l'instant. » et le tableau. La courbe apparaîtra avec les prochains relevés.
+- Tests : 1 test unitaire et 1 test d'intégration côté API ; 6 tests unitaires côté site (formats, séries, échelle
+  depuis zéro, position des points, ordre du clavier, textes) ; vérification dans un navigateur sur ordinateur et
+  sur mobile avec des relevés fictifs ajoutés puis supprimés de la base locale.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

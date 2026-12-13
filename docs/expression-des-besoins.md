@@ -1,6 +1,6 @@
 # Expression des besoins — comparateur-croquettes
 
-> Version 1.6 — 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
+> Version 1.7 — 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
 > Les éléments marqués **(à valider)** restent à arrêter en conception.
 > Les éléments marqués **(hypothèse)** ne sont pas démontrés et ne doivent pas être présentés comme des faits.
 
@@ -412,11 +412,22 @@ En tant que visiteur, je veux accéder aux mentions légales, à la politique de
 - Ces pages sont accessibles depuis toutes les pages.
 - L'attribution Open Pet Food Facts et sa licence (ODbL) sont mentionnées.
 
-### User stories complémentaires (sans critères détaillés à ce stade)
+### User stories complémentaires
+
+**US-C3 — Consulter l'historique des prix d'un produit** (complémentaire, critères ajoutés en version 1.7)
+En tant que visiteur, je veux voir l'évolution du prix d'un produit dans le temps, afin de savoir si le prix actuel est habituel.
+- La fiche produit affiche une section « Historique des prix » sous les prix actuels.
+- L'historique est présenté par format ; un sélecteur permet de changer de format (premier format de la fiche par défaut).
+- Pour le format choisi, un graphique en courbes montre le prix du sac à chaque relevé, avec une courbe par enseigne et une légende.
+- Au survol ou au clavier, chaque point affiche la date, l'enseigne, le prix et le prix au kilo (RG-05).
+- L'axe des prix part de zéro, pour ne pas exagérer les variations (RG-12) ; aucun commentaire du type « bonne affaire ».
+- Un tableau des relevés (date, enseigne, type de prix, prix, prix au kilo) sert d'alternative textuelle au graphique ; il est lisible sans JavaScript.
+- Si un format n'a des relevés qu'à une seule date, le graphique est remplacé par le message « Un seul relevé pour ce format pour l'instant. » et le tableau reste affiché.
+
+Sans critères détaillés à ce stade :
 
 - US-C1 — Sauvegarder une recherche (filtres).
 - US-C2 — Intégrée au MVP sous la référence US-25 (version 1.3).
-- US-C3 — Consulter l'historique des prix d'un produit.
 - US-C4 — Exporter une comparaison.
 - US-C5 — Exporter ses données personnelles.
 
