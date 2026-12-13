@@ -1,20 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useSyncExternalStore } from 'react';
+import { useRef } from 'react';
 import Button from '@/components/ui/Button/Button';
 import { MAX_SELECTION, MIN_COMPARISON, selectionLabel } from '@/lib/comparison';
 import { useComparison } from '@/lib/comparison-store';
+import { useInBrowser } from '@/lib/use-in-browser';
 import styles from './Comparison.module.scss';
-
-/** True once the page runs in the browser: the selection is only known there. */
-const noSubscription = () => () => {};
-const useInBrowser = () =>
-  useSyncExternalStore(
-    noSubscription,
-    () => true,
-    () => false,
-  );
 
 /**
  * Products selected for the comparison, on the comparator page (US-06): each one can be removed; with fewer than

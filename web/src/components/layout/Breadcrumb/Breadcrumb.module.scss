@@ -17,3 +17,10 @@
   margin-inline: var(--space-1);
   color: var(--color-text-muted);
 }
+
+// Printed page: the content only.
+@media print {
+  .breadcrumb {
+    display: none;
+  }
+}

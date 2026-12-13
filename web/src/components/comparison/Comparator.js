@@ -69,7 +69,7 @@ export default function Comparator({ comparison, failed = false }) {
         <>
           <ComparisonTable comparison={comparison} onRemove={handleRemove} />
           {products.length < MAX_SELECTION && (
-            <p>
+            <p className={styles.noPrint}>
               <Button variant="secondary" href="/croquettes">
                 Ajouter un produit
               </Button>

@@ -41,3 +41,10 @@
     box-shadow: var(--focus-ring);
   }
 }
+
+// Nothing to switch on paper: the printed version keeps the values shown.
+@media print {
+  .toggle {
+    display: none;
+  }
+}

@@ -1647,6 +1647,25 @@
 - Tests : 3 tests unitaires côté API (calcul, cas sans humidité, repères sur matière sèche) et tests d'intégration
   complétés ; 2 tests unitaires côté site ; vérification dans un navigateur.
 
+### Issue #38 — US-C4 Exporter une comparaison (13/12/2026)
+- Critères d'acceptation définis avant le développement et reportés dans l'issue et dans l'expression des besoins
+  (version 1.8).
+- Trois exports, faits dans le navigateur, sans modification de l'API : fichier CSV, impression (et PDF depuis la
+  fenêtre d'impression du navigateur, sans bibliothèque ajoutée), lien copié avec confirmation annoncée.
+- CSV pour un tableur français : UTF-8 avec marque d'ordre des octets (accents), point-virgule, fins de ligne CRLF.
+  Il reprend le tableau affiché (valeurs brutes ou matière sèche), avec les repères en toutes lettres, la date,
+  l'adresse de la comparaison et l'avertissement vétérinaire.
+- Sécurité : un texte qui commencerait par `=`, `+`, `-` ou `@` est précédé d'une apostrophe pour qu'un tableur ne
+  l'exécute pas comme une formule (injection CSV, OWASP) ; les champs contenant un point-virgule ou un guillemet sont
+  entre guillemets.
+- Impression : feuille de style `@media print` (en-tête, pied de page, fil d'Ariane, boutons et bascule masqués ;
+  tableau complet sans défilement ni cellules collantes ; ligne d'en-tête répétée sur chaque page), avec la date,
+  l'adresse, les valeurs affichées et l'avertissement vétérinaire.
+- Date et adresse lues seulement dans le navigateur (`useInBrowser`, partagé avec la liste de la sélection), pour
+  éviter une différence entre le rendu du serveur et celui du navigateur.
+- Tests : 4 tests unitaires (format du fichier, contenu et repères, protection contre les formules, nom et date en
+  France) ; vérification dans un navigateur (téléchargement, copie du lien, aperçu PDF).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

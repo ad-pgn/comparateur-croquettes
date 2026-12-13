@@ -73,3 +73,10 @@
   height: var(--space-5);
   flex-shrink: 0;
 }
+
+// Printed page (comparison, US-C4): the content only.
+@media print {
+  .header {
+    display: none;
+  }
+}
