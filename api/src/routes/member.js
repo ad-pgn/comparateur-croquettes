@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { requireRole } from '../middlewares/requireAuth.js';
 import { validate } from '../middlewares/validate.js';
 import { noQuerySchema } from '../validation/public.js';
-import { favoriteParams } from '../validation/members.js';
+import { comparisonCreateSchema, favoriteParams } from '../validation/members.js';
 
 /**
  * Builds the router mounted on `/api/me`: the member area (milestone M7).
@@ -12,9 +12,10 @@ import { favoriteParams } from '../validation/members.js';
  *
  * @param {object} controllers
  * @param {import('../controllers/FavoriteController.js').FavoriteController} controllers.favoriteController
+ * @param {import('../controllers/ComparisonController.js').ComparisonController} controllers.comparisonController
  * @returns {import('express').Router}
  */
-export function createMemberRouter({ favoriteController }) {
+export function createMemberRouter({ favoriteController, comparisonController }) {
   const router = Router();
 
   router.use(requireRole('member'));
@@ -23,6 +24,9 @@ export function createMemberRouter({ favoriteController }) {
   router.get('/favorites', validate({ query: noQuerySchema }), favoriteController.list);
   router.put('/favorites/:productId', validate({ params: favoriteParams }), favoriteController.add);
   router.delete('/favorites/:productId', validate({ params: favoriteParams }), favoriteController.remove);
+
+  // Saved comparisons (US-12).
+  router.post('/comparisons', validate({ body: comparisonCreateSchema }), comparisonController.create);
 
   return router;
 }

@@ -1687,6 +1687,27 @@
   3 tests d'intégration côté API ; 3 tests unitaires côté site ; parcours vérifié dans un navigateur (clic en
   visiteur, connexion, retour avec le favori ajouté, retrait depuis l'espace membre).
 
+### Issue #24 — US-12 Sauvegarder une comparaison (14/12/2026)
+- API : `POST /api/me/comparisons` dans le routeur de l'espace membre (rôle vérifié une fois) : nom de 1 à 100
+  caractères, 2 à 4 produits différents (RG-13), dans l'ordre de la comparaison ; champs inconnus refusés (pas de
+  `userAccountId` dans le corps : le membre est celui de la session).
+- Seuls des produits publiés peuvent être sauvegardés (400 sur `productIds` avec les identifiants concernés). La
+  comparaison et ses produits sont enregistrés dans une transaction : tout ou rien.
+- Site (E4, annotations 8 et 9) : pour un membre, « Enregistrer la comparaison » ouvre une fenêtre (`<dialog>`
+  natif, Échap pour annuler, focus rendu au bouton) qui demande un nom, vérifié avant l'envoi puis par l'API ; une
+  confirmation annoncée indique le nom enregistré. Pour un visiteur, « Connectez-vous pour enregistrer cette
+  comparaison » mène à la connexion, qui revient sur la même adresse : la sélection est conservée (adresse et
+  navigateur). Rien pour un administrateur.
+- Anomalie trouvée au test manuel : arrivé sur le comparateur par un lien du site, le visiteur revenait après la
+  connexion sur la recherche, pas sur la comparaison. Cause : l'adresse de retour était lue dans
+  `window.location` pendant l'affichage, or Next.js affiche la nouvelle page avant de changer l'adresse du
+  navigateur. Correction : `useCurrentPath()` (adresse connue de Next.js), utilisé aussi pour la ligne de la version
+  imprimée (US-C4), qui avait le même défaut. Les virgules restent lisibles (`produits=12,15`).
+- La liste des comparaisons sauvegardées dans l'espace membre vient avec US-13.
+- Tests : 4 tests unitaires et 2 tests d'intégration côté API (enregistrement et ordre, validation, produit non publié
+  sans rien enregistrer, droits) ; 1 test unitaire côté site ; parcours vérifié dans un navigateur (visiteur, connexion,
+  retour, nom vide refusé, enregistrement).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

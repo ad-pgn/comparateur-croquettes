@@ -292,6 +292,20 @@
   display: none;
 }
 
+// Saving of a comparison (US-12).
+.save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.saveForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 // Printed version (US-C4): the title and the whole table, without buttons, scrolling or sticky cells.
 @media print {
   .printOnly {
@@ -300,6 +314,7 @@
   }
 
   .bar,
+  .save,
   .export,
   .remove,
   .scrollHint,

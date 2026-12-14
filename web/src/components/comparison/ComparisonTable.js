@@ -7,6 +7,7 @@ import ValueBasisToggle from '@/components/product/ValueBasisToggle';
 import Button from '@/components/ui/Button/Button';
 import { basisLabel, printedLine, todayInFrance, VETERINARY_NOTICE } from '@/lib/comparison-export';
 import { comparisonGroups, MARK_LABELS } from '@/lib/comparison-table';
+import { useCurrentPath } from '@/lib/use-current-path';
 import { useInBrowser } from '@/lib/use-in-browser';
 import ComparisonExport from './ComparisonExport';
 import styles from './Comparison.module.scss';
@@ -57,11 +58,14 @@ export default function ComparisonTable({ comparison, onRemove }) {
   const [basis, setBasis] = useState('asFed');
   const groups = comparisonGroups(comparison, basis);
   const inBrowser = useInBrowser();
+  const currentPath = useCurrentPath();
 
   return (
     <div className={styles.comparison}>
       {/* Printed version only (US-C4): where and when the comparison comes from. */}
-      {inBrowser && <p className={styles.printOnly}>{printedLine(todayInFrance(), window.location.href)}</p>}
+      {inBrowser && (
+        <p className={styles.printOnly}>{printedLine(todayInFrance(), `${window.location.origin}${currentPath}`)}</p>
+      )}
       <p className={styles.printOnly}>Valeurs : {basisLabel(basis)}</p>
       <p className={styles.scrollHint}>Faites défiler le tableau horizontalement pour voir tous les produits.</p>
       <div className={styles.help}>

@@ -8,6 +8,7 @@ import { EmailService } from './email/EmailService.js';
 import { createMailTransport } from './email/transport.js';
 import { initModels } from './models/index.js';
 import { BrandRepository } from './repositories/BrandRepository.js';
+import { ComparisonRepository } from './repositories/ComparisonRepository.js';
 import { FavoriteRepository } from './repositories/FavoriteRepository.js';
 import { ImportRepository } from './repositories/ImportRepository.js';
 import { PriceRecordRepository } from './repositories/PriceRecordRepository.js';
@@ -19,6 +20,7 @@ import { ReferenceRepository } from './repositories/ReferenceRepository.js';
 import { UserRepository } from './repositories/UserRepository.js';
 import { AuthService } from './services/AuthService.js';
 import { BrandService } from './services/BrandService.js';
+import { ComparisonService } from './services/ComparisonService.js';
 import { FavoriteService } from './services/FavoriteService.js';
 import { HealthService } from './services/HealthService.js';
 import { ImportService } from './services/ImportService.js';
@@ -110,6 +112,9 @@ async function main() {
     publicProductRepository: new PublicProductRepository({ models }),
     priceRecordRepository,
   });
+  const comparisonService = new ComparisonService({
+    comparisonRepository: new ComparisonRepository({ sequelize, models }),
+  });
   const favoriteService = new FavoriteService({
     favoriteRepository: new FavoriteRepository({ models }),
     publicProductService,
@@ -131,6 +136,7 @@ async function main() {
     publicProductService,
     publicReferenceService,
     favoriteService,
+    comparisonService,
     sessionStore,
   });
   const server = app.listen(config.port, () => {

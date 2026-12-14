@@ -8,6 +8,7 @@ import { compareHref, MAX_SELECTION, MIN_COMPARISON, selectionOf } from '@/lib/c
 import { comparisonTitle, unavailableMessage } from '@/lib/comparison-table';
 import { replaceSelection, useComparison } from '@/lib/comparison-store';
 import ComparisonTable from './ComparisonTable';
+import SaveComparison from './SaveComparison';
 import SelectionList from './SelectionList';
 import styles from './Comparison.module.scss';
 
@@ -19,6 +20,7 @@ import styles from './Comparison.module.scss';
  *   available), so that the header and the buttons « Comparer » agree with the table.
  * - With fewer than 2 products in the address, the comparator opens the selection kept by the browser.
  * - With fewer than 2 products, the list of the selection invites to add some (E4, annotation 10).
+ * - A member can save the comparison under a name (US-12); a visitor is invited to log in.
  *
  * @param {object} props
  * @param {{ products: object[], constituents: object[], unavailableIds: number[] } | null} props.comparison Read
@@ -67,6 +69,7 @@ export default function Comparator({ comparison, failed = false }) {
 
       {compared ? (
         <>
+          <SaveComparison productIds={products.map((product) => product.id)} />
           <ComparisonTable comparison={comparison} onRemove={handleRemove} />
           {products.length < MAX_SELECTION && (
             <p className={styles.noPrint}>

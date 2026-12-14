@@ -191,6 +191,12 @@ All routes under `/api/me` require the **Member** role: 401 without session, 403
 - `GET /api/me/favorites`: the favourites, the most recently added first. A published product comes as a result card (same fields as `GET /api/products`, with `bestPrice`), plus `withdrawn: false` and `addedAt`. A product archived (or no longer published) since it was added stays listed with `withdrawn: true` and `bestPrice: null` (RG-11).
 - `PUT /api/me/favorites/{productId}`: only a published product can be added (404 otherwise). Adding it twice changes nothing: the primary key (member, product) keeps one row, even for two requests at the same time.
 - `DELETE /api/me/favorites/{productId}`: 204, also when the product was not in the favourites.
+
+**Saved comparisons (US-12)**, `POST /api/me/comparisons`:
+
+- Body: `name` (1 to 100 characters, spaces trimmed) and `productIds` (2 to 4 different ids, in the order of the comparison, RG-13). Unknown fields are refused.
+- Only published products can be saved: otherwise 400 on `productIds`, with the ids concerned. The comparison and its products are saved in one transaction.
+- 201 with `id`, `name`, `productIds` and `createdAt`.
 Account deletion uses `POST` with a body rather than `DELETE`, because a body on a `DELETE` request has no defined meaning in HTTP.
 
 ### Back office

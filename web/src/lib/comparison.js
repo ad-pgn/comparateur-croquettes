@@ -120,3 +120,20 @@ export function selectionOf(products) {
 export function sameSelection(a, b) {
   return a.length === b.length && a.every((product, index) => product.id === b[index].id);
 }
+
+/** Longest name of a saved comparison (column `comparison.name`). */
+export const COMPARISON_NAME_MAX = 100;
+
+/**
+ * Error of the name of a comparison to save (US-12), checked before sending; the API checks it again.
+ *
+ * @param {string} name
+ * @returns {string | null}
+ */
+export function comparisonNameError(name) {
+  const trimmed = name.trim();
+  if (trimmed.length === 0) {
+    return 'Indiquez un nom pour retrouver cette comparaison.';
+  }
+  return trimmed.length > COMPARISON_NAME_MAX ? 'Indiquez un nom de 100 caractères au plus.' : null;
+}
