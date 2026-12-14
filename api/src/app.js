@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import { createSessionMiddleware } from './auth/sessions.js';
 import { AuthController } from './controllers/AuthController.js';
 import { BrandController } from './controllers/BrandController.js';
+import { ComparisonController } from './controllers/ComparisonController.js';
 import { FavoriteController } from './controllers/FavoriteController.js';
 import { HealthController } from './controllers/HealthController.js';
 import { ImportController } from './controllers/ImportController.js';
@@ -33,6 +34,7 @@ import { HealthService } from './services/HealthService.js';
  * @param {import('./services/PublicProductService.js').PublicProductService} [params.publicProductService]
  * @param {import('./services/PublicReferenceService.js').PublicReferenceService} [params.publicReferenceService]
  * @param {import('./services/FavoriteService.js').FavoriteService} [params.favoriteService]
+ * @param {import('./services/ComparisonService.js').ComparisonService} [params.comparisonService]
  * @param {ReturnType<import('./middlewares/rateLimit.js').createRateLimits>} [params.rateLimits] Limits of the
  *   sensitive routes (tests may use lower ones).
  * @param {import('express-session').Store} [params.sessionStore] MySQL store in production; in-memory when omitted (tests).
@@ -52,6 +54,7 @@ export function createApp({
   publicProductService,
   publicReferenceService,
   favoriteService,
+  comparisonService,
   rateLimits,
   sessionStore,
   logger = console,
@@ -83,6 +86,7 @@ export function createApp({
   const publicProductController = new PublicProductController({ publicProductService });
   const publicReferenceController = new PublicReferenceController({ publicReferenceService });
   const favoriteController = new FavoriteController({ favoriteService });
+  const comparisonController = new ComparisonController({ comparisonService });
   app.use(
     '/api',
     createApiRouter(
@@ -97,6 +101,7 @@ export function createApp({
         publicProductController,
         publicReferenceController,
         favoriteController,
+        comparisonController,
       },
       rateLimits,
     ),

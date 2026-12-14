@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addProduct,
   compareHref,
+  comparisonNameError,
   FULL_SELECTION_MESSAGE,
   isSelected,
   parseSelection,
@@ -52,5 +53,12 @@ describe('Selection of products to compare (US-06, RG-13)', () => {
     expect(compareHref([product(12), product(15)])).toBe('/comparer?produits=12,15');
     expect(selectionLabel(1)).toBe('1 produit sélectionné');
     expect(selectionLabel(3)).toBe('3 produits sélectionnés');
+  });
+
+  it('checks the name of a comparison to save (US-12)', () => {
+    expect(comparisonNameError('  Pour Filou ')).toBeNull();
+    expect(comparisonNameError('   ')).toBe('Indiquez un nom pour retrouver cette comparaison.');
+    expect(comparisonNameError('x'.repeat(100))).toBeNull();
+    expect(comparisonNameError('x'.repeat(101))).toBe('Indiquez un nom de 100 caractères au plus.');
   });
 });

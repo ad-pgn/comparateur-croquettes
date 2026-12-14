@@ -33,6 +33,7 @@ import { createMemberRouter } from './member.js';
  * @param {import('../controllers/PublicProductController.js').PublicProductController} controllers.publicProductController
  * @param {import('../controllers/PublicReferenceController.js').PublicReferenceController} controllers.publicReferenceController
  * @param {import('../controllers/FavoriteController.js').FavoriteController} controllers.favoriteController
+ * @param {import('../controllers/ComparisonController.js').ComparisonController} controllers.comparisonController
  * @param {ReturnType<typeof createRateLimits>} [rateLimits] Limits of the sensitive routes (new counters by default).
  * @returns {import('express').Router}
  */
@@ -48,6 +49,7 @@ export function createApiRouter(
     publicProductController,
     publicReferenceController,
     favoriteController,
+    comparisonController,
   },
   rateLimits = createRateLimits(),
 ) {
@@ -100,7 +102,7 @@ export function createApiRouter(
   );
 
   // Member area: members only (milestone M7).
-  router.use('/me', createMemberRouter({ favoriteController }));
+  router.use('/me', createMemberRouter({ favoriteController, comparisonController }));
 
   // Back office: administrators only (US-15).
   router.use(
