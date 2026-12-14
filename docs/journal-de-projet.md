@@ -1726,6 +1726,25 @@
   un autre membre) ; 1 test unitaire côté site ; parcours vérifié dans un navigateur, produit archivé puis republié
   dans la base locale.
 
+### Issue #51 — US-23 Modifier mon adresse e-mail (14/12/2026)
+- API : `PUT /api/me/email` (routeur de l'espace membre). Le mot de passe actuel est vérifié en premier (RG-21) :
+  sans lui, impossible de savoir si une adresse a un compte. Mauvais mot de passe : 400 `INVALID_CURRENT_PASSWORD`
+  plutôt que 401, qui ferait croire au site que la session est finie.
+- Nouvelle adresse normalisée (espaces, minuscules) ; même adresse refusée (400) ; adresse d'un autre compte refusée
+  quelle que soit la casse (409 `EMAIL_ALREADY_USED`, index unique de la base, sûr même pour deux demandes
+  simultanées).
+- Limitation : 10 échecs par quart d'heure pour une même adresse IP et un même membre (deviner le mot de passe
+  depuis une session volée) ; les réussites ne comptent pas.
+- La session est conservée : elle contient l'identifiant et le rôle du compte, pas son adresse.
+- Site : page « Mes informations » (E6c, `/mon-compte/informations`, non indexée), atteinte par « Modifier mes
+  informations » ; formulaire vérifié avant l'envoi (adresse valide et différente, mot de passe saisi), résumé des
+  erreurs, champ du mot de passe vidé après un refus, message de confirmation annoncé, adresse mise à jour partout
+  sans nouvelle connexion. Le formulaire du mot de passe (US-24) viendra sur la même page.
+- Piste d'amélioration notée : prévenir l'ancienne adresse par e-mail après le changement.
+- Tests : 6 tests unitaires (changement, mauvais mot de passe, adresse invalide, identique ou déjà prise, ordre des
+  vérifications, limitation, droits et CSRF) et 2 tests d'intégration côté API ; 1 test unitaire côté site ; parcours
+  vérifié dans un navigateur.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

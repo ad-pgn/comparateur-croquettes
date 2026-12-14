@@ -44,4 +44,21 @@ export class FakeUserRepository {
     const user = this.users.find((candidate) => candidate.email === email);
     return user ? { id: user.id, email: user.email, role: user.role, passwordHash: user.passwordHash } : null;
   }
+
+  /** @param {number} id */
+  async findByIdWithPasswordHash(id) {
+    const user = this.users.find((candidate) => candidate.id === id);
+    return user ? { id: user.id, email: user.email, role: user.role, passwordHash: user.passwordHash } : null;
+  }
+
+  /**
+   * @param {number} id
+   * @param {string} email
+   */
+  async updateEmail(id, email) {
+    if (this.users.some((user) => user.email === email && user.id !== id)) {
+      throw new ConflictError('An account already exists with this email address.', 'EMAIL_ALREADY_USED');
+    }
+    this.users.find((user) => user.id === id).email = email;
+  }
 }

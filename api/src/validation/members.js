@@ -1,5 +1,7 @@
 import { z } from 'zod';
+import { emailSchema } from './auth.js';
 import { positiveId, requiredText } from './fields.js';
+import { currentPasswordSchema } from './password.js';
 
 /** `/api/me/favorites/{productId}` (US-11). */
 export const favoriteParams = z.strictObject({ productId: positiveId });
@@ -15,4 +17,10 @@ export const comparisonCreateSchema = z.strictObject({
     .min(2, 'A comparison has 2 to 4 products (RG-13).')
     .max(4, 'A comparison has 2 to 4 products (RG-13).')
     .refine((ids) => new Set(ids).size === ids.length, 'The same product cannot be given twice.'),
+});
+
+/** Body of `PUT /api/me/email` (US-23): the new address and the current password (RG-21). */
+export const emailChangeSchema = z.strictObject({
+  email: emailSchema,
+  currentPassword: currentPasswordSchema,
 });

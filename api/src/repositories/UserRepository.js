@@ -86,6 +86,36 @@ export class UserRepository {
   }
 
   /**
+   * Finds an account by id, with its password hash (to check the current password, RG-21).
+   *
+   * @param {number} id
+   * @returns {Promise<(PublicUser & { passwordHash: string }) | null>}
+   */
+  async findByIdWithPasswordHash(id) {
+    const user = await this.#UserAccount.scope('withPasswordHash').findByPk(id);
+    return user ? { ...toPublicUser(user), passwordHash: user.passwordHash } : null;
+  }
+
+  /**
+   * Replaces the email address of an account (US-23).
+   *
+   * @param {number} id
+   * @param {string} email Normalised address (lower case).
+   * @returns {Promise<void>}
+   * @throws {ConflictError} `EMAIL_ALREADY_USED` if another account has it (unique index).
+   */
+  async updateEmail(id, email) {
+    try {
+      await this.#UserAccount.update({ email }, { where: { id } });
+    } catch (error) {
+      if (error instanceof UniqueConstraintError) {
+        throw new ConflictError('An account already exists with this email address.', 'EMAIL_ALREADY_USED');
+      }
+      throw error;
+    }
+  }
+
+  /**
    * Finds an account by email address, with its password hash (for authentication only).
    *
    * @param {string} email

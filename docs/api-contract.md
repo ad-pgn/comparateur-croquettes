@@ -177,6 +177,7 @@ transaction.
 | GET | `/api/me/comparisons` | Member | Saved comparisons with their products, archived products flagged as withdrawn | 200, 401 | US-13 |
 | POST | `/api/me/comparisons` | Member | Save a comparison (`name`, 2 to 4 `productIds`) | 201, 400, 401 | US-12 |
 | DELETE | `/api/me/comparisons/{id}` | Member | Delete a saved comparison | 204, 401, 404 | US-13 |
+| PUT | `/api/me/email` | Member | Change the email address. Body: `email`, `currentPassword` (RG-21). Returns the account (`id`, `email`, `role`) | 200, 400, 401, 403, 409, 429 | US-23 |
 | POST | `/api/me/deletion` | Member | Delete the account (password confirmation in the body) | 204, 400, 401 | US-14 |
 | PATCH | `/api/me/email` | Member | Change the email address (current password required) | 200, 400, 401, 409, 429 | US-23 |
 | PUT | `/api/me/password` | Member | Change the password (current password required); all other sessions are revoked and the current session id is regenerated | 204, 400, 401, 429 | US-24 |
@@ -201,6 +202,13 @@ All routes under `/api/me` require the **Member** role: 401 without session, 403
 
 - `GET /api/me/comparisons`: the comparisons of the member, the most recent first, each with `id`, `name`, `createdAt` and its `products` in their order (`id`, `slug`, `name`, `brand.name`, `productLine.name`, `withdrawn`). A product archived (or no longer published) since the saving stays listed with `withdrawn: true`. The list gives everything the member area shows, so no route reads one comparison: it is reopened in the comparator with its products (`/comparer?produits=…`), which reads the current values.
 - `DELETE /api/me/comparisons/{id}`: deletes the comparison and its products. 404 when the member has no comparison with this id, also when it belongs to another member (its existence is not revealed).
+
+**Email address (US-23, RG-21)**, `PUT /api/me/email`:
+
+- The current password is checked first: a wrong one returns 400 with the code `INVALID_CURRENT_PASSWORD` (error on `currentPassword`). A 401 would mean that the session has ended; and without the password, nobody can learn whether an address has an account here.
+- The new address is stored trimmed and in lower case. The current address returns 400 on `email`; the address of another account, whatever its case, 409 `EMAIL_ALREADY_USED` (unique index, also for two changes at the same time).
+- The session is kept: it holds the id and the role of the account, not its address.
+- Limit: 10 failures per 15 minutes for the same IP address and member (429 with `Retry-After`); successful changes are not counted.
 Account deletion uses `POST` with a body rather than `DELETE`, because a body on a `DELETE` request has no defined meaning in HTTP.
 
 ### Back office
