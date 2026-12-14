@@ -159,6 +159,8 @@ function defineAssociations(models) {
   oneToMany(Product, ProductAdditive, 'productId', { as: 'additiveLines', inverseAs: 'product' });
   oneToMany(Additive, ProductAdditive, 'additiveId', { as: 'usages', inverseAs: 'additive' });
   oneToMany(Comparison, ComparisonProduct, 'comparisonId', { as: 'items', inverseAs: 'comparison' });
+  // Products of a saved comparison, read line by line in their order (US-13).
+  oneToMany(Product, ComparisonProduct, 'productId', { as: 'comparisonLines', inverseAs: 'product' });
   // Favourites of a member with their products (US-11).
   oneToMany(Product, Favorite, 'productId', { as: 'favoriteLines', inverseAs: 'product' });
 }

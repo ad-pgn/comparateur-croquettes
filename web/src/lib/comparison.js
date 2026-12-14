@@ -137,3 +137,18 @@ export function comparisonNameError(name) {
   }
   return trimmed.length > COMPARISON_NAME_MAX ? 'Indiquez un nom de 100 caractères au plus.' : null;
 }
+
+const frenchDate = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris' });
+
+/** Second line of a saved comparison (US-13): « Enregistrée le 14/12/2026 · 3 produits ». */
+export function savedComparisonMeta({ createdAt, products }) {
+  return `Enregistrée le ${frenchDate.format(new Date(createdAt))} · ${products.length} produits`;
+}
+
+/**
+ * Address of a saved comparison in the comparator, with all its products: a product withdrawn since then is
+ * reported there, and removed from the selection (RG-11).
+ */
+export function savedComparisonHref({ products }) {
+  return compareHref(products);
+}

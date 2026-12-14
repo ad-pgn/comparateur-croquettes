@@ -1708,6 +1708,24 @@
   sans rien enregistrer, droits) ; 1 test unitaire côté site ; parcours vérifié dans un navigateur (visiteur, connexion,
   retour, nom vide refusé, enregistrement).
 
+### Issue #25 — US-13 Gérer mes comparaisons (14/12/2026)
+- API : `GET /api/me/comparisons` (du plus récent au plus ancien, chaque comparaison avec ses produits dans leur
+  ordre, en une seule requête avec jointures) et `DELETE /api/me/comparisons/{id}` (produits supprimés avec elle par
+  `ON DELETE CASCADE`). Une comparaison d'un autre membre répond 404 : son existence n'est pas révélée.
+- RG-11 : un produit archivé depuis la sauvegarde reste dans la liste avec `withdrawn: true`.
+- Choix : la route `GET /api/me/comparisons/{id}` prévue au contrat n'est pas développée. La liste donne tout ce que
+  l'espace membre affiche, et « Ouvrir » rouvre la comparaison dans le comparateur avec ses produits, qui lit les
+  valeurs du jour. Contrat mis à jour.
+- Site (E6) : « Mes comparaisons » avec le nom, la date, les produits (« Produit retiré » le cas échéant), « Ouvrir »
+  et « Supprimer » après confirmation (`ConfirmDialog`). Rouverte, une comparaison avec un produit retiré l'indique et
+  le retire de la sélection.
+- Accessibilité : noms complets des boutons (« Supprimer la comparaison Pour Filou »), message de suppression
+  annoncé. `ConfirmDialog` rendait le focus au bouton qui l'avait ouverte, supprimé avec la comparaison : le focus
+  partait sur la page. Nouvelle option `fallbackFocusRef` : le focus va alors sur le titre de la section.
+- Tests : 2 tests unitaires et 2 tests d'intégration côté API (liste, ordre, produit retiré, suppression, 404 pour
+  un autre membre) ; 1 test unitaire côté site ; parcours vérifié dans un navigateur, produit archivé puis republié
+  dans la base locale.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

@@ -26,6 +26,36 @@ class FakeComparisonRepository {
     this.saved.push(comparison);
     return comparison;
   }
+
+  async listOf(userAccountId) {
+    return this.saved
+      .filter((comparison) => comparison.userAccountId === userAccountId)
+      .toReversed()
+      .map(({ id, name, createdAt, productIds }) => ({
+        id,
+        name,
+        createdAt,
+        items: productIds.map((productId, index) => ({
+          displayOrder: index + 1,
+          product: {
+            id: productId,
+            slug: `produit-${productId}`,
+            name: `Produit ${productId}`,
+            // Product 21 has been archived since the saving.
+            status: productId === 21 ? 'archived' : 'published',
+            productLine: { name: 'Essentielle', brand: { name: 'Marque A' } },
+          },
+        })),
+      }));
+  }
+
+  async remove(userAccountId, id) {
+    const before = this.saved.length;
+    this.saved = this.saved.filter(
+      (comparison) => !(comparison.id === id && comparison.userAccountId === userAccountId),
+    );
+    return this.saved.length < before;
+  }
 }
 
 let app;
@@ -37,6 +67,7 @@ beforeEach(async () => {
     passwordService: new PasswordService(),
   });
   await authService.register({ email: 'membre@exemple.fr', password: PASSWORD, privacyAccepted: true });
+  await authService.register({ email: 'autre@exemple.fr', password: PASSWORD, privacyAccepted: true });
   await authService.createAdministrator({ email: 'admin@exemple.fr', password: PASSWORD });
   comparisonRepository = new FakeComparisonRepository();
   const comparisonService = new ComparisonService({ comparisonRepository });
@@ -105,5 +136,45 @@ describe('Saving a comparison (US-12, RG-13)', () => {
 
     expect((await save(request(app), body)).status).toBe(401);
     expect((await save(await loggedIn('admin@exemple.fr'), body)).status).toBe(403);
+  });
+});
+
+describe('Managing saved comparisons (US-13, RG-11)', () => {
+  it('lists the comparisons of the member, the most recent first, with a withdrawn product flagged', async () => {
+    const member = await loggedIn('membre@exemple.fr');
+    await save(member, { name: 'Pour Filou', productIds: [15, 12] });
+    await save(member, { name: 'Pour Rex', productIds: [21, 30] });
+
+    const response = await member.get('/api/me/comparisons');
+
+    expect(response.status).toBe(200);
+    expect(response.body.data.map((comparison) => comparison.name)).toEqual(['Pour Rex', 'Pour Filou']);
+    expect(response.body.data[0].products).toEqual([
+      {
+        id: 21,
+        slug: 'produit-21',
+        name: 'Produit 21',
+        brand: { name: 'Marque A' },
+        productLine: { name: 'Essentielle' },
+        withdrawn: true,
+      },
+      expect.objectContaining({ id: 30, withdrawn: false }),
+    ]);
+  });
+
+  it('deletes a comparison of the member, and answers 404 for the comparison of someone else', async () => {
+    const member = await loggedIn('membre@exemple.fr');
+    const other = await loggedIn('autre@exemple.fr');
+    const { id } = (await save(member, { name: 'Pour Filou', productIds: [15, 12] })).body.data;
+    const remove = (agent, comparisonId) =>
+      agent.delete(`/api/me/comparisons/${comparisonId}`).set('Origin', config.appOrigin);
+
+    // Its existence is not revealed to another member.
+    expect((await remove(other, id)).status).toBe(404);
+    expect((await other.get('/api/me/comparisons')).body.data).toEqual([]);
+    expect((await remove(member, id)).status).toBe(204);
+    expect((await remove(member, id)).status).toBe(404);
+    expect((await remove(member, 'abc')).status).toBe(400);
+    expect(comparisonRepository.saved).toEqual([]);
   });
 });

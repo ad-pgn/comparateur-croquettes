@@ -94,3 +94,35 @@ describe('Saving a comparison with the MySQL database (US-12)', () => {
     expect(await Comparison.count()).toBe(before);
   });
 });
+
+describe('Managing saved comparisons with the MySQL database (US-13, RG-11)', () => {
+  it('lists the products of each comparison in their order, an archived product flagged as withdrawn', async () => {
+    const [adult, senior] = products;
+    await member
+      .post('/api/me/comparisons')
+      .set('Origin', config.appOrigin)
+      .send({ name: 'Avant archivage', productIds: [adult.id, senior.id] });
+    await senior.update({ status: 'archived' });
+
+    const { data } = (await member.get('/api/me/comparisons')).body;
+
+    expect(data[0].name).toBe('Avant archivage');
+    expect(data[0].products.map((product) => [product.name, product.withdrawn])).toEqual([
+      ['adulte', false],
+      ['senior', true],
+    ]);
+    expect(data[0].products[0].brand.name).toBe(`Zz Comparaisons ${suffix}`);
+    await senior.update({ status: 'published' });
+  });
+
+  it('deletes a comparison with its products', async () => {
+    const { data } = (await member.get('/api/me/comparisons')).body;
+    const { id } = data[0];
+
+    const response = await member.delete(`/api/me/comparisons/${id}`).set('Origin', config.appOrigin);
+
+    expect(response.status).toBe(204);
+    expect(await Comparison.count({ where: { id } })).toBe(0);
+    expect(await ComparisonProduct.count({ where: { comparisonId: id } })).toBe(0);
+  });
+});

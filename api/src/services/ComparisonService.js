@@ -1,7 +1,8 @@
-import { ValidationError } from '../errors/AppError.js';
+import { NotFoundError, ValidationError } from '../errors/AppError.js';
 
 /**
- * Comparisons saved by a member (US-12). The member is always the one of the session.
+ * Comparisons saved by a member (US-12, US-13). The member is always the one of the session: a comparison of
+ * another member is unknown (404), its existence is not revealed.
  */
 export class ComparisonService {
   /** @type {import('../repositories/ComparisonRepository.js').ComparisonRepository} */
@@ -38,5 +39,41 @@ export class ComparisonService {
       productIds: comparison.productIds,
       createdAt: saved.createdAt.toISOString(),
     };
+  }
+
+  /**
+   * Comparisons of the member, the most recent first (US-13). Each product comes in the order of the comparison; a
+   * product archived (or no longer published) since the saving has `withdrawn: true` (RG-11).
+   *
+   * @param {number} userAccountId
+   */
+  async list(userAccountId) {
+    const comparisons = await this.#comparisons.listOf(userAccountId);
+    return comparisons.map(({ id, name, createdAt, items }) => ({
+      id,
+      name,
+      createdAt: createdAt.toISOString(),
+      products: items.map(({ product }) => ({
+        id: product.id,
+        slug: product.slug,
+        name: product.name,
+        brand: { name: product.productLine.brand.name },
+        productLine: { name: product.productLine.name },
+        withdrawn: product.status !== 'published',
+      })),
+    }));
+  }
+
+  /**
+   * Deletes a comparison of the member (US-13).
+   *
+   * @param {number} userAccountId
+   * @param {number} id
+   * @throws {NotFoundError} No comparison of this member has this id.
+   */
+  async remove(userAccountId, id) {
+    if (!(await this.#comparisons.remove(userAccountId, id))) {
+      throw new NotFoundError('This comparison does not exist.');
+    }
   }
 }

@@ -25,6 +25,8 @@ import styles from './ConfirmDialog.module.scss';
  * @param {string} [props.error] Error returned by the API (e.g. the item is in use), shown in the window.
  * @param {() => void} props.onConfirm
  * @param {() => void} props.onCancel
+ * @param {import('react').RefObject<HTMLElement | null>} [props.fallbackFocusRef] Element focused when the window
+ *   closes and its opener is gone with the item deleted (e.g. the title of the list).
  */
 export default function ConfirmDialog({
   open,
@@ -38,6 +40,7 @@ export default function ConfirmDialog({
   error,
   onConfirm,
   onCancel,
+  fallbackFocusRef,
 }) {
   const dialogRef = useRef(null);
   const openerRef = useRef(null);
@@ -54,9 +57,14 @@ export default function ConfirmDialog({
       dialog.showModal();
     } else if (!open && dialog.open) {
       dialog.close();
-      openerRef.current?.focus?.();
+      // The opener may be gone with the item deleted: the focus then goes where the page chose.
+      if (openerRef.current?.isConnected) {
+        openerRef.current.focus?.();
+      } else {
+        fallbackFocusRef?.current?.focus();
+      }
     }
-  }, [open]);
+  }, [open, fallbackFocusRef]);
 
   // Escape: the browser closes the window by itself; it is closed through `onCancel` instead, so that the state of
   // the page stays the reference. Nothing happens while the action is in progress.

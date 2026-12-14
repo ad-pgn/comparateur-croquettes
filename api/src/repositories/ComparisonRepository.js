@@ -50,4 +50,58 @@ export class ComparisonRepository {
       return { id: comparison.id, name: comparison.name, createdAt: comparison.createdAt };
     });
   }
+
+  /**
+   * Comparisons of a member, the most recent first, each with its products in their order, with their name, brand
+   * and status: a product archived since the saving is still listed (RG-11).
+   *
+   * @param {number} userAccountId
+   * @returns {Promise<object[]>}
+   */
+  async listOf(userAccountId) {
+    const { Comparison, ComparisonProduct, Product, ProductLine, Brand } = this.#models;
+    const rows = await Comparison.findAll({
+      where: { userAccountId },
+      attributes: ['id', 'name', 'createdAt'],
+      include: [
+        {
+          model: ComparisonProduct,
+          as: 'items',
+          attributes: ['displayOrder'],
+          include: [
+            {
+              model: Product,
+              as: 'product',
+              attributes: ['id', 'slug', 'name', 'status'],
+              include: [
+                {
+                  model: ProductLine,
+                  as: 'productLine',
+                  attributes: ['name'],
+                  include: [{ model: Brand, as: 'brand', attributes: ['name'] }],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      order: [
+        ['createdAt', 'DESC'],
+        ['id', 'DESC'],
+        [{ model: ComparisonProduct, as: 'items' }, 'displayOrder', 'ASC'],
+      ],
+    });
+    return rows.map((row) => row.get({ plain: true }));
+  }
+
+  /**
+   * Deletes a comparison of this member, with its products (`ON DELETE CASCADE`).
+   *
+   * @param {number} userAccountId
+   * @param {number} id
+   * @returns {Promise<boolean>} False if the member has no comparison with this id.
+   */
+  async remove(userAccountId, id) {
+    return (await this.#models.Comparison.destroy({ where: { id, userAccountId } })) > 0;
+  }
 }
