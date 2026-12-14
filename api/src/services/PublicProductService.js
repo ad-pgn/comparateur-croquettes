@@ -49,10 +49,21 @@ export class PublicProductService {
   async search({ q, sort, page, pageSize, ...filters }) {
     const words = (q ?? '').split(/\s+/).filter(Boolean).slice(0, MAX_WORDS);
     const { ids, meta } = await this.#products.searchPublished({ words, filters, sort, page, pageSize });
+    return { items: await this.cards(ids), meta };
+  }
+
+  /**
+   * Result cards of published products (search US-01, favourites US-11): names, targets, and the lowest current
+   * price per kg with its seller and its date (RG-05, RG-06).
+   *
+   * @param {number[]} ids
+   * @returns {Promise<object[]>} Only the published ones, in the order of `ids`.
+   */
+  async cards(ids) {
     const [cards, records] = await Promise.all([this.#products.findCards(ids), this.#prices.findLatestOfProducts(ids)]);
 
     const today = todayInFrance(this.#now());
-    const items = cards.map((card) => {
+    return cards.map((card) => {
       const prices = records
         .filter((record) => record.productId === card.id)
         .map(({ seller, price, recordedOn, netWeightG }) => ({
@@ -67,7 +78,6 @@ export class PublicProductService {
         .sort((a, b) => a.pricePerKg - b.pricePerKg || b.recordedOn.localeCompare(a.recordedOn));
       return { ...card, bestPrice: prices[0] ?? null };
     });
-    return { items, meta };
   }
 
   /**

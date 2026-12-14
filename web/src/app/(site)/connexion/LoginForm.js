@@ -10,6 +10,7 @@ import ErrorSummary from '@/components/ui/ErrorSummary/ErrorSummary';
 import PasswordField from '@/components/ui/PasswordField/PasswordField';
 import TextField from '@/components/ui/TextField/TextField';
 import { apiRequest } from '@/lib/api-client';
+import { FAVORITE_PARAM, readFavoriteParam } from '@/lib/favorites';
 import { toFormErrors } from '@/lib/form-errors';
 import { safeReturnPath } from '@/lib/safe-return-path';
 import { LOGIN_MESSAGES, validateLogin } from '@/lib/validation/login';
@@ -25,15 +26,31 @@ const API_MESSAGES = {
 };
 
 /**
+ * Adds the product chosen before the login to the favourites (US-11). A failure (product archived meanwhile) does
+ * not stop the login: the member still comes back to the page.
+ *
+ * @param {number} productId
+ */
+async function addFavoriteAfterLogin(productId) {
+  try {
+    await apiRequest(`/me/favorites/${productId}`, { method: 'PUT' });
+  } catch {
+    // The « Favori » button of the page shows the real state.
+  }
+}
+
+/**
  * Login form (US-10). Wrong credentials give a single generic message, which does not tell whether the
  * address has an account. After login, the member goes back to the page given by `?retour=` when it is a
- * page of the site, to the member area otherwise.
+ * page of the site, to the member area otherwise. With `?favori=12`, the product is added to the favourites first.
  */
 export default function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { status, signIn } = useAuth();
   const target = safeReturnPath(searchParams.get('retour'));
+  // Product to add to the favourites after the login (« Favori » clicked by a visitor, US-11).
+  const favorite = readFavoriteParam(searchParams.get(FAVORITE_PARAM));
   // Arrival after a password reset (US-25).
   const passwordChanged = searchParams.get('motDePasse') === 'modifie';
 
@@ -69,6 +86,9 @@ export default function LoginForm() {
     setSubmitting(true);
     try {
       const { data } = await apiRequest('/auth/login', { method: 'POST', body: values });
+      if (favorite && data.role === 'member') {
+        await addFavoriteAfterLogin(favorite);
+      }
       signIn(data);
       router.replace(target);
     } catch (error) {

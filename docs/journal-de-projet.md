@@ -1666,6 +1666,27 @@
 - Tests : 4 tests unitaires (format du fichier, contenu et repères, protection contre les formules, nom et date en
   France) ; vérification dans un navigateur (téléchargement, copie du lien, aperçu PDF).
 
+### Issue #23 — US-11 Gérer mes favoris (13/12/2026)
+- API : routeur `/api/me` de l'espace membre, rôle vérifié une seule fois pour toutes ses routes (401 sans session,
+  403 pour un administrateur) ; le membre est toujours celui de la session, aucune route ne prend d'identifiant de
+  membre (pas d'accès aux favoris d'un autre).
+- `GET /api/me/favorites` (du plus récent au plus ancien, cartes avec le prix au kilo le plus bas, réutilisées de la
+  recherche via `PublicProductService.cards`), `PUT` idempotent et `DELETE` sur `/api/me/favorites/{productId}`.
+- RG-16 garantie par la base : clé primaire (membre, produit) et insertion qui ignore un doublon ; testé avec deux
+  ajouts simultanés. Seul un produit publié peut être ajouté (404 sinon).
+- RG-11 : un produit archivé depuis l'ajout reste dans la liste, marqué retiré, sans prix ni lien.
+- Site : bouton « Favori » sur les cartes et la fiche (bouton bascule, `aria-pressed`, cœur plein et fond teinté,
+  pas seulement la couleur), masqué pour un administrateur. Les favoris sont lus une fois après la connexion
+  (`FavoritesProvider`), puis après chaque changement ; le bouton suit le clic immédiatement et revient en arrière si
+  l'API refuse.
+- Visiteur (E2, annotation 10) : « Favori » mène à `/connexion?retour=…&favori=12` ; après la connexion, le produit
+  est ajouté avant le retour sur la page. Un échec (produit archivé entre-temps) n'empêche pas la connexion.
+- Espace membre (E6) : « Mes favoris », « Retirer des favoris » sans confirmation (action facile à annuler,
+  annotation 2), focus ramené sur le titre de la section, liste vide expliquée.
+- Tests : 6 tests unitaires (droits, doublon, produit non publié, produit retiré, séparation des membres, CSRF) et
+  3 tests d'intégration côté API ; 3 tests unitaires côté site ; parcours vérifié dans un navigateur (clic en
+  visiteur, connexion, retour avec le favori ajouté, retrait depuis l'espace membre).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

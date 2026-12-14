@@ -183,6 +183,14 @@ transaction.
 | PUT | `/api/me/password` | Member | Change the password (current password required); all other sessions are revoked and the current session id is regenerated | 204, 400, 401, 429 | US-24 |
 
 A member can only access their own data: a comparison of another member returns 404 (its existence is not revealed).
+
+All routes under `/api/me` require the **Member** role: 401 without session, 403 for an administrator (an administrator account is not a member account). The member is always the one of the session: no route takes a member id.
+
+**Favourites (US-11, RG-16)**:
+
+- `GET /api/me/favorites`: the favourites, the most recently added first. A published product comes as a result card (same fields as `GET /api/products`, with `bestPrice`), plus `withdrawn: false` and `addedAt`. A product archived (or no longer published) since it was added stays listed with `withdrawn: true` and `bestPrice: null` (RG-11).
+- `PUT /api/me/favorites/{productId}`: only a published product can be added (404 otherwise). Adding it twice changes nothing: the primary key (member, product) keeps one row, even for two requests at the same time.
+- `DELETE /api/me/favorites/{productId}`: 204, also when the product was not in the favourites.
 Account deletion uses `POST` with a body rather than `DELETE`, because a body on a `DELETE` request has no defined meaning in HTTP.
 
 ### Back office

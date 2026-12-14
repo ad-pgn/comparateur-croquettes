@@ -17,6 +17,7 @@ import {
   productSearchSchema,
 } from '../validation/public.js';
 import { createAdminRouter } from './admin.js';
+import { createMemberRouter } from './member.js';
 
 /**
  * Builds the router mounted on `/api`.
@@ -31,6 +32,7 @@ import { createAdminRouter } from './admin.js';
  * @param {import('../controllers/ImportController.js').ImportController} controllers.importController
  * @param {import('../controllers/PublicProductController.js').PublicProductController} controllers.publicProductController
  * @param {import('../controllers/PublicReferenceController.js').PublicReferenceController} controllers.publicReferenceController
+ * @param {import('../controllers/FavoriteController.js').FavoriteController} controllers.favoriteController
  * @param {ReturnType<typeof createRateLimits>} [rateLimits] Limits of the sensitive routes (new counters by default).
  * @returns {import('express').Router}
  */
@@ -45,6 +47,7 @@ export function createApiRouter(
     importController,
     publicProductController,
     publicReferenceController,
+    favoriteController,
   },
   rateLimits = createRateLimits(),
 ) {
@@ -95,6 +98,9 @@ export function createApiRouter(
     validate({ body: passwordResetConfirmSchema }),
     authController.confirmPasswordReset,
   );
+
+  // Member area: members only (milestone M7).
+  router.use('/me', createMemberRouter({ favoriteController }));
 
   // Back office: administrators only (US-15).
   router.use(
