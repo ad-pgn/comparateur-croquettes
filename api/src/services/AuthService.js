@@ -1,10 +1,11 @@
-import { ConflictError, UnauthorizedError } from '../errors/AppError.js';
+import { ConflictError, InvalidCurrentPasswordError, UnauthorizedError, ValidationError } from '../errors/AppError.js';
 
 /** Same answer whether the address is unknown or the password wrong: it does not reveal which accounts exist. */
 const invalidCredentials = () => new UnauthorizedError('Invalid email address or password.', 'INVALID_CREDENTIALS');
 
 /**
- * Business rules of the accounts: registration (US-09), login (US-10), current user.
+ * Business rules of the accounts: registration (US-09), login (US-10), current user, change of the email address
+ * (US-23).
  */
 export class AuthService {
   /** @type {import('../repositories/UserRepository.js').UserRepository} */
@@ -110,5 +111,33 @@ export class AuthService {
    */
   async getUser(userId) {
     return this.#users.findById(userId);
+  }
+
+  /**
+   * Changes the email address of a member (US-23). The current password is checked first (RG-21): without it,
+   * nobody can learn whether an address has an account here.
+   *
+   * @param {number} userId Member of the session.
+   * @param {object} input Validated by `emailChangeSchema`.
+   * @param {string} input.email New address, normalised.
+   * @param {string} input.currentPassword
+   * @returns {Promise<import('../repositories/UserRepository.js').PublicUser>}
+   * @throws {InvalidCurrentPasswordError} Wrong current password.
+   * @throws {ValidationError} Same address as now.
+   * @throws {ConflictError} `EMAIL_ALREADY_USED`
+   */
+  async changeEmail(userId, { email, currentPassword }) {
+    const user = await this.#users.findByIdWithPasswordHash(userId);
+    if (!user || !(await this.#passwords.verify(user.passwordHash, currentPassword))) {
+      throw new InvalidCurrentPasswordError();
+    }
+    if (email === user.email) {
+      throw new ValidationError('Some fields are invalid.', [
+        { field: 'email', message: 'Must be different from the current address.' },
+      ]);
+    }
+    // The repository refuses an address of another account (unique index), even for two changes at the same time.
+    await this.#users.updateEmail(user.id, email);
+    return { id: user.id, email, role: user.role };
   }
 }

@@ -50,6 +50,11 @@ export default function MemberArea() {
       <section className={styles.section} aria-labelledby="mes-informations">
         <h2 id="mes-informations">Mes informations</h2>
         <p>{user.email}</p>
+        {user.role === 'member' && (
+          <Button variant="secondary" href="/mon-compte/informations" fullWidth>
+            Modifier mes informations
+          </Button>
+        )}
       </section>
       {user.role === 'member' && (
         <>

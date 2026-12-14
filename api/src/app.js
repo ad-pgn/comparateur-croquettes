@@ -1,6 +1,7 @@
 import express from 'express';
 import helmet from 'helmet';
 import { createSessionMiddleware } from './auth/sessions.js';
+import { AccountController } from './controllers/AccountController.js';
 import { AuthController } from './controllers/AuthController.js';
 import { BrandController } from './controllers/BrandController.js';
 import { ComparisonController } from './controllers/ComparisonController.js';
@@ -87,6 +88,7 @@ export function createApp({
   const publicReferenceController = new PublicReferenceController({ publicReferenceService });
   const favoriteController = new FavoriteController({ favoriteService });
   const comparisonController = new ComparisonController({ comparisonService });
+  const accountController = new AccountController({ authService });
   app.use(
     '/api',
     createApiRouter(
@@ -102,6 +104,7 @@ export function createApp({
         publicReferenceController,
         favoriteController,
         comparisonController,
+        accountController,
       },
       rateLimits,
     ),

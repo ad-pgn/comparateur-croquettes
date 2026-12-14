@@ -150,3 +150,19 @@ export class InvalidResetTokenError extends AppError {
     });
   }
 }
+
+/**
+ * The current password typed to change an email address or a password is wrong (400, RG-21). The member is logged
+ * in: not a 401, which would mean that the session has ended.
+ */
+export class InvalidCurrentPasswordError extends AppError {
+  constructor() {
+    super({
+      status: 400,
+      code: 'INVALID_CURRENT_PASSWORD',
+      title: 'Invalid current password',
+      detail: 'The current password is incorrect.',
+      errors: [{ field: 'currentPassword', message: 'The current password is incorrect.' }],
+    });
+  }
+}
