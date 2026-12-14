@@ -1,5 +1,6 @@
 import { Check, TriangleAlert } from 'lucide-react';
 import CompareButton from '@/components/comparison/CompareButton';
+import FavoriteButton from '@/components/favorites/FavoriteButton';
 import Breadcrumb from '@/components/layout/Breadcrumb/Breadcrumb';
 import Container from '@/components/layout/Container/Container';
 import Tag from '@/components/ui/Tag/Tag';
@@ -72,6 +73,7 @@ export default function ProductSheet({ product }) {
             product={{ id: product.id, slug: product.slug, name: product.name, brand: product.brand.name }}
             className={styles.action}
           />
+          <FavoriteButton product={{ id: product.id, name: product.name }} className={styles.action} />
         </div>
       </header>
 

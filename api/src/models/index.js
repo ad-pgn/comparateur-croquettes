@@ -148,7 +148,7 @@ function defineAssociations(models) {
   });
 
   // Direct access to the join tables that carry their own values
-  // (filters on a constituent value, ingredient order on the label, comparison order).
+  // (filters on a constituent value, ingredient order on the label, comparison order, date of a favourite).
   oneToMany(Product, ProductConstituent, 'productId', { as: 'constituentValues', inverseAs: 'product' });
   oneToMany(Constituent, ProductConstituent, 'constituentId', {
     as: 'productValues',
@@ -159,4 +159,6 @@ function defineAssociations(models) {
   oneToMany(Product, ProductAdditive, 'productId', { as: 'additiveLines', inverseAs: 'product' });
   oneToMany(Additive, ProductAdditive, 'additiveId', { as: 'usages', inverseAs: 'additive' });
   oneToMany(Comparison, ComparisonProduct, 'comparisonId', { as: 'items', inverseAs: 'comparison' });
+  // Favourites of a member with their products (US-11).
+  oneToMany(Product, Favorite, 'productId', { as: 'favoriteLines', inverseAs: 'product' });
 }

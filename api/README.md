@@ -59,6 +59,10 @@ rules as a registration: valid and unused address, password meeting RG-15, Argon
 Every route under `/api/admin` (back office, US-15) is reserved for administrators: `src/routes/admin.js` checks the
 role once, before all its routes (401 without session, 403 for a member), so a route added later cannot forget it.
 
+In the same way, every route under `/api/me` (member area, milestone M7) is reserved for members: `src/routes/member.js`
+checks the role once (401 without session, 403 for an administrator). The member is always the one of the session: no
+route takes a member id.
+
 ## Catalogue import
 
 `npm run catalog:import` loads the data files of `database/catalog/` (61 products, see

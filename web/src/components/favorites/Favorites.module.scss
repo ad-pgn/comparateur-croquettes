@@ -1,0 +1,64 @@
+.heart {
+  width: 1.125em;
+  height: 1.125em;
+  flex-shrink: 0;
+}
+
+// In the favourites: the button stays a secondary one, with a tinted background and a filled heart (the colour is
+// not the only sign).
+.pressed {
+  background: var(--color-primary-soft);
+}
+
+// Message of a change that failed: on the whole width of the actions.
+.failed {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  color: var(--color-error);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+// Favourites of the member area (E6).
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.name {
+  font-weight: var(--font-weight-semibold);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+.withdrawn {
+  color: var(--color-warning);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  box-shadow: var(--focus-ring);
+}

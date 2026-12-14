@@ -8,6 +8,7 @@ import { EmailService } from './email/EmailService.js';
 import { createMailTransport } from './email/transport.js';
 import { initModels } from './models/index.js';
 import { BrandRepository } from './repositories/BrandRepository.js';
+import { FavoriteRepository } from './repositories/FavoriteRepository.js';
 import { ImportRepository } from './repositories/ImportRepository.js';
 import { PriceRecordRepository } from './repositories/PriceRecordRepository.js';
 import { ProductRepository } from './repositories/ProductRepository.js';
@@ -18,6 +19,7 @@ import { ReferenceRepository } from './repositories/ReferenceRepository.js';
 import { UserRepository } from './repositories/UserRepository.js';
 import { AuthService } from './services/AuthService.js';
 import { BrandService } from './services/BrandService.js';
+import { FavoriteService } from './services/FavoriteService.js';
 import { HealthService } from './services/HealthService.js';
 import { ImportService } from './services/ImportService.js';
 import { PasswordResetService } from './services/PasswordResetService.js';
@@ -108,6 +110,10 @@ async function main() {
     publicProductRepository: new PublicProductRepository({ models }),
     priceRecordRepository,
   });
+  const favoriteService = new FavoriteService({
+    favoriteRepository: new FavoriteRepository({ models }),
+    publicProductService,
+  });
   const publicReferenceService = new PublicReferenceService({
     publicReferenceRepository: new PublicReferenceRepository({ models }),
   });
@@ -124,6 +130,7 @@ async function main() {
     importService,
     publicProductService,
     publicReferenceService,
+    favoriteService,
     sessionStore,
   });
   const server = app.listen(config.port, () => {
