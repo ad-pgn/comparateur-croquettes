@@ -3,6 +3,8 @@ import {
   addProduct,
   compareHref,
   comparisonNameError,
+  savedComparisonHref,
+  savedComparisonMeta,
   FULL_SELECTION_MESSAGE,
   isSelected,
   parseSelection,
@@ -60,5 +62,16 @@ describe('Selection of products to compare (US-06, RG-13)', () => {
     expect(comparisonNameError('   ')).toBe('Indiquez un nom pour retrouver cette comparaison.');
     expect(comparisonNameError('x'.repeat(100))).toBeNull();
     expect(comparisonNameError('x'.repeat(101))).toBe('Indiquez un nom de 100 caractères au plus.');
+  });
+
+  it('describes a saved comparison and reopens it with all its products (US-13)', () => {
+    const saved = {
+      // 23:30 in UTC on 13 December is 14 December in France.
+      createdAt: '2026-12-13T23:30:00.000Z',
+      products: [{ id: 15 }, { id: 21, withdrawn: true }, { id: 12 }],
+    };
+
+    expect(savedComparisonMeta(saved)).toBe('Enregistrée le 14/12/2026 · 3 produits');
+    expect(savedComparisonHref(saved)).toBe('/comparer?produits=15,21,12');
   });
 });

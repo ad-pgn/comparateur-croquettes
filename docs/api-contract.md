@@ -174,9 +174,8 @@ transaction.
 | GET | `/api/me/favorites` | Member | Favourite products | 200, 401 | US-11 |
 | PUT | `/api/me/favorites/{productId}` | Member | Add a favourite (idempotent: adding twice changes nothing) | 204, 401, 404 | US-11 |
 | DELETE | `/api/me/favorites/{productId}` | Member | Remove a favourite | 204, 401 | US-11 |
-| GET | `/api/me/comparisons` | Member | Saved comparisons | 200, 401 | US-13 |
+| GET | `/api/me/comparisons` | Member | Saved comparisons with their products, archived products flagged as withdrawn | 200, 401 | US-13 |
 | POST | `/api/me/comparisons` | Member | Save a comparison (`name`, 2 to 4 `productIds`) | 201, 400, 401 | US-12 |
-| GET | `/api/me/comparisons/{id}` | Member | Saved comparison, archived products flagged as withdrawn | 200, 401, 404 | US-13 |
 | DELETE | `/api/me/comparisons/{id}` | Member | Delete a saved comparison | 204, 401, 404 | US-13 |
 | POST | `/api/me/deletion` | Member | Delete the account (password confirmation in the body) | 204, 400, 401 | US-14 |
 | PATCH | `/api/me/email` | Member | Change the email address (current password required) | 200, 400, 401, 409, 429 | US-23 |
@@ -197,6 +196,11 @@ All routes under `/api/me` require the **Member** role: 401 without session, 403
 - Body: `name` (1 to 100 characters, spaces trimmed) and `productIds` (2 to 4 different ids, in the order of the comparison, RG-13). Unknown fields are refused.
 - Only published products can be saved: otherwise 400 on `productIds`, with the ids concerned. The comparison and its products are saved in one transaction.
 - 201 with `id`, `name`, `productIds` and `createdAt`.
+
+**Saved comparisons (US-13, RG-11)**:
+
+- `GET /api/me/comparisons`: the comparisons of the member, the most recent first, each with `id`, `name`, `createdAt` and its `products` in their order (`id`, `slug`, `name`, `brand.name`, `productLine.name`, `withdrawn`). A product archived (or no longer published) since the saving stays listed with `withdrawn: true`. The list gives everything the member area shows, so no route reads one comparison: it is reopened in the comparator with its products (`/comparer?produits=…`), which reads the current values.
+- `DELETE /api/me/comparisons/{id}`: deletes the comparison and its products. 404 when the member has no comparison with this id, also when it belongs to another member (its existence is not revealed).
 Account deletion uses `POST` with a body rather than `DELETE`, because a body on a `DELETE` request has no defined meaning in HTTP.
 
 ### Back office

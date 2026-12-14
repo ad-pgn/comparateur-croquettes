@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { requireRole } from '../middlewares/requireAuth.js';
 import { validate } from '../middlewares/validate.js';
+import { idParams } from '../validation/fields.js';
 import { noQuerySchema } from '../validation/public.js';
 import { comparisonCreateSchema, favoriteParams } from '../validation/members.js';
 
@@ -25,8 +26,10 @@ export function createMemberRouter({ favoriteController, comparisonController })
   router.put('/favorites/:productId', validate({ params: favoriteParams }), favoriteController.add);
   router.delete('/favorites/:productId', validate({ params: favoriteParams }), favoriteController.remove);
 
-  // Saved comparisons (US-12).
+  // Saved comparisons (US-12, US-13).
+  router.get('/comparisons', validate({ query: noQuerySchema }), comparisonController.list);
   router.post('/comparisons', validate({ body: comparisonCreateSchema }), comparisonController.create);
+  router.delete('/comparisons/:id', validate({ params: idParams }), comparisonController.remove);
 
   return router;
 }

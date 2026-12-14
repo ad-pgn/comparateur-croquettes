@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/auth/AuthProvider';
+import SavedComparisons from '@/components/comparison/SavedComparisons';
 import FavoriteList from '@/components/favorites/FavoriteList';
 import Alert from '@/components/ui/Alert/Alert';
 import Button from '@/components/ui/Button/Button';
@@ -10,7 +11,7 @@ import { GENERIC_ERROR_MESSAGE } from '@/lib/form-errors';
 import styles from './page.module.scss';
 
 /**
- * Content of the member area: email address, favourites (US-11), logout. The API decides whether the visitor is
+ * Content of the member area: email address, favourites (US-11), saved comparisons (US-13), logout. The API decides whether the visitor is
  * logged in (`GET /api/auth/me`): without session, the visitor is sent to the login page, then brought back here.
  */
 export default function MemberArea() {
@@ -50,7 +51,12 @@ export default function MemberArea() {
         <h2 id="mes-informations">Mes informations</h2>
         <p>{user.email}</p>
       </section>
-      {user.role === 'member' && <FavoriteList sectionClassName={styles.section} />}
+      {user.role === 'member' && (
+        <>
+          <FavoriteList sectionClassName={styles.section} />
+          <SavedComparisons sectionClassName={styles.section} />
+        </>
+      )}
       {/* Shown to administrators only (screen E6, annotation 1); the back office checks the role again. */}
       {user.role === 'admin' && (
         <section className={styles.section} aria-labelledby="administration">
