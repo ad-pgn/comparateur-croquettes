@@ -179,6 +179,7 @@ transaction.
 | DELETE | `/api/me/comparisons/{id}` | Member | Delete a saved comparison | 204, 401, 404 | US-13 |
 | PUT | `/api/me/email` | Member | Change the email address. Body: `email`, `currentPassword` (RG-21). Returns the account (`id`, `email`, `role`) | 200, 400, 401, 403, 409, 429 | US-23 |
 | PUT | `/api/me/password` | Member | Change the password. Body: `currentPassword` (RG-21), `newPassword` (RG-15). New session id, other sessions closed | 204, 400, 401, 403, 429 | US-24 |
+| DELETE | `/api/me` | Member | Delete the account. Body: `currentPassword` (RG-17). Favourites, comparisons and sessions deleted; logged out | 204, 400, 401, 403, 429 | US-14 |
 | POST | `/api/me/deletion` | Member | Delete the account (password confirmation in the body) | 204, 400, 401 | US-14 |
 | PATCH | `/api/me/email` | Member | Change the email address (current password required) | 200, 400, 401, 409, 429 | US-23 |
 | PUT | `/api/me/password` | Member | Change the password (current password required); all other sessions are revoked and the current session id is regenerated | 204, 400, 401, 429 | US-24 |
@@ -216,6 +217,13 @@ All routes under `/api/me` require the **Member** role: 401 without session, 403
 - The current password is checked first (400 `INVALID_CURRENT_PASSWORD` on `currentPassword`, as for the email address). The new password meets RG-15 and must differ from the current one (400 on `newPassword`). The confirmation typed twice is checked by the web application.
 - After the change, the current session receives a new id (new `Set-Cookie`) and every other session of the member is deleted: another device, or a stolen session, is logged out.
 - Same limit as the email address, with its own counter: 10 failures per 15 minutes for the same IP address and member.
+
+**Deletion of the account (US-14, RG-17)**, `DELETE /api/me`:
+
+- The confirmation is the password, in the body (`currentPassword`): a session left open on a shared computer is not enough to erase an account. A wrong password returns 400 `INVALID_CURRENT_PASSWORD`, and the account stays.
+- The database deletes with the account its favourites, its saved comparisons with their products, its sessions and its password reset tokens (`ON DELETE CASCADE`). The products stay.
+- Every session of the member is closed and the session cookie removed: the member is logged out on every device.
+- Same limit as the other changes, with its own counter: 10 failures per 15 minutes for the same IP address and member.
 Account deletion uses `POST` with a body rather than `DELETE`, because a body on a `DELETE` request has no defined meaning in HTTP.
 
 ### Back office

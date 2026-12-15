@@ -4,6 +4,7 @@ import { validate } from '../middlewares/validate.js';
 import { idParams } from '../validation/fields.js';
 import { noQuerySchema } from '../validation/public.js';
 import {
+  accountDeletionSchema,
   comparisonCreateSchema,
   emailChangeSchema,
   favoriteParams,
@@ -38,7 +39,13 @@ export function createMemberRouter({ favoriteController, comparisonController, a
   router.post('/comparisons', validate({ body: comparisonCreateSchema }), comparisonController.create);
   router.delete('/comparisons/:id', validate({ params: idParams }), comparisonController.remove);
 
-  // Account (US-23, US-24): the limit is checked before validation, so that invalid requests count too.
+  // Account (US-14, US-23, US-24): the limit is checked before validation, so that invalid requests count too.
+  router.delete(
+    '/',
+    rateLimits.accountDeletion,
+    validate({ body: accountDeletionSchema }),
+    accountController.deleteAccount,
+  );
   router.put('/email', rateLimits.emailChange, validate({ body: emailChangeSchema }), accountController.changeEmail);
   router.put(
     '/password',

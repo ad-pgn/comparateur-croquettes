@@ -5,7 +5,7 @@ const invalidCredentials = () => new UnauthorizedError('Invalid email address or
 
 /**
  * Business rules of the accounts: registration (US-09), login (US-10), current user, change of the email address
- * (US-23) and of the password (US-24).
+ * (US-23) and of the password (US-24), deletion of the account (US-14).
  */
 export class AuthService {
   /** @type {import('../repositories/UserRepository.js').UserRepository} */
@@ -165,5 +165,22 @@ export class AuthService {
     }
     await this.#users.updatePasswordHash(user.id, await this.#passwords.hash(newPassword));
     return { id: user.id, email: user.email, role: user.role };
+  }
+
+  /**
+   * Deletes the account of a member (US-14, RG-17), after the confirmation with the current password: a session
+   * left open on a shared computer is not enough to erase an account. Favourites, saved comparisons, sessions and
+   * reset tokens are deleted with it by the database.
+   *
+   * @param {number} userId Member of the session.
+   * @param {{ currentPassword: string }} input Validated by `accountDeletionSchema`.
+   * @throws {InvalidCurrentPasswordError} Wrong password.
+   */
+  async deleteAccount(userId, { currentPassword }) {
+    const user = await this.#users.findByIdWithPasswordHash(userId);
+    if (!user || !(await this.#passwords.verify(user.passwordHash, currentPassword))) {
+      throw new InvalidCurrentPasswordError();
+    }
+    await this.#users.deleteById(user.id);
   }
 }

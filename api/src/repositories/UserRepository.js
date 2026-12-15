@@ -116,6 +116,17 @@ export class UserRepository {
   }
 
   /**
+   * Deletes an account (US-14, RG-17). The database deletes with it its favourites, its saved comparisons (and their
+   * products), its sessions and its password reset tokens (`ON DELETE CASCADE`).
+   *
+   * @param {number} id
+   * @returns {Promise<boolean>} False if no account has this id.
+   */
+  async deleteById(id) {
+    return (await this.#UserAccount.destroy({ where: { id } })) > 0;
+  }
+
+  /**
    * Finds an account by email address, with its password hash (for authentication only).
    *
    * @param {string} email

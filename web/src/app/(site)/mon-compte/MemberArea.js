@@ -8,19 +8,22 @@ import FavoriteList from '@/components/favorites/FavoriteList';
 import Alert from '@/components/ui/Alert/Alert';
 import Button from '@/components/ui/Button/Button';
 import { GENERIC_ERROR_MESSAGE } from '@/lib/form-errors';
+import DeleteAccount from './DeleteAccount';
 import styles from './page.module.scss';
 
 /**
- * Content of the member area: email address, favourites (US-11), saved comparisons (US-13), logout. The API decides whether the visitor is
- * logged in (`GET /api/auth/me`): without session, the visitor is sent to the login page, then brought back here.
+ * Content of the member area: email address, favourites (US-11), saved comparisons (US-13), logout, deletion of the
+ * account (US-14). The API decides whether the visitor is logged in (`GET /api/auth/me`): without session, the
+ * visitor is sent to the login page, then brought back here.
  */
 export default function MemberArea() {
   const router = useRouter();
-  const { status, user, signOut } = useAuth();
+  const { status, user, signOut, markSignedOut } = useAuth();
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState(false);
 
   useEffect(() => {
+    // After a logout or a deletion, the member leaves for the home page, not for the login page.
     if (status === 'anonymous' && !loggingOut) {
       router.replace(`/connexion?retour=${encodeURIComponent('/mon-compte')}`);
     }
@@ -36,6 +39,13 @@ export default function MemberArea() {
       setLogoutError(true);
       setLoggingOut(false);
     }
+  };
+
+  // The account is deleted and the sessions closed by the API: home page, with the confirmation (E6b, annotation 4).
+  const accountDeleted = () => {
+    setLoggingOut(true);
+    markSignedOut();
+    router.replace('/?compte=supprime');
   };
 
   if (status === 'unknown') {
@@ -77,6 +87,7 @@ export default function MemberArea() {
           Se déconnecter
         </Button>
       </div>
+      {user.role === 'member' && <DeleteAccount onDeleted={accountDeleted} />}
     </>
   );
 }

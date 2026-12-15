@@ -61,4 +61,11 @@ export class FakeUserRepository {
     }
     this.users.find((user) => user.id === id).email = email;
   }
+
+  /** @param {number} id */
+  async deleteById(id) {
+    const before = this.users.length;
+    this.users = this.users.filter((user) => user.id !== id);
+    return this.users.length < before;
+  }
 }
