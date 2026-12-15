@@ -1745,6 +1745,23 @@
   vérifications, limitation, droits et CSRF) et 2 tests d'intégration côté API ; 1 test unitaire côté site ; parcours
   vérifié dans un navigateur.
 
+### Issue #52 — US-24 Modifier mon mot de passe (14/12/2026)
+- API : `PUT /api/me/password`. Mot de passe actuel vérifié en premier (RG-21, même erreur explicite que pour
+  l'adresse) ; nouveau mot de passe conforme à la RG-15 et différent de l'actuel ; nouvelle empreinte Argon2id.
+- Sessions (RG-21) : la session en cours reçoit un nouvel identifiant (`regenerate`, contre la fixation de session),
+  puis toutes les autres sessions du membre sont supprimées de la base (`destroyAllForUser` en gardant la session
+  en cours) : un autre appareil, ou une session volée, est déconnecté.
+- Limitation : le compteur `passwordChange` existant ne comptait que l'adresse IP et toutes les requêtes ; il compte
+  désormais les échecs, par adresse IP et membre, comme pour l'adresse e-mail.
+- Tests : le magasin de sessions en mémoire d'`express-session` ne sait pas supprimer les sessions d'un membre ;
+  `MemorySessionStore` l'étend avec `destroyAllForUser`, utilisé par défaut quand aucun magasin n'est donné (tests).
+- Site : second formulaire de « Mes informations » (E6c) : mot de passe actuel, nouveau mot de passe avec les règles
+  RG-15 affichées pendant la saisie, confirmation ; message « Votre mot de passe a été modifié. Vos autres sessions
+  ont été fermées. » ; le membre reste connecté.
+- Tests : 6 tests unitaires (changement, nouvel identifiant de session et autres sessions fermées, mauvais mot de
+  passe, RG-15 et mot de passe identique, limitation, droits et CSRF) et 1 test d'intégration côté API (lignes de la
+  table `session`) ; 2 tests unitaires côté site ; vérification dans un navigateur avec deux sessions ouvertes.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

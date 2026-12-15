@@ -5,7 +5,7 @@ const invalidCredentials = () => new UnauthorizedError('Invalid email address or
 
 /**
  * Business rules of the accounts: registration (US-09), login (US-10), current user, change of the email address
- * (US-23).
+ * (US-23) and of the password (US-24).
  */
 export class AuthService {
   /** @type {import('../repositories/UserRepository.js').UserRepository} */
@@ -139,5 +139,31 @@ export class AuthService {
     // The repository refuses an address of another account (unique index), even for two changes at the same time.
     await this.#users.updateEmail(user.id, email);
     return { id: user.id, email, role: user.role };
+  }
+
+  /**
+   * Changes the password of a member (US-24). The current password is checked first (RG-21); the new one meets
+   * RG-15 (checked by `passwordChangeSchema`) and must differ from it. The sessions are handled by the controller.
+   *
+   * @param {number} userId Member of the session.
+   * @param {object} input Validated by `passwordChangeSchema`.
+   * @param {string} input.currentPassword
+   * @param {string} input.newPassword
+   * @returns {Promise<import('../repositories/UserRepository.js').PublicUser>}
+   * @throws {InvalidCurrentPasswordError} Wrong current password.
+   * @throws {ValidationError} New password identical to the current one.
+   */
+  async changePassword(userId, { currentPassword, newPassword }) {
+    const user = await this.#users.findByIdWithPasswordHash(userId);
+    if (!user || !(await this.#passwords.verify(user.passwordHash, currentPassword))) {
+      throw new InvalidCurrentPasswordError();
+    }
+    if (newPassword === currentPassword) {
+      throw new ValidationError('Some fields are invalid.', [
+        { field: 'newPassword', message: 'Must be different from the current password.' },
+      ]);
+    }
+    await this.#users.updatePasswordHash(user.id, await this.#passwords.hash(newPassword));
+    return { id: user.id, email: user.email, role: user.role };
   }
 }

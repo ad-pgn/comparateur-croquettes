@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { emailSchema } from './auth.js';
 import { positiveId, requiredText } from './fields.js';
-import { currentPasswordSchema } from './password.js';
+import { currentPasswordSchema, newPasswordSchema } from './password.js';
 
 /** `/api/me/favorites/{productId}` (US-11). */
 export const favoriteParams = z.strictObject({ productId: positiveId });
@@ -23,4 +23,10 @@ export const comparisonCreateSchema = z.strictObject({
 export const emailChangeSchema = z.strictObject({
   email: emailSchema,
   currentPassword: currentPasswordSchema,
+});
+
+/** Body of `PUT /api/me/password` (US-24): the current password (RG-21) and the new one (RG-15). */
+export const passwordChangeSchema = z.strictObject({
+  currentPassword: currentPasswordSchema,
+  newPassword: newPasswordSchema,
 });
