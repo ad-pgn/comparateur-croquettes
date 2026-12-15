@@ -1,3 +1,5 @@
+import { findUnmetPasswordRules } from '../password-policy.js';
+
 /** Email address: something@something.extension (the API checks it again). */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -8,6 +10,10 @@ export const ACCOUNT_MESSAGES = Object.freeze({
   currentPassword: 'Saisissez votre mot de passe actuel.',
   invalidCurrentPassword: 'Le mot de passe actuel est incorrect.',
   emailChanged: 'Votre adresse e-mail a été modifiée.',
+  newPassword: 'Le mot de passe ne respecte pas les règles indiquées.',
+  samePassword: 'Choisissez un mot de passe différent du mot de passe actuel.',
+  newPasswordConfirmation: 'Les deux mots de passe ne sont pas identiques.',
+  passwordChanged: 'Votre mot de passe a été modifié. Vos autres sessions ont été fermées.',
 });
 
 /**
@@ -28,6 +34,29 @@ export function validateEmailChange({ email, currentPassword }, currentEmail) {
   }
   if (currentPassword === '') {
     errors.currentPassword = ACCOUNT_MESSAGES.currentPassword;
+  }
+  return errors;
+}
+
+/**
+ * Checks the change of the password before sending it (US-24): the current password (RG-21), a new one meeting
+ * RG-15 and different from it, typed twice in the same way. The API checks everything again.
+ *
+ * @param {{ currentPassword: string, newPassword: string, newPasswordConfirmation: string }} values
+ * @returns {Partial<Record<'currentPassword' | 'newPassword' | 'newPasswordConfirmation', string>>}
+ */
+export function validatePasswordChange({ currentPassword, newPassword, newPasswordConfirmation }) {
+  const errors = {};
+  if (currentPassword === '') {
+    errors.currentPassword = ACCOUNT_MESSAGES.currentPassword;
+  }
+  if (findUnmetPasswordRules(newPassword).length > 0) {
+    errors.newPassword = ACCOUNT_MESSAGES.newPassword;
+  } else if (newPassword === currentPassword) {
+    errors.newPassword = ACCOUNT_MESSAGES.samePassword;
+  }
+  if (newPasswordConfirmation === '' || newPasswordConfirmation !== newPassword) {
+    errors.newPasswordConfirmation = ACCOUNT_MESSAGES.newPasswordConfirmation;
   }
   return errors;
 }

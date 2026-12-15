@@ -1,6 +1,7 @@
 import express from 'express';
 import helmet from 'helmet';
 import { createSessionMiddleware } from './auth/sessions.js';
+import { MemorySessionStore } from './auth/MemorySessionStore.js';
 import { AccountController } from './controllers/AccountController.js';
 import { AuthController } from './controllers/AuthController.js';
 import { BrandController } from './controllers/BrandController.js';
@@ -38,7 +39,8 @@ import { HealthService } from './services/HealthService.js';
  * @param {import('./services/ComparisonService.js').ComparisonService} [params.comparisonService]
  * @param {ReturnType<import('./middlewares/rateLimit.js').createRateLimits>} [params.rateLimits] Limits of the
  *   sensitive routes (tests may use lower ones).
- * @param {import('express-session').Store} [params.sessionStore] MySQL store in production; in-memory when omitted (tests).
+ * @param {import('express-session').Store & { destroyAllForUser: Function }} [params.sessionStore] MySQL store in
+ *   production; in-memory when omitted (tests).
  * @param {Pick<Console, 'error'>} [params.logger]
  * @returns {import('express').Express}
  */
@@ -57,7 +59,7 @@ export function createApp({
   favoriteService,
   comparisonService,
   rateLimits,
-  sessionStore,
+  sessionStore = new MemorySessionStore(),
   logger = console,
 }) {
   const app = express();
@@ -88,7 +90,7 @@ export function createApp({
   const publicReferenceController = new PublicReferenceController({ publicReferenceService });
   const favoriteController = new FavoriteController({ favoriteService });
   const comparisonController = new ComparisonController({ comparisonService });
-  const accountController = new AccountController({ authService });
+  const accountController = new AccountController({ authService, sessions: sessionStore });
   app.use(
     '/api',
     createApiRouter(

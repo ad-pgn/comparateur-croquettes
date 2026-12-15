@@ -178,6 +178,7 @@ transaction.
 | POST | `/api/me/comparisons` | Member | Save a comparison (`name`, 2 to 4 `productIds`) | 201, 400, 401 | US-12 |
 | DELETE | `/api/me/comparisons/{id}` | Member | Delete a saved comparison | 204, 401, 404 | US-13 |
 | PUT | `/api/me/email` | Member | Change the email address. Body: `email`, `currentPassword` (RG-21). Returns the account (`id`, `email`, `role`) | 200, 400, 401, 403, 409, 429 | US-23 |
+| PUT | `/api/me/password` | Member | Change the password. Body: `currentPassword` (RG-21), `newPassword` (RG-15). New session id, other sessions closed | 204, 400, 401, 403, 429 | US-24 |
 | POST | `/api/me/deletion` | Member | Delete the account (password confirmation in the body) | 204, 400, 401 | US-14 |
 | PATCH | `/api/me/email` | Member | Change the email address (current password required) | 200, 400, 401, 409, 429 | US-23 |
 | PUT | `/api/me/password` | Member | Change the password (current password required); all other sessions are revoked and the current session id is regenerated | 204, 400, 401, 429 | US-24 |
@@ -209,6 +210,12 @@ All routes under `/api/me` require the **Member** role: 401 without session, 403
 - The new address is stored trimmed and in lower case. The current address returns 400 on `email`; the address of another account, whatever its case, 409 `EMAIL_ALREADY_USED` (unique index, also for two changes at the same time).
 - The session is kept: it holds the id and the role of the account, not its address.
 - Limit: 10 failures per 15 minutes for the same IP address and member (429 with `Retry-After`); successful changes are not counted.
+
+**Password (US-24, RG-21)**, `PUT /api/me/password`:
+
+- The current password is checked first (400 `INVALID_CURRENT_PASSWORD` on `currentPassword`, as for the email address). The new password meets RG-15 and must differ from the current one (400 on `newPassword`). The confirmation typed twice is checked by the web application.
+- After the change, the current session receives a new id (new `Set-Cookie`) and every other session of the member is deleted: another device, or a stolen session, is logged out.
+- Same limit as the email address, with its own counter: 10 failures per 15 minutes for the same IP address and member.
 Account deletion uses `POST` with a body rather than `DELETE`, because a body on a `DELETE` request has no defined meaning in HTTP.
 
 ### Back office

@@ -7,6 +7,7 @@ import Alert from '@/components/ui/Alert/Alert';
 import Button from '@/components/ui/Button/Button';
 import { GENERIC_ERROR_MESSAGE } from '@/lib/form-errors';
 import EmailChangeForm from './EmailChangeForm';
+import PasswordChangeForm from './PasswordChangeForm';
 
 /**
  * Content of « Mes informations » (screen E6c): forms of a member. Without session, the visitor is sent to the
@@ -40,5 +41,10 @@ export default function AccountSettings() {
       </>
     );
   }
-  return <EmailChangeForm />;
+  return (
+    <>
+      <EmailChangeForm />
+      <PasswordChangeForm />
+    </>
+  );
 }

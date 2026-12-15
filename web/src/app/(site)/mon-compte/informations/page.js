@@ -6,7 +6,7 @@ import styles from './page.module.scss';
 // Private page: not indexed by search engines (docs/architecture.md, section 3).
 export const metadata = { title: 'Mes informations', robots: { index: false, follow: false } };
 
-/** « Mes informations » of the member area (screen E6c): change of the email address (US-23). */
+/** « Mes informations » of the member area (screen E6c): change of the email address (US-23) and of the password (US-24). */
 export default function AccountSettingsPage() {
   return (
     <Container className={styles.page}>
