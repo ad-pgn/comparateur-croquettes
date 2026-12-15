@@ -23,11 +23,12 @@ import {
  * @param {import('../controllers/ComparisonController.js').ComparisonController} controllers.comparisonController
  * @param {import('../controllers/SavedSearchController.js').SavedSearchController} controllers.savedSearchController
  * @param {import('../controllers/AccountController.js').AccountController} controllers.accountController
+ * @param {import('../controllers/PersonalDataController.js').PersonalDataController} controllers.personalDataController
  * @param {ReturnType<typeof import('../middlewares/rateLimit.js').createRateLimits>} rateLimits
  * @returns {import('express').Router}
  */
 export function createMemberRouter(
-  { favoriteController, comparisonController, savedSearchController, accountController },
+  { favoriteController, comparisonController, savedSearchController, accountController, personalDataController },
   rateLimits,
 ) {
   const router = Router();
@@ -48,6 +49,9 @@ export function createMemberRouter(
   router.get('/searches', validate({ query: noQuerySchema }), savedSearchController.list);
   router.post('/searches', validate({ body: savedSearchCreateSchema }), savedSearchController.create);
   router.delete('/searches/:id', validate({ params: idParams }), savedSearchController.remove);
+
+  // Export of the personal data (US-C5).
+  router.get('/export', rateLimits.dataExport, validate({ query: noQuerySchema }), personalDataController.download);
 
   // Account (US-14, US-23, US-24): the limit is checked before validation, so that invalid requests count too.
   router.delete(

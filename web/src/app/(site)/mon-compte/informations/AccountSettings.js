@@ -6,11 +6,12 @@ import { useAuth } from '@/components/auth/AuthProvider';
 import Alert from '@/components/ui/Alert/Alert';
 import Button from '@/components/ui/Button/Button';
 import { GENERIC_ERROR_MESSAGE } from '@/lib/form-errors';
+import DataExport from './DataExport';
 import EmailChangeForm from './EmailChangeForm';
 import PasswordChangeForm from './PasswordChangeForm';
 
 /**
- * Content of « Mes informations » (screen E6c): forms of a member. Without session, the visitor is sent to the
+ * Content of « Mes informations » (screen E6c): forms of a member, and the export of the personal data (US-C5). Without session, the visitor is sent to the
  * login page, then brought back here. An administrator account is not changed here (the routes are for members).
  */
 export default function AccountSettings() {
@@ -45,6 +46,7 @@ export default function AccountSettings() {
     <>
       <EmailChangeForm />
       <PasswordChangeForm />
+      <DataExport />
     </>
   );
 }

@@ -1805,6 +1805,27 @@
   refusé, suppression en cascade) ; 7 tests unitaires du site (critères envoyés, relance, résumé) ; parcours vérifié
   dans un navigateur, sur ordinateur et sur mobile.
 
+### Issue #39 — US-C5 Exporter mes données personnelles (15/12/2026)
+- Critères d'acceptation définis avant le développement (expression des besoins 1.10). Le MCD ne change pas : l'export
+  lit les données existantes.
+- API : `GET /api/me/export` (`PersonalDataService`, `PersonalDataRepository`). Le document est le corps de la
+  réponse, sans l'enveloppe `data` des autres routes, avec `Content-Disposition` (nom daté du jour en France) et
+  `Cache-Control: no-store`. Les favoris, comparaisons et recherches sont lus par leurs propres dépôts, injectés dans
+  le service.
+- Choix : un fichier lisible sans la base. Les critères d'une recherche sont écrits avec des noms (« Adulte »,
+  « Poulet », « Protéines brutes »), pas avec les identifiants des référentiels ; un produit retiré est signalé, sans
+  adresse. Exclus : empreinte du mot de passe, sessions, jetons et identifiants internes (vérifié par un test qui
+  parcourt toutes les clés du document).
+- Pas de mot de passe demandé, contrairement à la suppression : l'export ne fait que lire des données déjà visibles
+  dans l'espace membre. Limite de 10 exports par heure et par membre, car chaque export lit tout le compte.
+- Site : carte « Mes données » dans « Mes informations » (E6c), bouton « Télécharger mes données » ; le fichier est
+  créé dans le navigateur à partir de la réponse, et le téléchargement est confirmé dans une zone `role="status"`.
+- À reprendre dans la politique de confidentialité (US-22) : droit à la portabilité, exercé depuis « Mes informations ».
+- Tests : 5 tests unitaires API (contenu complet et en-têtes, aucune donnée sensible ni identifiant, données du seul
+  membre de la session, droits, limitation), 1 test d'intégration (lecture réelle et noms des filtres, filtre disparu
+  ignoré) ; 2 tests unitaires du site (nom du fichier, JSON indenté) ; parcours vérifié dans un navigateur
+  (fichier téléchargé, message, limite atteinte).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

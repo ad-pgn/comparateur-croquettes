@@ -1,6 +1,6 @@
 # Expression des besoins — comparateur-croquettes
 
-> Version 1.9 — 15 décembre 2026 (US-C1 : critères d'acceptation ; RG-17 : recherches sauvegardées). Version 1.8 du 13 décembre 2026 (US-C4 : critères d'acceptation). Version 1.7 du 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
+> Version 1.10 — 15 décembre 2026 (US-C5 : critères d'acceptation). Version 1.9 du 15 décembre 2026 (US-C1 : critères d'acceptation ; RG-17 : recherches sauvegardées). Version 1.8 du 13 décembre 2026 (US-C4 : critères d'acceptation). Version 1.7 du 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
 > Les éléments marqués **(à valider)** restent à arrêter en conception.
 > Les éléments marqués **(hypothèse)** ne sont pas démontrés et ne doivent pas être présentés comme des faits.
 
@@ -447,10 +447,20 @@ En tant que visiteur, je veux exporter une comparaison afin de la conserver ou d
 - « Copier le lien » copie l'adresse de la comparaison et confirme la copie à l'écran et aux lecteurs d'écran.
 - L'export se fait dans le navigateur : aucune donnée n'est envoyée au serveur.
 
-Sans critères détaillés à ce stade :
+**US-C5 — Exporter mes données personnelles** (complémentaire, critères ajoutés en version 1.10)
+En tant que membre, je veux exporter mes données personnelles afin d'exercer mon droit à la portabilité.
+- La page « Mes informations » (E6c) propose le bouton « Télécharger mes données ».
+- Le fichier est au format JSON (structuré, couramment utilisé et lisible par une machine, article 20 du RGPD) ; son nom contient la date (`mes-donnees-comparateur-croquettes-2026-12-15.json`).
+- Il contient la date de l'export et toutes les données liées au compte : adresse e-mail, rôle, date de création du compte, date d'acceptation de la politique de confidentialité, favoris (produit, marque, adresse de la fiche, date d'ajout), comparaisons sauvegardées (nom, date, produits dans l'ordre, mention « produit retiré » le cas échéant, RG-11) et recherches sauvegardées (nom, date, critères).
+- Il ne contient ni l'empreinte du mot de passe, ni les sessions, ni les jetons de réinitialisation, ni les identifiants internes de la base.
+- Seules les données du membre connecté sont exportées : aucun identifiant de membre n'est accepté dans la demande ; un visiteur reçoit une erreur 401.
+- La réponse n'est pas mise en cache (`Cache-Control: no-store`).
+- Les demandes répétées sont limitées.
+- Le téléchargement est confirmé à l'écran et aux lecteurs d'écran ; un échec affiche un message explicite.
+
+Autre user story complémentaire :
 
 - US-C2 — Intégrée au MVP sous la référence US-25 (version 1.3).
-- US-C5 — Exporter ses données personnelles.
 
 ---
 

@@ -180,6 +180,7 @@ transaction.
 | GET | `/api/me/searches` | Member | Saved searches, with their criteria | 200, 401 | US-C1 |
 | POST | `/api/me/searches` | Member | Save a search (`name`, `criteria` of `GET /api/products`), 20 at most | 201, 400, 401, 409 | US-C1 |
 | DELETE | `/api/me/searches/{id}` | Member | Delete a saved search | 204, 401, 404 | US-C1 |
+| GET | `/api/me/export` | Member | Personal data of the member, as a JSON file to download (no `data` envelope) | 200, 400, 401, 403, 429 | US-C5 |
 | PUT | `/api/me/email` | Member | Change the email address. Body: `email`, `currentPassword` (RG-21). Returns the account (`id`, `email`, `role`) | 200, 400, 401, 403, 409, 429 | US-23 |
 | PUT | `/api/me/password` | Member | Change the password. Body: `currentPassword` (RG-21), `newPassword` (RG-15). New session id, other sessions closed | 204, 400, 401, 403, 429 | US-24 |
 | DELETE | `/api/me` | Member | Delete the account. Body: `currentPassword` (RG-17). Favourites, comparisons, searches and sessions deleted; logged out | 204, 400, 401, 403, 429 | US-14 |
@@ -212,6 +213,15 @@ All routes under `/api/me` require the **Member** role: 401 without session, 403
 - 201 with `id`, `name`, `criteria` and `createdAt`. Only the criteria are kept, never the results: running the search again gives the products published on that day.
 - `GET /api/me/searches`: the searches of the member, the most recent first, with the same fields.
 - `DELETE /api/me/searches/{id}`: 404 when the member has no search with this id, also when it belongs to another member.
+
+**Export of the personal data (US-C5, right to data portability)**, `GET /api/me/export`:
+
+- The body is the document itself, without the `data` envelope of the other routes: it is a file meant to be kept and reused elsewhere. Headers: `Content-Disposition: attachment; filename=mes-donnees-comparateur-croquettes-2026-12-15.json` (day of the export in France) and `Cache-Control: no-store` (personal data).
+- Content: `exportedAt`, `service` (`name`, `url`), `account` (`email`, `role`, `createdAt`, `privacyAcceptedAt`), `favorites` (`product`, `brand`, `productLine`, `url`, `withdrawn`, `addedAt`), `comparisons` (`name`, `savedAt`, `products` in their order) and `savedSearches` (`name`, `savedAt`, `criteria`).
+- A product archived (or no longer published) since then has `withdrawn: true` and `url: null` (RG-11).
+- The criteria of a saved search are written with names, not ids: `{ "text": "saumon", "lifeStages": ["Adulte"], "excludedIngredients": ["Poulet"], "ranges": [{ "constituent": "Protéines brutes", "min": 25, "max": null, "unit": "%" }], "sort": "name" }`. An item that no longer exists is left out.
+- Left out: the password hash, the sessions, the reset tokens and every internal id of the database.
+- No query parameter is accepted (400): the member is the one of the session. Limit: 10 exports per hour for the same IP address and member (429 with `Retry-After`).
 
 **Email address (US-23, RG-21)**, `PUT /api/me/email`:
 

@@ -16,6 +16,7 @@ import { ProductRepository } from './repositories/ProductRepository.js';
 import { PublicProductRepository } from './repositories/PublicProductRepository.js';
 import { PublicReferenceRepository } from './repositories/PublicReferenceRepository.js';
 import { PasswordResetTokenRepository } from './repositories/PasswordResetTokenRepository.js';
+import { PersonalDataRepository } from './repositories/PersonalDataRepository.js';
 import { ReferenceRepository } from './repositories/ReferenceRepository.js';
 import { SavedSearchRepository } from './repositories/SavedSearchRepository.js';
 import { UserRepository } from './repositories/UserRepository.js';
@@ -27,6 +28,7 @@ import { HealthService } from './services/HealthService.js';
 import { ImportService } from './services/ImportService.js';
 import { PasswordResetService } from './services/PasswordResetService.js';
 import { PasswordService } from './services/PasswordService.js';
+import { PersonalDataService } from './services/PersonalDataService.js';
 import { PriceRecordService } from './services/PriceRecordService.js';
 import { ProductService } from './services/ProductService.js';
 import { PublicProductService } from './services/PublicProductService.js';
@@ -114,15 +116,18 @@ async function main() {
     publicProductRepository: new PublicProductRepository({ models }),
     priceRecordRepository,
   });
-  const comparisonService = new ComparisonService({
-    comparisonRepository: new ComparisonRepository({ sequelize, models }),
-  });
-  const savedSearchService = new SavedSearchService({
-    savedSearchRepository: new SavedSearchRepository({ sequelize, models }),
-  });
-  const favoriteService = new FavoriteService({
-    favoriteRepository: new FavoriteRepository({ models }),
-    publicProductService,
+  const comparisonRepository = new ComparisonRepository({ sequelize, models });
+  const comparisonService = new ComparisonService({ comparisonRepository });
+  const savedSearchRepository = new SavedSearchRepository({ sequelize, models });
+  const savedSearchService = new SavedSearchService({ savedSearchRepository });
+  const favoriteRepository = new FavoriteRepository({ models });
+  const favoriteService = new FavoriteService({ favoriteRepository, publicProductService });
+  const personalDataService = new PersonalDataService({
+    personalDataRepository: new PersonalDataRepository({ models }),
+    favoriteRepository,
+    comparisonRepository,
+    savedSearchRepository,
+    appOrigin: config.appOrigin,
   });
   const publicReferenceService = new PublicReferenceService({
     publicReferenceRepository: new PublicReferenceRepository({ models }),
@@ -143,6 +148,7 @@ async function main() {
     favoriteService,
     comparisonService,
     savedSearchService,
+    personalDataService,
     sessionStore,
   });
   const server = app.listen(config.port, () => {

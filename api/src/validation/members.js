@@ -21,7 +21,7 @@ export const comparisonCreateSchema = z.strictObject({
 });
 
 /** Criteria of a saved search: those of `GET /api/products`, without the pagination (US-C1). */
-const searchCriteriaSchema = productSearchSchema.omit({ page: true, pageSize: true });
+export const searchCriteriaSchema = productSearchSchema.omit({ page: true, pageSize: true });
 
 /**
  * Criteria of a saved search (US-C1), in the form of a query string of `GET /api/products`: a text for each

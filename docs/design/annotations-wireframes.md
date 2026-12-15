@@ -118,6 +118,7 @@
 2. Après un changement de mot de passe, les autres sessions sont fermées et la session en cours reçoit un nouvel identifiant (US-24).
 3. Un seul message de confirmation s'affiche à la fois ; les deux sont dessinés pour montrer leur emplacement.
 4. Les tentatives répétées sont limitées.
+5. « Mes données » (US-C5, ajoutée après les maquettes) : carte sous « Mot de passe », bouton « Télécharger mes données » ; fichier JSON daté, téléchargement confirmé par un message (même emplacement que les autres confirmations).
 
 ## E7 — Back-office : produits
 
