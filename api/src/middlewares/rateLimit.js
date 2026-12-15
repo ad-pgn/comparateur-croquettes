@@ -56,8 +56,9 @@ export function createRateLimiter({ windowMs, limit, key, skipSuccessfulRequests
  * | `passwordChange` | 10 failures per 15 minutes | IP address and member of the session |
  * | `emailChange` | 10 failures per 15 minutes | IP address and member of the session |
  * | `accountDeletion` | 10 failures per 15 minutes | IP address and member of the session |
+ * | `dataExport` | 10 per hour | IP address and member of the session |
  *
- * @returns {Record<'register' | 'login' | 'passwordResetRequest' | 'passwordResetConfirm' | 'passwordChange' | 'emailChange' | 'accountDeletion', import('express').RequestHandler>}
+ * @returns {Record<'register' | 'login' | 'passwordResetRequest' | 'passwordResetConfirm' | 'passwordChange' | 'emailChange' | 'accountDeletion' | 'dataExport', import('express').RequestHandler>}
  */
 export function createRateLimits() {
   return {
@@ -92,6 +93,12 @@ export function createRateLimits() {
       windowMs: 15 * MINUTE,
       limit: 10,
       skipSuccessfulRequests: true,
+      key: (req) => String(req.session?.user?.id ?? ''),
+    }),
+    // Every export reads all the data of the account: a script cannot repeat it without end (US-C5).
+    dataExport: createRateLimiter({
+      windowMs: HOUR,
+      limit: 10,
       key: (req) => String(req.session?.user?.id ?? ''),
     }),
   };

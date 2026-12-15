@@ -35,6 +35,7 @@ import { createMemberRouter } from './member.js';
  * @param {import('../controllers/FavoriteController.js').FavoriteController} controllers.favoriteController
  * @param {import('../controllers/ComparisonController.js').ComparisonController} controllers.comparisonController
  * @param {import('../controllers/SavedSearchController.js').SavedSearchController} controllers.savedSearchController
+ * @param {import('../controllers/PersonalDataController.js').PersonalDataController} controllers.personalDataController
  * @param {import('../controllers/AccountController.js').AccountController} controllers.accountController
  * @param {ReturnType<typeof createRateLimits>} [rateLimits] Limits of the sensitive routes (new counters by default).
  * @returns {import('express').Router}
@@ -53,6 +54,7 @@ export function createApiRouter(
     favoriteController,
     comparisonController,
     savedSearchController,
+    personalDataController,
     accountController,
   },
   rateLimits = createRateLimits(),
@@ -109,7 +111,7 @@ export function createApiRouter(
   router.use(
     '/me',
     createMemberRouter(
-      { favoriteController, comparisonController, savedSearchController, accountController },
+      { favoriteController, comparisonController, savedSearchController, accountController, personalDataController },
       rateLimits,
     ),
   );

@@ -9,6 +9,7 @@ import { ComparisonController } from './controllers/ComparisonController.js';
 import { FavoriteController } from './controllers/FavoriteController.js';
 import { HealthController } from './controllers/HealthController.js';
 import { ImportController } from './controllers/ImportController.js';
+import { PersonalDataController } from './controllers/PersonalDataController.js';
 import { PriceRecordController } from './controllers/PriceRecordController.js';
 import { ProductController } from './controllers/ProductController.js';
 import { PublicProductController } from './controllers/PublicProductController.js';
@@ -39,6 +40,7 @@ import { HealthService } from './services/HealthService.js';
  * @param {import('./services/FavoriteService.js').FavoriteService} [params.favoriteService]
  * @param {import('./services/ComparisonService.js').ComparisonService} [params.comparisonService]
  * @param {import('./services/SavedSearchService.js').SavedSearchService} [params.savedSearchService]
+ * @param {import('./services/PersonalDataService.js').PersonalDataService} [params.personalDataService]
  * @param {ReturnType<import('./middlewares/rateLimit.js').createRateLimits>} [params.rateLimits] Limits of the
  *   sensitive routes (tests may use lower ones).
  * @param {import('express-session').Store & { destroyAllForUser: Function }} [params.sessionStore] MySQL store in
@@ -61,6 +63,7 @@ export function createApp({
   favoriteService,
   comparisonService,
   savedSearchService,
+  personalDataService,
   rateLimits,
   sessionStore = new MemorySessionStore(),
   logger = console,
@@ -94,6 +97,7 @@ export function createApp({
   const favoriteController = new FavoriteController({ favoriteService });
   const comparisonController = new ComparisonController({ comparisonService });
   const savedSearchController = new SavedSearchController({ savedSearchService });
+  const personalDataController = new PersonalDataController({ personalDataService });
   const accountController = new AccountController({ authService, sessions: sessionStore });
   app.use(
     '/api',
@@ -112,6 +116,7 @@ export function createApp({
         comparisonController,
         savedSearchController,
         accountController,
+        personalDataController,
       },
       rateLimits,
     ),
