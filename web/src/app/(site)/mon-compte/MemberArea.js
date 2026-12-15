@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/auth/AuthProvider';
 import SavedComparisons from '@/components/comparison/SavedComparisons';
 import FavoriteList from '@/components/favorites/FavoriteList';
+import SavedSearches from '@/components/search/SavedSearches';
 import Alert from '@/components/ui/Alert/Alert';
 import Button from '@/components/ui/Button/Button';
 import { GENERIC_ERROR_MESSAGE } from '@/lib/form-errors';
@@ -12,8 +13,8 @@ import DeleteAccount from './DeleteAccount';
 import styles from './page.module.scss';
 
 /**
- * Content of the member area: email address, favourites (US-11), saved comparisons (US-13), logout, deletion of the
- * account (US-14). The API decides whether the visitor is logged in (`GET /api/auth/me`): without session, the
+ * Content of the member area: email address, favourites (US-11), saved comparisons (US-13) and searches (US-C1),
+ * logout, deletion of the account (US-14). The API decides whether the visitor is logged in (`GET /api/auth/me`): without session, the
  * visitor is sent to the login page, then brought back here.
  */
 export default function MemberArea() {
@@ -70,6 +71,7 @@ export default function MemberArea() {
         <>
           <FavoriteList sectionClassName={styles.section} />
           <SavedComparisons sectionClassName={styles.section} />
+          <SavedSearches sectionClassName={styles.section} />
         </>
       )}
       {/* Shown to administrators only (screen E6, annotation 1); the back office checks the role again. */}

@@ -2,7 +2,7 @@
 -- comparateur-croquettes — physical schema (MySQL 9.7)
 -- Source: docs/data-model/data-dictionary.md (logical data model, issue #6)
 --
--- 26 tables from the logical data model + the `session` table.
+-- 27 tables from the logical data model + the `session` table.
 -- The script runs against the current database (selected by the Docker
 -- entrypoint, or given on the command line). It drops the tables first, so it
 -- can be replayed: development use only, all data is lost.
@@ -21,6 +21,7 @@ DROP TABLE IF EXISTS product_specific_need;
 DROP TABLE IF EXISTS product_body_size;
 DROP TABLE IF EXISTS product_life_stage;
 DROP TABLE IF EXISTS password_reset_token;
+DROP TABLE IF EXISTS saved_search;
 DROP TABLE IF EXISTS comparison;
 DROP TABLE IF EXISTS user_account;
 DROP TABLE IF EXISTS data_source;
@@ -251,6 +252,19 @@ CREATE TABLE comparison (
   user_account_id INT NOT NULL,
   CONSTRAINT pk_comparison PRIMARY KEY (comparison_id),
   CONSTRAINT fk_comparison_user_account FOREIGN KEY (user_account_id)
+    REFERENCES user_account (user_account_id) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+
+-- Saved search (US-C1): the criteria of GET /api/products (search, filters,
+-- exclusions, sort), checked by the API before saving; never the results.
+CREATE TABLE saved_search (
+  saved_search_id INT NOT NULL AUTO_INCREMENT,
+  name            VARCHAR(100) NOT NULL,
+  criteria        JSON NOT NULL,
+  created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  user_account_id INT NOT NULL,
+  CONSTRAINT pk_saved_search PRIMARY KEY (saved_search_id),
+  CONSTRAINT fk_saved_search_user_account FOREIGN KEY (user_account_id)
     REFERENCES user_account (user_account_id) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 

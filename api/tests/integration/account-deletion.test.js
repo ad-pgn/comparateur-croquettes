@@ -9,7 +9,8 @@ import { openDatabases } from './databases.js';
 
 const databases = openDatabases();
 const { config, models } = databases;
-const { Brand, ProductLine, Product, UserAccount, Favorite, Comparison, ComparisonProduct, Session } = models;
+const { Brand, ProductLine, Product, UserAccount, Favorite, Comparison, ComparisonProduct, SavedSearch, Session } =
+  models;
 const suffix = Date.now();
 const email = `suppression-${suffix}@exemple.test`;
 const PASSWORD = 'Croquettes-2026';
@@ -48,6 +49,7 @@ beforeAll(async () => {
     { comparisonId: comparison.id, productId: adult.id, displayOrder: 1 },
     { comparisonId: comparison.id, productId: senior.id, displayOrder: 2 },
   ]);
+  await SavedSearch.create({ name: 'Adulte', criteria: { q: 'adulte' }, userAccountId: user.id });
 });
 
 afterAll(async () => {
@@ -65,7 +67,7 @@ async function loggedIn() {
 }
 
 describe('Deletion of an account with the MySQL database (US-14, RG-17)', () => {
-  it('deletes the account with its favourites, comparisons and sessions; the products stay', async () => {
+  it('deletes the account with its favourites, comparisons, searches and sessions; the products stay', async () => {
     const member = await loggedIn();
     await loggedIn();
     const [comparison] = await Comparison.findAll({ where: { userAccountId: user.id } });
@@ -78,6 +80,7 @@ describe('Deletion of an account with the MySQL database (US-14, RG-17)', () => 
     expect(await Favorite.count({ where: { userAccountId: user.id } })).toBe(0);
     expect(await Comparison.count({ where: { userAccountId: user.id } })).toBe(0);
     expect(await ComparisonProduct.count({ where: { comparisonId: comparison.id } })).toBe(0);
+    expect(await SavedSearch.count({ where: { userAccountId: user.id } })).toBe(0);
     expect(await Session.count({ where: { userAccountId: user.id } })).toBe(0);
     expect(await Product.count({ where: { productLineId: line.id } })).toBe(2);
     expect((await member.get('/api/auth/me')).status).toBe(401);

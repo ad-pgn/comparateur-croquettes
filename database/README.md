@@ -6,7 +6,7 @@ See [docs/data-model/data-dictionary.md](../docs/data-model/data-dictionary.md) 
 
 | Path | Content |
 |---|---|
-| `init/01-schema.sql` | Physical schema: 26 tables of the logical data model + `session` (issue #58) |
+| `init/01-schema.sql` | Physical schema: 27 tables of the logical data model + `session` (issue #58; `saved_search`: issue #35) |
 | `init/02-reference-data.sql` | Reference data: species, food type, life stages, sizes, specific needs, constituents, sellers |
 | `init/03-users.sh` | MySQL users (least privilege): application user (data only), administration user (project database only) |
 | `catalog/*.json` | Catalogue data: the 61 selected products, one file per brand, with sources and price records (issue #96, see [catalog/README.md](catalog/README.md)) |

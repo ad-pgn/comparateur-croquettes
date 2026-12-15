@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Breadcrumb from '@/components/layout/Breadcrumb/Breadcrumb';
 import Container from '@/components/layout/Container/Container';
 import ProductCard from '@/components/search/ProductCard';
+import SaveSearch from '@/components/search/SaveSearch';
 import SearchForm from '@/components/search/SearchForm';
 import SortSelect from '@/components/search/SortSelect';
 import styles from '@/components/search/Search.module.scss';
@@ -12,6 +13,7 @@ import Pagination from '@/components/ui/Pagination/Pagination';
 import Alert from '@/components/ui/Alert/Alert';
 import { EXCLUSION_WARNING, emptyFilters, exclusionCount } from '@/lib/filters';
 import { getExcludedItems, getFilterOptions, searchPublishedProducts } from '@/lib/public-products';
+import { canSaveSearch, searchCriteria } from '@/lib/saved-search';
 import { RESULTS_PATH, hasFilters, readSearchParams, resultsLabel, searchHref } from '@/lib/search';
 
 export const metadata = {
@@ -24,7 +26,8 @@ export const metadata = {
 /**
  * Results page (screen E2, US-01 to US-04): `/croquettes?q=maxi&stade=2&tri=prix&page=2`. Rendered on the
  * server from the address, so that a search can be shared and works without JavaScript. Only published products
- * are listed; filters in a column on a wide screen, in a panel on a narrow one (E2b).
+ * are listed; filters in a column on a wide screen, in a panel on a narrow one (E2b). A member can save the search
+ * (US-C1).
  */
 export default async function ResultsPage({ searchParams }) {
   const params = readSearchParams(await searchParams);
@@ -60,6 +63,10 @@ export default async function ResultsPage({ searchParams }) {
                 {result.meta.totalItems > 1 && <SortSelect current={current} />}
               </div>
               <ActiveFilters current={current} options={options} />
+              {/* A new search starts without the message of the previous saving. */}
+              {canSaveSearch(current) && (
+                <SaveSearch key={searchHref(current, {})} criteria={searchCriteria(current)} />
+              )}
               {/* RG-14: shown as long as an exclusion is active, whatever the open sections. */}
               {exclusionCount(filters) > 0 && (
                 <Alert variant="warning" live={false}>

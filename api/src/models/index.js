@@ -50,6 +50,7 @@ function defineAssociations(models) {
     DataSource,
     UserAccount,
     Comparison,
+    SavedSearch,
     PasswordResetToken,
     Session,
     ProductLifeStage,
@@ -86,6 +87,7 @@ function defineAssociations(models) {
 
   // Users
   oneToMany(UserAccount, Comparison, 'userAccountId', { as: 'comparisons', inverseAs: 'userAccount' });
+  oneToMany(UserAccount, SavedSearch, 'userAccountId', { as: 'savedSearches', inverseAs: 'userAccount' });
   oneToMany(UserAccount, PasswordResetToken, 'userAccountId', {
     as: 'passwordResetTokens',
     inverseAs: 'userAccount',

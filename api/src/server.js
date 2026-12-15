@@ -17,6 +17,7 @@ import { PublicProductRepository } from './repositories/PublicProductRepository.
 import { PublicReferenceRepository } from './repositories/PublicReferenceRepository.js';
 import { PasswordResetTokenRepository } from './repositories/PasswordResetTokenRepository.js';
 import { ReferenceRepository } from './repositories/ReferenceRepository.js';
+import { SavedSearchRepository } from './repositories/SavedSearchRepository.js';
 import { UserRepository } from './repositories/UserRepository.js';
 import { AuthService } from './services/AuthService.js';
 import { BrandService } from './services/BrandService.js';
@@ -31,6 +32,7 @@ import { ProductService } from './services/ProductService.js';
 import { PublicProductService } from './services/PublicProductService.js';
 import { PublicReferenceService } from './services/PublicReferenceService.js';
 import { ReferenceService } from './services/ReferenceService.js';
+import { SavedSearchService } from './services/SavedSearchService.js';
 
 /**
  * Entry point: reads the configuration, connects to the databases, starts the HTTP server
@@ -115,6 +117,9 @@ async function main() {
   const comparisonService = new ComparisonService({
     comparisonRepository: new ComparisonRepository({ sequelize, models }),
   });
+  const savedSearchService = new SavedSearchService({
+    savedSearchRepository: new SavedSearchRepository({ sequelize, models }),
+  });
   const favoriteService = new FavoriteService({
     favoriteRepository: new FavoriteRepository({ models }),
     publicProductService,
@@ -137,6 +142,7 @@ async function main() {
     publicReferenceService,
     favoriteService,
     comparisonService,
+    savedSearchService,
     sessionStore,
   });
   const server = app.listen(config.port, () => {

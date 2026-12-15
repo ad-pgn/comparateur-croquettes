@@ -15,6 +15,7 @@ INSERT INTO product_constituent (product_id, constituent_id, amount) VALUES (1, 
 INSERT INTO user_account (email, password_hash, privacy_accepted_at)
 VALUES ('membre@example.test', 'hash', NOW());
 INSERT INTO favorite (user_account_id, product_id) VALUES (1, 1);
+INSERT INTO saved_search (name, criteria, user_account_id) VALUES ('Recherche', '{"q": "saumon"}', 1);
 
 -- Defaults
 SELECT status, verification_status, version, grain_free,
@@ -32,6 +33,8 @@ VALUES (10, 'promo', '2026-11-30', 'https://x.test', 1, 1);
 -- must fail: CHECK display order
 INSERT INTO comparison (name, user_account_id) VALUES ('Comparaison', 1);
 INSERT INTO comparison_product (comparison_id, product_id, display_order) VALUES (1, 1, 5);
+-- must fail: criteria of a saved search that are not JSON (US-C1)
+INSERT INTO saved_search (name, criteria, user_account_id) VALUES ('Recherche', 'q=saumon', 1);
 -- must fail: duplicate favourite (RG-16)
 INSERT INTO favorite (user_account_id, product_id) VALUES (1, 1);
 -- must fail: duplicate email, different case
@@ -52,9 +55,10 @@ INSERT INTO session (session_id, data, expires_at) VALUES ('AbC', '{}', NOW());
 INSERT INTO session (session_id, data, expires_at) VALUES ('abc', '{}', NOW());
 SELECT COUNT(*) AS sessions_with_distinct_case FROM session;
 
--- CASCADE: account deletion removes favourites and comparisons (RG-17)
+-- CASCADE: account deletion removes favourites, comparisons and saved searches (RG-17)
 DELETE FROM user_account WHERE user_account_id = 1;
-SELECT (SELECT COUNT(*) FROM favorite) AS favorites, (SELECT COUNT(*) FROM comparison) AS comparisons;
+SELECT (SELECT COUNT(*) FROM favorite) AS favorites, (SELECT COUNT(*) FROM comparison) AS comparisons,
+       (SELECT COUNT(*) FROM saved_search) AS saved_searches;
 
 -- CASCADE: product deletion removes packaging and price records
 DELETE FROM product WHERE product_id = 1;

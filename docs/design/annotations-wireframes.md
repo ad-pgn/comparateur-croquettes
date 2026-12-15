@@ -103,6 +103,7 @@
 3. « Supprimer » une comparaison demande une confirmation, dans une fenêtre identique à E6b sans mot de passe (US-13).
 4. Listes vides : « Aucun favori pour l'instant. » et « Aucune comparaison enregistrée. »
 5. « 1 produit retiré » : produit archivé depuis l'enregistrement de la comparaison (RG-11).
+6. « Mes recherches » (US-C1, ajoutée après les maquettes) : sous « Mes comparaisons », mêmes cartes (nom, date, résumé des critères), « Relancer » et « Supprimer » avec la même confirmation ; liste vide : « Aucune recherche enregistrée. »
 
 ## E6b — Confirmation de suppression du compte
 
