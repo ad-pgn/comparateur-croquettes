@@ -1,7 +1,7 @@
-import { openSession } from '../auth/sessions.js';
+import { closeSession, openSession } from '../auth/sessions.js';
 
 /**
- * HTTP entry points of the account of the member logged in (`/api/me`, US-23, US-24).
+ * HTTP entry points of the account of the member logged in (`/api/me`, US-14, US-23, US-24).
  */
 export class AccountController {
   /** @type {import('../services/AuthService.js').AuthService} */
@@ -37,6 +37,18 @@ export class AccountController {
     const user = await this.#authService.changePassword(req.session.user.id, req.validated.body);
     await openSession(req, user);
     await this.#sessions.destroyAllForUser(user.id, { exceptSessionId: req.sessionID });
+    res.status(204).end();
+  };
+
+  /**
+   * `DELETE /api/me`: deletes the account, confirmed with the password (RG-17). Then every session of the member is
+   * closed, and the session cookie of this browser removed: the member is logged out.
+   */
+  deleteAccount = async (req, res) => {
+    const userId = req.session.user.id;
+    await this.#authService.deleteAccount(userId, req.validated.body);
+    await this.#sessions.destroyAllForUser(userId);
+    await closeSession(req, res);
     res.status(204).end();
   };
 }

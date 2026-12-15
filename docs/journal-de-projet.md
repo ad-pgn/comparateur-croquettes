@@ -1762,6 +1762,24 @@
   passe, RG-15 et mot de passe identique, limitation, droits et CSRF) et 1 test d'intégration côté API (lignes de la
   table `session`) ; 2 tests unitaires côté site ; vérification dans un navigateur avec deux sessions ouvertes.
 
+### Issue #26 — US-14 Supprimer mon compte (15/12/2026)
+- API : `DELETE /api/me`, avec le mot de passe dans le corps comme confirmation (RG-17, maquette E6b) : une session
+  restée ouverte sur un ordinateur partagé ne suffit pas pour effacer un compte. Mauvais mot de passe : 400
+  `INVALID_CURRENT_PASSWORD`, le compte reste.
+- Les clés étrangères `ON DELETE CASCADE` du schéma effacent avec le compte ses favoris, ses comparaisons et leurs
+  produits, ses sessions et ses jetons de réinitialisation, en une seule instruction ; les produits restent. Puis
+  toutes les sessions du membre sont fermées et le cookie supprimé.
+- Limitation des échecs comme pour les autres modifications du compte (compteur `accountDeletion`).
+- Site : « Supprimer mon compte » en bas de l'espace membre, fenêtre de confirmation E6b (`<dialog>` natif, focus sur
+  le mot de passe à l'ouverture, Échap pour annuler, focus rendu au bouton, « Annuler » mis en avant). Après la
+  suppression : déconnexion, accueil avec « Votre compte a été supprimé. » (`/?compte=supprime`).
+- Environnement : le conteneur de travail a été recréé ; sans image Docker disponible, les tests d'intégration et
+  le navigateur ont été lancés avec un MySQL 8 local (même schéma) et une API sans MongoDB, qui n'est pas utilisé par
+  ces routes. Les tests complets sont lancés sur le poste de développement avec Docker.
+- Tests : 4 tests unitaires (suppression et déconnexion partout, mauvais mot de passe ou absent, limitation, droits et
+  CSRF) et 1 test d'intégration (lignes supprimées dans toutes les tables liées, produits conservés) ; parcours vérifié
+  dans un navigateur.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

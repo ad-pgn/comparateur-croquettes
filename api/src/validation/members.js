@@ -30,3 +30,6 @@ export const passwordChangeSchema = z.strictObject({
   currentPassword: currentPasswordSchema,
   newPassword: newPasswordSchema,
 });
+
+/** Body of `DELETE /api/me` (US-14): the password, as the confirmation of the member (RG-17). */
+export const accountDeletionSchema = z.strictObject({ currentPassword: currentPasswordSchema });

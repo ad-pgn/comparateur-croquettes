@@ -15,3 +15,15 @@
   padding-top: var(--space-5);
   border-top: 1px solid var(--color-border);
 }
+
+// Deletion of the account (E6), at the bottom, apart from the other actions.
+.danger {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.dialogForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

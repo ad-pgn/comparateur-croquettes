@@ -55,8 +55,9 @@ export function createRateLimiter({ windowMs, limit, key, skipSuccessfulRequests
  * | `passwordResetConfirm` | 10 per 15 minutes, link verification and confirmation together | IP address |
  * | `passwordChange` | 10 failures per 15 minutes | IP address and member of the session |
  * | `emailChange` | 10 failures per 15 minutes | IP address and member of the session |
+ * | `accountDeletion` | 10 failures per 15 minutes | IP address and member of the session |
  *
- * @returns {Record<'register' | 'login' | 'passwordResetRequest' | 'passwordResetConfirm' | 'passwordChange' | 'emailChange', import('express').RequestHandler>}
+ * @returns {Record<'register' | 'login' | 'passwordResetRequest' | 'passwordResetConfirm' | 'passwordChange' | 'emailChange' | 'accountDeletion', import('express').RequestHandler>}
  */
 export function createRateLimits() {
   return {
@@ -81,6 +82,13 @@ export function createRateLimits() {
       key: (req) => String(req.session?.user?.id ?? ''),
     }),
     emailChange: createRateLimiter({
+      windowMs: 15 * MINUTE,
+      limit: 10,
+      skipSuccessfulRequests: true,
+      key: (req) => String(req.session?.user?.id ?? ''),
+    }),
+    // Same guessing of the password, to erase the account from a stolen session (US-14).
+    accountDeletion: createRateLimiter({
       windowMs: 15 * MINUTE,
       limit: 10,
       skipSuccessfulRequests: true,

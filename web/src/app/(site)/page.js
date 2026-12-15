@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import Container from '@/components/layout/Container/Container';
 import SearchForm from '@/components/search/SearchForm';
+import Alert from '@/components/ui/Alert/Alert';
 import { getFilterOptions } from '@/lib/public-products';
 import { RESULTS_PATH } from '@/lib/search';
 import styles from './page.module.scss';
@@ -25,13 +26,15 @@ async function quickAccess() {
 
 /**
  * Home page (screen E1): the search leads to the results (E2) with the text typed (annotation 1); each quick access
- * tag leads to the results already filtered (annotation 2).
+ * tag leads to the results already filtered (annotation 2). After the deletion of an account, `?compte=supprime`
+ * shows its confirmation (US-14, E6b annotation 4).
  */
-export default async function HomePage() {
-  const groups = await quickAccess();
+export default async function HomePage({ searchParams }) {
+  const [groups, params] = await Promise.all([quickAccess(), searchParams]);
 
   return (
     <Container className={styles.page}>
+      {params.compte === 'supprime' && <Alert variant="success">Votre compte a été supprimé.</Alert>}
       <section className={styles.intro} aria-labelledby="titre-accueil">
         <h1 id="titre-accueil">Comparez les croquettes de votre chien</h1>
         <p className={styles.lead}>
