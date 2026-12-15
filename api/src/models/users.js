@@ -2,7 +2,7 @@ import { DataTypes } from 'sequelize';
 import { foreignKey, primaryKey } from './helpers.js';
 
 /**
- * Users: accounts, saved comparisons, password reset tokens and sessions.
+ * Users: accounts, saved comparisons and searches, password reset tokens and sessions.
  *
  * @param {import('sequelize').Sequelize} sequelize
  */
@@ -36,6 +36,18 @@ export function defineUserModels(sequelize) {
     { tableName: 'comparison', timestamps: true, updatedAt: false },
   );
 
+  const SavedSearch = sequelize.define(
+    'SavedSearch',
+    {
+      id: primaryKey('saved_search_id'),
+      name: { type: DataTypes.STRING(100), allowNull: false },
+      // Criteria of `GET /api/products`, as the query string gives them: `{ q: 'saumon', lifeStage: '2' }`.
+      criteria: { type: DataTypes.JSON, allowNull: false },
+      userAccountId: foreignKey(),
+    },
+    { tableName: 'saved_search', timestamps: true, updatedAt: false },
+  );
+
   const PasswordResetToken = sequelize.define(
     'PasswordResetToken',
     {
@@ -62,5 +74,5 @@ export function defineUserModels(sequelize) {
     { tableName: 'session', timestamps: true, updatedAt: false },
   );
 
-  return { UserAccount, Comparison, PasswordResetToken, Session };
+  return { UserAccount, Comparison, SavedSearch, PasswordResetToken, Session };
 }

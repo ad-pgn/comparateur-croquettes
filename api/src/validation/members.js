@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { emailSchema } from './auth.js';
 import { positiveId, requiredText } from './fields.js';
 import { currentPasswordSchema, newPasswordSchema } from './password.js';
+import { productSearchSchema } from './public.js';
 
 /** `/api/me/favorites/{productId}` (US-11). */
 export const favoriteParams = z.strictObject({ productId: positiveId });
@@ -17,6 +18,46 @@ export const comparisonCreateSchema = z.strictObject({
     .min(2, 'A comparison has 2 to 4 products (RG-13).')
     .max(4, 'A comparison has 2 to 4 products (RG-13).')
     .refine((ids) => new Set(ids).size === ids.length, 'The same product cannot be given twice.'),
+});
+
+/** Criteria of a saved search: those of `GET /api/products`, without the pagination (US-C1). */
+const searchCriteriaSchema = productSearchSchema.omit({ page: true, pageSize: true });
+
+/**
+ * Criteria of a saved search (US-C1), in the form of a query string of `GET /api/products`: a text for each
+ * parameter, a list of texts for a repeated one (`range`). They are checked with the schema of the search itself,
+ * so a saved search can always be run again. The criteria are kept as given, without the empty ones; at least one
+ * must be more than a sort.
+ */
+const savedSearchCriteriaSchema = z
+  .record(
+    z.string(),
+    z.union([z.string().max(1000), z.array(z.string().max(100)).max(10)], 'Must be a text or a list of texts.'),
+    'Must be the criteria of a search.',
+  )
+  .transform((criteria, context) => {
+    const result = searchCriteriaSchema.safeParse(criteria);
+    if (!result.success) {
+      for (const issue of result.error.issues) {
+        context.addIssue(issue);
+      }
+      return z.NEVER;
+    }
+    const kept = Object.fromEntries(Object.entries(criteria).filter(([key]) => result.data[key] !== undefined));
+    if (kept.q !== undefined) {
+      kept.q = result.data.q;
+    }
+    if (!Object.keys(kept).some((key) => key !== 'sort')) {
+      context.addIssue({ code: 'custom', message: 'Give a search text, a filter or an exclusion.' });
+      return z.NEVER;
+    }
+    return kept;
+  });
+
+/** Body of `POST /api/me/searches` (US-C1): a name and the criteria of the search. */
+export const savedSearchCreateSchema = z.strictObject({
+  name: requiredText(100),
+  criteria: savedSearchCriteriaSchema,
 });
 
 /** Body of `PUT /api/me/email` (US-23): the new address and the current password (RG-21). */

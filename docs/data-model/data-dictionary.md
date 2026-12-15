@@ -181,6 +181,19 @@ The price per kg is **not stored**: it is calculated from `price` and `net_weigh
 | `name` | VARCHAR(100) | Yes | Name given by the member |
 | `created_at` | DATETIME | Yes | Creation date |
 
+### saved_search — Saved search (recherche sauvegardée, US-C1)
+
+| Attribute | Type | Req. | Description |
+|---|---|---|---|
+| `saved_search_id` | INT, auto-increment | Yes | Identifier |
+| `name` | VARCHAR(100) | Yes | Name given by the member |
+| `criteria` | JSON | Yes | Criteria of the search (text, filters, exclusions, sort), as the parameters of `GET /api/products`; never the results |
+| `created_at` | DATETIME | Yes | Creation date |
+
+The criteria are stored as JSON rather than in columns: they are only read back as a whole, to run the search again,
+and a new filter of the search needs no change of the table. The API checks them with the rules of the search before
+saving them (docs/api-contract.md). A member keeps 20 searches at most.
+
 ### password_reset_token — Password reset token (jeton de réinitialisation)
 
 | Attribute | Type | Req. | Description |
@@ -214,6 +227,7 @@ by humans and can be guessed.
 | `supplies` | seller (0,n) | price_record (1,1) |
 | `documents` | product (0,n) | data_source (1,1) |
 | `creates` | user_account (0,n) | comparison (1,1) |
+| `saves` | user_account (0,n) | saved_search (1,1) |
 | `requests` | user_account (0,n) | password_reset_token (1,1) |
 
 ### Many-to-many associations (they become tables)
@@ -277,7 +291,7 @@ These rules cannot be expressed with cardinalities; they are enforced by the API
 
 ## 7. Logical data model
 
-Generated with Looping from the conceptual data model: 26 tables (18 entities and 8 join tables).
+Generated with Looping from the conceptual data model: 27 tables (19 entities and 8 join tables).
 The physical SQL script is `database/init/01-schema.sql` (issue #58).
 
 ### Relational schema
@@ -301,6 +315,7 @@ Notation: primary key in **bold**, foreign key prefixed with `#`.
 - constituent(**constituent_id**, code, name, unit, is_mandatory, display_order)
 - user_account(**user_account_id**, email, password_hash, role, privacy_accepted_at, created_at)
 - comparison(**comparison_id**, name, created_at, #user_account_id)
+- saved_search(**saved_search_id**, name, criteria, created_at, #user_account_id)
 - password_reset_token(**password_reset_token_id**, token_hash, expires_at, used_at, created_at, #user_account_id)
 - product_life_stage(**#product_id, #life_stage_id**)
 - product_body_size(**#product_id, #body_size_id**)
@@ -367,6 +382,7 @@ Identifiers are surrogate keys that never change, so no `ON UPDATE` action is ne
 | `product_life_stage.life_stage_id`, `product_body_size.body_size_id`, `product_specific_need.specific_need_id`, `product_ingredient.ingredient_id`, `product_additive.additive_id`, `product_constituent.constituent_id` | reference tables | RESTRICT | A reference item in use cannot be deleted (US-18) |
 | `comparison.user_account_id` | `user_account` | CASCADE | Account deletion erases the member's data (RG-17) |
 | `favorite.user_account_id` | `user_account` | CASCADE | Same reason (RG-17) |
+| `saved_search.user_account_id` | `user_account` | CASCADE | Same reason (RG-17) |
 | `password_reset_token.user_account_id` | `user_account` | CASCADE | Tokens are deleted with the account (RG-17) |
 | `comparison_product.comparison_id` | `comparison` | CASCADE | Links are deleted with the comparison |
 | `favorite.product_id` | `product` | RESTRICT | A product used by a member is archived, never deleted (RG-11) |
@@ -395,7 +411,7 @@ InnoDB automatically indexes every foreign key column. Additional indexes are cr
 
   ### Physical schema (issue #58)
 
-- `database/init/01-schema.sql`: the 26 tables above + `session`; constraints named `pk_`, `uq_`, `ck_`, `fk_`, `idx_`.
+- `database/init/01-schema.sql`: the 27 tables above + `session`; constraints named `pk_`, `uq_`, `ck_`, `fk_`, `idx_`.
 - `session(session_id, data, expires_at, #user_account_id, created_at)`: `user_account_id` is NULL for an anonymous
   session; it lets the API revoke every session of an account (password reset, account deletion: `ON DELETE CASCADE`).
 - `session.session_id` and `password_reset_token.token_hash` use a binary collation (`ascii_bin`): these random values

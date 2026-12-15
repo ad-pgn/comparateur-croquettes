@@ -197,6 +197,44 @@ export function filtersToApi(filters) {
   return params;
 }
 
+/**
+ * Parameters of the address for the filters of a search of the API: the reverse of {@link filtersToApi}, used to
+ * run a saved search again (US-C1). The values are read again by {@link readFilters}, which leaves out the invalid
+ * ones.
+ *
+ * @param {Record<string, string | string[]>} criteria Criteria of `GET /api/products`, e.g. `{ lifeStage: '2,3' }`.
+ * @returns {Record<string, string | string[]>}
+ */
+export function filterParamsOfApi(criteria) {
+  const text = (key) => (typeof criteria[key] === 'string' ? criteria[key] : undefined);
+  const params = {};
+  for (const { apiParam, param } of [...LIST_FILTERS, ...EXCLUSION_FILTERS]) {
+    if (text(apiParam)) {
+      params[param] = text(apiParam);
+    }
+  }
+  if (text('grainFree') === 'true') {
+    params[GRAIN_FREE_PARAM] = '1';
+  }
+  if (text('excludeFunctionalGroups')) {
+    params[GROUP_PARAM] = text('excludeFunctionalGroups').split(',');
+  }
+  for (const value of [criteria.range ?? []].flat()) {
+    const [code, min, max] = String(value).split(':');
+    const range = RANGE_FILTERS.find((item) => item.code === code);
+    if (range && min) {
+      params[`${range.param}-min`] = min;
+    }
+    if (range && max) {
+      params[`${range.param}-max`] = max;
+    }
+  }
+  if (text('maxPricePerKg')) {
+    params[MAX_PRICE_PARAM] = text('maxPricePerKg');
+  }
+  return params;
+}
+
 /** Number of active choices: shown on the « Filtres (n) » button of the mobile screen. */
 export function activeFilterCount(filters) {
   const lists = LIST_FILTERS.reduce((total, { key }) => total + filters[key].length, 0);

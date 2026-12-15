@@ -9,6 +9,7 @@ import {
   emailChangeSchema,
   favoriteParams,
   passwordChangeSchema,
+  savedSearchCreateSchema,
 } from '../validation/members.js';
 
 /**
@@ -20,11 +21,15 @@ import {
  * @param {object} controllers
  * @param {import('../controllers/FavoriteController.js').FavoriteController} controllers.favoriteController
  * @param {import('../controllers/ComparisonController.js').ComparisonController} controllers.comparisonController
+ * @param {import('../controllers/SavedSearchController.js').SavedSearchController} controllers.savedSearchController
  * @param {import('../controllers/AccountController.js').AccountController} controllers.accountController
  * @param {ReturnType<typeof import('../middlewares/rateLimit.js').createRateLimits>} rateLimits
  * @returns {import('express').Router}
  */
-export function createMemberRouter({ favoriteController, comparisonController, accountController }, rateLimits) {
+export function createMemberRouter(
+  { favoriteController, comparisonController, savedSearchController, accountController },
+  rateLimits,
+) {
   const router = Router();
 
   router.use(requireRole('member'));
@@ -38,6 +43,11 @@ export function createMemberRouter({ favoriteController, comparisonController, a
   router.get('/comparisons', validate({ query: noQuerySchema }), comparisonController.list);
   router.post('/comparisons', validate({ body: comparisonCreateSchema }), comparisonController.create);
   router.delete('/comparisons/:id', validate({ params: idParams }), comparisonController.remove);
+
+  // Saved searches (US-C1).
+  router.get('/searches', validate({ query: noQuerySchema }), savedSearchController.list);
+  router.post('/searches', validate({ body: savedSearchCreateSchema }), savedSearchController.create);
+  router.delete('/searches/:id', validate({ params: idParams }), savedSearchController.remove);
 
   // Account (US-14, US-23, US-24): the limit is checked before validation, so that invalid requests count too.
   router.delete(

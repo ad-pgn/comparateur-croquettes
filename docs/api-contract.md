@@ -68,7 +68,7 @@ No stack trace, SQL message or internal detail is ever returned.
 | 401 Unauthorized | Not authenticated |
 | 403 Forbidden | Authenticated but not allowed (role), or rejected `Origin` header |
 | 404 Not Found | Resource not found (also returned for unpublished products on public routes) |
-| 409 Conflict | Uniqueness violation, resource in use, concurrent modification (`VERSION_CONFLICT`) |
+| 409 Conflict | Uniqueness violation, resource in use, concurrent modification (`VERSION_CONFLICT`), limit of saved searches reached (`SAVED_SEARCH_LIMIT`) |
 | 413 Content Too Large | Request body above the size limit (`PAYLOAD_TOO_LARGE`, 100 kB by default) |
 | 422 Unprocessable Content | Valid input breaking a business rule that cannot be checked by validation alone (e.g. publication conditions, RG-10) |
 | 429 Too Many Requests | Rate limit reached (code `TOO_MANY_REQUESTS`); the `Retry-After` header gives the number of seconds to wait |
@@ -177,14 +177,14 @@ transaction.
 | GET | `/api/me/comparisons` | Member | Saved comparisons with their products, archived products flagged as withdrawn | 200, 401 | US-13 |
 | POST | `/api/me/comparisons` | Member | Save a comparison (`name`, 2 to 4 `productIds`) | 201, 400, 401 | US-12 |
 | DELETE | `/api/me/comparisons/{id}` | Member | Delete a saved comparison | 204, 401, 404 | US-13 |
+| GET | `/api/me/searches` | Member | Saved searches, with their criteria | 200, 401 | US-C1 |
+| POST | `/api/me/searches` | Member | Save a search (`name`, `criteria` of `GET /api/products`), 20 at most | 201, 400, 401, 409 | US-C1 |
+| DELETE | `/api/me/searches/{id}` | Member | Delete a saved search | 204, 401, 404 | US-C1 |
 | PUT | `/api/me/email` | Member | Change the email address. Body: `email`, `currentPassword` (RG-21). Returns the account (`id`, `email`, `role`) | 200, 400, 401, 403, 409, 429 | US-23 |
 | PUT | `/api/me/password` | Member | Change the password. Body: `currentPassword` (RG-21), `newPassword` (RG-15). New session id, other sessions closed | 204, 400, 401, 403, 429 | US-24 |
-| DELETE | `/api/me` | Member | Delete the account. Body: `currentPassword` (RG-17). Favourites, comparisons and sessions deleted; logged out | 204, 400, 401, 403, 429 | US-14 |
-| POST | `/api/me/deletion` | Member | Delete the account (password confirmation in the body) | 204, 400, 401 | US-14 |
-| PATCH | `/api/me/email` | Member | Change the email address (current password required) | 200, 400, 401, 409, 429 | US-23 |
-| PUT | `/api/me/password` | Member | Change the password (current password required); all other sessions are revoked and the current session id is regenerated | 204, 400, 401, 429 | US-24 |
+| DELETE | `/api/me` | Member | Delete the account. Body: `currentPassword` (RG-17). Favourites, comparisons, searches and sessions deleted; logged out | 204, 400, 401, 403, 429 | US-14 |
 
-A member can only access their own data: a comparison of another member returns 404 (its existence is not revealed).
+A member can only access their own data: a comparison or a search of another member returns 404 (its existence is not revealed).
 
 All routes under `/api/me` require the **Member** role: 401 without session, 403 for an administrator (an administrator account is not a member account). The member is always the one of the session: no route takes a member id.
 
@@ -205,6 +205,14 @@ All routes under `/api/me` require the **Member** role: 401 without session, 403
 - `GET /api/me/comparisons`: the comparisons of the member, the most recent first, each with `id`, `name`, `createdAt` and its `products` in their order (`id`, `slug`, `name`, `brand.name`, `productLine.name`, `withdrawn`). A product archived (or no longer published) since the saving stays listed with `withdrawn: true`. The list gives everything the member area shows, so no route reads one comparison: it is reopened in the comparator with its products (`/comparer?produits=…`), which reads the current values.
 - `DELETE /api/me/comparisons/{id}`: deletes the comparison and its products. 404 when the member has no comparison with this id, also when it belongs to another member (its existence is not revealed).
 
+**Saved searches (US-C1)**:
+
+- `POST /api/me/searches`: body `name` (1 to 100 characters, spaces trimmed) and `criteria`, the criteria of `GET /api/products` as its query string gives them: a text for each parameter, a list of texts for `range` (`{ "q": "saumon", "lifeStage": "2,3", "range": ["protein:25:30"], "sort": "pricePerKg" }`). They are checked with the schema of `GET /api/products` itself, so a saved search can always be run again; `page` and `pageSize` are refused (a search is saved, not a page of results), and at least one criterion must be more than a sort (400 on `criteria`). The empty criteria are left out; the others are stored as given (JSON column).
+- A member keeps 20 searches at most: the 21st returns 409 `SAVED_SEARCH_LIMIT`. The account row is locked while counting, so two saves at the same time cannot pass the limit.
+- 201 with `id`, `name`, `criteria` and `createdAt`. Only the criteria are kept, never the results: running the search again gives the products published on that day.
+- `GET /api/me/searches`: the searches of the member, the most recent first, with the same fields.
+- `DELETE /api/me/searches/{id}`: 404 when the member has no search with this id, also when it belongs to another member.
+
 **Email address (US-23, RG-21)**, `PUT /api/me/email`:
 
 - The current password is checked first: a wrong one returns 400 with the code `INVALID_CURRENT_PASSWORD` (error on `currentPassword`). A 401 would mean that the session has ended; and without the password, nobody can learn whether an address has an account here.
@@ -221,10 +229,9 @@ All routes under `/api/me` require the **Member** role: 401 without session, 403
 **Deletion of the account (US-14, RG-17)**, `DELETE /api/me`:
 
 - The confirmation is the password, in the body (`currentPassword`): a session left open on a shared computer is not enough to erase an account. A wrong password returns 400 `INVALID_CURRENT_PASSWORD`, and the account stays.
-- The database deletes with the account its favourites, its saved comparisons with their products, its sessions and its password reset tokens (`ON DELETE CASCADE`). The products stay.
+- The database deletes with the account its favourites, its saved comparisons with their products, its saved searches, its sessions and its password reset tokens (`ON DELETE CASCADE`). The products stay.
 - Every session of the member is closed and the session cookie removed: the member is logged out on every device.
 - Same limit as the other changes, with its own counter: 10 failures per 15 minutes for the same IP address and member.
-Account deletion uses `POST` with a body rather than `DELETE`, because a body on a `DELETE` request has no defined meaning in HTTP.
 
 ### Back office
 

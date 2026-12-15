@@ -1780,6 +1780,31 @@
   CSRF) et 1 test d'intégration (lignes supprimées dans toutes les tables liées, produits conservés) ; parcours vérifié
   dans un navigateur.
 
+### Issue #35 — US-C1 Sauvegarder une recherche (15/12/2026)
+- Critères d'acceptation définis avant le développement (expression des besoins 1.9) ; RG-17 complétée : les
+  recherches sauvegardées sont supprimées avec le compte.
+- Base : nouvelle table `saved_search` (nom, critères, date, membre), clé étrangère `ON DELETE CASCADE` vers le compte ;
+  le MCD et le MLD de Looping sont à compléter avec la nouvelle entité (19 entités, 27 tables).
+- Choix : seuls les critères sont enregistrés (texte, filtres, exclusions, tri), jamais les résultats ni la page.
+  Relancer une recherche donne les produits du jour : un produit archivé depuis n'apparaît plus.
+- Choix : les critères sont ceux de `GET /api/products`, dans une colonne JSON. L'API les vérifie avec le schéma Zod de
+  la recherche elle-même : une recherche enregistrée peut toujours être relancée, et un nouveau filtre de la recherche
+  ne demande aucune modification de la table.
+- Limite de 20 recherches par membre (409 `SAVED_SEARCH_LIMIT`). La ligne du compte est verrouillée pendant le comptage
+  (`SELECT … FOR UPDATE` dans une transaction) : deux enregistrements simultanés ne peuvent pas dépasser la limite. Le
+  test d'intégration envoie 23 enregistrements en même temps ; sans le verrou, il échoue (les 23 passent).
+- Site : « Enregistrer cette recherche » sur la page de résultats dès qu'un texte, un filtre ou une exclusion est actif
+  (nom demandé dans une fenêtre `<dialog>`, comme pour une comparaison) ; un visiteur est invité à se connecter et
+  revient sur la même recherche, dont les critères sont dans l'adresse. Espace membre : « Mes recherches », avec un
+  résumé des critères, « Relancer » et « Supprimer » après confirmation. Une valeur que le site ne connaît plus est
+  ignorée à la relance, comme dans une adresse saisie à la main.
+- Contrat d'API : trois lignes de la conception d'octobre (`POST /api/me/deletion`, `PATCH /api/me/email`, second
+  `PUT /api/me/password`), remplacées par les routes construites dans #51, #52 et #26, retirées.
+- Tests : 6 tests unitaires API (enregistrement, validation des critères, limite, droits, liste, suppression), 3 tests
+  d'intégration (stockage JSON, limite avec envois simultanés, suppression), vérifications du schéma (JSON invalide
+  refusé, suppression en cascade) ; 7 tests unitaires du site (critères envoyés, relance, résumé) ; parcours vérifié
+  dans un navigateur, sur ordinateur et sur mobile.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

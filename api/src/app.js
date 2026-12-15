@@ -14,6 +14,7 @@ import { ProductController } from './controllers/ProductController.js';
 import { PublicProductController } from './controllers/PublicProductController.js';
 import { PublicReferenceController } from './controllers/PublicReferenceController.js';
 import { ReferenceController } from './controllers/ReferenceController.js';
+import { SavedSearchController } from './controllers/SavedSearchController.js';
 import { createErrorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import { requireSameOrigin } from './middlewares/requireSameOrigin.js';
 import { createApiRouter } from './routes/index.js';
@@ -37,6 +38,7 @@ import { HealthService } from './services/HealthService.js';
  * @param {import('./services/PublicReferenceService.js').PublicReferenceService} [params.publicReferenceService]
  * @param {import('./services/FavoriteService.js').FavoriteService} [params.favoriteService]
  * @param {import('./services/ComparisonService.js').ComparisonService} [params.comparisonService]
+ * @param {import('./services/SavedSearchService.js').SavedSearchService} [params.savedSearchService]
  * @param {ReturnType<import('./middlewares/rateLimit.js').createRateLimits>} [params.rateLimits] Limits of the
  *   sensitive routes (tests may use lower ones).
  * @param {import('express-session').Store & { destroyAllForUser: Function }} [params.sessionStore] MySQL store in
@@ -58,6 +60,7 @@ export function createApp({
   publicReferenceService,
   favoriteService,
   comparisonService,
+  savedSearchService,
   rateLimits,
   sessionStore = new MemorySessionStore(),
   logger = console,
@@ -90,6 +93,7 @@ export function createApp({
   const publicReferenceController = new PublicReferenceController({ publicReferenceService });
   const favoriteController = new FavoriteController({ favoriteService });
   const comparisonController = new ComparisonController({ comparisonService });
+  const savedSearchController = new SavedSearchController({ savedSearchService });
   const accountController = new AccountController({ authService, sessions: sessionStore });
   app.use(
     '/api',
@@ -106,6 +110,7 @@ export function createApp({
         publicReferenceController,
         favoriteController,
         comparisonController,
+        savedSearchController,
         accountController,
       },
       rateLimits,

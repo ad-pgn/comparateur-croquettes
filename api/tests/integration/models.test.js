@@ -44,7 +44,7 @@ describe('Sequelize models', () => {
     const modelTables = modelList.map((model) => model.getTableName()).sort();
 
     expect(modelTables).toEqual(tables);
-    expect(tables).toHaveLength(27);
+    expect(tables).toHaveLength(28);
   });
 
   it.each(modelList.map((model) => [model.getTableName(), model]))(
