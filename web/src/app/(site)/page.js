@@ -3,6 +3,7 @@ import { connection } from 'next/server';
 import Container from '@/components/layout/Container/Container';
 import SearchForm from '@/components/search/SearchForm';
 import Alert from '@/components/ui/Alert/Alert';
+import Button from '@/components/ui/Button/Button';
 import { getFilterOptions } from '@/lib/public-products';
 import { RESULTS_PATH } from '@/lib/search';
 import styles from './page.module.scss';
@@ -26,8 +27,8 @@ async function quickAccess() {
 
 /**
  * Home page (screen E1): the search leads to the results (E2) with the text typed (annotation 1); each quick access
- * tag leads to the results already filtered (annotation 2). After the deletion of an account, `?compte=supprime`
- * shows its confirmation (US-14, E6b annotation 4).
+ * tag leads to the results already filtered (annotation 2), « Voir toutes les croquettes » to the whole catalogue.
+ * After the deletion of an account, `?compte=supprime` shows its confirmation (US-14, E6b annotation 4).
  */
 export default async function HomePage({ searchParams }) {
   const [groups, params] = await Promise.all([quickAccess(), searchParams]);
@@ -64,6 +65,11 @@ export default async function HomePage({ searchParams }) {
           ))}
         </div>
       )}
+      <p>
+        <Button href={RESULTS_PATH} variant="secondary">
+          Voir toutes les croquettes
+        </Button>
+      </p>
 
       <section aria-labelledby="titre-etapes">
         <h2 id="titre-etapes">Comment ça marche ?</h2>

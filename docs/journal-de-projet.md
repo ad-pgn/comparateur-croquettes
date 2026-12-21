@@ -1826,6 +1826,21 @@
   ignoré) ; 2 tests unitaires du site (nom du fichier, JSON indenté) ; parcours vérifié dans un navigateur
   (fichier téléchargé, message, limite atteinte).
 
+### Issue #128 — Accès direct au catalogue (21/12/2026)
+- Constat d'Adrian en relisant le site : le catalogue complet n'était accessible depuis l'accueil que par un raccourci
+  de stade de vie ou de gabarit, donc toujours filtré, et depuis les autres pages qu'en repassant par l'accueil.
+- Ajouts : lien « Catalogue » dans l'en-tête, sur toutes les pages publiques, signalé comme page courante
+  (`aria-current="page"`, fond teinté) sur la page des résultats ; bouton « Voir toutes les croquettes » sur l'accueil.
+- Décision : sous 900 px, « Catalogue » et « Connexion » / « Mon compte » s'affichent en icône seule, nommée pour les
+  lecteurs d'écran, dans une zone de 44 × 44 px. Mesure à 360 px : le logo, « Comparer (0) » et « Connexion »
+  occupaient déjà 310 px sur 328 ; avec le nom du site, les trois libellés demandent environ 690 px (à 600 px, le nom
+  passait sur deux lignes). « Comparer (n) » garde son texte, car le nombre est une information.
+- Conséquence : l'annotation 2 des éléments communs (libellé du compte visible en mobile) est révisée ; écart avec les
+  maquettes noté dans les annotations. Alternative écartée : une seconde ligne de navigation sous l'en-tête, qui prend
+  de la hauteur sur chaque page.
+- Vérifications : aucun défilement horizontal de 320 à 1 280 px, hauteur de l'en-tête constante, noms accessibles des
+  liens présents à toutes les largeurs.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
