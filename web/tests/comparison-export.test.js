@@ -87,6 +87,11 @@ describe('Export of a comparison (US-C4)', () => {
     const dry = linesOf(comparisonCsv(COMPARISON, { ...OPTIONS, basis: 'dryMatter' }));
     expect(dry[1]).toBe('Valeurs;Constituants sur matière sèche (RG-07);');
     expect(dry).toContain('Protéines brutes;28,26 % (valeur la plus haute);Non calculable');
+    // Without the moisture row, the file says how the values are calculated; as fed, no such line.
+    expect(dry.some((line) => line.startsWith('Humidité;'))).toBe(false);
+    expect(dry.some((line) => line.startsWith('Valeurs recalculées sans l’eau'))).toBe(true);
+    expect(lines.some((line) => line.startsWith('Humidité;'))).toBe(true);
+    expect(lines.some((line) => line.startsWith('Valeurs recalculées sans l’eau'))).toBe(false);
   });
 
   it('keeps a spreadsheet from reading a text as a formula', () => {

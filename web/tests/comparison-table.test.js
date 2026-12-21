@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { readCompareIds, sameSelection, selectionOf } from '../src/lib/comparison';
-import { comparisonGroups, comparisonTitle, constituentRowsOf, unavailableMessage } from '../src/lib/comparison-table';
+import {
+  comparisonGroups,
+  comparisonTitle,
+  constituentRowsOf,
+  DRY_MATTER_NOTE,
+  unavailableMessage,
+} from '../src/lib/comparison-table';
 
 /** Comparison as the API gives it (`GET /api/products/compare`). */
 const product = (id, extra = {}) => ({
@@ -127,8 +133,9 @@ describe('Comparator (US-07, RG-12)', () => {
     const groups = comparisonGroups(comparison, 'dryMatter');
 
     expect(cells(groups, 'protein')).toEqual(['28,26 % (highest)', '27,17 % (lowest)', 'Non calculable']);
-    // The moisture is the basis of the calculation: its value as fed.
-    expect(cells(groups, 'moisture')).toEqual(['8 %', '8 %', 'Non déclaré']);
+    // Dry matter is what remains without the water: no moisture row; the note explains it.
+    expect(groups.find((group) => group.key === 'constituents').rows.map((row) => row.key)).toEqual(['protein']);
+    expect(DRY_MATTER_NOTE).toMatch(/^Valeurs recalculées sans l’eau, avec l’humidité de chaque produit/);
     // The price does not change.
     expect(cells(groups, 'pricePerKg')).toEqual(cells(comparisonGroups(comparison), 'pricePerKg'));
   });
@@ -141,6 +148,8 @@ describe('Comparator (US-07, RG-12)', () => {
     ]);
 
     expect(rows.map((row) => row.code)).toEqual(['protein', 'ash', 'moisture', 'energy']);
+    // On dry matter, never: neither declared nor added.
+    expect(constituentRowsOf(rows, 'dryMatter').map((row) => row.code)).toEqual(['protein', 'ash', 'energy']);
   });
 
   it('writes the title and the message of the products no longer available', () => {

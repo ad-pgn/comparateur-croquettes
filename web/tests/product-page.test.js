@@ -84,7 +84,7 @@ describe('Product page (US-05)', () => {
     expect(compositionText({ ...product, ingredients: [] })).toBe('');
   });
 
-  it('always shows the moisture, « Non déclarée » when it is missing (RG-07)', () => {
+  it('always shows the moisture as fed, « Non déclarée » when it is missing (RG-07)', () => {
     expect(constituentRows(product.constituents).map((row) => [row.name, row.value])).toEqual([
       ['Protéines brutes', '26 %'],
       ['Matières grasses brutes', '17 %'],
@@ -99,7 +99,7 @@ describe('Product page (US-05)', () => {
     ]);
   });
 
-  it('shows the values on dry matter given by the API, « Non calculable » without moisture (US-08, RG-07)', () => {
+  it('shows the values on dry matter given by the API, without the moisture row (US-08, RG-07)', () => {
     const withMoisture = [
       { code: 'protein', name: 'Protéines brutes', unit: '%', amount: 26, dryMatterAmount: 28.26 },
       { code: 'moisture', name: 'Humidité', unit: '%', amount: 8, dryMatterAmount: null },
@@ -107,23 +107,24 @@ describe('Product page (US-05)', () => {
     ];
     expect(constituentRows(withMoisture, 'dryMatter').map((row) => [row.name, row.value, row.declared])).toEqual([
       ['Protéines brutes', '28,26 %', true],
-      // The basis of the calculation keeps its value as fed.
-      ['Humidité', '8 %', true],
+      // Dry matter is what remains without the water: no moisture row; the note gives the moisture taken away.
       ['Énergie métabolisable', '4\u202f048 kcal/kg', true],
     ]);
-    expect(dryMatterNote(withMoisture)).toMatch(/^Valeur sur matière sèche = valeur brute × 100 ÷ \(100 − humidité\)/);
+    expect(dryMatterNote(withMoisture)).toBe(
+      'Valeurs recalculées sans l’eau : humidité de 8 % retirée (valeur brute × 100 ÷ 92).',
+    );
+    expect(dryMatterNote([{ code: 'moisture', amount: 8.3 }])).toBe(
+      'Valeurs recalculées sans l’eau : humidité de 8,3 % retirée (valeur brute × 100 ÷ 91,7).',
+    );
 
     const withoutMoisture = product.constituents.map((item) => ({ ...item, dryMatterAmount: null }));
-    expect(
-      constituentRows(withoutMoisture, 'dryMatter')
-        .slice(0, 5)
-        .map((row) => [row.value, row.declared]),
-    ).toEqual([
-      ['Non calculable', false],
-      ['Non calculable', false],
-      ['Non calculable', false],
-      ['Non calculable', false],
-      ['Non déclarée', false],
+    // Without declared moisture: « Non calculable », and no « Non déclarée » row either.
+    expect(constituentRows(withoutMoisture, 'dryMatter').map((row) => [row.code, row.value, row.declared])).toEqual([
+      ['protein', 'Non calculable', false],
+      ['fat', 'Non calculable', false],
+      ['fibre', 'Non calculable', false],
+      ['ash', 'Non calculable', false],
+      ['energy', 'Non calculable', false],
     ]);
     expect(dryMatterNote(withoutMoisture)).toMatch(/^Humidité non déclarée/);
   });

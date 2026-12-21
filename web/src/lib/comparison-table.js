@@ -17,18 +17,31 @@ import { constituentValue, packagingLabel } from './product-page';
 /** Explanation of the marks, also read by screen readers after a marked value. */
 export const MARK_LABELS = { highest: 'valeur la plus haute', lowest: 'valeur la plus basse' };
 
-/** The four mandatory constituents come first; the moisture is always shown, as on the product page. */
+/** The four mandatory constituents come first; as fed, the moisture is always shown, as on the product page. */
 const MANDATORY = ['protein', 'fat', 'fibre', 'ash'];
 
 const none = { text: '—', muted: true };
 
 /**
- * Rows of constituents: those declared by at least one product, in their display order, and the moisture when no
- * product declares it (after the mandatory ones).
+ * Explanation under the table on dry matter (RG-07): the moisture row is not shown, each product is recalculated
+ * with its own moisture.
+ */
+export const DRY_MATTER_NOTE =
+  'Valeurs recalculées sans l’eau, avec l’humidité de chaque produit : valeur brute × 100 ÷ (100 − humidité). ' +
+  'Passez en valeurs brutes pour voir l’humidité. « Non calculable » : humidité non déclarée sur l’étiquette.';
+
+/**
+ * Rows of constituents: those declared by at least one product, in their display order. As fed, the moisture is
+ * always shown, after the mandatory ones when no product declares it. On dry matter, it is not shown: dry matter is
+ * what remains without the water ({@link DRY_MATTER_NOTE}).
  *
  * @param {{ code: string, name: string, unit: string }[]} constituents Rows given by the API.
+ * @param {'asFed' | 'dryMatter'} [basis]
  */
-export function constituentRowsOf(constituents) {
+export function constituentRowsOf(constituents, basis = 'asFed') {
+  if (basis === 'dryMatter') {
+    return constituents.filter((row) => row.code !== 'moisture');
+  }
   if (constituents.some((row) => row.code === 'moisture')) {
     return constituents;
   }
@@ -77,14 +90,13 @@ export function comparisonGroups({ products, constituents }, basis = 'asFed') {
     {
       key: 'constituents',
       label: 'Constituants analytiques',
-      rows: constituentRowsOf(constituents).map((constituent) =>
+      rows: constituentRowsOf(constituents, basis).map((constituent) =>
         row(constituent.code, constituent.name, (product) => {
           const value = product.constituents[constituent.code];
           if (!value) {
             return { text: 'Non déclaré', muted: true };
           }
-          // On dry matter (RG-07), the moisture keeps its value as fed: it is the basis of the calculation.
-          if (basis === 'dryMatter' && constituent.code !== 'moisture') {
+          if (basis === 'dryMatter') {
             return value.dryMatter
               ? {
                   text: constituentValue({ amount: value.dryMatter.amount, unit: constituent.unit }),
