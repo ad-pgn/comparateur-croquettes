@@ -131,6 +131,7 @@
 3. Les actions dépendent de l'état du produit ; « Publier » n'apparaît que si les conditions de la RG-10 sont remplies.
 4. La suppression est refusée pour un produit utilisé par des membres : il faut l'archiver.
 5. La section active de la barre latérale est signalée comme page courante.
+6. À partir de 900 px, la barre latérale reste fixée sur le côté pendant le défilement, sur toute la hauteur de l'écran ; plus haute que l'écran, elle défile seule (évolution de l'issue #130).
 
 ## E8 — Back-office : formulaire produit
 

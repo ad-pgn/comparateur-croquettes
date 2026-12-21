@@ -19,8 +19,16 @@
   background: var(--color-surface-alt);
   border-bottom: 1px solid var(--color-border);
 
+  // Side navigation: fixed on the side while the page scrolls, as high as the screen (issue #130). If the screen is
+  // lower than the navigation, the navigation scrolls on its own.
   @include bp.from('md') {
+    position: sticky;
+    top: 0;
     flex: 0 0 16rem;
+    align-self: flex-start;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
     padding-block: var(--space-6);
     border-right: 1px solid var(--color-border);
     border-bottom: none;
