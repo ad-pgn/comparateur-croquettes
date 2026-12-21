@@ -5,8 +5,8 @@ import BackOfficeNav from './BackOfficeNav';
 import styles from './BackOfficeShell.module.scss';
 
 /**
- * Frame of the back office (screen E7): side navigation and main content. Designed for desktop; on a narrow screen,
- * the navigation is placed above the content.
+ * Frame of the back office (screen E7): side navigation and main content. Designed for desktop, where the navigation
+ * stays on the side while the page scrolls; on a narrow screen, the navigation is placed above the content.
  *
  * @param {object} props
  * @param {import('react').ReactNode} props.children

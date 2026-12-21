@@ -1856,6 +1856,16 @@
 - Tests : tests unitaires de la fiche produit, du tableau comparatif et de l'export CSV mis à jour (lignes affichées,
   note avec l'humidité, arrondi de 100 − 8,3) ; fiche vérifiée dans un navigateur.
 
+### Issue #130 — Barre latérale du back-office fixe au défilement (21/12/2026)
+- Constat d'Adrian : sur une page longue, comme le formulaire d'ajout d'un produit, la barre latérale disparaissait en
+  descendant ; il fallait remonter en haut de la page pour changer de section.
+- Correction CSS dans `BackOfficeShell.module.scss`, à partir de 900 px : `position: sticky` en haut de l'écran,
+  hauteur de l'écran (`100dvh`, avec `100vh` pour les navigateurs plus anciens), défilement propre (`overflow-y: auto`)
+  si la fenêtre est moins haute que la navigation. Sous 900 px, rien ne change : la navigation reste au-dessus du
+  contenu.
+- Vérification dans un navigateur : après 2 571 px de défilement, la barre est toujours en haut de l'écran, sur toute
+  sa hauteur ; dans une fenêtre de 380 px de haut, elle défile seule ; à 600 px, elle reste au-dessus du contenu.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
