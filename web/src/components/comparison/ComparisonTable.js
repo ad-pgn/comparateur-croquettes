@@ -6,7 +6,7 @@ import { useId, useState } from 'react';
 import ValueBasisToggle from '@/components/product/ValueBasisToggle';
 import Button from '@/components/ui/Button/Button';
 import { basisLabel, printedLine, todayInFrance, VETERINARY_NOTICE } from '@/lib/comparison-export';
-import { comparisonGroups, MARK_LABELS } from '@/lib/comparison-table';
+import { comparisonGroups, DRY_MATTER_NOTE, MARK_LABELS } from '@/lib/comparison-table';
 import { useCurrentPath } from '@/lib/use-current-path';
 import { useInBrowser } from '@/lib/use-in-browser';
 import ComparisonExport from './ComparisonExport';
@@ -123,12 +123,7 @@ export default function ComparisonTable({ comparison, onRemove }) {
           ))}
         </table>
       </div>
-      {basis === 'dryMatter' && (
-        <p className={styles.detail}>
-          Valeur sur matière sèche = valeur brute × 100 ÷ (100 − humidité). L’humidité reste la valeur brute : elle sert
-          au calcul. « Non calculable » : humidité non déclarée sur l’étiquette.
-        </p>
-      )}
+      {basis === 'dryMatter' && <p className={styles.detail}>{DRY_MATTER_NOTE}</p>}
       <p className={styles.printOnly}>{VETERINARY_NOTICE}</p>
       <ComparisonExport comparison={comparison} basis={basis} />
     </div>

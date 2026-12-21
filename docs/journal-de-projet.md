@@ -1841,6 +1841,21 @@
 - Vérifications : aucun défilement horizontal de 320 à 1 280 px, hauteur de l'en-tête constante, noms accessibles des
   liens présents à toutes les largeurs.
 
+### Issue #129 — Humidité masquée sur matière sèche (21/12/2026)
+- Constat d'Adrian : en basculant sur matière sèche, la ligne « Humidité » restait affichée avec sa valeur brute,
+  alors que la matière sèche est justement le produit sans son eau. Juste sur le plan du calcul (l'humidité en est la
+  base), mais source de confusion pour un visiteur.
+- Décision : sur matière sèche, la ligne « Humidité » n'est plus affichée, sur la fiche produit, dans le comparateur,
+  l'export CSV et l'impression. La note sous le tableau dit ce qui a été retiré : sur la fiche, « humidité de 8 %
+  retirée (valeur brute × 100 ÷ 92) » ; dans le comparateur, où chaque produit a sa propre humidité, un renvoi aux
+  valeurs brutes. Le fichier CSV reprend la note du comparateur.
+- Alternative écartée : garder la ligne grisée avec « retirée du calcul », l'œil lisant quand même un chiffre.
+- Inchangé : en valeurs brutes, l'humidité est toujours affichée (« Non déclarée » si elle manque) ; sans humidité,
+  les valeurs restent « Non calculable » avec la note de la RG-07.
+- Expression des besoins 1.11 : critère ajouté à US-08 ; annotations E3 (7) et E4 (10).
+- Tests : tests unitaires de la fiche produit, du tableau comparatif et de l'export CSV mis à jour (lignes affichées,
+  note avec l'humidité, arrondi de 100 − 8,3) ; fiche vérifiée dans un navigateur.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

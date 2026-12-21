@@ -1,4 +1,4 @@
-import { comparisonGroups, MARK_LABELS } from './comparison-table';
+import { comparisonGroups, DRY_MATTER_NOTE, MARK_LABELS } from './comparison-table';
 
 /**
  * Export of a comparison (US-C4): CSV file and texts of the printed version. Only pure functions: they are unit
@@ -86,7 +86,8 @@ export function comparisonCsv(comparison, { basis, url, day }) {
       rows.push([row.label, ...row.cells.map(cellText)]);
     }
   }
-  rows.push([], [MARKS_NOTICE], [VETERINARY_NOTICE]);
+  // On dry matter, the moisture row is not shown: the note says how the values are calculated, as on the screen.
+  rows.push([], [MARKS_NOTICE], ...(basis === 'dryMatter' ? [[DRY_MATTER_NOTE]] : []), [VETERINARY_NOTICE]);
   return `﻿${rows.map((row) => row.map(csvField).join(';')).join('\r\n')}\r\n`;
 }
 

@@ -1,6 +1,6 @@
 # Expression des besoins — comparateur-croquettes
 
-> Version 1.10 — 15 décembre 2026 (US-C5 : critères d'acceptation). Version 1.9 du 15 décembre 2026 (US-C1 : critères d'acceptation ; RG-17 : recherches sauvegardées). Version 1.8 du 13 décembre 2026 (US-C4 : critères d'acceptation). Version 1.7 du 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
+> Version 1.11 — 21 décembre 2026 (US-08 : humidité masquée sur matière sèche, issue #129). Version 1.10 du 15 décembre 2026 (US-C5 : critères d'acceptation). Version 1.9 du 15 décembre 2026 (US-C1 : critères d'acceptation ; RG-17 : recherches sauvegardées). Version 1.8 du 13 décembre 2026 (US-C4 : critères d'acceptation). Version 1.7 du 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
 > Les éléments marqués **(à valider)** restent à arrêter en conception.
 > Les éléments marqués **(hypothèse)** ne sont pas démontrés et ne doivent pas être présentés comme des faits.
 
@@ -304,6 +304,7 @@ En tant que visiteur, je veux afficher 2 à 4 produits côte à côte afin d'ide
 En tant que visiteur, je veux basculer entre valeurs brutes et valeurs sur matière sèche afin de comparer des produits d'humidités différentes.
 - Les valeurs sont calculées selon la RG-07.
 - Un produit sans humidité renseignée affiche « non calculable » plutôt qu'une valeur.
+- Sur matière sèche, la ligne « Humidité » n'est pas affichée : une note indique l'humidité retirée du calcul (fiche produit) ou que chaque produit est recalculé avec sa propre humidité (comparateur, export CSV et impression). En valeurs brutes, l'humidité reste toujours affichée, « Non déclarée » si elle manque (ajout de la version 1.11).
 
 ### Épopée C — Compte membre
 

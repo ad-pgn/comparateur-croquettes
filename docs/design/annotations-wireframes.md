@@ -53,6 +53,7 @@
 4. Relevé de plus de 90 jours signalé « à actualiser » (RG-06).
 5. Le prix au kilo est calculé par l'API (RG-05).
 6. Desktop : la colonne des constituants précède celle de la composition dans le code ; l'ordre de lecture reste celui du mobile.
+7. Sur matière sèche, la ligne « Humidité » n'est pas affichée ; la note sous le tableau donne l'humidité retirée : « Valeurs recalculées sans l'eau : humidité de 8 % retirée (valeur brute × 100 ÷ 92). » (évolution de l'issue #129).
 
 ## E4 — Comparateur (mobile et desktop)
 
@@ -65,6 +66,7 @@
 7. Les produits comparés sont inscrits dans l'URL (`/comparer?produits=12,15,21`).
 8. Visiteur : « Connectez-vous pour enregistrer cette comparaison » remplace le bouton d'enregistrement.
 9. Membre : l'enregistrement ouvre une fenêtre demandant un nom (US-12).
+10. Sur matière sèche, la ligne « Humidité » n'est pas affichée ; la note précise que chaque produit est recalculé avec sa propre humidité, visible en valeurs brutes (évolution de l'issue #129).
 10. Moins de 2 produits : « Ajoutez au moins deux produits pour les comparer » et un bouton « Parcourir les croquettes » (US-07).
 11. « Ajouter un produit » n'apparaît que s'il y a moins de 4 produits.
 12. Valeurs fictives.
