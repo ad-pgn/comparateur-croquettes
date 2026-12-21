@@ -8,16 +8,18 @@
 ## Éléments communs (tous les écrans publics)
 
 1. **Logo** : lien vers l'accueil ; texte alternatif « comparateur-croquettes — accueil ».
-2. **Icône de compte** : libellé visible « Connexion » (visiteur) ou « Mon compte » (membre), en mobile comme en desktop ; zone cliquable de 44 px de haut minimum.
-3. **« Comparer (n) »** : nombre de produits sélectionnés ; sans sélection, mène à une page expliquant comment ajouter des produits.
+2. **Icône de compte** : « Connexion » (visiteur) ou « Mon compte » (membre) ; zone cliquable de 44 px de haut minimum. Libellé visible à partir de 900 px ; en dessous, icône seule, nommée pour les lecteurs d'écran, dans une zone de 44 × 44 px (évolution de l'issue #128 : avec le lien « Catalogue », les libellés ne tiennent plus sur une ligne).
+3. **« Comparer (n) »** : nombre de produits sélectionnés ; sans sélection, mène à une page expliquant comment ajouter des produits. Libellé toujours visible : le nombre est une information.
 4. **Pied de page** : l'avertissement vétérinaire est présent sur toutes les pages (RG-20).
 5. **Fil d'Ariane** : zone de navigation nommée « Fil d'Ariane » ; la page actuelle est signalée comme page courante et n'est pas un lien.
+6. **« Catalogue »** (ajouté par l'issue #128) : avant « Comparer (n) », mène au catalogue complet sans filtre ; signalé comme page courante sur la page des résultats. Même affichage que l'icône de compte : libellé à partir de 900 px, icône seule en dessous.
 
 ## E1 — Accueil
 
 1. La recherche mène aux résultats (E2) avec le texte saisi.
 2. Chaque étiquette d'accès rapide mène aux résultats déjà filtrés (E2) ; les valeurs proviennent des référentiels gérés dans le back-office.
 3. Étiquettes d'au moins 44 px de haut.
+4. « Voir toutes les croquettes » (ajouté par l'issue #128) : sous les accès rapides, mène au catalogue complet sans filtre.
 
 ## E2 — Résultats (mobile et desktop)
 

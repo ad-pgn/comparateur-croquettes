@@ -13,8 +13,9 @@ import { loginPath } from '@/lib/safe-return-path';
  * @param {object} props
  * @param {string} props.className
  * @param {string} props.iconClassName
+ * @param {string} props.labelClassName Label hidden on a narrow screen, still read by screen readers.
  */
-export default function AccountLink({ className, iconClassName }) {
+export default function AccountLink({ className, iconClassName, labelClassName }) {
   const { status } = useAuth();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -28,7 +29,7 @@ export default function AccountLink({ className, iconClassName }) {
   return (
     <Link href={account.href} className={className}>
       <CircleUserRound aria-hidden="true" className={iconClassName} />
-      {account.label}
+      <span className={labelClassName}>{account.label}</span>
     </Link>
   );
 }
