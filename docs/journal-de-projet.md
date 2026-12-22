@@ -1866,6 +1866,23 @@
 - Vérification dans un navigateur : après 2 571 px de défilement, la barre est toujours en haut de l'écran, sur toute
   sa hauteur ; dans une fenêtre de 380 px de haut, elle défile seule ; à 600 px, elle reste au-dessus du contenu.
 
+### Issue #134 — Purge des comptes inactifs depuis 3 ans (22/12/2026)
+- Origine : en préparant la politique de confidentialité (US-22), la durée de conservation des comptes n'était pas
+  définie ; la CNIL demande une durée limitée. Décision d'Adrian : un compte membre sans connexion depuis 3 ans est
+  supprimé avec ses données (ENF-02, expression des besoins 1.12).
+- Base : nouvelle colonne `user_account.last_login_at` (nullable), remplie à l'inscription (le membre est connecté
+  d'emblée) et à chaque connexion réussie, jamais après un échec. Un compte sans cette date compte depuis sa création.
+  MCD et MLD de Looping à compléter avec l'attribut.
+- Commande `npm run accounts:purge` (`AccountPurgeService`) : suppression des comptes membres sans connexion depuis
+  la même date, 3 ans plus tôt ; option `--dry-run` qui compte sans supprimer ; seuls des nombres sont affichés, aucune
+  adresse e-mail, pour que la sortie puisse rester dans les journaux d'une exécution planifiée. Les comptes
+  administrateurs ne sont jamais supprimés. Exécution planifiée en production à mettre en place en M8.
+- L'export des données (US-C5) contient désormais aussi la date de dernière connexion.
+- Tests : 4 tests unitaires (date limite, y compris le 29 février ; suppression ; simulation ; date enregistrée à la
+  connexion réussie seulement), test de l'inscription complété ; 3 tests d'intégration (dates enregistrées, simulation
+  par la commande elle-même sans adresse dans la sortie, suppression en cascade avec administrateur et compte récent
+  épargnés). Le test d'intégration utilise une date limite de l'an 2000 : il ne peut supprimer que ses propres comptes.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

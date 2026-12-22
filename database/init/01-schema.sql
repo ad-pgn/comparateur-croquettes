@@ -239,6 +239,8 @@ CREATE TABLE user_account (
   password_hash       VARCHAR(255) NOT NULL,
   role                VARCHAR(20) NOT NULL DEFAULT 'member',
   privacy_accepted_at DATETIME NOT NULL,
+  -- Last successful login (or the registration): a member account without login for 3 years is deleted (issue #134).
+  last_login_at       DATETIME NULL,
   created_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT pk_user_account PRIMARY KEY (user_account_id),
   CONSTRAINT uq_user_account_email UNIQUE (email),

@@ -70,11 +70,19 @@ export class AuthService {
     }
     const passwordHash = await this.#passwords.hash(password);
     // The repository also refuses a duplicate (unique index): two simultaneous creations cannot both succeed.
-    return this.#users.create({ email, passwordHash, privacyAcceptedAt: this.#now(), role });
+    const now = this.#now();
+    // A member is logged in by the registration (issue #134); an administrator logs in later.
+    return this.#users.create({
+      email,
+      passwordHash,
+      privacyAcceptedAt: now,
+      lastLoginAt: role === 'member' ? now : null,
+      role,
+    });
   }
 
   /**
-   * Checks the credentials typed at login (US-10).
+   * Checks the credentials typed at login (US-10), and records the date of a successful login (issue #134).
    *
    * An unknown address and a wrong password give the same error, in about the same time: a hash is checked
    * in both cases, so that the response time does not reveal whether the address has an account. A hash made
@@ -101,6 +109,8 @@ export class AuthService {
     if (this.#passwords.needsRehash(user.passwordHash)) {
       await this.#users.updatePasswordHash(user.id, await this.#passwords.hash(password));
     }
+    // Keeps the account from the deletion of the accounts left unused (issue #134).
+    await this.#users.recordLogin(user.id, this.#now());
     return { id: user.id, email: user.email, role: user.role };
   }
 

@@ -16,6 +16,7 @@ npm run test:integration  # integration tests against the Docker databases and M
 npm run mail:test -- a@b.fr # send an example email (visible in Mailpit, http://localhost:8025)
 npm run admin:create      # create an administrator account (questions in the terminal)
 npm run catalog:import    # load the catalogue data files of database/catalog/ into MySQL (see below)
+npm run accounts:purge    # delete the member accounts without login for 3 years (see below)
 npm run lint              # ESLint (must report nothing, see CONTRIBUTING.md)
 npm run format            # format the code with Prettier
 ```
@@ -62,6 +63,21 @@ role once, before all its routes (401 without session, 403 for a member), so a r
 In the same way, every route under `/api/me` (member area, milestone M7) is reserved for members: `src/routes/member.js`
 checks the role once (401 without session, 403 for an administrator). The member is always the one of the session: no
 route takes a member id.
+
+## Purge of the accounts left unused
+
+`npm run accounts:purge` deletes the member accounts without login for 3 years (issue #134, privacy policy), with their
+favourites, comparisons, searches, sessions and reset tokens (`ON DELETE CASCADE`). The date of the last login
+(`last_login_at`) is set at the registration and at each successful login; an account without this date counts from its
+creation. Administrator accounts are never deleted.
+
+```powershell
+npm run accounts:purge -- --dry-run   # show how many accounts would be deleted, delete nothing
+npm run accounts:purge                # delete them
+```
+
+The command only shows numbers, never an email address, so that its output can be kept in the logs of a scheduled run.
+In production, it is run on a schedule (for example once a month), set up with the deployment (milestone M8).
 
 ## Catalogue import
 

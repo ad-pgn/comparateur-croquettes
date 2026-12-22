@@ -217,7 +217,7 @@ All routes under `/api/me` require the **Member** role: 401 without session, 403
 **Export of the personal data (US-C5, right to data portability)**, `GET /api/me/export`:
 
 - The body is the document itself, without the `data` envelope of the other routes: it is a file meant to be kept and reused elsewhere. Headers: `Content-Disposition: attachment; filename=mes-donnees-comparateur-croquettes-2026-12-15.json` (day of the export in France) and `Cache-Control: no-store` (personal data).
-- Content: `exportedAt`, `service` (`name`, `url`), `account` (`email`, `role`, `createdAt`, `privacyAcceptedAt`), `favorites` (`product`, `brand`, `productLine`, `url`, `withdrawn`, `addedAt`), `comparisons` (`name`, `savedAt`, `products` in their order) and `savedSearches` (`name`, `savedAt`, `criteria`).
+- Content: `exportedAt`, `service` (`name`, `url`), `account` (`email`, `role`, `createdAt`, `privacyAcceptedAt`, `lastLoginAt`), `favorites` (`product`, `brand`, `productLine`, `url`, `withdrawn`, `addedAt`), `comparisons` (`name`, `savedAt`, `products` in their order) and `savedSearches` (`name`, `savedAt`, `criteria`).
 - A product archived (or no longer published) since then has `withdrawn: true` and `url: null` (RG-11).
 - The criteria of a saved search are written with names, not ids: `{ "text": "saumon", "lifeStages": ["Adulte"], "excludedIngredients": ["Poulet"], "ranges": [{ "constituent": "Protéines brutes", "min": 25, "max": null, "unit": "%" }], "sort": "name" }`. An item that no longer exists is left out.
 - Left out: the password hash, the sessions, the reset tokens and every internal id of the database.

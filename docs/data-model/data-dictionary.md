@@ -171,6 +171,7 @@ The price per kg is **not stored**: it is calculated from `price` and `net_weigh
 | `password_hash` | VARCHAR(255) | Yes | Argon2id hash, never the password itself |
 | `role` | VARCHAR(20) | Yes | `member` or `admin` |
 | `privacy_accepted_at` | DATETIME | Yes | Acceptance of the privacy policy (proof of consent) |
+| `last_login_at` | DATETIME | No | Last successful login, or the registration; a member account without login for 3 years is deleted (`npm run accounts:purge`, issue #134) |
 | `created_at` | DATETIME | Yes | Account creation date |
 
 ### comparison — Saved comparison (comparaison)
@@ -313,7 +314,7 @@ Notation: primary key in **bold**, foreign key prefixed with `#`.
 - ingredient(**ingredient_id**, name)
 - additive(**additive_id**, name, eu_code, category, functional_group)
 - constituent(**constituent_id**, code, name, unit, is_mandatory, display_order)
-- user_account(**user_account_id**, email, password_hash, role, privacy_accepted_at, created_at)
+- user_account(**user_account_id**, email, password_hash, role, privacy_accepted_at, last_login_at, created_at)
 - comparison(**comparison_id**, name, created_at, #user_account_id)
 - saved_search(**saved_search_id**, name, criteria, created_at, #user_account_id)
 - password_reset_token(**password_reset_token_id**, token_hash, expires_at, used_at, created_at, #user_account_id)

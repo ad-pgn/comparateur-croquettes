@@ -1,6 +1,6 @@
 # Expression des besoins — comparateur-croquettes
 
-> Version 1.11 — 21 décembre 2026 (US-08 : humidité masquée sur matière sèche, issue #129). Version 1.10 du 15 décembre 2026 (US-C5 : critères d'acceptation). Version 1.9 du 15 décembre 2026 (US-C1 : critères d'acceptation ; RG-17 : recherches sauvegardées). Version 1.8 du 13 décembre 2026 (US-C4 : critères d'acceptation). Version 1.7 du 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
+> Version 1.12 — 22 décembre 2026 (ENF-02 : durée de conservation des comptes, issue #134). Version 1.11 du 21 décembre 2026 (US-08 : humidité masquée sur matière sèche, issue #129). Version 1.10 du 15 décembre 2026 (US-C5 : critères d'acceptation). Version 1.9 du 15 décembre 2026 (US-C1 : critères d'acceptation ; RG-17 : recherches sauvegardées). Version 1.8 du 13 décembre 2026 (US-C4 : critères d'acceptation). Version 1.7 du 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
 > Les éléments marqués **(à valider)** restent à arrêter en conception.
 > Les éléments marqués **(hypothèse)** ne sont pas démontrés et ne doivent pas être présentés comme des faits.
 
@@ -470,7 +470,7 @@ Autre user story complémentaire :
 | ID | Exigence | Détail |
 |---|---|---|
 | ENF-01 | Sécurité | Référentiel OWASP Top 10 ; validation de toutes les entrées côté serveur ; mots de passe hachés ; requêtes paramétrées ; contrôle d'accès par rôle ; limitation des tentatives de connexion ; HTTPS en production ; comptes de base de données au moindre privilège ; aucun secret versionné. |
-| ENF-02 | RGPD | Minimisation des données collectées ; information des utilisateurs ; suppression du compte ; aucun traceur soumis à consentement **(à valider en conception)**. |
+| ENF-02 | RGPD | Minimisation des données collectées ; information des utilisateurs ; suppression du compte ; durée de conservation limitée : un compte membre sans connexion depuis 3 ans est supprimé avec ses données (version 1.12) ; aucun traceur soumis à consentement **(à valider en conception)**. |
 | ENF-03 | Accessibilité | Respect des critères du RGAA : structure sémantique, navigation au clavier, contrastes, libellés de formulaires, annonces des mises à jour dynamiques. |
 | ENF-04 | Responsive | Conception mobile first ; utilisable de 320 px à grand écran. |
 | ENF-05 | Performance et éco-conception | Pagination des résultats ; pas d'images lourdes ; limitation des requêtes et des dépendances. |

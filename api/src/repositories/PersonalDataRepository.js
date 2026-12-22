@@ -19,11 +19,11 @@ export class PersonalDataRepository {
    * Account of a member, without its password hash (excluded by the default scope of the model).
    *
    * @param {number} id
-   * @returns {Promise<{ email: string, role: string, createdAt: Date, privacyAcceptedAt: Date } | null>}
+   * @returns {Promise<{ email: string, role: string, createdAt: Date, privacyAcceptedAt: Date, lastLoginAt: Date | null } | null>}
    */
   async account(id) {
     const user = await this.#models.UserAccount.findByPk(id, {
-      attributes: ['email', 'role', 'createdAt', 'privacyAcceptedAt'],
+      attributes: ['email', 'role', 'createdAt', 'privacyAcceptedAt', 'lastLoginAt'],
     });
     return user ? user.get({ plain: true }) : null;
   }

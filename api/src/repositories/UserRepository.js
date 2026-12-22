@@ -1,4 +1,4 @@
-import { UniqueConstraintError } from 'sequelize';
+import { Op, UniqueConstraintError } from 'sequelize';
 import { ConflictError } from '../errors/AppError.js';
 
 /**
@@ -30,13 +30,14 @@ export class UserRepository {
    * @param {string} account.email
    * @param {string} account.passwordHash
    * @param {Date} account.privacyAcceptedAt
+   * @param {Date | null} [account.lastLoginAt] Date of the registration for a member, who is logged in at once.
    * @param {'member' | 'admin'} [account.role]
    * @returns {Promise<PublicUser>}
    * @throws {ConflictError} `EMAIL_ALREADY_USED` if the address is already used (unique index).
    */
-  async create({ email, passwordHash, privacyAcceptedAt, role = 'member' }) {
+  async create({ email, passwordHash, privacyAcceptedAt, lastLoginAt = null, role = 'member' }) {
     try {
-      const user = await this.#UserAccount.create({ email, passwordHash, privacyAcceptedAt, role });
+      const user = await this.#UserAccount.create({ email, passwordHash, privacyAcceptedAt, lastLoginAt, role });
       return toPublicUser(user);
     } catch (error) {
       if (error instanceof UniqueConstraintError) {
@@ -127,6 +128,37 @@ export class UserRepository {
   }
 
   /**
+   * Records a successful login (issue #134).
+   *
+   * @param {number} id
+   * @param {Date} at
+   */
+  async recordLogin(id, at) {
+    await this.#UserAccount.update({ lastLoginAt: at }, { where: { id } });
+  }
+
+  /**
+   * Number of member accounts without login since this date (issue #134).
+   *
+   * @param {Date} before
+   * @returns {Promise<number>}
+   */
+  async countInactiveMembers(before) {
+    return this.#UserAccount.count({ where: inactiveMembers(before) });
+  }
+
+  /**
+   * Deletes the member accounts without login since this date (issue #134), with their data (`ON DELETE CASCADE`,
+   * as {@link deleteById}). Administrator accounts are never deleted.
+   *
+   * @param {Date} before
+   * @returns {Promise<number>} Number of accounts deleted.
+   */
+  async deleteInactiveMembers(before) {
+    return this.#UserAccount.destroy({ where: inactiveMembers(before) });
+  }
+
+  /**
    * Finds an account by email address, with its password hash (for authentication only).
    *
    * @param {string} email
@@ -144,4 +176,17 @@ export class UserRepository {
  */
 function toPublicUser(user) {
   return { id: user.id, email: user.email, role: user.role };
+}
+
+/**
+ * Member accounts without login since this date: the last login, or the creation for an account that has none (created
+ * before the column existed).
+ *
+ * @param {Date} before
+ */
+function inactiveMembers(before) {
+  return {
+    role: 'member',
+    [Op.or]: [{ lastLoginAt: { [Op.lt]: before } }, { lastLoginAt: null, createdAt: { [Op.lt]: before } }],
+  };
 }

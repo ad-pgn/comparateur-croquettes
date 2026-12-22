@@ -99,6 +99,7 @@ describe('Export of the personal data with the MySQL database (US-C5)', () => {
       role: 'member',
       createdAt: stored.createdAt.toISOString(),
       privacyAcceptedAt: stored.privacyAcceptedAt.toISOString(),
+      lastLoginAt: stored.lastLoginAt.toISOString(),
     });
     expect(favorites.map(({ product, brand: brandName, withdrawn }) => [product, brandName, withdrawn])).toEqual([
       ['adulte', `Zz Export ${suffix}`, false],
