@@ -9,12 +9,12 @@ export class FakeUserRepository {
     return this.users.some((user) => user.email === email);
   }
 
-  /** @param {{ email: string, passwordHash: string, privacyAcceptedAt: Date, role?: string }} account */
-  async create({ email, passwordHash, privacyAcceptedAt, role = 'member' }) {
+  /** @param {{ email: string, passwordHash: string, privacyAcceptedAt: Date, lastLoginAt?: Date, role?: string }} account */
+  async create({ email, passwordHash, privacyAcceptedAt, lastLoginAt = null, role = 'member' }) {
     if (await this.existsByEmail(email)) {
       throw new ConflictError('An account already exists with this email address.', 'EMAIL_ALREADY_USED');
     }
-    const user = { id: this.users.length + 1, email, passwordHash, privacyAcceptedAt, role };
+    const user = { id: this.users.length + 1, email, passwordHash, privacyAcceptedAt, lastLoginAt, role };
     this.users.push(user);
     return { id: user.id, email, role };
   }
@@ -29,6 +29,14 @@ export class FakeUserRepository {
   async findByEmail(email) {
     const user = this.users.find((candidate) => candidate.email === email);
     return user ? { id: user.id, email: user.email, role: user.role } : null;
+  }
+
+  /**
+   * @param {number} id
+   * @param {Date} at
+   */
+  async recordLogin(id, at) {
+    this.users.find((user) => user.id === id).lastLoginAt = at;
   }
 
   /**

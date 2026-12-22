@@ -44,6 +44,8 @@ describe('POST /api/auth/register', () => {
     const stored = userRepository.users[0];
     expect(stored.passwordHash).toMatch(/^\$argon2id\$/);
     expect(stored.privacyAcceptedAt).toEqual(new Date('2026-12-03T10:00:00Z'));
+    // Logged in by the registration: the account counts as used from this day (issue #134).
+    expect(stored.lastLoginAt).toEqual(new Date('2026-12-03T10:00:00Z'));
 
     const me = await agent.get('/api/auth/me');
     expect(me.status).toBe(200);

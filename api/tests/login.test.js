@@ -44,6 +44,16 @@ describe('POST /api/auth/login', () => {
     expect((await agent.get('/api/auth/me')).body.data.email).toBe('membre@exemple.fr');
   });
 
+  it('records the date of a successful login, not of a failed one (issue #134)', async () => {
+    const [member] = userRepository.users;
+
+    await login(request.agent(app), { email: 'membre@exemple.fr', password: 'Mauvais-mot-2026' });
+    expect(member.lastLoginAt).toBeNull();
+
+    await login(request.agent(app), { email: 'membre@exemple.fr', password: PASSWORD });
+    expect(member.lastLoginAt).toBeInstanceOf(Date);
+  });
+
   it('gives the same answer for a wrong password and for an unknown address', async () => {
     const wrongPassword = await login(request(app), { email: 'membre@exemple.fr', password: 'Croquettes-2027' });
     const unknownEmail = await login(request(app), { email: 'inconnu@exemple.fr', password: PASSWORD });

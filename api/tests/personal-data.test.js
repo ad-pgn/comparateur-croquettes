@@ -31,7 +31,13 @@ class FakePersonalDataRepository {
   async account(id) {
     const user = this.userRepository.users.find((candidate) => candidate.id === id);
     return (
-      user && { email: user.email, role: user.role, createdAt: CREATED, privacyAcceptedAt: user.privacyAcceptedAt }
+      user && {
+        email: user.email,
+        role: user.role,
+        createdAt: CREATED,
+        privacyAcceptedAt: user.privacyAcceptedAt,
+        lastLoginAt: user.lastLoginAt,
+      }
     );
   }
 
@@ -130,6 +136,7 @@ describe('Export of the personal data (US-C5)', () => {
         role: 'member',
         createdAt: '2026-11-02T09:00:00.000Z',
         privacyAcceptedAt: expect.any(String),
+        lastLoginAt: expect.any(String),
       },
       favorites: [
         {

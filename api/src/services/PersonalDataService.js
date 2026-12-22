@@ -72,6 +72,7 @@ export class PersonalDataService {
         role: account.role,
         createdAt: account.createdAt.toISOString(),
         privacyAcceptedAt: account.privacyAcceptedAt.toISOString(),
+        lastLoginAt: account.lastLoginAt?.toISOString() ?? null,
       },
       favorites: favorites.map(({ addedAt, product }) => ({
         ...this.#product(product),

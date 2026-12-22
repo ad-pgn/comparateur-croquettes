@@ -15,6 +15,8 @@ export function defineUserModels(sequelize) {
       passwordHash: { type: DataTypes.STRING(255), allowNull: false },
       role: { type: DataTypes.STRING(20), allowNull: false, defaultValue: 'member' },
       privacyAcceptedAt: { type: DataTypes.DATE, allowNull: false },
+      // Last successful login, or the registration: used to delete the member accounts left unused (issue #134).
+      lastLoginAt: { type: DataTypes.DATE, allowNull: true },
     },
     {
       tableName: 'user_account',
