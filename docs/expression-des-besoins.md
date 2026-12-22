@@ -1,6 +1,6 @@
 # Expression des besoins — comparateur-croquettes
 
-> Version 1.12 — 22 décembre 2026 (ENF-02 : durée de conservation des comptes, issue #134). Version 1.11 du 21 décembre 2026 (US-08 : humidité masquée sur matière sèche, issue #129). Version 1.10 du 15 décembre 2026 (US-C5 : critères d'acceptation). Version 1.9 du 15 décembre 2026 (US-C1 : critères d'acceptation ; RG-17 : recherches sauvegardées). Version 1.8 du 13 décembre 2026 (US-C4 : critères d'acceptation). Version 1.7 du 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
+> Version 1.13 — 22 décembre 2026 (US-22 : critères d'acceptation). Version 1.12 du 22 décembre 2026 (ENF-02 : durée de conservation des comptes, issue #134). Version 1.11 du 21 décembre 2026 (US-08 : humidité masquée sur matière sèche, issue #129). Version 1.10 du 15 décembre 2026 (US-C5 : critères d'acceptation). Version 1.9 du 15 décembre 2026 (US-C1 : critères d'acceptation ; RG-17 : recherches sauvegardées). Version 1.8 du 13 décembre 2026 (US-C4 : critères d'acceptation). Version 1.7 du 13 décembre 2026 (US-C3 : critères d'acceptation). Version 1.6 du 3 décembre 2026 (RG-15 : règle exacte du mot de passe). Version 1.5 du 26 novembre 2026 (RG-03 : conditions du prix relevé ; indicateurs de volume révisés). Version 1.4 du 14 novembre 2026 (redirections après inscription et connexion, ajout aux favoris après connexion). Version 1.3 du 22 octobre 2026 (US-25, RG-22). Version 1.2 du 18 octobre 2026 (US-23, US-24, RG-21). Version 1.1 validée le 24 septembre 2026.
 > Les éléments marqués **(à valider)** restent à arrêter en conception.
 > Les éléments marqués **(hypothèse)** ne sont pas démontrés et ne doivent pas être présentés comme des faits.
 
@@ -408,10 +408,14 @@ En tant qu'administrateur, je veux changer le statut d'un produit.
 
 ### Épopée E — Transverse
 
-**US-22 — Informations légales** (MVP)
+**US-22 — Informations légales** (MVP, critères détaillés en version 1.13)
 En tant que visiteur, je veux accéder aux mentions légales, à la politique de confidentialité et aux sources de données.
 - Ces pages sont accessibles depuis toutes les pages.
 - L'attribution Open Pet Food Facts et sa licence (ODbL) sont mentionnées.
+- Les pages « Mentions légales » (`/mentions-legales`), « Confidentialité » (`/confidentialite`) et « Sources des données » (`/sources-des-donnees`) sont accessibles depuis le pied de page de toutes les pages publiques ; la politique de confidentialité l'est aussi depuis la case à cocher du formulaire d'inscription. Chaque page est structurée par des titres (un seul `h1`), lisible de 320 px à grand écran et indexable.
+- Mentions légales : éditeur, contact (adresse e-mail dédiée au projet), nature du site (projet de formation, non commercial) et hébergeur, complété au déploiement (M8) avant la mise en ligne ; propriété intellectuelle (marques citées, aucune image de produit) ; crédits (logo, icônes Lucide sous licence ISC, police Source Sans 3 sous licence SIL OFL) ; avertissement vétérinaire.
+- Politique de confidentialité (RGPD) : responsable du traitement et contact ; pour chaque donnée collectée, sa finalité, sa base légale et sa durée de conservation (compte, favoris, comparaisons et recherches, sessions de 24 h sans activité, liens de réinitialisation de 60 minutes) ; compte supprimé à la demande ou après 3 ans sans connexion ; sélection de comparaison gardée dans le navigateur ; adresses IP utilisées en mémoire, sans être enregistrées ; un seul cookie strictement nécessaire (`cc_session`), sans bandeau de consentement ; destinataires (administrateur, hébergeur et service d'envoi des e-mails, complétés au déploiement) ; droits et moyens de les exercer, réclamation auprès de la CNIL ; date de mise à jour.
+- Sources des données : méthode (sites officiels des marques, source et date par fiche, statut de vérification, RG-08) ; prix relevés à la main et datés (RG-06) ; attribution d'Open Pet Food Facts avec les liens vers la base et vers la licence ODbL ; formules du prix au kilo (RG-05) et de la matière sèche (RG-07) ; limites et signalement d'une erreur.
 
 ### User stories complémentaires
 
