@@ -1883,6 +1883,28 @@
   par la commande elle-même sans adresse dans la sortie, suppression en cascade avec administrateur et compte récent
   épargnés). Le test d'intégration utilise une date limite de l'an 2000 : il ne peut supprimer que ses propres comptes.
 
+### Issue #34 — US-22 Informations légales (22/12/2026)
+- Critères d'acceptation détaillés avant le développement (expression des besoins 1.13).
+- Décisions d'Adrian :
+  - éditeur nommé dans les deux pages. L'anonymat permis par la LCEN à un particulier non professionnel ne vaut pas
+    pour la politique de confidentialité : le RGPD (article 13) impose d'identifier le responsable du traitement dès
+    que le site gère des comptes ;
+  - adresse de contact dédiée au projet, gratuite (Proton Mail), l'adresse personnelle restant privée ; un nom de
+    domaine payant a été écarté pour l'instant ;
+  - durée de conservation limitée à 3 ans sans connexion, mise en place avant cette issue (#134).
+- Pages `/mentions-legales`, `/confidentialite` et `/sources-des-donnees`, dans un gabarit commun (`LegalPage`) :
+  texte seul, colonne de lecture de 44 rem, un seul `h1`, indexables. Pas de maquette pour ces pages de texte.
+- Tous les faits viennent de `web/src/lib/legal.js` : éditeur, contact, durées (les mêmes que l'API). L'hébergeur et
+  le service d'envoi des e-mails valent `null` tant que le déploiement n'est pas fait ; les pages l'annoncent. **À
+  compléter en M8, avant la mise en ligne.**
+- Politique de confidentialité : vérifiée contre le code (limiteurs de tentatives et leurs durées, sessions fermées
+  au changement ou à la réinitialisation du mot de passe, seul cookie `cc_session`, police servie par le site).
+- Typographie : espaces insécables avant `:`, `;`, `»` et après `«`, pour qu'aucun signe ne commence une ligne sur
+  mobile.
+- Tests : 3 tests unitaires du site (une page pour chaque lien du pied de page, date écrite en toutes lettres avec
+  « 1er », adresse de contact) ; pages vérifiées dans un navigateur à 320 et 1 280 px, et bloc des prestataires vérifié
+  avec des valeurs fictives.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
