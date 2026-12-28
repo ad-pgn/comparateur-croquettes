@@ -11,13 +11,17 @@ Run from the `web` folder, with Node.js 26:
 npm install     # install the dependencies
 npm run dev     # development server on http://localhost:3000
 npm run build   # production build (downloads the Source Sans 3 font files, internet access required)
-npm start       # serve the production build
+npm start       # serve the production build (the warning about "output: standalone" can be ignored)
 npm test        # unit tests (Vitest)
 npm run lint    # ESLint (must report nothing, see CONTRIBUTING.md)
 npm run format  # format the code with Prettier
 ```
 
 Configuration (optional in development): copy `.env.example` to `.env.local`.
+
+Production image: `web/Dockerfile` runs the standalone server that `next build` writes in `.next/standalone`
+(`output: 'standalone'` in `next.config.js`), without the development dependencies. See
+[docs/deployment.md](../docs/deployment.md).
 `API_INTERNAL_URL` is the address of the API seen from the Next.js server (default `http://localhost:3001`).
 `SITE_URL` is the public address of the site, used in the canonical links of the indexed pages (default
 `http://localhost:3000`).

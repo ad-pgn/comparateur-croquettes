@@ -131,3 +131,10 @@ The back office pre-fills a product from its barcode (US-20, design: [docs/data-
 - Lists (docs/api-contract.md, section 3): the route validates its query string with `listQuerySchema()`
   (`src/validation/list.js`), and the repository reads the page with `findPage()` (`src/repositories/pagination.js`),
   which only sorts by the columns it declares.
+
+## Production image
+
+`api/Dockerfile` builds the image of the API from the root of the repository (production dependencies only, run as
+the `node` user). In the production stack, the scripts above run inside the container, for example
+`docker compose -f docker-compose.prod.yml --env-file .env.production exec api npm run admin:create`. See
+[docs/deployment.md](../docs/deployment.md).

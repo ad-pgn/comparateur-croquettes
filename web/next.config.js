@@ -11,6 +11,9 @@ const nextConfig = {
   reactStrictMode: true,
   // Do not advertise the framework in the response headers.
   poweredByHeader: false,
+  // The build also writes a standalone server with only the files it needs (.next/standalone), which
+  // the production image runs without the development dependencies (web/Dockerfile, issue #140).
+  output: 'standalone',
   // `next dev` would otherwise write an AGENTS.md file (instructions for AI coding assistants) in the project.
   agentRules: false,
   // Lets the application import `shared/` (rules shared with the API), outside the `web` folder.

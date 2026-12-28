@@ -1,6 +1,7 @@
 # Continuous integration: every pull request to main and every push on main.
-# The three jobs are required status checks of the "Protect main" ruleset: a pull request
-# cannot be merged unless they all pass (docs/journal-de-projet.md).
+# The jobs are required status checks of the "Protect main" ruleset: a pull request cannot be
+# merged unless they all pass (docs/journal-de-projet.md). "Production images" builds the Docker
+# images and starts the production stack, so a broken Dockerfile is found before the merge (#140).
 name: CI
 
 on:
@@ -129,3 +130,60 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+
+  images:
+    name: Production images
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Same file as on the server (.env.production.example), with random secrets generated for this
+      # run only and hidden in the logs. Emails are not sent: no SMTP server is started.
+      - name: Create the production environment file
+        run: |
+          cp .env.production.example .env.production
+          for var in SESSION_SECRET MYSQL_ROOT_PASSWORD MYSQL_APP_PASSWORD MYSQL_ADMIN_PASSWORD MONGO_ROOT_PASSWORD MONGO_APP_PASSWORD; do
+            value="$(openssl rand -hex 32)"
+            echo "::add-mask::$value"
+            sed -i "s/^${var}=.*/${var}=${value}/" .env.production
+          done
+
+      - name: Build the images and start the production stack
+        run: docker compose -f docker-compose.prod.yml --env-file .env.production up --detach --build --wait --wait-timeout 300
+
+      # The images run as a user without privileges, and hold neither a .env file, nor tests, nor
+      # development dependencies.
+      - name: Check the content of the images
+        run: |
+          for image in comparateur-croquettes-api comparateur-croquettes-web; do
+            test "$(docker run --rm --entrypoint id "$image" -u)" != 0
+            test -z "$(docker run --rm --entrypoint find "$image" /app -name '.env*' -not -name '*.example')"
+            test -z "$(docker run --rm --entrypoint find "$image" /app -path '*/node_modules' -prune -o -name '*.test.js' -print)"
+          done
+          docker run --rm --entrypoint sh comparateur-croquettes-api -c '! test -e node_modules/vitest && ! test -e node_modules/eslint'
+
+      - name: Check the site and the API through the web application
+        run: |
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:3000/mentions-legales
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:3000/croquettes
+          curl --fail --silent --show-error http://127.0.0.1:3000/api/health
+
+      # MySQL and MongoDB answer the API only: their containers publish no port on the host
+      # (`docker port` lists nothing).
+      - name: Check that the databases are not reachable from outside
+        run: |
+          for service in mysql mongo; do
+            container="$(docker compose -f docker-compose.prod.yml --env-file .env.production ps --quiet "$service")"
+            test -n "$container"
+            test -z "$(docker port "$container")"
+          done
+
+      - name: Logs of the stack
+        if: failure()
+        run: docker compose -f docker-compose.prod.yml --env-file .env.production logs
+      - name: Stop the stack
+        if: always()
+        run: docker compose -f docker-compose.prod.yml --env-file .env.production down --volumes

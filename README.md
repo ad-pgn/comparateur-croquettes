@@ -30,6 +30,7 @@ access for administrators). The catalogue is not available yet.
 - [Data dictionary (EN)](docs/data-model/data-dictionary.md)
 - [Data import (EN)](docs/data-import.md)
 - [API contract (EN)](docs/api-contract.md)
+- [Deployment (EN)](docs/deployment.md)
 - [Visual identity (EN)](docs/visual-identity.md)
 - [Annotations des wireframes (FR)](docs/design/annotations-wireframes.md)
 - [Schéma d'enchaînement des écrans (FR)](docs/design/navigation-flow.md)
@@ -140,6 +141,18 @@ npm run dev
 
 L'application est disponible sur http://localhost:3000. Autres commandes : `npm run build` (version de production),
 `npm start` (la servir), `npm test`. Détails : [web/README.md](web/README.md).
+
+### Pile de production (Docker)
+
+La pile de production (MySQL, MongoDB, API et site, chacun dans son conteneur) se teste aussi en local, avec Docker
+Desktop, une fois les serveurs de développement arrêtés :
+
+```powershell
+Copy-Item .env.production.example .env.production   # puis remplacer chaque valeur « change-me »
+docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+```
+
+Le site est alors sur http://localhost:3000. Détails : [docs/deployment.md](docs/deployment.md).
 
 ## Données
 

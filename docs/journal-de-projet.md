@@ -1915,6 +1915,46 @@
   page des sources.
 - Test unitaire de la mention (espace insécable entre « © » et l'année).
 
+### Jalon M8 — Choix de l'hébergement (28/12/2026)
+- Contrainte d'Adrian : aucune solution payante pour l'instant.
+- Écartés : GitHub Pages, qui ne sert que des fichiers statiques (ni API ni base de données) ; l'offre MySQL
+  gratuite d'Aiven, retirée.
+- Retenu : une machine virtuelle « Always Free » d'Oracle Cloud (processeur Arm Ampere A1), avec toute la pile en
+  conteneurs Docker, un sous-domaine gratuit DuckDNS et un certificat Let's Encrypt (Caddy), et l'offre SMTP gratuite
+  de Brevo pour les e-mails. Découpage en 9 issues (#139 à #147), validé par Adrian.
+- Vérifié à la création du compte : depuis juin 2026, l'offre gratuite est limitée à 2 OCPU et 12 Go de mémoire au
+  total, et Oracle arrête les instances dont le processeur, le réseau et la mémoire restent sous 20 % pendant 7 jours.
+  Instance prévue : 1 OCPU et 6 Go, pour que la mémoire utilisée dépasse ce seuil.
+
+### Issue #140 — Images Docker de production (28/12/2026)
+- Commencée pendant que la création du serveur (#139) attend de la place chez Oracle : elle se teste entièrement en
+  local avec Docker Desktop.
+- `api/Dockerfile` et `web/Dockerfile`, construits depuis la racine du dépôt (les deux applications importent
+  `shared/`, l'import du catalogue lit `database/catalog/`). Deux étapes chacun ; dans l'image finale, ni `.env`, ni
+  tests, ni dépendances de développement ; utilisateur `node`, fichiers appartenant à `root` (le code ne peut pas être
+  modifié par l'application).
+- Site : sortie `standalone` de Next.js (un serveur qui ne contient que les fichiers nécessaires). L'adresse publique
+  (`SITE_URL`) est aussi lue au build, pour les adresses absolues des pages construites à l'avance : l'image doit
+  être reconstruite si l'adresse change.
+- Fichiers envoyés au build listés en liste blanche (`Dockerfile.dockerignore` de chaque image) : tout est exclu, puis
+  seul le nécessaire est autorisé, pour qu'un nouveau fichier secret ne parte jamais dans une image par oubli.
+- `docker-compose.prod.yml` : deux réseaux. Les bases de données sont sur un réseau interne, sans port publié ni accès
+  à internet ; l'API est sur les deux. Chaque service ne reçoit que ses variables : l'API ne connaît pas les mots de
+  passe `root` des bases.
+- Images construites sur la machine qui les fait tourner (Arm64 sur le serveur, x86-64 sur le PC) : les modules natifs
+  (argon2, sharp) correspondent toujours au processeur, sans compilation croisée.
+- Limite du test local en HTTP : la connexion ne fonctionne pas, car le cookie de session est `Secure` en production
+  et l'API ne l'envoie qu'en HTTPS. Comportement voulu, sans réglage pour le désactiver ; la connexion sera testée avec
+  HTTPS (#141).
+- Correction dans l'API : une variable facultative vide (`SMTP_USER=`), telle que Docker Compose la transmet, compte
+  désormais comme absente au lieu de faire refuser la configuration (test unitaire ajouté).
+- Nouveau job de CI « Production images » : construit les deux images, démarre toute la pile avec des secrets
+  aléatoires, puis vérifie les health checks, l'utilisateur sans privilèges, l'absence de `.env`, de tests et
+  d'outils de développement dans les images, la réponse du site et de l'API, et l'absence de port publié pour les
+  bases de données.
+- Documentation : `docs/deployment.md` (architecture de production et pile de production), complétée par les issues
+  suivantes du jalon.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
@@ -1961,6 +2001,19 @@
   lues dans une version ancienne ont été relevées à nouveau pour les prix.
 - Enseignement : tester la faisabilité sur un échantillon avant de lancer une collecte de masse ; garder pour chaque
   valeur sa source et sa date, quelle que soit la façon dont elle a été lue.
+
+### Difficulté : module natif d'argon2 bloqué par Windows (28/12/2026)
+
+- Problème : `npm run dev` de l'API échoue avec « Une stratégie de contrôle d'application a bloqué ce fichier » sur
+  `argon2.node`, alors que tout fonctionnait la semaine précédente ; les tests de l'API sont bloqués de la même façon.
+- Cause : le Contrôle intelligent des applications (Smart App Control) de Windows 11 est passé seul du mode
+  évaluation au mode actif. Il bloque alors tout code non signé, y compris les modules compilés que charge Node.js.
+  `Unblock-File` est sans effet : le fichier n'est pas marqué comme téléchargé, il est seulement non signé.
+- Solution : désactivation du Contrôle intelligent des applications, recommandée par Microsoft pour un poste de
+  développement (l'antivirus Microsoft Defender reste actif). Choix sans retour : revenir au mode évaluation demande
+  de réinitialiser Windows. Alternative écartée : développer l'API uniquement dans un conteneur Linux.
+- Enseignement : un changement de l'environnement, et non du code, peut casser un projet qui fonctionnait ; lire le
+  chemin du fichier bloqué dans l'erreur oriente vers la cause.
 
 ## 8. Veille technologique et sécurité
 

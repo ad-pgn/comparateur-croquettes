@@ -2,6 +2,9 @@ import { z } from 'zod';
 
 const port = (defaultValue) => z.coerce.number().int().min(1).max(65535).default(defaultValue);
 const required = z.string({ error: 'Required' }).min(1, 'Required');
+// Optional text: an empty value counts as not set. Docker Compose passes `SMTP_USER=` when the
+// production environment file leaves it empty (docker-compose.prod.yml, issue #140).
+const optional = z.preprocess((value) => (value === '' ? undefined : value), z.string().min(1).optional());
 
 const configSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -27,7 +30,7 @@ const configSchema = z.object({
   MYSQL_DATABASE: z.string().min(1).default('comparateur_croquettes'),
   MYSQL_APP_USER: required,
   MYSQL_APP_PASSWORD: required,
-  MYSQL_SSL_CA: z.string().min(1).optional(),
+  MYSQL_SSL_CA: optional,
 
   // Email sending (SMTP). Development: Mailpit captures every email (http://localhost:8025).
   SMTP_HOST: z.string().min(1).default('127.0.0.1'),
@@ -36,8 +39,8 @@ const configSchema = z.object({
     .enum(['true', 'false'], 'Must be true or false')
     .default('false')
     .transform((value) => value === 'true'),
-  SMTP_USER: z.string().min(1).optional(),
-  SMTP_PASSWORD: z.string().min(1).optional(),
+  SMTP_USER: optional,
+  SMTP_PASSWORD: optional,
   MAIL_FROM: z.string().min(3).default('comparateur-croquettes <no-reply@comparateur-croquettes.test>'),
 
   MONGO_HOST: z.string().min(1).default('127.0.0.1'),
