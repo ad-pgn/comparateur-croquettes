@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { copyrightNotice } from '@/lib/legal';
 import Container from '../Container/Container';
 import styles from './Footer.module.scss';
 
@@ -10,7 +11,7 @@ const links = [
 
 /**
  * Footer shared by the public pages (component `Footer` of docs/visual-identity.md):
- * legal links (US-22) and the veterinary disclaimer.
+ * legal links (US-22), the veterinary disclaimer and the copyright notice (issue #137).
  */
 export default function Footer() {
   return (
@@ -26,6 +27,7 @@ export default function Footer() {
           </ul>
         </nav>
         <p className={styles.disclaimer}>Informations indicatives, qui ne remplacent pas l’avis d’un vétérinaire.</p>
+        <p className={styles.disclaimer}>{copyrightNotice()}</p>
       </Container>
     </footer>
   );
