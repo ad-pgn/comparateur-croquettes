@@ -1,0 +1,16 @@
+# Files sent to the build of the API image (api/Dockerfile), from the root of the repository.
+# Everything is left out, then only what the image needs is let back in: no .env, no tests,
+# no development tools, no .git.
+*
+!api/package.json
+!api/package-lock.json
+!api/src/
+!api/scripts/
+!shared/*.js
+!database/catalog/*.json
+
+# Never sent, even from an allowed folder.
+shared/eslint.config.js
+**/.env
+**/.env.*
+**/node_modules

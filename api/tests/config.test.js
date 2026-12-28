@@ -105,6 +105,13 @@ describe('loadConfig', () => {
     expect(() => loadConfig({ ...validEnv, SMTP_SECURE: 'yes' })).toThrow(/SMTP_SECURE/);
   });
 
+  it('counts an empty optional value as not set, as Docker Compose passes it', () => {
+    const config = loadConfig({ ...validEnv, SMTP_USER: '', SMTP_PASSWORD: '', MYSQL_SSL_CA: '' });
+
+    expect(config.mail).toMatchObject({ user: undefined, password: undefined });
+    expect(config.mysql.sslCa).toBeUndefined();
+  });
+
   it('refuses an invalid configuration and lists every invalid variable', () => {
     expect(() => loadConfig({ ...validEnv, NODE_ENV: 'staging', PORT: 'abc' })).toThrow(/NODE_ENV[\s\S]*PORT/);
   });

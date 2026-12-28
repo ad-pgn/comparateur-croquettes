@@ -1,0 +1,18 @@
+# Files sent to the build of the web image (web/Dockerfile), from the root of the repository.
+# Everything is left out, then only what the build needs is let back in: no .env, no tests,
+# no previous build, no .git.
+*
+!web/
+!shared/*.js
+
+# Never sent, even from an allowed folder.
+shared/eslint.config.js
+web/tests/
+web/vitest.config.js
+web/.next/
+web/node_modules/
+web/Dockerfile
+web/Dockerfile.dockerignore
+web/README.md
+**/.env
+**/.env.*

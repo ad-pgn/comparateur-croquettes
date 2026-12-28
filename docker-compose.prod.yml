@@ -1,0 +1,129 @@
+# Production stack (issue #140): MySQL, MongoDB, the API and the web application.
+#
+# Configuration: .env.production, made from .env.production.example (never committed).
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# Networks:
+# - "data" is internal: MySQL and MongoDB have no published port and no internet access; only the API
+#   reaches them.
+# - "app" links the API and the web application, and gives the API its internet access (Open Pet Food
+#   Facts, SMTP).
+# The development stack (docker-compose.yml) is a different project: its containers and volumes are
+# not shared with this one.
+
+name: comparateur-croquettes-prod
+
+services:
+  mysql:
+    image: mysql:9.7
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.production}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in .env.production}
+      MYSQL_APP_USER: ${MYSQL_APP_USER:?Set MYSQL_APP_USER in .env.production}
+      MYSQL_APP_PASSWORD: ${MYSQL_APP_PASSWORD:?Set MYSQL_APP_PASSWORD in .env.production}
+      MYSQL_ADMIN_USER: ${MYSQL_ADMIN_USER:?Set MYSQL_ADMIN_USER in .env.production}
+      MYSQL_ADMIN_PASSWORD: ${MYSQL_ADMIN_PASSWORD:?Set MYSQL_ADMIN_PASSWORD in .env.production}
+      TZ: Europe/Paris
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # Schema, reference data and users, run on the first start only (empty volume).
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?Set MONGO_ROOT_USERNAME in .env.production}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD in .env.production}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE:?Set MONGO_DATABASE in .env.production}
+      MONGO_APP_USER: ${MONGO_APP_USER:?Set MONGO_APP_USER in .env.production}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD in .env.production}
+    volumes:
+      - mongo-data:/data/db
+      # Collections, validators and application user, run on the first start only (empty volume).
+      - ./database/mongo-init:/docker-entrypoint-initdb.d:ro
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    image: comparateur-croquettes-api
+    restart: unless-stopped
+    # A small init process passes the stop signal to Node and collects ended child processes.
+    init: true
+    # Only the variables the API needs: never the root passwords of the databases.
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN in .env.production}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env.production}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-24}
+      SMTP_HOST: ${SMTP_HOST:?Set SMTP_HOST in .env.production}
+      SMTP_PORT: ${SMTP_PORT:?Set SMTP_PORT in .env.production}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM in .env.production}
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_APP_USER: ${MYSQL_APP_USER}
+      MYSQL_APP_PASSWORD: ${MYSQL_APP_PASSWORD}
+      MONGO_HOST: mongo
+      MONGO_PORT: 27017
+      MONGO_DATABASE: ${MONGO_DATABASE}
+      MONGO_APP_USER: ${MONGO_APP_USER}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD}
+    # Lets a local test send its emails to the Mailpit of the development stack (host.docker.internal).
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    networks: [data, app]
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        API_INTERNAL_URL: http://api:3001
+        SITE_URL: ${APP_ORIGIN}
+    image: comparateur-croquettes-web
+    restart: unless-stopped
+    init: true
+    environment:
+      API_INTERNAL_URL: http://api:3001
+      SITE_URL: ${APP_ORIGIN}
+    depends_on:
+      api:
+        condition: service_healthy
+    # Until the reverse proxy is added (issue #141), the site is reached on this computer only.
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    networks: [app]
+
+networks:
+  data:
+    internal: true
+  app:
+
+volumes:
+  mysql-data:
+  mongo-data:

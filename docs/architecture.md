@@ -183,7 +183,8 @@ comparateur-croquettes/
 ├── database/            # SQL scripts: schema, users and privileges, test data, backup
 ├── docs/                # Documentation
 ├── .github/             # Templates and continuous integration
-└── docker-compose.yml   # MySQL, MongoDB, administration tool
+├── docker-compose.yml   # Development: MySQL, MongoDB, administration tool, Mailpit
+└── docker-compose.prod.yml  # Production: MySQL, MongoDB, API and web application (docs/deployment.md)
 ```
 
 Each application has its own `package.json`; no monorepo tooling is used. `shared/` holds plain JavaScript modules without dependencies, imported by relative path (issue #78).
