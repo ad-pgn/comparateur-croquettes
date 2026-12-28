@@ -1905,6 +1905,16 @@
   « 1er », adresse de contact) ; pages vérifiées dans un navigateur à 320 et 1 280 px, et bloc des prestataires vérifié
   avec des valeurs fictives.
 
+### Issue #137 — Mention de copyright (28/12/2026)
+- Question d'Adrian : faut-il un copyright dans le pied de page ? Non obligatoire : le droit d'auteur naît de la seule
+  création de l'œuvre (article L111-1 du Code de la propriété intellectuelle), sans dépôt ni mention. Ajouté quand même :
+  c'est l'usage, et il identifie l'auteur du site.
+- « © 2026 Adrian Pogneau » en dernière ligne du pied de page, même style que l'avertissement vétérinaire ; nom et année
+  dans `lib/legal.js` (`PUBLISHER`, `COPYRIGHT_YEAR`). Année fixe, celle de la création, plutôt que l'année en cours :
+  la mention date l'œuvre. Elle couvre le site (code, textes, logo), pas les données des produits, attribuées sur la
+  page des sources.
+- Test unitaire de la mention (espace insécable entre « © » et l'année).
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
