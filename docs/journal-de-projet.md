@@ -1976,6 +1976,26 @@
 - CI : la pile passe désormais par Caddy. Contrôles ajoutés : redirection HTTP vers HTTPS, en-têtes de sécurité,
   cookie de session `Secure` et `HttpOnly` obtenu à l'inscription et qui ouvre la session, seul Caddy publié.
 
+### Issue #144 — Tâches planifiées : sauvegardes et purge (29/12/2026)
+- Préparée sans le serveur : les scripts `ops/` se testent sur la pile de production locale ; seule l'installation de
+  la table `cron` attend le serveur.
+- Sauvegarde quotidienne : `mysqldump --single-transaction` (copie cohérente sans arrêter le site) avec l'utilisateur
+  d'administration de la base du projet plutôt que `root` (moindre privilège ; `--no-tablespaces` évite le droit
+  global `PROCESS`, `--skip-masking-policies` la lecture du schéma `mysql`), et `mongodump --archive`. Fichiers compressés et horodatés, vérifiés avant d'être gardés (dump
+  terminé, archive non vide), écrits d'abord en `.part` : une sauvegarde interrompue ne remplace jamais une bonne.
+  Historique de 7 jours, supprimé seulement après deux sauvegardes réussies.
+- Données personnelles : dossier en `700` et fichiers en `600`. Les mots de passe restent dans l'environnement des
+  conteneurs, jamais sur la ligne de commande du serveur.
+- Restauration testée sur une copie : `ops/restore-test.sh` sauvegarde la production, démarre une copie des deux bases
+  dans un projet Compose à part, y restaure les sauvegardes et compare le nombre de lignes de chaque table et de
+  documents de chaque collection. Lancé par la CI à chaque pull request.
+- Purge mensuelle (#134) lancée dans le conteneur de l'API, sans passer par npm : le journal ne contient qu'un nombre
+  et une date.
+- Tests en local avec une doublure de `docker` (MySQL réel, MongoDB simulé) : sauvegarde, historique, échec de
+  connexion (rien n'est supprimé, ligne `ERROR`), confirmation de restauration, différence détectée. `shellcheck`
+  ajouté à la CI.
+- Limite documentée : les sauvegardes restent sur le serveur ; amélioration, une copie hors serveur.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
@@ -2035,6 +2055,18 @@
   de réinitialiser Windows. Alternative écartée : développer l'API uniquement dans un conteneur Linux.
 - Enseignement : un changement de l'environnement, et non du code, peut casser un projet qui fonctionnait ; lire le
   chemin du fichier bloqué dans l'erreur oriente vers la cause.
+
+### Difficulté : `mysqldump` 9.7 et les politiques de masquage (29/12/2026)
+
+- Problème : au premier test de `ops/backup.sh` avec la vraie image MySQL 9.7, `mysqldump` affiche « SELECT command
+  denied to user 'cc_admin' for table 'column_masking_policy' when trying to dump masking policies ». La sauvegarde
+  est pourtant complète (code de sortie 0, fichier terminé par `-- Dump completed`).
+- Cause : depuis MySQL 9, `mysqldump` sauvegarde aussi les politiques de masquage des données (fonction de MySQL
+  Enterprise), stockées dans le schéma `mysql`. L'utilisateur d'administration n'a de droits que sur la base du projet.
+- Solution : option `--skip-masking-policies` (trouvée avec `mysqldump --help`), plutôt que d'ajouter des droits sur le
+  schéma `mysql` : le moindre privilège est conservé et le journal ne contient plus de fausse erreur.
+- Enseignement : la doublure de `docker` utilisée pour tester les scripts avait un client MySQL 8, qui ne connaît pas
+  cette fonction ; seul le test avec l'image réelle l'a montré. La CI le rejoue désormais à chaque pull request.
 
 ## 8. Veille technologique et sécurité
 

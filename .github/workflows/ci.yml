@@ -141,6 +141,10 @@ jobs:
         with:
           persist-credentials: false
 
+      # Scripts of the server (backups, restore, purge): static analysis.
+      - name: Check the shell scripts
+        run: shellcheck -x ops/*.sh
+
       # Same file as on the server (.env.production.example), with random secrets generated for this
       # run only and hidden in the logs. Emails are not sent: no SMTP server is started.
       - name: Create the production environment file
@@ -209,6 +213,37 @@ jobs:
           session="$(echo "$cookie" | sed -E 's/^[Ss]et-[Cc]ookie: (cc_session=[^;]*).*/\1/')"
           curl $resolve -k --silent --fail --output /dev/null -H "Cookie: $session" "https://$site/api/auth/me"
 
+      # Backups (#144): backup, history of 7 days, permissions, and a full restore into a copy of the
+      # databases, compared table by table and collection by collection with production.
+      - name: Back up the databases, restore them into a copy and compare
+        env:
+          BACKUP_DIR: ${{ runner.temp }}/backups
+        run: |
+          compose="docker compose -f docker-compose.prod.yml --env-file .env.production"
+          # Data in both databases: the catalogue in MySQL, one document in MongoDB.
+          $compose exec -T api node scripts/import-catalog.js --publish > /dev/null
+          $compose exec -T mongo sh -c 'mongosh --quiet -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin "$MONGO_INITDB_DATABASE" --eval "db.restore_check.insertOne({ check: true })"' > /dev/null
+          # History: a backup of 8 days ago is deleted, one of 6 days ago is kept.
+          mkdir -p "$BACKUP_DIR"
+          (umask 077; touch -d '8 days ago' "$BACKUP_DIR/mysql-20000101-000000.sql.gz"; touch -d '6 days ago' "$BACKUP_DIR/mysql-20000102-000000.sql.gz")
+          # The log of a good run holds no error message, even a harmless one.
+          bash ops/restore-test.sh 2>&1 | tee "$RUNNER_TEMP/restore-test.log"
+          if grep -qi 'error' "$RUNNER_TEMP/restore-test.log"; then echo 'Error message in the log'; exit 1; fi
+          test ! -e "$BACKUP_DIR/mysql-20000101-000000.sql.gz"
+          test -e "$BACKUP_DIR/mysql-20000102-000000.sql.gz"
+          # Readable by their owner only: they hold personal data.
+          test "$(stat -c %a "$BACKUP_DIR")" = 700
+          test -z "$(find "$BACKUP_DIR" -type f ! -perm 600)"
+          ls -l "$BACKUP_DIR"
+
+      - name: Purge of the inactive accounts, dry run
+        run: |
+          output="$(bash ops/purge-accounts.sh --dry-run)"
+          echo "$output"
+          echo "$output" | grep -q 'member account(s) without login since'
+          # Numbers only in the log: no email address.
+          if echo "$output" | grep -q '@'; then echo 'An email address is written in the log'; exit 1; fi
+
       # Only Caddy is published: MySQL, MongoDB, the API and the web application publish no port on
       # the host (`docker port` lists nothing).
       - name: Check that only Caddy is reachable from outside
@@ -219,9 +254,10 @@ jobs:
             test -z "$(docker port "$container")"
           done
 
+      # Only when the stack was started: an earlier step may have failed before the environment file exists.
       - name: Logs of the stack
         if: failure()
-        run: docker compose -f docker-compose.prod.yml --env-file .env.production logs
+        run: if [ -f .env.production ]; then docker compose -f docker-compose.prod.yml --env-file .env.production logs; fi
       - name: Stop the stack
         if: always()
-        run: docker compose -f docker-compose.prod.yml --env-file .env.production down --volumes
+        run: if [ -f .env.production ]; then docker compose -f docker-compose.prod.yml --env-file .env.production down --volumes; fi

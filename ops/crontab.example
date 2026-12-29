@@ -1,0 +1,17 @@
+# Scheduled tasks of the production server (issue #144, docs/deployment.md, section 5).
+# For the user "deploy", with the repository in /home/deploy/comparateur-croquettes (docs/deployment.md, section 2).
+# Install, then check:
+#   mkdir -p ~/logs && chmod 700 ~/logs
+#   crontab ops/crontab.example
+#   crontab -l
+# Times are in the time zone of the server (Europe/Paris). The minutes avoid the full and half hours, when many
+# servers run their own tasks.
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# m  h  dom mon dow  command
+# Every day at 03:17: backup of both databases, 7 days of history.
+17 3 * * * bash /home/deploy/comparateur-croquettes/ops/backup.sh >> /home/deploy/logs/backup.log 2>&1
+# Every month, on the 1st at 04:23: purge of the member accounts without login for 3 years.
+23 4 1 * * bash /home/deploy/comparateur-croquettes/ops/purge-accounts.sh >> /home/deploy/logs/purge-accounts.log 2>&1

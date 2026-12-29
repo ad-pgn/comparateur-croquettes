@@ -155,6 +155,9 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up -d --bui
 Le site est alors sur https://comparateur.localhost (le navigateur prévient que le certificat local n'est pas reconnu).
 Détails : [docs/deployment.md](docs/deployment.md).
 
+Sur le serveur, les sauvegardes, leur restauration et la purge des comptes inactifs sont faites par les scripts de
+`ops/`, planifiés avec `cron` : voir [docs/deployment.md](docs/deployment.md), section 5.
+
 ## Données
 
 Le catalogue (61 produits de 11 marques) vient des fiches officielles des marques et des pages produits des enseignes
