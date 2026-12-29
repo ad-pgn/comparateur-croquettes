@@ -254,9 +254,10 @@ jobs:
             test -z "$(docker port "$container")"
           done
 
+      # Only when the stack was started: an earlier step may have failed before the environment file exists.
       - name: Logs of the stack
         if: failure()
-        run: docker compose -f docker-compose.prod.yml --env-file .env.production logs
+        run: if [ -f .env.production ]; then docker compose -f docker-compose.prod.yml --env-file .env.production logs; fi
       - name: Stop the stack
         if: always()
-        run: docker compose -f docker-compose.prod.yml --env-file .env.production down --volumes
+        run: if [ -f .env.production ]; then docker compose -f docker-compose.prod.yml --env-file .env.production down --volumes; fi

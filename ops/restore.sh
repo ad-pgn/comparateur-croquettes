@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2016 # The text in single quotes is expanded by the shell of the container, not here.
 # Restores one database of the production stack from a backup of ops/backup.sh (issue #144).
 # Usage:
 #   bash ops/restore.sh mysql ~/backups/comparateur-croquettes/mysql-20261229-031700.sql.gz

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2016 # The text in single quotes is expanded by the shell of the container, not here.
 # Number of rows of each MySQL table and of documents of each MongoDB collection of the project databases
 # (issue #144): one sorted line each, so that two summaries can be compared with diff (restore-test.sh).
 # Usage: bash ops/db-summary.sh        Settings: PROJECT (default: the production stack)

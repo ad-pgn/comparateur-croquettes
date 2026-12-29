@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2016 # The text in single quotes is expanded by the shell of the container, not here.
 # Backup of both databases of the production stack (issue #144, docs/deployment.md, section 5).
 # Run every day by cron (ops/crontab.example). Usage, on the server:
 #   bash ops/backup.sh
