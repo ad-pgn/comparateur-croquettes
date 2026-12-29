@@ -85,3 +85,45 @@ describe('Limit of registrations', () => {
     expect(statuses[10]).toBe(429);
   });
 });
+
+describe('Address of the visitor behind the reverse proxy (issue #141)', () => {
+  /** Production application: `trust proxy` set to one proxy, Caddy. */
+  function buildProductionApp() {
+    const config = loadConfig({ ...validEnv, NODE_ENV: 'production' });
+    const authService = new AuthService({
+      userRepository: new FakeUserRepository(),
+      passwordService: new PasswordService(),
+    });
+    const app = createApp({ config, authService, rateLimits: createRateLimits(), logger: { error: vi.fn() } });
+    /** Invalid registration (400, counted, no password hashed), seen by the API as coming through Caddy. */
+    const register = (forwardedFor) =>
+      request(app)
+        .post('/api/auth/register')
+        .set('Origin', config.appOrigin)
+        .set('X-Forwarded-For', forwardedFor)
+        .send({});
+    return register;
+  }
+
+  it('counts each visitor by the address the proxy gives, not by the address of the proxy', async () => {
+    const register = buildProductionApp();
+
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      await register('203.0.113.10');
+    }
+
+    expect((await register('203.0.113.10')).status).toBe(429);
+    expect((await register('203.0.113.20')).status).toBe(400);
+  });
+
+  it('ignores an address a visitor adds himself before the one of the proxy', async () => {
+    const register = buildProductionApp();
+
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      await register('203.0.113.10');
+    }
+
+    // A forged first address does not give new attempts: only the last one, written by the proxy, counts.
+    expect((await register('198.51.100.7, 203.0.113.10')).status).toBe(429);
+  });
+});

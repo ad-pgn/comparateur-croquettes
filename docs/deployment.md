@@ -8,6 +8,7 @@ grows with milestone M8: each issue adds its section. It never holds a secret or
 | 1. Production architecture | #140 |
 | 2. Server | #139 (to be written) |
 | 3. Production stack | #140 |
+| 4. HTTPS and reverse proxy | #141 |
 
 ## 1. Production architecture
 
@@ -16,23 +17,26 @@ A single virtual machine runs every part of the site in Docker containers, descr
 
 ```mermaid
 flowchart LR
-    browser["Browser"] -- "port 3000 until #141,<br/>then HTTPS through the reverse proxy" --> web
+    browser["Browser"] -- "HTTPS, ports 80 and 443" --> caddy
     subgraph app ["network app"]
+        caddy["caddy<br/>reverse proxy, HTTPS"]
         web["web<br/>Next.js, standalone server"]
         api["api<br/>Express"]
     end
+    caddy -- "/api/*" --> api
+    caddy -- "everything else" --> web
     subgraph data ["network data (internal)"]
         mysql[("mysql<br/>MySQL 9.7")]
         mongo[("mongo<br/>MongoDB 8")]
     end
-    web -- "/api/* and server-side rendering" --> api
+    web -- "server-side rendering" --> api
     api --> mysql
     api --> mongo
     api -- "internet: Open Pet Food Facts, SMTP" --> internet(("Internet"))
 ```
 
-- **One origin for the browser** (docs/architecture.md, section 2). Until the reverse proxy is added
-  (issue #141), Next.js forwards `/api/*` to the API itself, as in development.
+- **One origin for the browser** (docs/architecture.md, section 2): Caddy, the only service published on
+  the host, sends `/api/*` to the API and everything else to Next.js.
 - **The databases are on an internal network**: no published port, no internet access. Only the API
   reaches them, with its application users (least privilege, `database/init/03-users.sh`).
 - **The images are built on the machine that runs them.** The server has an Arm64 processor and a
@@ -53,7 +57,8 @@ updates, Docker.
 | `api/Dockerfile` | Image of the API: production dependencies only, run as the `node` user |
 | `web/Dockerfile` | Image of the web application: Next.js standalone server, run as the `node` user |
 | `api/Dockerfile.dockerignore`, `web/Dockerfile.dockerignore` | Files sent to each build: everything is left out, then only what the image needs is let in |
-| `docker-compose.prod.yml` | The four services, their networks, volumes, health checks and start order |
+| `docker-compose.prod.yml` | The five services, their networks, volumes, health checks and start order |
+| `caddy/Caddyfile` | HTTPS, routing of `/api/*` and security headers (section 4) |
 | `.env.production.example` | Every production variable, without any secret; copied to `.env.production`, never committed |
 
 Both images are built from the root of the repository, because the API and the web application import
@@ -112,22 +117,26 @@ docker compose -f docker-compose.prod.yml --env-file .env.production exec api np
 
 ### Local test with Docker Desktop
 
-The stack can be tested on a PC before the server. With `APP_ORIGIN=http://localhost:3000`, the site is at
-`http://localhost:3000`: public pages, search, product pages and the comparator work. **Signing in does not**:
-in production the session cookie is `Secure`, and the API only sends it over HTTPS. This is intended; the
-sign-in is tested once HTTPS is in place (issue #141). Emails go to the Mailpit of the development stack (`docker compose up -d mailpit`, then
-`http://localhost:8025`), reached from the container through `host.docker.internal`. The development servers
-(`npm run dev`) must be stopped first: they use the same port 3000.
+The whole stack can be tested on a PC before the server, with the values of `.env.production.example`:
+the site is at `https://comparateur.localhost` (section 4). Emails go to the Mailpit of the development
+stack (`docker compose up -d mailpit`, then `http://localhost:8025`), reached from the container through
+`host.docker.internal`.
 
 The development stack (`docker-compose.yml`) and the production stack are two different Compose projects:
-their containers and volumes are separate.
+their containers and volumes are separate, and they can run at the same time (the production stack only
+uses the ports 80 and 443 of the PC).
 
 ### Continuous integration
 
 The `Production images` job of `.github/workflows/ci.yml` builds both images, starts the whole stack with
-random secrets, then checks that every service is healthy, that the images run without privileges and hold
-no `.env` file, no tests and no development dependencies, that the site and the API answer through the web
-application, and that the databases publish no port.
+random secrets, then checks that:
+
+- every service is healthy;
+- the images run without privileges and hold no `.env` file, no tests and no development dependencies;
+- the site and the API answer through Caddy over HTTPS, and HTTP is redirected to HTTPS;
+- the security headers are sent, and the API keeps its own Content Security Policy;
+- a member account created through Caddy gets a `Secure` and `HttpOnly` session cookie that opens the session;
+- only Caddy publishes ports on the host.
 
 ### Known limits
 
@@ -137,3 +146,80 @@ application, and that the databases publish no port.
 - **MySQL users allowed from any host (`%`)**: the address of the API container changes at each start.
   The MySQL port is published nowhere and the `data` network is internal, so only the containers of this
   network can try to connect.
+
+## 4. HTTPS and reverse proxy
+
+[Caddy](https://caddyserver.com/) is the only entry of the site: it receives every request on ports 80 and 443,
+gets and renews the HTTPS certificate by itself, and sends each request to the right container. Its whole
+configuration is `caddy/Caddyfile`.
+
+### Routing
+
+| Path | Sent to |
+|---|---|
+| `/api/*` | `api:3001` (Express) |
+| everything else | `web:3000` (Next.js) |
+| any `http://` address | redirected to `https://` (308) |
+
+The browser only knows one origin: the session cookie needs no cross-site setting and no CORS configuration
+exists (docs/architecture.md, section 2).
+
+### Certificate
+
+The name of the site is `SITE_ADDRESS` in `.env.production`; `APP_ORIGIN` is the same name with `https://`.
+
+| `SITE_ADDRESS` | Certificate |
+|---|---|
+| A public name (server), e.g. a DuckDNS subdomain | Let's Encrypt, obtained and renewed automatically; ports 80 and 443 must be reachable from the internet |
+| `comparateur.localhost` (test on a PC) | Caddy's own local authority: the browser warns that the certificate is not trusted |
+
+Browsers send every `*.localhost` name to the computer itself. A name of its own, rather than `localhost`,
+keeps the HTTPS rules received during the test (HSTS) away from `http://localhost:3000`, used in development.
+
+Certificates and keys are kept in the `caddy-data` volume, so they are not requested again at each start
+(Let's Encrypt limits the number of certificates per week).
+
+### Address of the visitor
+
+Behind Caddy, every request reaches the API from the Caddy container. Caddy writes the address of the visitor
+in `X-Forwarded-For` and the scheme in `X-Forwarded-Proto`; in production the API trusts exactly one proxy
+(`trust proxy` set to 1, `api/src/app.js`), so:
+
+- the rate limiters count each visitor by its own address, not the address of Caddy;
+- an address a visitor adds himself in `X-Forwarded-For` is ignored: only the last one, written by Caddy, counts;
+- the API sees HTTPS and sends the `Secure` session cookie.
+
+Unit tests: `api/tests/rate-limit.test.js` (address behind the proxy). The CI checks the cookie through Caddy.
+
+### Security headers
+
+Added by Caddy to every response that does not already have them. The API sets its own with helmet, which
+are kept: for example, its Content Security Policy is stricter than the one of the pages.
+
+| Header | Value | Purpose |
+|---|---|---|
+| `Strict-Transport-Security` | `max-age=31536000` | HTTPS only for one year, without trying HTTP first |
+| `Content-Security-Policy` | everything from the site itself (`'self'`), no frame, no plugin | Limits the damage of an injected script |
+| `X-Content-Type-Options` | `nosniff` | The browser follows the declared type of each file |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` | Other sites only see the origin, never the path (the reset page sends nothing, `next.config.js`) |
+| `Permissions-Policy` | camera, microphone, location, payment, USB refused | Features the site never uses |
+| `X-Frame-Options` | `DENY` | The site cannot be shown inside another site (clickjacking) |
+| `Cross-Origin-Opener-Policy` | `same-origin` | A page opened by another site cannot reach this one |
+
+The `Server` header is removed from every HTTPS response: the server does not advertise its software. The
+only exception is the redirection from HTTP to HTTPS, made by Caddy before any configuration of the site, which
+still says `Server: Caddy` (without a version) and carries no content.
+
+The Content Security Policy allows inline scripts and styles (`'unsafe-inline'`): Next.js writes the data of
+each page in inline scripts, and `next/image` an inline style. The stricter form, with a nonce for each
+request, would make every page dynamic and lose the pages built in advance. Every other source stays limited
+to the site itself, which is what blocks loading a script from another site. Checked in a browser on the main
+pages: no violation reported.
+
+### Hardening of the containers
+
+| Container | Measure |
+|---|---|
+| `caddy` | Runs as root to open ports 80 and 443, with every other privilege of root removed (`cap_drop: ALL`, `cap_add: NET_BIND_SERVICE`) |
+| `caddy`, `api`, `web` | `no-new-privileges`: no process can gain privileges through a setuid program |
+| `api`, `web` | User `node`, files owned by `root` (section 3) |
