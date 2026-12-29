@@ -1,0 +1,47 @@
+# Caddy: the only entry of the site in production (issue #141, docs/deployment.md).
+#
+# - HTTPS for the address of SITE_ADDRESS (.env.production), with an automatic certificate:
+#   Let's Encrypt for a public name (server), a certificate of Caddy's own local authority for
+#   "localhost" (test on a PC). HTTP is redirected to HTTPS.
+# - A single origin for the browser: /api/* goes to the API, everything else to Next.js.
+# - Security headers. The API sets its own with helmet: the headers below are only added when the
+#   response does not have them already ("?"), so the stricter rules of the API are kept.
+{
+	# HTTP/1.1 and HTTP/2 only: HTTP/3 would need UDP port 443, not opened on the server.
+	servers {
+		protocols h1 h2
+	}
+	# The root certificate of the local authority ("localhost") is not installed in the container.
+	skip_install_trust
+}
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		# Applied to the response of the API or of Next.js, once it is known.
+		defer
+		# HTTPS only for one year, also for later visits (the redirection from HTTP is not even tried).
+		?Strict-Transport-Security "max-age=31536000"
+		?X-Content-Type-Options "nosniff"
+		?Referrer-Policy "strict-origin-when-cross-origin"
+		?Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		?X-Frame-Options "DENY"
+		?Cross-Origin-Opener-Policy "same-origin"
+		# Everything comes from the site itself. 'unsafe-inline' for scripts and styles: Next.js writes
+		# the data of each page in inline scripts, and next/image an inline style. A policy with nonces
+		# would make every page dynamic (no page built in advance).
+		?Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+		# Do not advertise the server.
+		-Server
+		-Via
+	}
+
+	handle /api/* {
+		reverse_proxy api:3001
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}

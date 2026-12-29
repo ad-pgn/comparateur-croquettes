@@ -144,15 +144,16 @@ L'application est disponible sur http://localhost:3000. Autres commandes : `npm 
 
 ### Pile de production (Docker)
 
-La pile de production (MySQL, MongoDB, API et site, chacun dans son conteneur) se teste aussi en local, avec Docker
-Desktop, une fois les serveurs de développement arrêtés :
+La pile de production (Caddy, API, site, MySQL et MongoDB, chacun dans son conteneur) se teste aussi en local, avec
+Docker Desktop :
 
 ```powershell
 Copy-Item .env.production.example .env.production   # puis remplacer chaque valeur « change-me »
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
 ```
 
-Le site est alors sur http://localhost:3000. Détails : [docs/deployment.md](docs/deployment.md).
+Le site est alors sur https://comparateur.localhost (le navigateur prévient que le certificat local n'est pas reconnu).
+Détails : [docs/deployment.md](docs/deployment.md).
 
 ## Données
 

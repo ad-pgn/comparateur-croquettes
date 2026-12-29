@@ -1955,6 +1955,27 @@
 - Documentation : `docs/deployment.md` (architecture de production et pile de production), complétée par les issues
   suivantes du jalon.
 
+### Issue #141 — HTTPS et reverse proxy avec Caddy, partie locale (28/12/2026)
+- Préparée en local, le serveur Oracle n'étant toujours pas disponible (« Out of host capacity »). Le sous-domaine
+  DuckDNS et le certificat Let's Encrypt seront faits et vérifiés au premier déploiement ; l'issue reste ouverte
+  jusque-là.
+- Caddy devient le seul service publié (ports 80 et 443) : `/api/*` vers l'API, le reste vers Next.js, HTTP redirigé
+  vers HTTPS. Le port 3000 du site n'est plus publié.
+- Test sur le PC avec `comparateur.localhost` plutôt que `localhost` : les navigateurs envoient tout `*.localhost`
+  vers l'ordinateur, et un nom à part évite que la règle HSTS reçue pendant le test force ensuite HTTPS sur
+  `http://localhost:3000`, utilisé en développement.
+- En-têtes de sécurité ajoutés par Caddy seulement s'ils manquent : l'API garde les siens (helmet), plus stricts.
+  Politique de sécurité du contenu testée dans Chrome : sans `'unsafe-inline'`, Next.js ne fonctionne plus (données
+  des pages dans des scripts en ligne) ; avec, aucune violation sur les pages principales, comparateur compris. Les
+  nonces auraient rendu toutes les pages dynamiques : écartés.
+- Adresse du visiteur : l'API fait confiance à un seul proxy (`trust proxy` à 1). Deux tests unitaires : chaque
+  visiteur est compté par sa propre adresse, et une adresse ajoutée par le visiteur dans `X-Forwarded-For` est
+  ignorée.
+- Durcissement : Caddy garde seulement le droit d'ouvrir les ports 80 et 443 ; `no-new-privileges` pour Caddy,
+  l'API et le site. HTTP/3 désactivé : il demanderait d'ouvrir le port UDP 443 sur le serveur.
+- CI : la pile passe désormais par Caddy. Contrôles ajoutés : redirection HTTP vers HTTPS, en-têtes de sécurité,
+  cookie de session `Secure` et `HttpOnly` obtenu à l'inscription et qui ouvre la session, seul Caddy publié.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions

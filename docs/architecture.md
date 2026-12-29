@@ -42,7 +42,7 @@ The browser sees a single site:
 | `/...` | Next.js |
 | `/api/...` | Express API |
 
-- **Production**: a reverse proxy routes requests to the right application according to the path. Its configuration is part of the deployment documentation.
+- **Production**: a reverse proxy (Caddy) routes requests to the right application according to the path, and provides HTTPS (`caddy/Caddyfile`, docs/deployment.md, section 4).
 - **Development**: Next.js forwards `/api/*` to the Express API with its `rewrites` configuration.
 - **Server-side rendering**: Next.js calls the API directly through an internal URL (environment variable), without going through the browser.
 
@@ -183,8 +183,9 @@ comparateur-croquettes/
 ├── database/            # SQL scripts: schema, users and privileges, test data, backup
 ├── docs/                # Documentation
 ├── .github/             # Templates and continuous integration
+├── caddy/               # Reverse proxy of production (Caddyfile)
 ├── docker-compose.yml   # Development: MySQL, MongoDB, administration tool, Mailpit
-└── docker-compose.prod.yml  # Production: MySQL, MongoDB, API and web application (docs/deployment.md)
+└── docker-compose.prod.yml  # Production: Caddy, API, web application, MySQL, MongoDB (docs/deployment.md)
 ```
 
 Each application has its own `package.json`; no monorepo tooling is used. `shared/` holds plain JavaScript modules without dependencies, imported by relative path (issue #78).

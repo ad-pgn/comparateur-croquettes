@@ -1,7 +1,8 @@
 # Continuous integration: every pull request to main and every push on main.
 # The jobs are required status checks of the "Protect main" ruleset: a pull request cannot be
 # merged unless they all pass (docs/journal-de-projet.md). "Production images" builds the Docker
-# images and starts the production stack, so a broken Dockerfile is found before the merge (#140).
+# images and starts the production stack behind Caddy, so a broken Dockerfile or proxy configuration
+# is found before the merge (#140, #141).
 name: CI
 
 on:
@@ -165,17 +166,54 @@ jobs:
           done
           docker run --rm --entrypoint sh comparateur-croquettes-api -c '! test -e node_modules/vitest && ! test -e node_modules/eslint'
 
-      - name: Check the site and the API through the web application
+      # Everything goes through Caddy, the only service published on the host. With the name of the
+      # example file (comparateur.localhost), Caddy uses a certificate of its local authority: -k.
+      - name: Check HTTPS, the single origin and the redirection from HTTP
         run: |
-          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:3000/mentions-legales
-          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:3000/croquettes
-          curl --fail --silent --show-error http://127.0.0.1:3000/api/health
+          site=comparateur.localhost
+          resolve="--resolve $site:80:127.0.0.1 --resolve $site:443:127.0.0.1"
+          # Caddy may still be creating its certificate just after the start: a few tries.
+          curl $resolve -k --fail --silent --show-error --output /dev/null --retry 10 --retry-all-errors --retry-delay 2 "https://$site/mentions-legales"
+          curl $resolve -k --fail --silent --show-error --output /dev/null "https://$site/croquettes"
+          curl $resolve -k --fail --silent --show-error "https://$site/api/health"
+          redirect="$(curl $resolve --silent --output /dev/null --write-out '%{http_code} %{redirect_url}' "http://$site/croquettes")"
+          echo "HTTP answer: $redirect"
+          test "$redirect" = "308 https://$site/croquettes"
 
-      # MySQL and MongoDB answer the API only: their containers publish no port on the host
-      # (`docker port` lists nothing).
-      - name: Check that the databases are not reachable from outside
+      - name: Check the security headers
         run: |
-          for service in mysql mongo; do
+          site=comparateur.localhost
+          resolve="--resolve $site:443:127.0.0.1"
+          page="$(curl $resolve -k --silent --head "https://$site/croquettes")"
+          for header in strict-transport-security content-security-policy x-content-type-options referrer-policy permissions-policy x-frame-options; do
+            echo "$page" | grep -qi "^$header:" || { echo "Missing on the pages: $header"; exit 1; }
+          done
+          if echo "$page" | grep -qi '^server:'; then echo 'The Server header is still sent'; exit 1; fi
+          # The API keeps its own, stricter policy (helmet), not the one of the pages.
+          api="$(curl $resolve -k --silent --head "https://$site/api/health")"
+          echo "$api" | grep -i '^content-security-policy:' | grep -q "script-src-attr 'none'"
+
+      # A member account created through Caddy gets its session cookie (Secure, HttpOnly), and the
+      # cookie opens the session: the API sees HTTPS behind the reverse proxy (trust proxy).
+      - name: Check the session cookie over HTTPS
+        run: |
+          site=comparateur.localhost
+          resolve="--resolve $site:443:127.0.0.1"
+          headers="$(curl $resolve -k --silent --fail --dump-header - --output /dev/null \
+            -H "Origin: https://$site" -H 'Content-Type: application/json' \
+            --data '{"email":"ci.membre@exemple.test","password":"Ci-Mot-de-passe-2026!","privacyAccepted":true}' \
+            "https://$site/api/auth/register")"
+          cookie="$(echo "$headers" | grep -i '^set-cookie: cc_session=')"
+          echo "$cookie" | grep -qi 'secure'
+          echo "$cookie" | grep -qi 'httponly'
+          session="$(echo "$cookie" | sed -E 's/^[Ss]et-[Cc]ookie: (cc_session=[^;]*).*/\1/')"
+          curl $resolve -k --silent --fail --output /dev/null -H "Cookie: $session" "https://$site/api/auth/me"
+
+      # Only Caddy is published: MySQL, MongoDB, the API and the web application publish no port on
+      # the host (`docker port` lists nothing).
+      - name: Check that only Caddy is reachable from outside
+        run: |
+          for service in mysql mongo api web; do
             container="$(docker compose -f docker-compose.prod.yml --env-file .env.production ps --quiet "$service")"
             test -n "$container"
             test -z "$(docker port "$container")"
