@@ -184,6 +184,7 @@ comparateur-croquettes/
 ├── docs/                # Documentation
 ├── .github/             # Templates and continuous integration
 ├── caddy/               # Reverse proxy of production (Caddyfile)
+├── ops/                 # Scripts of the server: backups, restore, purge, cron table
 ├── docker-compose.yml   # Development: MySQL, MongoDB, administration tool, Mailpit
 └── docker-compose.prod.yml  # Production: Caddy, API, web application, MySQL, MongoDB (docs/deployment.md)
 ```
