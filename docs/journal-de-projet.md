@@ -1996,6 +1996,20 @@
   ajouté à la CI.
 - Limite documentée : les sauvegardes restent sur le serveur ; amélioration, une copie hors serveur.
 
+### Issue #146 — Contrôles qualité, campagne avant le serveur (29/12/2026)
+- Mesures sur le build de production du site avec les en-têtes de Caddy, en attendant le serveur ; la campagne de
+  production sera ajoutée après le premier déploiement. Résultats datés dans `docs/quality-audit.md`.
+- Lighthouse (5 pages, mobile et ordinateur) : accessibilité 100 partout, performance de 90 à 100, SEO 100 sauf le
+  comparateur (66, volontairement `noindex`), bonnes pratiques 96 à cause de la réponse 401 de `GET /api/auth/me`
+  pour un visiteur. Cette réponse est celle du contrat d'API : conservée et justifiée plutôt que de changer le contrat.
+- axe (WCAG 2.2 AA, téléphone et ordinateur, 12 pages) : 0 violation ; deux vérifications du comparateur laissées à
+  l'examen manuel, justifiées. Parcours au clavier : lien d'évitement en premier, ordre de lecture, focus visible.
+- `npm audit` : 0 vulnérabilité pour l'API et le site. La CI bloque désormais une PR en cas de vulnérabilité élevée ou
+  critique dans les dépendances de production.
+- Ajout de `robots.txt` (zones privées exclues, adresse du sitemap) et de `sitemap.xml` (pages publiques et fiches
+  publiées, construit à chaque requête, car l'API n'est pas joignable pendant la construction de l'image). Vérifiés par
+  la CI à travers Caddy.
+
 ## 6. Tests
 
 ## 7. Difficultés rencontrées et solutions
