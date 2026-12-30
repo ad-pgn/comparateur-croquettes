@@ -48,6 +48,9 @@ jobs:
         run: npm run format:check
       - name: Unit tests
         run: npm test
+      # No high or critical vulnerability in the dependencies that go to production (#146).
+      - name: Audit of the production dependencies
+        run: npm audit --omit=dev --audit-level=high
 
   databases:
     name: Databases
@@ -129,6 +132,9 @@ jobs:
         run: npm run format:check
       - name: Unit tests
         run: npm test
+      # No high or critical vulnerability in the dependencies that go to production (#146).
+      - name: Audit of the production dependencies
+        run: npm audit --omit=dev --audit-level=high
       - name: Build
         run: npm run build
 
@@ -235,6 +241,20 @@ jobs:
           test "$(stat -c %a "$BACKUP_DIR")" = 700
           test -z "$(find "$BACKUP_DIR" -type f ! -perm 600)"
           ls -l "$BACKUP_DIR"
+
+      # robots.txt and sitemap.xml (#146), once the catalogue is imported (previous step).
+      - name: Check robots.txt and sitemap.xml
+        run: |
+          site=comparateur.localhost
+          resolve="--resolve $site:443:127.0.0.1"
+          robots="$(curl $resolve -k --fail --silent "https://$site/robots.txt")"
+          echo "$robots"
+          for path in /api/ /mon-compte /back-office; do echo "$robots" | grep -qx "Disallow: $path"; done
+          echo "$robots" | grep -qx "Sitemap: https://$site/sitemap.xml"
+          sitemap="$(curl $resolve -k --fail --silent "https://$site/sitemap.xml")"
+          echo "$sitemap" | grep -q "<loc>https://$site/croquettes/"
+          # Public pages only.
+          if echo "$sitemap" | grep -Eq '/(api|mon-compte|back-office|connexion|dev)'; then echo 'A private page is in the sitemap'; exit 1; fi
 
       - name: Purge of the inactive accounts, dry run
         run: |

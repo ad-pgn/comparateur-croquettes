@@ -31,6 +31,7 @@ access for administrators). The catalogue is not available yet.
 - [Data import (EN)](docs/data-import.md)
 - [API contract (EN)](docs/api-contract.md)
 - [Deployment (EN)](docs/deployment.md)
+- [Quality audit (EN)](docs/quality-audit.md)
 - [Visual identity (EN)](docs/visual-identity.md)
 - [Annotations des wireframes (FR)](docs/design/annotations-wireframes.md)
 - [Schéma d'enchaînement des écrans (FR)](docs/design/navigation-flow.md)
