@@ -77,6 +77,11 @@ name, catalogue, comparator, account), then the content in reading order. Every 
 and web application: **0 vulnerability**. The CI now runs `npm audit --omit=dev --audit-level=high` on every
 pull request: a high or critical vulnerability blocks the merge.
 
+Limit found on 30/12/2026: `npm audit` also reported 0 vulnerability for Next.js 16.4.6, although the Next.js security
+release of 15/12/2026 fixed 8 vulnerabilities present up to 16.5.1. Next.js was updated to 16.5.3 (project journal,
+section 8). The audit of the dependencies is therefore completed by following the security announcements of the main
+frameworks.
+
 ### Security headers
 
 Checked through Caddy with the production stack (issue #141, docs/deployment.md, section 4) and by the CI on

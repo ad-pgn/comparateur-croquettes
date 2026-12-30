@@ -2094,6 +2094,26 @@
 - Décision : champ `overrides` du `package.json` qui impose `uuid` 11.1.1 ou supérieur ; 0 vulnérabilité, tous les tests
   passent. À retirer quand Sequelize mettra sa dépendance à jour.
 
+### Failles de Next.js corrigées en 16.5.2, non signalées par `npm audit` (30/12/2026)
+
+- Constat : en préparant la partie « veille » du dossier, lecture de l'annonce de sécurité de Next.js du 15/12/2026
+  (blog officiel de Next.js) : 8 failles corrigées en 16.5.2, toutes présentes de la version 16.0.0 à 16.5.1. Le site
+  utilisait la 16.4.6. `npm audit` affichait pourtant 0 vulnérabilité, la veille comme le jour même.
+- Analyse de l'exposition :
+  - concerné : le téléchargement des polices par Turbopack pendant le build (`next/font/google`, Source Sans 3) pouvait
+    accepter un certificat d'une autorité compromise ; une personne capable d'intercepter la connexion aurait pu
+    remplacer la police téléchargée (gravité moyenne) ;
+  - lien `Link` dont l'adresse est influencée par un attaquant (XSS) : risque limité, la seule adresse de ce type
+    (`?retour=` de la connexion) n'accepte que les chemins internes au site (`lib/safe-return-path.js`) ;
+  - non concernés : autorisation dans un middleware (le projet n'en a pas, l'API vérifie tout), hébergement Vercel,
+    images envoyées par les utilisateurs ou hôtes distants pour l'optimiseur d'images, dossier de build dans `public/`.
+- Décision : mise à jour de `next` et `eslint-config-next` en 16.5.3 (dernière version, qui contient les correctifs),
+  plus `npm audit fix` pour une vulnérabilité modérée de `minimatch` apparue avec la mise à jour (outils de développement
+  uniquement). Lint, tests et build passent.
+- Enseignement : `npm audit` dépend de la base d'alertes au moment de l'exécution et peut avoir du retard ; la veille
+  doit aussi suivre les annonces de sécurité des frameworks utilisés (Next.js publie désormais ses correctifs à dates
+  annoncées à l'avance).
+
 ## 9. Compétences du référentiel mobilisées
 
 ## 10. Évolutions futures
